@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1678D606A337
-	for <linux-phy@archiver.kernel.org>; Sun, 29 Nov 2026 12:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCC0606A6B6
+	for <linux-phy@archiver.kernel.org>; Sun, 29 Nov 2026 12:33:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=txhDZKkn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV85tSVG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jo9iMrG2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWp4qIk1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,70 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kRgDt/uAweHaUlQHiBUDLwPDDUwTSMRGKxwk8jSIB6o=; b=txhDZKknghxgQIZ3ZOu22AF92c
-	2IKRzKNh+U9knFI8AxouSFztUgXoSKEYXHJ6ZF0wsNRUDatBTBXlYpi1IPNH8Vtyr4NoXgDPe0iwY
-	hYk5YufH96cmVRd0c+JA8HXGdKMg3oimVPpRe8fUACdSeX9GeDfih35p1agCpKWdof8RfeNo3Sycx
-	LMWKZdcYjn2uwS0gWNyQVWJDAN3bLLDSunH3ND8u0Jkxowf51ba73kfVHP1Tu4FEWmJRMabrqmwPO
-	JInv03h7RhonQ8ZQSRpGbTRWBnSKzhGXjUrI+6CfyIHOIPpT8i6NZuG2d19BILp9XOpkhj6x7bs53
-	0Ffjkykw==;
+	bh=Vbiqcplp/5jSO1BR4jhzwMFTg170UCKbS37pP0ImZNc=; b=Jo9iMrG2ZT5euinNeohW6vSXrU
+	v8eWr8e5yHtY7V/SuoaEhYy9H7QLpsODYIfEWvqB3p9DDrxNIPO4qzNSA8yKFglFEIXbuP/ygLRcS
+	BK2c4v7Uojsu6oTrwIfonAtmtaoxQPbDAqZk9Ee2nfXD93e/mx9f0yzlkcZ9hXWs8a1kuxXPx5Knq
+	jfLoxpANfwPfgQ7gDQvlc71DW5iCoKBVV1UyG7Za649YShWYOvEAQ7oIu40wE3gN9L4wTs6N+nTXl
+	KA/0xXpHej0EQ8At0j3JERdRs8PX4iJ2n2cd1lB0efwXPYqTCzsSxoLY2qwlhK27sppqvCzo+tB7R
+	Jvt0moYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXe5T-00000001xgV-1SNG;
-	Sun, 29 Nov 2026 12:32:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXe5V-00000001xjv-3xzw;
+	Sun, 29 Nov 2026 12:33:01 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXe5R-00000001xbV-0GSO;
+	id 1xXe5P-00000001xaw-084y;
 	Sun, 29 Nov 2026 12:32:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 82143612AC;
-	Sun, 29 Nov 2026 12:32:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C3AF740C02;
+	Sun, 29 Nov 2026 12:32:54 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955576;
-	b=1QjzMyBEd9HrkoEZkJX7pB5EqPRq4DuXQG4EGeiTU7n3OLOCbiPpkeAMIRzV9bOvNPGK
-	 fqh0rhlTCCX7wyST9sm2mOy+OGO+Heeiftr/oCfFpLwdMaZhlfqX8GOyx6o+SyLIi+RIa
-	 uP4h3zsFJUtjwU2kS6hHXDmZyYW2iQFrGCxmg5YJfTIG8Nb/ilJEIK1hGNwL+X0yQSNlC
-	 4QMYa9o+cTcsf/FFdduktMNAQs92cimKFv5P1X1x5KSXwfpp3rZKiPdT00a4ZNCl5mbIS
-	 +zUAO9WhOfQ0w4+1hIdnaPGvgDbCfFdGt546kiGriylgMEnWBmdQ6AfICEtfXhia3tQ==
+	t=1795955574;
+	b=T9+QSfCHST+kNXfOu4V5U8nndYcWmnICUinJNROdC36F8qQICiyKYEsXnvo2lgEl1iVR
+	 +TgHO4xiAzVqHoRv1MoAbO0S4OsR/HoMEiCWt2DZWP74Jdq8BJaBhT+2bGXRvuz5wGy3p
+	 md5kAfq+a1oHsl636wRXQhReVSMn/2KFalR178DAAaNs90jOU1oPG5cx47BecP/prZqvv
+	 cUGXkPNSWo3l0TlgHTERN2gt9TcXQNJSzYBQkk2MqmUWiOorSGhuczPDIiuqIX7a2Cqx/
+	 hbcJIZdBBoDR9gnxdNi/K+tiN0xXpmH4NP/zw/Qg+sQz/lLp1PSPpeL3DZp+GwmAq3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955576;
+	c=relaxed/relaxed; t=1795955574;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
-	b=C07yTQScj/gVCjtgZ9B+NnTbWZYYJYT8OQCuYy+qvXn3bJ0JUYoFILSUrtHAtck//O9l
-	 PXnSLGLqIZWSDsqNrZnqHb3fFDo0aZwXpSylJqgfVK8eOWEaGYzwU+jJzdVciDwboOPUU
-	 mKaJ31cwKtjPTt+/0Xe+x41v+LE+n45yVrU8jo6eNXZWZtWVdYQuYYxpyrnKx7y1Rcsv5
-	 l/8Zz0SgMukOf74ma4iMu68O+yEVZ+Jshn8skVNN5VW1kGfSwPH3OjBk10GJNzSa6HIRl
-	 nnjz+3eFTaSvKMakOD/GchORFlwic7p7Bdm6pLZINI2FfmpSKNA199iuVAA8ZMiBN6w==
+	bh=107069gqMKSgbM6B9Fsqe/jWgsBDx0b5IFQyEGcWY88=;
+	b=fxdyRqhspq4pf/SC0j5/nQ01Hj/5xpHMsJzYgJMnLQ1Hk+k/vzB6qlt0ajjI8ePnMXQf
+	 a3iWgFes/AFxOpRy1dX4/W8reMdNDvKcxIwbLqKWr9HUYSbH5sojnA5KPT4pwlHr1O1D4
+	 KkyUZy8g8DMWuV5hxRjTI9wlydL/eyhARX1WEhaFuSCtLcapuEZIcwbYzhdqMJu/xrueA
+	 frQo1xdIfwJHZaZdGoudQ/Z+G5SC7c4Pm//Q+pmUlomZNu32m3Yur32ED4T5RB8hUNmTa
+	 a3yShpOUcf6VrhseKQLeA9/tNfxRKaLDPYlwQHcyLYK1vZXafFyfD1BtFbsSB8b/QEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0F2F31F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F21E1F00897;
 	Sun, 29 Nov 2026 12:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955576;
-	bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
+	s=k20260515; t=1795955574;
+	bh=107069gqMKSgbM6B9Fsqe/jWgsBDx0b5IFQyEGcWY88=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SV85tSVGbPLGoF1SYE31IPjATaJletu3LMpcaDOHnsue1Pbqhe7C9rQf3iZcH9IEM
-	 DkNtXXlVNRCjCqTPYHDcO9IUq7FXmFqvDnDdOnQnDkQM89y8ONRKtmyVJZFJxWt3Bm
-	 eYB4DK7mJVi5h2tyLcNNd+7CxqZ1fr2It7vYqx1XyAL6b5dmNabd9Sw1Us4K4ounfR
-	 Kl9MLJ8BqcHobCeMtn09zOurPF2+ublP+S1pKkhFeFAgSxe1OhLxJF/umYjzCgEKXa
-	 CWkuP5WnTOhxy3uO6Dx6Ef9jHYNZC5yLqqqTO1V1JENa56tdR/oBPVAUZW52oB8ICe
-	 chS4jpuF3NKHQ==
+	b=JWp4qIk1KqbLIKOzUxbJVz1nztmtQ+OEW0pD0WKS2AAwEJOVwGqar0J3pNFM6eNMt
+	 edf2L9UgAFQ0Cx4BHwqofsr2fywVgoh0nYrnYdCiAu5taP7q85Zp1JMph8byTwhk6w
+	 Lp7W7XVkNPz0wUGNSABfpGQ4KEmmpY4WRQmPW9ueeAP+xTRghwVTELci8hVZn0/yVK
+	 TWfmgrIhgIpy+QuKyxe3pOsBl6W+z/WtqSMXgH4cScX3Ff0pnpI5td1S9gH25PynAs
+	 JqcNOWWnv32/E74b9F5+adVSmeBLKSo32C7HjW8n2H9tCEsJIIpW5aErcsLmdw91Xr
+	 lY1QlWwP6iA0g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B1554E4B5;
+	by lkml.kernel.org (Postfix) with ESMTP id 5CC494E4B9;
 	Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:25 +0800
-Subject: [PATCH v4 13/16] riscv: dts: spacemit: k3: add display nodes
+Date: Sun, 29 Nov 2026 20:32:26 +0800
+Subject: [PATCH v4 14/16] riscv: dts: spacemit: k3-pico-itx: enable the
+ DisplayPort output
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-14-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -104,11 +105,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=5559;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=2172;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=FflTYpSWTseb34HsctPcICFetx70lFYDmwXnSeexmPE=;
- b=N873v8SdTwvdUFBZCNOmZBiLkwDlSCK8RxeJ5WmixCyAw5KnhA42pMn2Bk/06fwDluYsyK27c
- i5L6QoKTw0LDRRhIqSurGyYCyNXo2MCO8BH28CWiI2IBVjYc6g/B825
+ bh=pgsMxWqCbTWfHSTUaQy95LeYWORQU+tAnM5iy8Ksy20=;
+ b=ZNna+HoS4/1zlJG595PmNWNeRU8wD9VQvVyjFxnS0WSSjNvZXc0PwS54uY87V8yUL42zKqveo
+ RuWWbUwnSR9Cdx+JnfLuFz6OMKOk8rUYJUn/siyLi3h8Sq2EwPXh4S2
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -136,202 +137,79 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Cody Kang <codykang@vsit.ai>
 
-Add the SoC-level display nodes: the two Saturn DPUs, the two DP/eDP
-controllers with their PHY children.
-
-The PHY PLLs feed back into the APMU as pixel-clock mux parents, so
-list them as clock inputs of the APMU node. The PHYs take the 24 MHz
-oscillator as their reference.
+Pico-ITX brings the second DPU's output to a USB Type-C receptacle,
+as DisplayPort alternate mode. The mux and the PD controller in
+front of the receptacle are run by the on-board EC and the SoC only
+gets the HPD line back, so there is no connector node to link the
+output to. Enable that DPU and the DisplayPort controller it feeds.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- give the PHYs their reference clock
+- sort the DisplayPort overrides into the file; name the pin group
+  child after its group
 v3:
-- order the display nodes by unit address
-- commit message: reword the sentence about the APMU node
+- commit message: the output is the Type-C receptacle's DP alternate
+  mode, not a DisplayPort connector (Icenowy Zheng)
 v2:
-- edp0/dp1: add port@1 with a board-completable endpoint, needed once
-  the binding requires port@1 (Rob Herring, on patch 03)
+- no change
 ---
- arch/riscv/boot/dts/spacemit/k3-display.dtsi | 168 +++++++++++++++++++++++++++
- 1 file changed, 168 insertions(+)
+ arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 11 +++++++++++
+ arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 11 +++++++++++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3-display.dtsi b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
-new file mode 100644
-index 0000000000000..c870b0372d381
---- /dev/null
-+++ b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
-@@ -0,0 +1,168 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * SpacemiT K3 display subsystem (DPU0/eDP0 + DPU1/DP1) shared
-+ * device-tree definitions for inclusion alongside k3.dtsi.
-+ *
-+ * Copyright (C) 2026 SpacemiT Co., Ltd.
-+ */
-+
-+#include <dt-bindings/clock/spacemit,k3-clocks.h>
-+#include <dt-bindings/reset/spacemit,k3-resets.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+&soc {
-+	dpu0_crtc0: dpu@c0340000 {
-+		compatible = "spacemit,k3-saturn-dpu";
-+		reg = <0x0 0xc0340000 0x0 0x54000>;
-+		interrupts = <90 IRQ_TYPE_LEVEL_HIGH>,
-+			     <89 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-names = "online", "offline";
-+		clocks = <&syscon_apmu CLK_APMU_LCD_PXCLK>,
-+			 <&syscon_apmu CLK_APMU_LCD_MCLK>,
-+			 <&syscon_apmu CLK_APMU_DPU_ACLK>,
-+			 <&syscon_apmu CLK_APMU_DSI_ESC>,
-+			 <&syscon_apmu CLK_APMU_LCD_DSC>;
-+		clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
-+		resets = <&syscon_apmu RESET_APMU_LCD_MCLK>,
-+			 <&syscon_apmu RESET_APMU_LCD>,
-+			 <&syscon_apmu RESET_APMU_DSI_ESC>,
-+			 <&syscon_apmu RESET_APMU_DPU_ACLK>,
-+			 <&syscon_apmu RESET_APMU_LCD_DSCCLK>;
-+		reset-names = "mclk", "lcd", "esc",
-+			      "aclk", "dsc";
-+		status = "disabled";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				dpu0_out: endpoint {
-+					remote-endpoint = <&edp0_in>;
-+				};
-+			};
-+		};
-+	};
-+
-+	dpu1_crtc0: dpu@c0440000 {
-+		compatible = "spacemit,k3-saturn-dpu";
-+		reg = <0x0 0xc0440000 0x0 0x54000>;
-+		interrupts = <139 IRQ_TYPE_LEVEL_HIGH>,
-+			     <138 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-names = "online", "offline";
-+		clocks = <&syscon_apmu CLK_APMU_DSI4LN2_LCD_PXCLK>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_LCD_MCLK>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_DPU_ACLK>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_DSI_ESC>,
-+			 <&syscon_apmu CLK_APMU_DSI4LN2_LCD_DSC>;
-+		clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
-+		resets = <&syscon_apmu RESET_APMU_DSI4LN2_LCD_MCLK>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_LCD_SW>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_ESCCLK>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_DPU_ACLK>,
-+			 <&syscon_apmu RESET_APMU_DSI4LN2_LCD_DSCCLK>;
-+		reset-names = "mclk", "lcd", "esc",
-+			      "aclk", "dsc";
-+		status = "disabled";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				dpu1_out: endpoint {
-+					remote-endpoint = <&dp1_in>;
-+				};
-+			};
-+		};
-+	};
-+
-+	edp0: edp@cac84000 {
-+		compatible = "spacemit,k3-inno-dp";
-+		reg = <0x0 0xcac84000 0x0 0x4000>;
-+		interrupts = <132 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&syscon_apmu CLK_APMU_EDP0_PXCLK>, <&edp0_phy>;
-+		clock-names = "pxclk", "pll";
-+		resets = <&syscon_apmu RESET_APMU_EDP0>;
-+		phys = <&edp0_phy>;
-+		phy-names = "dp";
-+		status = "disabled";
-+
-+		edp0_phy: phy {
-+			compatible = "spacemit,k3-inno-dp-phy";
-+			clocks = <&vctcxo_24m>;
-+			#phy-cells = <0>;
-+			#clock-cells = <0>;
-+			clock-output-names = "edp0_pll_pxclk";
-+		};
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				edp0_in: endpoint {
-+					remote-endpoint = <&dpu0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				edp0_out: endpoint {
-+				};
-+			};
-+		};
-+	};
-+
-+	dp1: dp@cac88000 {
-+		compatible = "spacemit,k3-inno-dp";
-+		reg = <0x0 0xcac88000 0x0 0x4000>;
-+		interrupts = <140 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&syscon_apmu CLK_APMU_EDP1_PXCLK>, <&dp1_phy>;
-+		clock-names = "pxclk", "pll";
-+		resets = <&syscon_apmu RESET_APMU_EDP1>;
-+		phys = <&dp1_phy>;
-+		phy-names = "dp";
-+		status = "disabled";
-+
-+		dp1_phy: phy {
-+			compatible = "spacemit,k3-inno-dp-phy";
-+			clocks = <&vctcxo_24m>;
-+			#phy-cells = <0>;
-+			#clock-cells = <0>;
-+			clock-output-names = "edp1_pll_pxclk";
-+		};
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				dp1_in: endpoint {
-+					remote-endpoint = <&dpu1_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				dp1_out: endpoint {
-+				};
-+			};
-+		};
-+	};
+diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+index dda420900aa2c..b32bd23c86ddb 100644
+--- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
++++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+@@ -6,6 +6,7 @@
+ #include <dt-bindings/gpio/gpio.h>
+ 
+ #include "k3.dtsi"
++#include "k3-display.dtsi"
+ #include "k3-pinctrl.dtsi"
+ 
+ / {
+@@ -239,6 +240,16 @@ &combophy {
+ 	status = "okay";
+ };
+ 
++&dp1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&dp1_1_cfg>;
++	status = "okay";
 +};
 +
-+/*
-+ * Feed the PHY PLL pixel clocks back in as the APMU mux parents. This lives
-+ * here, not in k3.dtsi: the PHYs only exist where this file is included.
-+ */
-+&syscon_apmu {
-+	clocks = <&osc_32k>, <&vctcxo_1m>, <&vctcxo_3m>, <&vctcxo_24m>,
-+		 <&edp0_phy>, <&dp1_phy>;
-+	clock-names = "osc", "vctcxo_1m", "vctcxo_3m", "vctcxo_24m",
-+		      "edp0_pll_pxclk", "edp1_pll_pxclk";
++&dpu1_crtc0 {
++	status = "okay";
 +};
++
+ &eth0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&gmac0_rgmii_0_cfg>, <&gmac0_phy_0_cfg>;
+diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+index cb4f4f4e33aff..7a3b357dd9537 100644
+--- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
++++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+@@ -11,6 +11,17 @@
+ #define K3_GPIO(x)	(x / 32) (x % 32)
+ 
+ &pinctrl {
++	/omit-if-no-ref/
++	dp1_1_cfg: dp1-1-cfg {
++		dp1-1-pins {
++			pinmux = <K3_PADCONF(24, 6)>;	/* dp1 hpd */
++
++			bias-disable;
++			drive-strength = <25>;
++			power-source = <3300>;
++		};
++	};
++
+ 	gmac0_rgmii_0_cfg: gmac0-rgmii-0-cfg {
+ 		gmac0-rgmii-0-pins {
+ 			pinmux = <K3_PADCONF(0, 1)>,	/* gmac0_rxdv */
 
 -- 
 2.43.0
