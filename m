@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8878B606A688
-	for <linux-phy@archiver.kernel.org>; Sun, 29 Nov 2026 19:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628A6606A31C
+	for <linux-phy@archiver.kernel.org>; Sun, 29 Nov 2026 19:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n/SsHzGp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SedifRZJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5GbTLK5N;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lXveZX7p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,77 +14,80 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3w2dMj2ECCu3P3TxGVu77JzjNfwKnVm088J7ot6AYeI=; b=n/SsHzGpx9tUMz5UVQ6blZIlZw
-	WJJs2VRucW9tDgmxOFh3Q8RkoEVOwdLFT/dP+2+ws5gNTqtuHm/cPIZj9aDijf1MjIrVy2jk88m3o
-	Ikc4xPAzAjjyVpwY86mNDLBAe3lbTjCJBfbOel5jSF8KBvlBh0Bq1h+iP4q0sEiszt/tJ2TPwm8cX
-	7JKzdkKXgkJBg3xJ2rCnvQzVOauKFCSz7qCFl+tCy/AMtByZUdn9/jYcPavDxJ3dlsFjy0I0MERxJ
-	A8JDgb1i/xx/qebP/jsdQZPmpcN4+7qHn8PIcRvzZTxB2Dq0qJgYhEgJzXC6roTyywCyYoWnlKnA7
-	hCxRK6bA==;
+	bh=4w0HaSPyZWMAGPA+zeeRy7COI1LWPcPZITc6H2Bdz8E=; b=5GbTLK5NX9mAJYauOSBo2Xsdbe
+	SrtGvGtukCmws991XVSmoHpnqT2vtKiOEfif5TT5Fgua6yI8KWtFysLy7S0zTMzn6jMeEPljxuDi/
+	TNOha+LFnPA8qErYuxEBqaoe1bgRzQaUPEB+rrUzqRPvnEzrnPmhfhwqnnIyg01xE+/wUZno7e7ly
+	pi+XN6NSMvHTLuVjvC8waANd+VBA7UhAe07gdOrpoOhxYPL99DkYGPd5WMZv3Ie1jVLTgb8n4rf8P
+	0UtMMiPBhEuLTaMCsoeL13T+Bvf0nyhwxGtvKTRuHnQ7PntJYoWzp6ilKX2lUfXzQzo7/FpCwYaCu
+	FtUS6CZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkcm-00000002OV7-0HxP;
-	Sun, 29 Nov 2026 19:31:48 +0000
-Received: from mail-lf1-x12c.google.com ([2a00:1450:4864:20::12c])
+	id 1xXkdI-00000002OYA-0a4U;
+	Sun, 29 Nov 2026 19:32:20 +0000
+Received: from mail-lf1-x135.google.com ([2a00:1450:4864:20::135])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkci-00000002OUk-2vp1
+	id 1xXkdE-00000002OXk-3P7k
 	for linux-phy@lists.infradead.org;
-	Sun, 29 Nov 2026 19:31:47 +0000
-Received: by mail-lf1-x12c.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso6759295e87.0
-        for <linux-phy@lists.infradead.org>; Sun, 29 Nov 2026 11:31:44 -0800 (PST)
+	Sun, 29 Nov 2026 19:32:19 +0000
+Received: by mail-lf1-x135.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso8880141e87.3
+        for <linux-phy@lists.infradead.org>; Sun, 29 Nov 2026 11:32:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795980702; x=1796585502; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1795980735; x=1796585535; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ukNjeDEE9OQVYoYPa4JQi+a8h35pR1snxA5dtIaz2gY=;
-        b=SedifRZJ2Qm1gFBIYLur9cElB0o5iSfAa5hochteJn8/IMT0rnNBMM7zrRiyAGFYgi
-         8AEU0Ue+fnhTAO6eax05Xm5KP1MZQ/59BuHGfT6Fo+pkxjbc30KwaAit6sYuIk+qXqWS
-         xdQkfdqjRDN3rJkxD9cCdGscwkigyQYM/P0wpQENyPxwNuuPnlrSnTZN7c2lumYMzx87
-         hMEExbmtJn346hXym8F5UyHfcQ3cvubKwilT2edZhF5FnEJxNbIb5bDGyKBm2R832faA
-         WVX2G4wiBJKxy1OiHr5r7ThvWmWcp0nBertQMPRmgWGLX/D9pW+UWeVP0OUvKEgWzqM4
-         8i1w==
+        bh=kS62E+ArbZyyqEDkzvDi1AzMjNC1jsPL2RPKRN1Eob4=;
+        b=lXveZX7pchl1Nw0mI4YPVK8KlrPlGqyDi2ESNpGbVUYTTDjJOPLrxqBa0jibAL7BTh
+         pZ/xzo4EIQVYWSAlGpOOz7Vspmp2KDPq1bMSN0Xk5R1aGOHXvi6A/hq/2LBzjMv+xiwA
+         Ws49FHvl60umT4vlpA90fPqHEY2eTTeZueZKjW9ZsvW82D1vSeRqPXYw1tbs6hdy+P21
+         4dSut/Qo+VMdBZy+Gjrq1ktU4rrqC9WyovkLfGw16JFMA1bD6qkQE090EVxMyeakAzaV
+         R+onthwQEuCUITWcPGB9rrE56SI/vJzeK1bP0OZMwbIl5DOG5q4SY9GNxXm2o2Gv9L/G
+         64gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980702; x=1796585502;
+        d=1e100.net; s=20260707; t=1795980735; x=1796585535;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ukNjeDEE9OQVYoYPa4JQi+a8h35pR1snxA5dtIaz2gY=;
-        b=xwb0q728cVqdDgkOoaXSzYZgg5SLnHQXj++G9Ks2vnzvHUleh0JxKpIhiDYeTgYBh5
-         lhyQguT+bscjx92DJIakFzuREaDli6oE6Sv4DMl0b0/XkXn1gypft1U9K3RkMo5foiVO
-         iy3Ydap/UmtbkeKdrlnZk8pHeDvUz8MILjh5p3vJ0iTHLw+MMfj4XoXjeBT2RJZrw7GS
-         loH4rmd3YWoQDQTmirTlyS1/CMjOa5JFfEjw9aEzlo6+AZwOAjrdwcZ9pWpoePYPs4yG
-         hJtP4Oh5d5cCAdf0Ah65g5TeF+F348dq7pnGRWMxFJSNQmGrzJjM00jDfMsQhu64ZXvl
-         whiA==
-X-Forwarded-Encrypted: i=1; AL+hErEbFMAdTy/bHfZ7Ood8J2bsqFB0evr3FGDXWMo1xZGjkSEFObkmDkRMM4ch4Fa2oq5uzFX/e14jDvQ=@lists.infradead.org
-X-Gm-Message-State: APuU4Z+DUmNe2QwY2SNz99Z4wHbqLfLP+VUAcmyX8e+tZ86xkWLX3wwN
-	bH2C9j3IaW6Q0o7ezg8BGGkAgqsJR9DDDmQqZecd/tFpiWYncQOATTPn
-X-Gm-Gg: AZFdTZcuKvNpWHmbH0786xO+IerxaBPDJ6YdpCLenEN3jhMZBshLijQPkr8yCb1sX87
-	vzgBDYA9Krdyfz0EPhE3FrwVjJ6m/6wtQAi2BYRKjM+fyJXlmsy2I/oTASf20775gVDy05/wST4
-	lS5DHD2CNPL+BROHrKkg8MkszeXWmpWq4ryMTONomu01cNnJgmc5qp05nprHatUiq4bQVY/g4kn
-	c5vfafnGj8K0oGK2DuIW5tHR0z9yA2Xx3ftltPSymeYCjzniewS39masdNYpojvetIbMMUOCyIe
-	8PkCVYRxo29BHdpYfmLdNfnMreJVO8d0BA1rqfPVuotTqL06nsvXiD3oA5WcasqTU1O8wa/buYG
-	JAL14LPsZsE7xfNjzU6P3d96t5n9Ek4NNT2U4aZgMYGCPMDXOdLLC7HAuyPO7ybc/zY76O62F5t
-	WTe/XK5b0m15iv5XW3+9DZrSsYEXT+wsY49Feetp8BgYb3FkBlf7WlwrWYCZ6zsm1oofcP7UjIw
-	22pM8NP1AEW79q8sOt3VC41pLhSL8AdWf9CMxIA8J6twsqTDZYCbnFtRMh6R+W+fWwDJPkdFIug
-	4PHAx+LTpvIXssw3FO5uwzGJt55OiN3I0hiwE5DIUfOUhnYHin4=
-X-Received: by 2002:a05:6512:138f:b0:5c0:cb8:cd61 with SMTP id 2adb3069b0e04-5c1bc575bd0mr10363300e87.0.1795980702463;
-        Sun, 29 Nov 2026 11:31:42 -0800 (PST)
+        bh=kS62E+ArbZyyqEDkzvDi1AzMjNC1jsPL2RPKRN1Eob4=;
+        b=vHV7XDhKWhx3O43RwMf2tmq/Uw2G4wZceNEn2K5kNkHJAVi5ASx6WRoLG8abrH+zD7
+         tfzKY/JvX74iEHW8b84dYlArLq1GIjYWk3cHNHOhfaiQz9Q0GLyjKkYId45cR5glk5N6
+         2/Irssf78J5yo6p41Od2P1oRKyQzwmZW2HVza8UGF3wmn9ThHj3cOWV74WuQU3k2+SWH
+         MBbll8wZTTwWkLJ7oXmsUJN3TRy7qVMV1GmyNwHSaf9aEEKhF95VIqS2Dtqpy2IyhGBf
+         iLOCk3+kBA2fJkA0JuPBFSWufQctKooFJaZN1Klk/Yuxr+F+mEG1VL9vX2qWGjJFOY/M
+         LCaw==
+X-Forwarded-Encrypted: i=1; AL+hErHx7yJoTeQ3sLJkxn3ZTNiRK+x/ZtVJimnSS68/qMkvHLsNTPr8Ud/CL/sTGNqLM019prW9xljWyUo=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9vW3IBLdKv5eJt56N7CZRGpTDr05AGE8eMhZ5dxdV8pT3+wxHN
+	cbvEjZK+A4FBU664FrrwZal+EyCCwGKnB4rhrFkvf0jDOl7geAxYWLk0
+X-Gm-Gg: AZFdTZeZe4WJYN3mW0UbbvlYmI5FdPAEkIybbJhPIzgvIlEnA0fWf3E243yN8mF3vEs
+	BVJTePSmGEIN3m7ptTNAEbJlTlohLb3NGj24ThjAxGgySD61qkHUXCh/iGDabTdfXvJImcuuwXf
+	c558B92rLrfW82gV7fFrnd/nn0BpGjPDnB6ZibD+jCYt8mfk/BwZVYP2sy48Wu/gudQVOdrvXaA
+	BiU4A35e+oWynDUmxz8qMiEVIfsySvoJuy/y4re8KXeRUPXLNKhRALBRJFVE0WAkUXjcIjOebm7
+	PAAVDiRylLg4fpdF32onZ/xMDpPAULmSQ7u4iyl2pqUhze3ArMs1pqxRTFbHArDv6qDEJ8D09NG
+	7FUZ4Dp5CQQQaA4gPqFxiA3OiHy7m37wRTDEXWcMaz/zxYmr/z8OfpE8Ow3Hyd4EuiQ7nFxrkx0
+	Clh4DvmNL2pO7lxNxyRDC3LXadugI8JLhQd0OCaDkTeZUgDg6GOjU/N96j1PB3Cb6W8jLY0ykw1
+	OV7UZCLY5hOW1iKDB7YUWJO0u3HHIRYkj5KuLB44QLdW2tadICimVPiXxz9oJs/xk0r8QLzjudW
+	7locKHxxrEt6yyDHbWszin9niyi/uQ==
+X-Received: by 2002:a05:6512:3e1a:b0:5c1:45a9:c295 with SMTP id 2adb3069b0e04-5c1bc872728mr7965767e87.45.1795980734688;
+        Sun, 29 Nov 2026 11:32:14 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.31.40
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.32.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:31:41 -0800 (PST)
+        Sun, 29 Nov 2026 11:32:14 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
+To: Vinod Koul <vkoul@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, linux-phy@lists.infradead.org
-Subject: [PATCH] phy: cadence: cdns-dphy: Handle TX clock enable failures
+ Manivannan Sadhasivam <mani@kernel.org>, linux-phy@lists.infradead.org,
+ linux-renesas-soc@vger.kernel.org
+Subject: [PATCH] phy: renesas: rcar-gen2: Propagate clock enable errors
 Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598033780.2.12207855005478822008.pattern-ext-083.10@gmail.com>
+Message-ID: <179598033817.2.15012984859573277634.pattern-ext-090.11@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_113144_753639_89AD0EFA 
-X-CRM114-Status: GOOD (  11.63  )
+X-CRM114-CacheID: sfid-20261129_113216_868975_D7FB16B1 
+X-CRM114-Status: GOOD (  10.84  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,58 +109,61 @@ X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On TI K3, the Cadence DSI bridge calls phy_power_on() during display
-bring-up. Either D-PHY clock can fail to prepare if its TI SCI firmware
-request fails.
+On R8A7790 Lager, xHCI bring-up initializes the R-Car Gen2 USB PHY.
+If the USBHS clock has no existing enable reference, the CPG/MSSR
+provider can time out waiting for the gate to report enabled.
 
-cdns_dphy_power_on() ignores both clk_prepare_enable() return values.
-This loses the original error and can lead to PHY register access
-without a required clock. Cleanup may then release a clock reference
-that was never acquired, triggering common clock framework warnings.
+rcar_gen2_phy_init() ignores the clock error and accesses the PHY mux.
+If those accesses complete, the PHY core records a successful init and
+a later exit can disable and unprepare a reference it never acquired.
 
-Return the original error before programming the PHY. If enabling the
-PLL reference clock fails, release only the PSM clock. Later failures
-after both clocks are enabled release them in reverse order.
+Check clk_prepare_enable() before accessing the mux. On failure, release
+the channel reservation with WRITE_ONCE() so init can be retried, and
+return the original error. The clock helper unwinds its own references.
 
-Verification included static review
-of the clock and PHY core paths, git diff --check, checkpatch.pl on the
-diff, and a warning-free W=1 arm64 driver object build with the TI SCI
-clock provider enabled. No runtime or hardware reproduction was performed.
+Static call-path review, an ARM shmobile
+object build, git diff --check, and checkpatch passed. No runtime or
+hardware reproduction was performed.
 
-Fixes: 7a343c8bf4b5 ("phy: Add Cadence D-PHY support")
+Fixes: 1233f59f745b ("phy: Renesas R-Car Gen2 PHY driver")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/phy/cadence/cdns-dphy.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/phy/renesas/phy-rcar-gen2.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/phy/cadence/cdns-dphy.c b/drivers/phy/cadence/cdns-dphy.c
-index 483e35c82a113..ceba1154f8f24 100644
---- a/drivers/phy/cadence/cdns-dphy.c
-+++ b/drivers/phy/cadence/cdns-dphy.c
-@@ -374,8 +374,13 @@ static int cdns_dphy_power_on(struct phy *phy)
- 	if (!dphy->is_configured || dphy->is_powered)
- 		return -EINVAL;
+diff --git a/drivers/phy/renesas/phy-rcar-gen2.c b/drivers/phy/renesas/phy-rcar-gen2.c
+index 414c6814ef995..e6cb834843cb3 100644
+--- a/drivers/phy/renesas/phy-rcar-gen2.c
++++ b/drivers/phy/renesas/phy-rcar-gen2.c
+@@ -8,6 +8,7 @@
+  */
  
--	clk_prepare_enable(dphy->psm_clk);
--	clk_prepare_enable(dphy->pll_ref_clk);
-+	ret = clk_prepare_enable(dphy->psm_clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = clk_prepare_enable(dphy->pll_ref_clk);
-+	if (ret)
-+		goto err_disable_psm_clk;
+ #include <linux/clk.h>
++#include <linux/compiler.h>
+ #include <linux/delay.h>
+ #include <linux/io.h>
+ #include <linux/module.h>
+@@ -80,6 +81,7 @@ static int rcar_gen2_phy_init(struct phy *p)
+ 	struct rcar_gen2_phy_driver *drv = channel->drv;
+ 	unsigned long flags;
+ 	u32 ugctrl2;
++	int error;
  
  	/*
- 	 * Configure the internal PSM clk divider so that the DPHY has a
-@@ -436,6 +441,7 @@ static int cdns_dphy_power_on(struct phy *phy)
+ 	 * Try to acquire exclusive access to PHY.  The first driver calling
+@@ -90,7 +92,11 @@ static int rcar_gen2_phy_init(struct phy *p)
+ 	if (cmpxchg(&channel->selected_phy, -1, phy->number) != -1)
+ 		return -EBUSY;
  
- err_power_on:
- 	clk_disable_unprepare(dphy->pll_ref_clk);
-+err_disable_psm_clk:
- 	clk_disable_unprepare(dphy->psm_clk);
+-	clk_prepare_enable(drv->clk);
++	error = clk_prepare_enable(drv->clk);
++	if (error) {
++		WRITE_ONCE(channel->selected_phy, -1);
++		return error;
++	}
  
- 	return ret;
+ 	spin_lock_irqsave(&drv->lock, flags);
+ 	ugctrl2 = readl(drv->base + USBHS_UGCTRL2);
 -- 
 2.34.1
 
