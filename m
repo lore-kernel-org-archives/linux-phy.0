@@ -2,98 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBEC606A32D
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 22:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95CE606A339
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 22:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=viEDJfW8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yZrcRqkz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aD95rJJg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=CY/zPIMDHDu5pOt0d0ScjaiUNsgkR7IvpKFd2cMCBb8=; b=viEDJfW862erYmfk7lakdYJmXW
-	AE3XHNlGy8Gz9qD7giJNyb6ldXqV1d9NylY9SEaaMQHIo1v0SlDqZVVybttM+0p5i5aLeicjG/pYk
-	02/Tpduv/zBeH4toikAgOqk9aVMa18LZ2X6d4QBVztK9PjeXOJcmVgxQYlCEtPtbLep4ADgAatDPz
-	I8CiB8FC+bzLS0LT/hrqk6GEVq83yLF7PzVQvY8lQBB0eG5sgvPL9WHMucnKhAxOeuod8vewO91CI
-	CMapcuSaXOzQsBmAhtFbmz9wXGImzkZBo/VSKqoyZOk8z6YOKGmHX1rnaWS8rl3khqQPUMjCsM1Z5
-	YkJ51+SA==;
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	Mime-Version:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Unsubscribe-Post:List-Owner;
+	bh=N1VoVkawgv+o8eb9iYN/S1VeMf/9pna9um/JV9lbkNw=; b=yZrcRqkz0TirZKpHoAGwf5ha7I
+	Sj1hPWOiOPGxybjrnwnaXSGgKNTrQMrW/ml88OLuBcxV0tZZlVD5tSSdCMkzXIznhbX48as5yTLIh
+	FdrQxsipXKE7ScTwmlIvUcGaSXRew0kHvAnuyMhe5cfHMQ4nQ0g2kL2l2AZIVhqV6l0U6Gp7wnjxL
+	OMPic7ftdQL30cDnZ3ViBZ7fcY3PlEv6kQL0MrfkbLaxEi+t3PpaCxJsDCZboHUP2xnyum3oP66oe
+	3vraswzxnhkX6vxVEFLQuGA/I27Jpdv1irj+D5gjG/Zt0xkNvRKlANWkNVCPPkDYlRIpGDiUqR7nw
+	VK+TvN8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY9j5-00000005xvO-2qCS;
-	Mon, 30 Nov 2026 22:19:59 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xYAGc-000000060fd-1nxo;
+	Mon, 30 Nov 2026 22:54:38 +0000
+Received: from mail-dl1-x1248.google.com ([2607:f8b0:4864:20::1248])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY9j1-00000005xuv-3xTu;
-	Mon, 30 Nov 2026 22:19:57 +0000
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 55C49409F7;
-	Tue,  1 Dec 2026 09:19:48 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796077188;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
-	b=smh582oeL6gy/SCUL+GumhtDmrmTcCVn9k+ciSmHsw0VlsyJ4FWfRHwequ508/X5BPAk2c
-	KfBMIXXFKxbDHk2iGE5GwkMSMxOFm0Ay3ymCtJ5pxiO9XjF5HBshp6icbUD33DP56YNt23
-	XS/gY/qVpK1tdOJcPbYwHtpPBt9dG41HPnYaiGFJXiQGRd/iBSqnb6H2UZV/2xSceMK5wq
-	ODn4YgbcJGNHFkb2YNVV4820ZAsEYgloHW3iMNwA2yeC0LZM3iCWE2c6Ox5JVPfN9WFbCm
-	cOmsOD91Twr1TepRlwDyFOZVLvIegGJMttLByZBFU15CDGJmetO7MY7AOuxAeA==
-Message-ID: <8ce9de46ee10587971e73c285c0e90e95ce74e92.camel@d-silva.org>
-Subject: Re: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733
- support
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
- <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
- <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
- linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 09:19:48 +1100
-In-Reply-To: <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
-	 <20261130011623.3475209-5-alastair@d-silva.org>
-	 <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-User-Agent: Evolution 3.56.2-9 
+	id 1xYAGX-000000060be-1Gb5
+	for linux-phy@lists.infradead.org;
+	Mon, 30 Nov 2026 22:54:37 +0000
+Received: by mail-dl1-x1248.google.com with SMTP id a92af1059eb24-14373747468so10669953c88.1
+        for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 14:54:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796079271; x=1796684071; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OBKjiltY3hZX/UTWqyWa8ejDqcDDijUjq30fIdA8FAc=;
+        b=aD95rJJgLj40IpA+DfmSLfirdseynIC2NZKvMKdVfIlwIn+5ml+7hHXc8jYupLOY3F
+         kqV0dowEGSF/Q3PNymHNmoSYgIgICjsRAc2vXrhj+QNyukLPCAhvibQvLnxzWvn8oZk0
+         xNSzkRJcntzW45r7eUJlitlmjUkGY03t2SVYJsqYKYhzdDDMcGr86404gIncYf4YVi/C
+         hYX6s0dGb0WxVd3R6zGGdEGJcBjWoDxObv4TE+d/jRRU5qnuccNY8ej4in+dp5GcvfzF
+         bm3ZGVZnNAd3N+ipou7+ikz4zvJx2bIy4te1vrjoHvwcKIbZiPHTZI5LcQQtgKqeulRp
+         fS2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079271; x=1796684071;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OBKjiltY3hZX/UTWqyWa8ejDqcDDijUjq30fIdA8FAc=;
+        b=PPnxwbqBzTus7HX3lHiGqqXEoFSlC3uz93a09R0M/676C19oIHUvo/MMWhfrRYwpF3
+         s8EwOMCTvwc482ulO0OzUhitxjqnfH95kfBY5i+P02bdZsIa4SIlLG4rZcPZgps0QhHI
+         VswRs3MHtaUeOlivu7mqnuT1Zlia86z0+DFgTAoDobWWXyJdZfg6mkkSkgFpXFWVNzEI
+         vCDQnnhmy8FDCB1Sn8UmIWYGaDFlQCS93d19mioONwTTzKMxPlbljLtp5YH1YKuyYH/L
+         ONYyaa2HMbpwgJ0zCUytS+t5QYpYiQifBTNeC8kHXrEL17uHoXBAx06kMxpNkWVI7tkZ
+         /ZeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEblcXW01CqAgdY205md9QTBYsZKpTCgpr8ovsWfNHXN3RCODlzZSe4MpjUc1FcEYF+1MLETm7Kb+U=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+syBEsNQd+DJ8cJiveUCtYytwVa+UWmwDZCNlMdn4s0VIQp1Ng
+	E7I4bSmV/X2/S8aiX2OX0tWjXsrOPxN9LvN+Brx5HzUjW+GO0t3cJMgjJlG0TwNm7WmErNVfKGR
+	pbZ9e+zh4yw==
+X-Received: from dlag28.prod.google.com ([2002:a05:701b:251c:b0:1b5:1a6c:af8e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:3d14:b0:151:6e80:baa9
+ with SMTP id a92af1059eb24-1b55687f17dmr48086561c88.12.1796079270938; Mon, 30
+ Nov 2026 14:54:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:16 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130225428.99361-1-irogers@google.com>
+Subject: [PATCH 00/10] phy: Set missing .owner = THIS_MODULE in phy_ops
+From: Ian Rogers <irogers@google.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_141956_398464_6162023E 
-X-CRM114-Status: GOOD (  14.31  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_145433_341111_1B1A8976 
+X-CRM114-Status: UNSURE (   5.49  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,56 +90,56 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 2026-11-30 at 08:25 -0300, Vinicius Pedrosa wrote:
-> Hi Alastair,
-> 
-> On Mon, 30 Nov 2026 12:16:18 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> > Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 out
-> > of reset and SIDDQ while any PHY is active.
-> 
-> This overlaps with my A733 USB PHY v2 [1], which adds the same
-> compatible and of_match entry.
-> 
-> My patch clears SIDDQ in HCI_PHY_CTL before deasserting the PHY reset.
-> Your PHY0 reset and SIDDQ handling might be complementary, but 4/9
-> doesn't include that early clear.
-> 
-> On my Cubie A7Z, the current order had USB1 enumeration failures in 3/40
-> warm boots with a separate local PHY tuning change, and 1/31 without
-> it. The early clear had no failures in 60 warm and 10 cold boots.
-> I haven't established why the order matters, and the comparison
-> within the interleaved run wasn't conclusive.
-> 
-> My driver patch has Manivannan's Reviewed-by, and the binding has
-> Krzysztof's Acked-by.
-> 
-> Would it make sense to base your changes on my v2 and keep both the
-> early SIDDQ clear and your PHY0 handling? I can test the combined
-> code on my A7Z.
-> 
-> [1] https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
-> 
-> Thanks,
-> Vinicius
+phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+the PHY provider module while a PHY is in use, and of_phy_put() calls
+module_put(phy->ops->owner). Ten modular drivers under drivers/phy/ omit
+.owner = THIS_MODULE in their const struct phy_ops definitions, leaving
+phy->ops->owner NULL.
 
-Hi Vinicius,
+Split per driver to simplify per-vendor review and stable backporting.
 
-I re-tested on the OrangePi 4 Pro and confirmed USB1 works with
-`RST_USB_PHY0` asserted (`0x02003300 = 0x0`) and PHY0 `SIDDQ` set
-(`0x04100410 = 0x00034818`). My earlier `needs_phy0_siddq` workaround is
-not needed.
+Tooling note: Found using Clang's require_explicit_initialization
+attribute; an AI coding assistant helped audit call sites, verify Fixes
+commits, and draft the changelogs. All ten drivers were build-tested as
+modules (-DMODULE) with LLVM=1.
 
-I will drop patch 4/9 and base v3 directly on your v2 series.
+Ian Rogers (10):
+  phy: allwinner: phy-sun6i-mipi-dphy: Set .owner = THIS_MODULE
+  phy: cadence: cdns-dphy-rx: Set .owner = THIS_MODULE
+  phy: cadence: cdns-dphy: Set .owner = THIS_MODULE
+  phy: eyeq5-eth: Set .owner = THIS_MODULE
+  phy: google: usb: Set .owner = THIS_MODULE
+  phy: qcom: ipq4019-usb: Set .owner = THIS_MODULE
+  phy: renesas: r8a779f0-ether-serdes: Set .owner = THIS_MODULE
+  phy: starfive: jh7110-dphy-rx: Set .owner = THIS_MODULE
+  phy: sunplus: usb2: Set .owner = THIS_MODULE
+  phy: tegra: mphy: Set .owner = THIS_MODULE
 
+ drivers/phy/allwinner/phy-sun6i-mipi-dphy.c | 1 +
+ drivers/phy/cadence/cdns-dphy-rx.c          | 1 +
+ drivers/phy/cadence/cdns-dphy.c             | 1 +
+ drivers/phy/phy-eyeq5-eth.c                 | 1 +
+ drivers/phy/phy-google-usb.c                | 2 ++
+ drivers/phy/qualcomm/phy-qcom-ipq4019-usb.c | 2 ++
+ drivers/phy/renesas/r8a779f0-ether-serdes.c | 1 +
+ drivers/phy/starfive/phy-jh7110-dphy-rx.c   | 1 +
+ drivers/phy/sunplus/phy-sunplus-usb2.c      | 1 +
+ drivers/phy/tegra/phy-tegra-mphy.c          | 2 ++
+ 10 files changed, 13 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Alastair D'Silva
+2.56.1.839.g22a8290db9-goog
+
 
 -- 
 linux-phy mailing list
