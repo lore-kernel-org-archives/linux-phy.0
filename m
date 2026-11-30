@@ -2,57 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2237606A31C
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59907606A31C
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gJhaYRze;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jPomhfY4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hESmxTEX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=K7vEfOlz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nQr1XQaQZYWN1SmACieFBd4znOedLpYED1JQdJaP3d4=; b=gJhaYRze98yamEFVLcKql+sKZ1
-	0QVFxW28F6yI1oY3ibM5XMMSpW8X/yARWozoNraZV8eRqf2Y2EqHIX9K5EN4OWyci8gO0gtJpkRHl
-	vpE4HNgBmJtWk5scHqU/LB3DOMAVuVWTUQXkTVvmme5s7o+/JN/yCpFZCCuaA78fUGRTyh3nI/cA5
-	ae2nh3YUb3rxJwGtAQpV2biFpb7jjROe5Jf2vvoXGGpmtcFWqQ7bpcoUyW79hBPL7vXwdpCS2s8wA
-	X9ENFJxJTgILLIIpoQyFldG5q3Gqzg8s8yGu7mPyu9RCDP2TPA/oAjyJ5aMzj8IwrfDQmynVYoLcU
-	ElcKkYrg==;
+	bh=XbhcWqtLFu8t6JqkRldYcOHPCPI3k5arrzKIffVgL2w=; b=hESmxTEXPs3Tb6uDXsYRVl184H
+	rPEZ0+kw+khtcpyl1Y0CYReDQwYwQPYtsgD6c4CUmyVigVNYYApclC+mxFi4UYOhUOuCq8vd5Zxd4
+	9Xdi1iyheM8poNAi5WxVYjJsXaFgWwzEyLYLo5Me1NdtRsTdGOaEVCoGHD5WHBlVTpueAuu1yNvBw
+	5A4+hhbCRbLJICJilDcl8bwCmslz26HQEcDHlLl3fLJ/Qw1iWM5K492TgRU4LJzk4ii08ZU47BQoY
+	cOe1Qt5uhQrx/naQlu89gldSg3o/1THh48Tt61Y9ZX4qUMPRwBEsqCcTfQxZSsCLq+6RF92TyTHGt
+	a6+K3ARw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtna-00000003G4d-1lT4;
-	Mon, 30 Nov 2026 05:19:34 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXtsv-00000003GJP-0O2D;
+	Mon, 30 Nov 2026 05:25:05 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtnZ-00000003G4Q-0SHu
-	for linux-phy@lists.infradead.org;
-	Mon, 30 Nov 2026 05:19:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 91A9143BCB;
-	Mon, 30 Nov 2026 05:19:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401831F00896;
-	Mon, 30 Nov 2026 05:19:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796015972;
-	bh=THqCw4iIPOnBFlTtVCal9PCKpgqrrLZnSYT/yPVNYFE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jPomhfY4abu1Dj4gImDAaVAYjAhqZXbcI6grQmH1n7AZCORuHofn+MfKpvCGsrmTu
-	 7mhE61B3qt8ZEEVpqQ7gKMHiDSSagM6qBAkPUQQtUFVTEgDfji9u4WhdNA0BEuhY7n
-	 hmVzGyAK9lpGyXEbIrmh3IFCyCdPgIc6RbsmXVnURL06WyVzTJkYiVNk2+aFTHWalK
-	 U/ab+cbRKuvsmVFZBJiWS3gz7QyHXqH9RuELO1LDggPFOXKtpRGpzTXyk5DfqBg7nO
-	 ay8xz5bmMUeB68B0DKOPDp3HRJqJEKjPqk0mwXM7zZivGGEiSCyKUY9yGjKRCFduJN
-	 Zb8AAO0xEWO2Q==
-Message-ID: <sashiko-outbox-240395@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] phy: mapphone-mdm6600: cancel delayed work on probe
- error
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261130050848.688913-1-congnt264@gmail.com>
-References: <20261130050848.688913-1-congnt264@gmail.com>
-Date: Mon, 30 Nov 2026 05:19:31 +0000
+	id 1xXtsr-00000003GIM-47OF;
+	Mon, 30 Nov 2026 05:25:03 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 2B41C411A9;
+	Mon, 30 Nov 2026 16:24:50 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796016290;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7pBLsvmBD8o0izWrQTmYkFxkwUYlJGByLWXIVZ3MBu0=;
+	b=K7vEfOlzy2MAjbBrw6tGDKwDj7fbVHDaJ53YA54ZglijTB/ne2jNMjQpRcmm5bmKKJQN0x
+	7Vu8UHGiIZFoflQEaQJPDCKMuZQ1xn2iK5Sxc6F18Zgwj4//1yQYRRDU5sjqjUEmac21Aw
+	pPsrZlb90vFPTsYEVeEpEpmZ014o8NeTZBD/vIQuuf2lab7XPpZ3TLrn1bK73mw0krvV7B
+	ql1ZYUIPvC4iY3jxuFuGmsIsCRnLNdpsbmRq4JSiajq3k5yJGzvAtrpXz3092VK9iaQQrf
+	2AtcoBiup89oX71Q5IYYkYUgvW9tBlRXI4Hi3/hE7L9pU55k15arej8CIhd8Hg==
+X-GPT-Reason: legitimate; the email is a technical software patch
+	for the Linux kernel, which aligns with the expected content for
+	a technical/personal mailbox; the sender's domain (d-silva.org)
+	matches the "From" header; the URLs provided (lore.kernel.org)
+	are legitimate technical infrastructure domains; there are no signs
+	of urgency, phishing, or unsolicited marketing.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	devicetree@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 0/9] Add Allwinner A733 (sun60i) PCIe and Combo PHY support
+Date: Mon, 30 Nov 2026 16:24:41 +1100
+Message-ID: <20261130052450.177136-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_212502_173488_664DF32E 
+X-CRM114-Status: GOOD (  10.15  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,79 +92,107 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIHBoeTogbWFwcGhvbmUt
-bWRtNjYwMDogd29yayBjYW5jZWxsZWQgYWZ0ZXIgcG93ZXIgb2ZmIGluCiAgcGh5X21kbTY2MDBf
-cHJvYmUoKQotIFtNZWRpdW1dIHBoeTogbWFwcGhvbmUtbWRtNjYwMDogc3RhdHVzX3dvcmsgcmUt
-cXVldWVkIGFmdGVyIGNhbmNlbCBpbgogIHByb2JlIGVycm9yIHBhdGgKLS0KCmNvbW1pdCBiNDE2
-MDYyMzA5MGI0NmM1ZjFjYjViNWFmYzRjNGY3ZDY5NzZlZTE5CkF1dGhvcjogQ29uZyBOZ3V5ZW4g
-PGNvbmdudDI2NEBnbWFpbC5jb20+CgpwaHk6IG1hcHBob25lLW1kbTY2MDA6IGNhbmNlbCBkZWxh
-eWVkIHdvcmsgb24gcHJvYmUgZXJyb3IKClRoaXMgY29tbWl0IGNhbmNlbHMgbW9kZW1fd2FrZV93
-b3JrLCBib290dXBfd29yaywgYW5kIHN0YXR1c193b3JrIGluIHRoZQplcnJvciBwYXRoIG9mIHBo
-eV9tZG02NjAwX3Byb2JlKCkuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9tb3Rvcm9sYS9w
-aHktbWFwcGhvbmUtbWRtNjYwMC5jIGIvZHJpdmVycy9waHkvbW90b3JvbGEvcGh5LW1hcHBob25l
-LW1kbTY2MDAuYwo+IGluZGV4IGZkMGUwY2QxYzFjZmIuLjU1NmQ5ZWQ3Njg2YmIgMTAwNjQ0Cj4g
-LS0tIGEvZHJpdmVycy9waHkvbW90b3JvbGEvcGh5LW1hcHBob25lLW1kbTY2MDAuYwo+ICsrKyBi
-L2RyaXZlcnMvcGh5L21vdG9yb2xhL3BoeS1tYXBwaG9uZS1tZG02NjAwLmMKPiBAQCAtNjI0LDYg
-KzYyNCw5IEBAIHN0YXRpYyBpbnQgcGh5X21kbTY2MDBfcHJvYmUoc3RydWN0IHBsYXRmb3JtX2Rl
-dmljZSAqcGRldikKPiAgCQlwaHlfbWRtNjYwMF9kZXZpY2VfcG93ZXJfb2ZmKGRkYXRhKTsKPiAg
-CQlwbV9ydW50aW1lX2Rpc2FibGUoZGRhdGEtPmRldik7Cj4gIAkJcG1fcnVudGltZV9kb250X3Vz
-ZV9hdXRvc3VzcGVuZChkZGF0YS0+ZGV2KTsKPiArCQljYW5jZWxfZGVsYXllZF93b3JrX3N5bmMo
-JmRkYXRhLT5tb2RlbV93YWtlX3dvcmspOwo+ICsJCWNhbmNlbF9kZWxheWVkX3dvcmtfc3luYygm
-ZGRhdGEtPmJvb3R1cF93b3JrKTsKPiArCQljYW5jZWxfZGVsYXllZF93b3JrX3N5bmMoJmRkYXRh
-LT5zdGF0dXNfd29yayk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KU2hvdWxkIHJ1bnRpbWUgUE0gYmUg
-ZGlzYWJsZWQgYW5kIG1vZGVtX3dha2Vfd29yayBhbmQgYm9vdHVwX3dvcmsgYmUKY2FuY2VsbGVk
-IGJlZm9yZSBwaHlfbWRtNjYwMF9kZXZpY2VfcG93ZXJfb2ZmKCk/CgpwaHlfbWRtNjYwMF9wcm9i
-ZSgpIHNjaGVkdWxlcyBib290dXBfd29yayBhbmQgc2xlZXBzIGZvciA0NTAwIG1zIGJlZm9yZQp3
-YWtpbmcgdGhlIG1vZGVtIHZpYSBwbV9ydW50aW1lX2dldF9zeW5jKCkgKHdoaWNoIHNjaGVkdWxl
-cyB0aGUKc2VsZi1yZWFybWluZyBtb2RlbV93YWtlX3dvcmsgZXZlcnkgNjAwIG1zKS4gIE1lYW53
-aGlsZSwgYm9vdHVwX3dvcmsKc2xlZXBzIGZvciA0MjAwIG1zIGluIHBoeV9tZG02NjAwX2Rldmlj
-ZV9wb3dlcl9vbigpIGFuZCB0aGVuIHdhaXRzIG9uCmRkYXRhLT5hY2sgZm9yIHVwIHRvIDgwMDAg
-bXMuCgpJZiBkZXZtX3BoeV9jcmVhdGUoKSBvciBkZXZtX29mX3BoeV9wcm92aWRlcl9yZWdpc3Rl
-cigpIGZhaWxzLApwaHlfbWRtNjYwMF9kZXZpY2VfcG93ZXJfb2ZmKCkgcnVucyB3aGlsZSBib3Ro
-IHdvcmtzIGFyZSBzdGlsbCBhY3RpdmU6CgpDUFUwIChwcm9iZSBlcnJvcikgICAgICAgICAgICAg
-ICAga3dvcmtlciAoYm9vdHVwX3dvcmspCnBoeV9tZG02NjAwX2RldmljZV9wb3dlcl9vZmYoKSAg
-ICBwaHlfbWRtNjYwMF9kZXZpY2VfcG93ZXJfb24oKQogIGRkYXRhLT5lbmFibGVkID0gZmFsc2U7
-CiAgcGh5X21kbTY2MDBfY21kKC4uLlNIVVRET1dOX1JFUSkKICB3YWl0X2Zvcl9jb21wbGV0aW9u
-X3RpbWVvdXQoJmRkYXRhLT5hY2ssIC4uLikKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgd2FpdF9mb3JfY29tcGxldGlvbl90aW1lb3V0KCZkZGF0YS0+YWNrLCAuLi4pCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8qIGNvbnN1bWVzIHNodXRkb3duIGFjayAq
-LwogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkZXZtX3JlcXVlc3RfdGhyZWFk
-ZWRfaXJxKC4uLiAibWRtNjYwMC13YWtlIiAuLi4pCiAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIGRkYXRhLT5ydW5uaW5nID0gdHJ1ZTsKICAvKiB0aW1lcyBvdXQgYWZ0ZXIgNTAw
-MCBtcyAqLwogIHBpbmN0cmxfcG1fc2VsZWN0X3NsZWVwX3N0YXRlKCkKCkF0IHRoZSBzYW1lIHRp
-bWUsIG1vZGVtX3dha2Vfd29yayBjb250aW51ZXMgdG9nZ2xpbmcgbW9kZV9ncGlvMCB0byB3YWtl
-CnRoZSBtb2RlbSB3aGlsZSBpdCBpcyBzaHV0dGluZyBkb3duLgoKW1NldmVyaXR5OiBNZWRpdW1d
-CkNhbiBwaHlfbWRtNjYwMF9pcnFfdGhyZWFkKCkgcmUtcXVldWUgc3RhdHVzX3dvcmsgYWZ0ZXIK
-Y2FuY2VsX2RlbGF5ZWRfd29ya19zeW5jKCZkZGF0YS0+c3RhdHVzX3dvcmspIHJldHVybnM/CgpU
-aGUgc3RhdHVzIEdQSU8gSVJRcyBhcmUgcmVnaXN0ZXJlZCB3aXRoIGRldm1fcmVxdWVzdF90aHJl
-YWRlZF9pcnEoKSBpbgpwaHlfbWRtNjYwMF9pbml0X2lycSgpLCBzbyB0aGV5IHJlbWFpbiBhY3Rp
-dmUgdW50aWwgZGV2cmVzIHRlYXJkb3duIHJ1bnMKYWZ0ZXIgcGh5X21kbTY2MDBfcHJvYmUoKSBy
-ZXR1cm5zOgoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENQVTEgKGlycS9tZG02
-NjAwKQpwaHlfbWRtNjYwMF9wcm9iZSgpCiAgY2FuY2VsX2RlbGF5ZWRfd29ya19zeW5jKCZkZGF0
-YS0+c3RhdHVzX3dvcmspCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBwaHlfbWRt
-NjYwMF9pcnFfdGhyZWFkKCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2No
-ZWR1bGVfZGVsYXllZF93b3JrKCZkZGF0YS0+c3RhdHVzX3dvcmssIC4uLikKICByZXR1cm4gZXJy
-b3I7CmRldnJlc19yZWxlYXNlX2FsbCgpCiAgLyogZnJlZXMgSVJRcyBhbmQgZGRhdGEgKi8KICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHBoeV9tZG02NjAwX3N0YXR1cygpCiAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGRkYXRhLT5zdGF0dXNfZ3Bpb3MgIDwtLSB1
-c2UtYWZ0ZXItZnJlZQoKVXNpbmcgZGlzYWJsZV9kZWxheWVkX3dvcmtfc3luYygpIChvciBkZXZt
-X2RlbGF5ZWRfd29ya19hdXRvY2FuY2VsKCkpCndvdWxkIHByZXZlbnQgc3RhdHVzX3dvcmsgZnJv
-bSBiZWluZyByZS1zY2hlZHVsZWQgYmVmb3JlIHRoZSBkZXZtIElSUXMgYXJlCmZyZWVkLgoKLS0g
-ClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2
-MTEzMDA1MDg0OC42ODg5MTMtMS1jb25nbnQyNjRAZ21haWwuY29tP3BhcnQ9MQoKLS0gCmxpbnV4
-LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9s
-aXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcGh5Cg==
+Add Devicetree bindings, drivers, SoC nodes, and board enablement for
+the Allwinner A733 (sun60i) Cadence Combo PHY 1 and DesignWare PCIe
+Root Complex controller.
+
+Tested on Orange Pi 4 Pro with a Micron NVMe SSD (1344:5410) on cold
+boot and warm boot (after U-Boot pci enum):
+- PCIe Gen3 x1 (8.0 GT/s) link up
+- 9 MSI-X queues and Root Port PME/AER on legacy INTx
+- Uncached direct read (476 MB/s) and write with SHA-256 verification
+- Root filesystem booted from /dev/nvme0n1p1
+
+Radxa Cubie A7A, A7S, and A7Z board nodes match their published
+schematics and compile cleanly; they are not yet hardware-tested.
+
+Patches 5-9 depend on:
+- "[PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support"
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+- "[PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support"
+  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+- "[PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller"
+  https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
+
+Changes since v1:
+- Rebase onto linux-next (next-20261127) and update renamed DesignWare
+  PCIe DBI register macros.
+- Drop unused phy.h include from allwinner,sun60i-a733-combophy.yaml.
+- Depend on standalone PCK-600 power domain controller patch.
+- Enable PCIe on Orange Pi 4 Pro, Radxa Cubie A7A, A7S, and A7Z.
+- Drop deprecated Assisted-by tags.
+- Add base-commit and prerequisite-patch-id metadata.
+
+Alastair D'Silva (9):
+  dt-bindings: phy: allwinner,sun60i-a733-combophy: Add binding
+  phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver
+  dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add binding
+  PCI: sunxi: Add Allwinner A733 DesignWare PCIe host controller driver
+  arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo PHY nodes
+  arm64: dts: allwinner: orangepi-4-pro: Enable PCIe
+  arm64: dts: allwinner: cubie-a7a: Enable PCIe
+  arm64: dts: allwinner: cubie-a7s: Enable PCIe
+  arm64: dts: allwinner: cubie-a7z: Enable PCIe
+
+ .../devicetree/bindings/mfd/syscon.yaml       |   1 +
+ .../pci/allwinner,sun60i-a733-pcie.yaml       | 187 +++++++
+ .../phy/allwinner,sun60i-a733-combophy.yaml   |  84 +++
+ MAINTAINERS                                   |  16 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  21 +
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |  21 +
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  21 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  26 +
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  76 +++
+ drivers/pci/controller/dwc/Kconfig            |  15 +
+ drivers/pci/controller/dwc/Makefile           |   1 +
+ drivers/pci/controller/dwc/pcie-sunxi.c       | 505 ++++++++++++++++++
+ drivers/phy/allwinner/Kconfig                 |  13 +
+ drivers/phy/allwinner/Makefile                |   1 +
+ drivers/phy/allwinner/phy-sun60i-combophy.c   | 372 +++++++++++++
+ 15 files changed, 1360 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/pci/allwinner,sun60i-a733-pcie.yaml
+ create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
+ create mode 100644 drivers/pci/controller/dwc/pcie-sunxi.c
+ create mode 100644 drivers/phy/allwinner/phy-sun60i-combophy.c
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: cdfb39a40db2a16f92458a1b49ad6192e8aa69d6
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: b5871e4b44b9b1eb7304601cf984a646bbdbbb86
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: b27be6461a0725baf9c6accc3815859e4e485f17
+prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
+-- 
+2.53.0
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
