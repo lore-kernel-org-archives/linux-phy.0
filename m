@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E3D606A320
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 20:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2753B606A334
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 20:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TQXcZwK2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0vLx9xm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3+x6K4WG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8Gfk2OR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HuXgK0vskSpl5Y+qNCqsPDRLezRp7BwpGm50F5ciQXA=; b=TQXcZwK2fYCO457AJzz6EIJSto
-	zuMTE8xAk7im2NqT90ef9MePS120My86T+sbrB3flO2J6iN5Eg4CYUcSHDvP6c3eZhMo1ayPfYyUk
-	wk0eHWupzqvVkTNDvY1lscFUTOMkoUcutAsD1wm0YXz52AWACmNR78mrRadsOSqkf1rQfpcMUzn8V
-	FXhdK+u+xOWrhP7sqVeD1ZhkvxrvECyCiwHAKxXYDC2gr0BMn/tMIcBMoYPVk6aVOgV5B7qPCwntw
-	ibNRKEXgLSANKfcQ5c0X2FteGsQfC+wKAkfgMVFT5NWLbm9Naa7qaTABdoQh4TheczXHauBF0n5SH
-	pch0Tv8g==;
+	bh=AmOXgVG1qdxhjMRnNGG6SzmJpCb2rYbTXeOPoznRmqQ=; b=3+x6K4WG38FuEG8mqiLISzMIEe
+	Er9JwtC13Yxh1ZGtCnat7mzkgB+DFpWWknY8R6GVRm3rk7u7ygvDzh8EK5/X8q/1mig2kGRQs0Tia
+	G88jhwoJzrq5LJSGCQs+oB6ToWoKGGSZ5W89GpflVYzHXDcMXycmXiOo0pBzia414EzJCQNEyXkQf
+	OzdFdv9cD3KtGx+IUXs/AkQQmC1AkmoAO8/P3sNUUHgAvqj7/wyD1F/bwmA7KwMiP1QbaRXj8/y7h
+	4cAi24nLXz1pmudYrNKYeizdCDLFHa9hS6X6nmwkgrFAc4PN/I2P9k0aBWwnxNJULoFtny22sQ4I3
+	7SvVF4VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY7k6-00000005mmZ-2cA0;
-	Mon, 30 Nov 2026 20:12:54 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xY7pQ-00000005nIh-3Sy0;
+	Mon, 30 Nov 2026 20:18:24 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY7k4-00000005mls-3iJX;
-	Mon, 30 Nov 2026 20:12:52 +0000
+	id 1xY7pK-00000005nIH-3u8y;
+	Mon, 30 Nov 2026 20:18:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3EC8F41073;
-	Mon, 30 Nov 2026 20:12:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C171F00896;
-	Mon, 30 Nov 2026 20:12:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 724D74247B;
+	Mon, 30 Nov 2026 20:18:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DB51F0089A;
+	Mon, 30 Nov 2026 20:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796069572;
-	bh=Hky6VYPXdPeFQZqdeUMMRZWwYrGfKcXIlaHgxZDjpIY=;
+	s=k20260515; t=1796069897;
+	bh=QsZsg8IQ1S6oJ14hMiIFTifRGjrjYSeKIMeb+v0jAgw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=e0vLx9xmVhXZNrFwq+lF0zqOBAKz+V2wrkMIUEJ/xE4lCy8ik9WC6VzItPfW/deka
-	 RN1yJ+98Q+0hpjnejS2+vhHyRW+Z9qmZzNusWWvO2nVH2gSSHthqWqGOoE4YgO0iIn
-	 2BM1x9dFa8cnkmbljHozIxacEvrSxv4VfFuvIpXNJZz5FTK+19yTatEeN5Tso+J1KJ
-	 Q7QV6heR2DoWNwkNF/MTwNZn/lMoQnmZnkIlKylYqiqyRubLOWUUXHJNz4gK4alicU
-	 948RI12OF1Q6xXQD10IQN2EJIvL5BqEuW5oG6mnCJvuGNqNjrilNINe/AwkRFoRK1n
-	 LU7+a/pgldxVg==
-Date: Mon, 30 Nov 2026 14:12:50 -0600
+	b=K8Gfk2ORpgxBO7vjzoMkhKU92I9DDd0NG7FZ1U9QjqQYKzg80pUg0UAxl633MzOZx
+	 J2NcydLPidqVxW7U2MTusQ1XDWdsUWVIsiPuf68/21/2xjWJVsH2zEC23tA80PFJSh
+	 qiKDazkjKv2C+1FGSBmJf1F00qnJ0VqhMMx9S6Q5ILI30HCil2hr7c9pkrO0z1Gcq9
+	 6pBE0f7z5JgxgjS3D+iXk/rn9Omksv4I2Boaef1zKTs3cdjehMNi3BPwOTuxsTWcf5
+	 HJiIYn7zIkuk3eDDv40QzxQ7u5WuJmFBTC45bKUMxMsPq/PftqhWbYU8m7Vjvnz+Te
+	 98EeW1qdJpBJg==
+Date: Mon, 30 Nov 2026 14:18:16 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
 To: Alastair D'Silva <alastair@d-silva.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -63,13 +63,13 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/9] PCI: sunxi: Add Allwinner A733 DesignWare PCIe
- host controller driver
-Message-ID: <20261130201250.GA339623@bhelgaas>
+Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
+ binding
+Message-ID: <20261130201816.GA347006@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261130052450.177136-5-alastair@d-silva.org>
+In-Reply-To: <20261130052450.177136-4-alastair@d-silva.org>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,100 +82,23 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:24:45PM +1100, Alastair D'Silva wrote:
-> Add a DesignWare PCIe Root Complex glue driver for Allwinner A733
-> (sun60i) SoCs using dw_pcie_host_init().
+On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
+> Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
+> Root Complex controller.
 
-> +++ b/drivers/pci/controller/dwc/Kconfig
-> @@ -487,6 +487,21 @@ config PCIE_STM32_EP
->  	  This driver can also be built as a module. If so, the module
->  	  will be called pcie-stm32-ep.
->  
-> +config PCIE_SUNXI
-> +	tristate "Allwinner A733 (sun60i) PCIe host controller"
-
-Reorder this so the Kconfig menu stays sorted by vendor.
-
-> +#define SII_INT_MASK0			0x0e00
-> +#define INTX_RX_ASSERT_SHIFT		5
-
-Remove *_SHIFT definitions and use FIELD_GET() etc.  See other drivers
+Please structure in a way that allows multiple Root Ports per
+controller.  Even if no current devices will have multiple RPs, future
+ones might, and it's helpful to use a similar structure across
+drivers.  See
+https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
 for examples.
-
-> +#define INTX_RX_ASSERT_MASK		GENMASK(8, 5)
-> +#define INTX_RX_ASSERT(x)		BIT((x) + INTX_RX_ASSERT_SHIFT)
-
-> +static int sunxi_pcie_start_link(struct dw_pcie *pci)
-> +{
-> +	struct sunxi_pcie *sunxi = to_sunxi_pcie(pci);
-> +	u32 val;
-> +
-> +	if (sunxi->rst_gpio) {
-> +		/* Ensure T_PERST-CLK (>= 100 us) after REFCLK is stable */
-> +		usleep_range(100, 200);
-
-Use #define from drivers/pci/pci.h for the sleep.  Add one if needed.
-
-> +static int sunxi_pcie_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct sunxi_pcie *sunxi;
-> +	int ret;
-> +
-> +	sunxi = devm_kzalloc(dev, sizeof(*sunxi), GFP_KERNEL);
-> +	if (!sunxi)
-> +		return -ENOMEM;
-> +
-> +	sunxi->pci.dev = dev;
-> +	sunxi->pci.ops = &sunxi_dw_pcie_ops;
-> +	sunxi->pci.pp.ops = &sunxi_pcie_host_ops;
-> +	raw_spin_lock_init(&sunxi->intx_lock);
-> +	platform_set_drvdata(pdev, sunxi);
-> +
-> +	ret = sunxi_pcie_get_resources(pdev, sunxi);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_pm_runtime_enable(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = pm_runtime_resume_and_get(dev);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	if (sunxi->vpcie3v3) {
-> +		ret = regulator_enable(sunxi->vpcie3v3);
-> +		if (ret)
-> +			goto err_pm;
-> +	}
-> +
-> +	/* Ensure T_PVPERL (100 ms) from power/PERST# assertion before release */
-> +	if (sunxi->vpcie3v3 || sunxi->rst_gpio)
-> +		msleep(PCIE_T_PVPERL_MS);
-> +
-> +	ret = clk_set_rate(sunxi->clks[CLK_ID_SLV].clk, PCIE_SLV_CLK_RATE);
-> +	if (ret)
-> +		goto err_reg;
-> +
-> +	ret = clk_bulk_prepare_enable(NUM_SUNXI_PCIE_CLKS, sunxi->clks);
-> +	if (ret)
-> +		goto err_reg;
-> +
-> +	ret = reset_control_bulk_assert(NUM_SUNXI_PCIE_RSTS, sunxi->rsts);
-> +	if (ret)
-> +		goto err_clks;
-> +
-> +	usleep_range(10, 20);
-
-Reference for this?
 
 -- 
 linux-phy mailing list
