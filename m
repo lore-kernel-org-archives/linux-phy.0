@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDBF606A325
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B93606A33D
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=laNj+1bF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=K4SQ41A2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R0Y1Y2ib;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=G4igDCCQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,42 +14,41 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SjIe2/2x4l7kg7YXkwctLAtM8ApKRrHf12UkHGlPHcE=; b=laNj+1bF12evO5plJgH8DVA3Mv
-	RneoiWm7N+rND8Q9wH6pnbo35tICoMT+1WbqUGUGBF8TcwlYg97rzIaoBTysy4FxahhaaWKWOogTH
-	VV1xwZ0cnuZi49PHGv+4WbWw6TE1Kae3D8cvc6SOREmH5Tcu21VPMTdupT37G8jZ1l73rfCaFCBFS
-	ms5pdhNhieKPTymWaMgpg6SaNzcxwP3vsXLdqw9a0+QknwuwHSkeBoiAW4CFTlA6wLG4sH5nIJuZr
-	CqeVGmwO7Uit9cgpVRQP/4aOU8eCU+V23xP1C/zGTTK2TZrDdwWYEvJsg2l3C4uSu6L2+ecMHLuvV
-	/b3PXW1A==;
+	bh=yzGDxWF5btYP73E15rxWr76MIbBGPI+QDADkgpt3k1c=; b=R0Y1Y2ibFnVm8Znvuyu2YzQpm8
+	fosDsIU3Mnet+kYDFS7P+16iob5VZwmrC9M/gxt2ePndJD3QIqeDiOU9+3QpC6Bg6x5j4i3EhbIDi
+	kAuQ7Z0kwf3WuRdxImh5skO4mdEL01XWr4GDQGUzyRFE7E/5IRP2Rt1EYTGNStsTdHyar0P8clkb/
+	KWNpHXTED4KJor0O2ZcOVzZoJqQ8bdnDckUNc3VgMbPjWS8M/MQiUqISmmyzSk7dLrAmcnl/rzh1q
+	QyaXEGatBXwi7HFhjEibqNLaKjajXiCy+WWyFP+5b4DfA4xQCdd9GU3aIfdYF8GMyc1+mpsDPel8X
+	KrJz1vjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2i-00000003Igi-1GVA;
-	Mon, 30 Nov 2026 05:35:12 +0000
+	id 1xXu2s-00000003Imi-20el;
+	Mon, 30 Nov 2026 05:35:22 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2Y-00000003IYc-1iI4;
-	Mon, 30 Nov 2026 05:35:03 +0000
+	id 1xXu2f-00000003IdT-0jn0;
+	Mon, 30 Nov 2026 05:35:10 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 4857545861;
-	Mon, 30 Nov 2026 16:34:54 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id AC2FF4585E;
+	Mon, 30 Nov 2026 16:35:00 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016894;
+	t=1796016900;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=sUGpOschMgKcNOmhpOl6DU1Uf2oJ2iJXfUMTPyLb7GY=;
-	b=K4SQ41A24tIaB3JNKB+caHF79BtpalUXMH+AbASx/1G0BYhNcIhPcuRxGBnN8QBx+fJZj/
-	NXzAgAu0f2lltgcNKSCrCquvb+svuKzO4ykBEH7SRxm8z1JyFPSUJlUNihfIMCbs9khDUr
-	d8yHnLodILL47dL8Uq9sDKT818irHPJDlqDaUeKaFpLYUMIwaiXfGmycgIeDuGaaMG3Md4
-	EIEa3SVjU864QBdf5maWhumha6JeJjCCkDvCQpQwy7j1JrEmnPWnIDY5WUUALNQ4UA78yq
-	bjqcBj3I9sJkfJ1ztUhVUyzegaUuvJpUp1GlIcQvK6nadsuBvCz1yAPu3q7FDQ==
-X-GPT-Reason: legitimate; the email is a technical patch submission
-	("dt-bindings") consistent with a software development workflow;
-	the From domain (d-silva.org) matches the recipient's known personal
-	domain (alastair@d-silva.org) as established in the environment
-	context; there are no phishing indicators, no urgency, and no external
-	URLs; the content is a specific, non-marketing technical update
-	related to hardware/kernel bindings.
+	bh=HrJaQ4IGLrTeqJ8I6ef+9LA4sxmOsqML/877ZscWApY=;
+	b=G4igDCCQhnS6PnDsffyCR533OMdnpxqyT9Kkjxiim999oWmKMDFZAt3cmAcxGEwhqbbJPt
+	2F6WWm4eclvDhAgFkBvS3du/zD62y8hO5/2HL475FVUSVppN71mVuBhACEWnc/P8QgrACZ
+	xQkcUyT13PjnZe88MNNo6n+PlczSo78iOdE8+KV3Doo4hIpH3YKFqD/jfNhlRQBbrcbP4J
+	iYaWOP17d+mph6oHIWROStV5Z1hX8ET1Ak2x4RA2OLptFRYnf5WfDWt4OD7AhR+mOSwep5
+	9LA0pLUEuvEd4YyHDB19bGMZ0FILru6Su0+4+grmgtp+ujqr6dl9elx+ma8w2g==
+X-GPT-Reason: legitimate; the email is a technical software patch
+	submission (Linux kernel style) which matches the sender's personal
+	domain (alastair@d-silva.org) and the recipient's personal domain
+	(alastair@d-silva.org); there are no phishing indicators, no sense
+	of urgency, and no external links; the content is a standard developer
+	"Signed-off-by" message regarding hardware clock implementations.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -77,18 +76,17 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 03/14] dt-bindings: clock: sun60i-a733: Add USB2 bus and sys clock IDs
-Date: Mon, 30 Nov 2026 16:33:58 +1100
-Message-ID: <20261130053428.253765-4-alastair@d-silva.org>
+Subject: [PATCH v2 04/14] clk: sunxi-ng: sun60i-a733: Add USB2 bus and sys clocks
+Date: Mon, 30 Nov 2026 16:33:59 +1100
+Message-ID: <20261130053428.253765-5-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
 References: <20261130053428.253765-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_213502_670007_52611739 
-X-CRM114-Status: UNSURE (   9.37  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261129_213509_609169_A3E092E7 
+X-CRM114-Status: GOOD (  11.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,25 +107,57 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Define CLK_BUS_USB2 and CLK_USB2_SYS for the A733 CCU.
+Implement CLK_BUS_USB2 and CLK_USB2_SYS gate clocks for the A733 USB 3.0
+controller.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/clk/sunxi-ng/ccu-sun60i-a733.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h b/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
-index 81924cba58ec..1e751cfd75e3 100644
---- a/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
-+++ b/include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
-@@ -287,5 +287,7 @@
- #define CLK_FANOUT1		274
- #define CLK_FANOUT2		275
- #define CLK_FANOUT3		276
-+#define CLK_BUS_USB2		277
-+#define CLK_USB2_SYS		278
+diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+index 958a2a2bcf76..ef22e82a4e05 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
++++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+@@ -1317,6 +1317,8 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(usb2_mf_clk, "usb2-mf", usb2_mf_utmi_paren
+ 				      BIT(31),	/* gate */
+ 				      0);
  
- #endif /* _DT_BINDINGS_CLK_ALLWINNER_SUN60I_A733_CCU_H_ */
++static SUNXI_CCU_GATE_HWS(bus_usb2_clk, "bus-usb2", ahb_hws, 0x135c, BIT(0), 0);
++
+ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(usb2_u3_utmi_clk, "usb2-u3-utmi", usb2_mf_utmi_parents,
+ 				      0x1360,
+ 				      0, 5,	/* M */
+@@ -1569,6 +1571,8 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(isp_clk, "isp", isp_parents, 0x1860,
+ 
+ static SUNXI_CCU_GATE_DATA(res_dcap_24m_clk, "res-dcap-24m", hosc, 0x1a00, BIT(3), 0);
+ 
++static SUNXI_CCU_GATE_HWS(usb2_sys_clk, "usb2-sys", mbus_hws, 0x1b30, BIT(0), 0);
++
+ static const struct clk_parent_data apb2jtag_parents[] = {
+ 	{ .hw = &sys_24M_clk.hw },
+ 	{ .fw_name = "losc" },
+@@ -1855,6 +1859,8 @@ static struct ccu_common *sun60i_a733_ccu_clks[] = {
+ 	&usb2_mf_clk.common,
+ 	&usb2_u3_utmi_clk.common,
+ 	&usb2_u2_pipe_clk.common,
++	&bus_usb2_clk.common,
++	&usb2_sys_clk.common,
+ 	&pcie_aux_clk.common,
+ 	&pcie_axi_slv_clk.common,
+ 	&serdes_phy_clk.common,
+@@ -2189,8 +2195,10 @@ static struct clk_hw_onecell_data sun60i_a733_hw_clks = {
+ 		[CLK_FANOUT1]		= &fanout1_clk.common.hw,
+ 		[CLK_FANOUT2]		= &fanout2_clk.common.hw,
+ 		[CLK_FANOUT3]		= &fanout3_clk.common.hw,
++		[CLK_BUS_USB2]		= &bus_usb2_clk.common.hw,
++		[CLK_USB2_SYS]		= &usb2_sys_clk.common.hw,
+ 	},
+-	.num	= CLK_FANOUT3 + 1,
++	.num	= CLK_USB2_SYS + 1,
+ };
+ 
+ static const struct ccu_reset_map sun60i_a733_ccu_resets[] = {
 -- 
 2.53.0
 
