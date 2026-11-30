@@ -2,10 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9832606A31C
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 06:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09E4606A325
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 06:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D3re6sGN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5BmAyeR7;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+hxKGQo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,100 +14,110 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bPFUJZ313vBEUzq0jwEAJAzNxzXYcP/7nPz6SPv+2Rc=; b=D3re6sGNKnL4uJtO/s5FMeTgkI
-	MWXjOb3XIWU21utGRYSy65VD74QokuumypUJfH9Uw4RuqPMPf1bLSPlu8HUHomxXnZRFCxP+Wd9kg
-	X+sSThPRu0nc+tLfbrrhrr04GSNu2/+zEjVSVqe4a1DA0KIKfv9vPUym6L8JtXAC5YiOfjbAfbp/z
-	7xLNe9HROq9IOGa1cuifIE+1eLLZ5DEts7kFZ+GtPuwdtYtSfsjGGViSUEOAXuplPoEme0SMewvEX
-	rv38c2aqz8T+vwD979+P6py6DGqzh9x2Wuct4m89FOx7Fds7fLJu3Sqy5RoYY7Cbn/klE4zuvuCMb
-	foXzX02Q==;
+	bh=7wnjRNq1L6fBNEzLwY1CeNZOHOqxmgLJmsVQ3z7wQc8=; b=5BmAyeR75X4tt353gPeZN1Nrd0
+	EEL8kCUBo0sixrRESPPrbg+pVs0lUG8be5AuYg7fpeSY7oWN/KQmQMcgCBE7SN9V+Z0y5UrsYRhFx
+	RqTkwsfZx9maeTqK5jhDAMqBajCCjZw/dudY+bwK2p62TH0aIyGNTBUshX95GXGGDO6atfI1qCMGr
+	vj1kuer4D/GBsHiInX9rCXnVOFlVBwiGpZO91hvTkMatvKbOlLOYEj+VeOcwUGmXODjrFVFl2FN+N
+	PUdBvj1WMgyQfqnclQ5lhgpbLwfe6hZP7TvlvZcK3f4IbghdCX0hUDv3g2ZjWWFDMMU3eHoekoasU
+	o1NHQ9yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXulc-00000003PjK-1xNC;
-	Mon, 30 Nov 2026 06:21:36 +0000
-Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+	id 1xXv04-00000003RLc-2QM8;
+	Mon, 30 Nov 2026 06:36:32 +0000
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuki-00000003PXa-1UVc;
-	Mon, 30 Nov 2026 06:20:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZSks2mVsl1AN93LcOasRqod9liMv7O+Ah5OR7rmfGfuL3mbccjDRfx7L5T02KudTlARUl8NDJYN08l6VsOfagzaLMZ7F+q4yxf1Km3ouGXAW6nV+jH3DRot0jqW6bVqz5qt7vfdBbF5MTskkOcx5CzKfbSz71ZsTmtx77XtdK3YRV5DO/oDdck6irofLPev6F4hokpE5wDlN1f0KuPOUmtKEoDGMrZTZCAjapTGs4ciczM6iMTy/mlAWbHPLG+ZJoiEKV1xus1K0nE6rgsbQgf27/Dx2mqzoTyNlUXQLZRJeKLU2XLxFnWE7d6RpPETxySaE0+r5QCh5weakzB62zA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=swaNJsBuC6hVLPCBAHNh2A8xpup6Un9yGwH3cPTlV3o=;
- b=REePdcAyNikM1X/zlsEpoFox97SZ4kQ9IJGh4vaZmTAJyT8XjXjIv246ABLNguiDHn9Z/U/hM91yzs17bT6TolEkHYnS18hiqnDkFnjAdj8neCBUxijzy3Hii0WB3Rq9PVx7MLJdn1YeTpt5HmFr0odoxQIxvbmon0Gd6iz62LBe98O5KbI5yI2qiMWUr8IKcdQnoc59ERP7nXZHXsSFKytPnKVsmtv4cQIwX6EGJV2EpgH5eVDBLVB1G3XGQh8R7P8teD2td7SwHYH7nUyMuCZxNo8oLdwnLQg8D4/tOJRXHiukEoQVxOkVOdpRwe/2Jmgdiz1EinKSOlRutXH5pQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SI1PR02CA0038.apcprd02.prod.outlook.com (2603:1096:4:1f6::15)
- by TYZPR06MB5322.apcprd06.prod.outlook.com (2603:1096:400:1f2::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.8; Mon, 30 Nov
- 2026 06:20:31 +0000
-Received: from SG2PEPF000B66CE.apcprd03.prod.outlook.com
- (2603:1096:4:1f6:cafe::10) by SI1PR02CA0038.outlook.office365.com
- (2603:1096:4:1f6::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 06:20:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG2PEPF000B66CE.mail.protection.outlook.com (10.167.240.21) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:20:29 +0000
-Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id E7B8A427EFC0;
-	Mon, 30 Nov 2026 14:20:28 +0800 (CST)
-From: Gary Yang <gary.yang@cixtech.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	id 1xXv01-00000003RKS-1JRi
+	for linux-phy@lists.infradead.org;
+	Mon, 30 Nov 2026 06:36:30 +0000
+Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f05b465cd1so14405415ad.3
+        for <linux-phy@lists.infradead.org>; Sun, 29 Nov 2026 22:36:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796020588; x=1796625388; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+        b=z+hxKGQoxOgs7W9BxNAW+XS0aZc4frQS4VJ5rXnt8CsQQsCDUczgSsUJwJ9GfwwXNQ
+         LRu1lmYJ8R70/jqXQuMp2lgXHMEGuqYcUEwITK0JlTj3y29QBApUIjiiH6GZH8YNPRjr
+         G/21VLN91KMQ2YGTwg9BM0BcKJSLujqpHOE9EOe/AKO5yqHMqtcFWYk8R+VseUF/Jvxi
+         DjZz6L/9YSLx/PsbqgrWUfJXiWsoc2acgYiSGvKr4a6Ip7t+x3WISjKcN9Bomeo9Q9xd
+         Onbhig5Qh2KccbB3qpHtyTKPJXYQ2AG+hKVo9xP7d6QP/BXQgkoqWZXus3SUM7DYL7dw
+         Vs3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796020588; x=1796625388;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2tNdEmf8xIs7oa0sQeL2Xv+WGUIGMINppK3Xjkx/YB4=;
+        b=dpEZeb58LiTTPg+k06pV0R9A1KOMcDcHqynugHhuOc1q3KQDFUwHFY6oqYxzMdUh/y
+         brr8aSSvK+hkYwV/boSWpfDhr4bnZV9hMJKUrzzflQnpnswTxaESJk6RhW0kxUmrf18Q
+         ndW8QxNuaPszOJCw9OoT14DzIRkYbtWpzV4SKeeXQzwv30B30Mp3nrSzLJp/VSK38QeX
+         ObOw+v+mQ48cLEu+DYskgimkRi26YJbm9sCMXEPb4w8AfucgU1kLlhwEpwObig6LUoIk
+         spy4Q4P4kr6uTEQDjmfGa2Gxjb3Xs/NMZRB1T9DtAHlVzSJ94K0Kz3sqrLtgk/+RcyIf
+         Faag==
+X-Forwarded-Encrypted: i=1; AL+hErHAr2OhB6o7u5hkjsBURMu3L4t1DrXsOnEzY9f/FXzM03ZBkfC+puOJRaHCRl3QiLflWFdLDV6W11o=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+Z38IEOp89XiyKVVaXoPchUMbwCK/bHdIZxz0PFk2q/gvLRfts
+	hSU7ketI+f9ernh3bgcstrVjbuayUByHyRGy0aGTKE/uGGy427D5JU2s
+X-Gm-Gg: AZFdTZeE2Jrx4pktozNl93Wkv5dTdPxT7/MJ0C6MfYOEH9DcgtLV8wq2QFhyYvNgrPA
+	YUIF3ISs9gkrgi5OLZFAViLDU2ONcM8OO+g70xq3TgK4DCE+8KrBDgqgQE4zuRJWiCZBuAnNeDx
+	moTP8jo8q/Gn9IWJRUrIhW2EneA10sS6zUR/pM0vaBFp+FlPNcDlC85sp6JltCdfJ+d7olba/x2
+	QJvaENGnTdWwI2VBiDjb4CioMRbbvkxAghKOPmhqBjt2RnmXrpHpIB2AuNMF5EUdOaxHMkaIaM+
+	QI3AME9FXw+NIxLBM4OX2ei4T2xTkhqRHrUn/onmBaNbLr3MJljdgJTYOCf+s+JnkBMZpDxRWNo
+	qBkGiE2Id+0PyoEiogs8kyRuEPkSwWNNGK7aXmHUiRqZlwjIgL1Ewf8ozJzs2Czs27gHXX/9bNq
+	5pQDMi3WTtkHDP5cZc6P2TDGNZjXCJ7nfL9JKxRmgK+xjlYxdv3fk3gXOW5rknekMo4AA6MA4Ii
+	dO9RjUyRNMUHYBB0Ma6NqQnWCF1eVYwXRwIvY/pgzPu1JOjBKjwnKLw3HKGEtm6I/SmVkZtosex
+	reOyftn1s1/3zg3yuNt8CEQNtwI=
+X-Received: by 2002:a17:903:b0e:b0:2ef:f9a6:1e5f with SMTP id d9443c01a7336-2f03f144747mr304774725ad.27.1796020588198;
+        Sun, 29 Nov 2026 22:36:28 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215e2sm160816995ad.63.2026.11.29.22.36.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:36:27 -0800 (PST)
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Aksh Garg <a-garg7@ti.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fugang Duan <fugang.duan@cixtech.com>
-Cc: Gary Yang <gary.yang@cixtech.com>,
-	Luo Liu <Luo.Liu@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Rhys Tumelty <rhys@tumelty.co.uk>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Manikandan K Pillai <mpillai@cadence.com>,
+	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
+	Hans Zhang <18255117159@163.com>,
+	Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] phy: cix: add Sky1 USB/DP combo PHY support
-Date: Mon, 30 Nov 2026 14:20:26 +0800
-Message-ID: <20261130062028.3366748-1-gary.yang@cixtech.com>
-X-Mailer: git-send-email 2.50.1
+	linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	Yixun Lan <dlan@gentoo.org>,
+	Longbin Li <looong.bin@gmail.com>
+Subject: [PATCH v6 0/8] phy: core: Add phy bulk helpers support
+Date: Mon, 30 Nov 2026 14:35:59 +0800
+Message-ID: <20261130063607.294823-1-inochiama@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CE:EE_|TYZPR06MB5322:EE_
-X-MS-Office365-Filtering-Correlation-Id: acc26e09-23ff-432d-f220-08df4eaa0851
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|6133799003|261009223027099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022113327099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: UAMHbEEARrHqNP9AWD6F/Svnea18B4jxqx4fqDcI74zaFCvLgo225OLPKXnZQJJ0rHMhneWzLtIKEeGJEUh/q+FKX6+112EtklZv9A/fyw1ZQNaeDNL5dt9EfcQBVcXtk3DY4CcWF44GaJifIuxmVDVRcjmSzinUwYgiBjp3ZEB/36QaFIa70aRCBstbXvIFZ/+5fD6dfySvwhygBWiOTvJnO9Y5NvxxxT9AkT9VuADaCIsklJWP4LX6e2jLUXkvZzjeaCAyTuCX4aYx16vWaAoysFD2EU3o4vyGkMDe/VbhgvP/4ngrdQ5OrP8lc2mwVZ0rJ4XmNXpj5FbZqn7y4a71tUa1Q7REcxlwl8qkmR7PDkcMqabdbFkJd3Z4fOsF0I40ijDg7JEuWqDrBQVkiJpERHF7dUTUAovvDgW7+8PtUR6ZLJKI7cD2s9uCUeTXKmEIuTw5Jk7cd5lhh2jPaTCxWwr+s3lY7aPPN6rZHFA90Pl6Il/2pPCJnvnyfAZO4dmsI2uEVlLs2mlwdLx9qr2TNcDRFbctE4m1zIDOujMu2FlCpJkjzK78R2xmvtdhT5Di7knJiUv0IqAlUUxDwPzQAfqnFgU1VPb2zfOzjXhk2zJ9s71PLDMNOH+1v9+MJ7bQtzcsspl1+rvH147AWNwPz7WMO7qNn02APKet/pQ=
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(6133799003)(261009223027099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: E0VS5kMZ4UblrR+BTU5IVTz5qySueaXM7eW4ZJIKDQA5hlQLAsMmys6iKJPCpI80aQa1KXAvMYXhTSB1zW36ZZ8490nUX8LJz/GWmP/3Ip7gG34PzKhvBEE1H4foZZ/8r3Y3ilXEtlhbtO1L35BUtEZeMNZvsEQpS/2bNq+SudEKnTbr+ktGiKvy6XzxKQ+rR33W4J+idjHaHulmDHHKXWuMmLYZS7i8l8Sx7VJyajY8XKz8vBjg+ZakvKOLY1uJtye7psVxuL93FBs0j+ZKuBv9AD7GZa/zu4LEbUFqJDJ3SIk6XPM9yI5KrV2qKRwP1yMYI/vn9GJGZa4AR465sMjgVU676W2IB3ErTqRCXKeY9j3h2dv1fbOBZFYD93LViwV+BfYfxiih0G0qydCTpiOXd9ELpGvBvma9abHJPChR4utDp7Fiw/Z6OaeUAOSU
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:20:29.8501
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: acc26e09-23ff-432d-f220-08df4eaa0851
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66CE.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB5322
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_222040_485881_412B597D 
-X-CRM114-Status: GOOD (  24.53  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261129_223629_360259_B35603EF 
+X-CRM114-Status: GOOD (  21.09  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,112 +130,142 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for the USB/DP combo PHY of the CIX Sky1 SoC.
-Each PHY instance drives one SuperSpeedPlus USB lane and up to four
-DisplayPort lanes of a USB Type-C port. The USB and the DP controller get
-their own PHY through the PHY_TYPE_USB3 and PHY_TYPE_DP cells. Plug
-orientation and the USB/DP mode decision are taken by the Type-C connector
-driver; the PHY consumes them through the Type-C switch and mux API.
+As discussed in [1], some drivers may do not care the difference between
+phys. Instead, they only need to treat them as a group and operate them
+together. This means a bulk operation is needed.
 
-The USB and the DisplayPort controllers and the Type-C connector are not
-yet described in the CIX device trees. The graph links and the consumers
-will be added together with them.
+Add some bulk helper functions for phy core by referencing the design of
+clock/reset subsystem. This can relieve the driver owners' life who needs
+to handle many phys, as well as each phy error reporting.
 
-Patch 1 adds the binding and patch 2 the driver. The MAINTAINERS update
-is part of patch 2, so that patch 2 can be applied without patch 1. The
-SoC and board nodes are sent separately as a follow-up, since they go
-through the SoC tree.
+The example consumer driver is at [2], with the following function used:
+- phy_bulk_init
+- phy_bulk_exit
+- phy_bulk_power_on
+- phy_bulk_power_off
+- devm_of_phy_bulk_get_all
+The devm_phy_bulk_get_all() is also added as a simple wrapper of
+devm_of_phy_bulk_get_all().
 
-Patch 2 builds on Luo Liu's "Add Sky1 DisplayPort PHY support" series:
+This patch set also includes another two porting for cadence PCIe driver,
+and the the IMX SATA driver, as I have the document of these two device
+so I can verify the PHY timing requirement. However, since I have no real
+board, the driver is not well tested. Only the Specemit K3 PCIe driver
+[2] is tested with this patch set.
 
-https://lore.kernel.org/linux-phy/20261102030425.1957585-1-Luo.Liu@cixtech.com
+Note:
+1. The patch still uses -EOPNOTSUPP for dummy blob. Instead, I send
+   a new patch [3] for fixing the left function.
+2. libahci_platform.c is not ported, as its getter require additional
+   check on the DT so it can no be handled by a simple bulk get.
 
-That series creates drivers/phy/cix/ together with the PHY_CIX_DP Kconfig
-symbol and the CIX SKY1 DISPLAYPORT PHY DRIVER MAINTAINERS entry. This
-series adds the PHY_CIX_USBDP symbol and the new binding, and renames the
-entry to CIX SKY1 PHY DRIVERS. It should be applied on top of Luo's series
-to avoid conflicts in drivers/phy/cix/{Kconfig,Makefile} and MAINTAINERS.
+[1] https://lore.kernel.org/linux-pci/ak9KzNFF26B0Kttz@ashevche-desk.local/
+[2] https://lore.kernel.org/linux-pci/20261125041523.242588-1-inochiama@gmail.com/
+[3] https://lore.kernel.org/linux-phy/20260929084739.467082-1-inochiama@gmail.com/
 
-Changes in v3:
-- Drop the inline keyword from the register access helpers, drop the
-  udphy_write() wrapper and use writel() directly.
-- Return the actual clk_prepare_enable() error instead of initialising
-  the return value to -EBUSY, and reflow the retry comment to use the
-  full 80 columns.
-- Initialise the PHY mutex with devm_mutex_init().
+Changed from v5:
+- https://lore.kernel.org/linux-phy/20261125043639.249525-1-inochiama@gmail.com/
+1. Apply Vladimir's tag to patch 6,7,8
+2. Add test state in the cover letter
+patch 4:
+1. Move affected function to patch 5 to fix compile warning.
+patch 6:
+1. Fix wrong spell.
+patch 7:
+1. Fix spell error at title
+patch 8:
+1. Remove unneed error information in imx8_sata_probe().
+2. Add comment for why this change is possible.
 
-Changes in v2:
-- Replace the hand-written regmap backend over the PHY registers with
-  direct writel()/readl() access.
-- Take the DP link rate in Mb/s, as defined by struct
-  phy_configure_opts_dp, and select the register table from the link
-  configuration entry instead of repeating it per case.
-- Protect the PHY state with guard(mutex) and drop the goto-based unlock
-  paths.
-- Use dev_err_probe() consistently in probe().
-- Fix local variable ordering in probe() and sky1_udphy_init(), and
-  drop the unused register read.
-- Lowercase hex constants, fix overlong lines, add the missing copyright
-  header and a missing newline before return.
-- Move the driver out of ARM/CIX SOC SUPPORT into the CIX SKY1 PHY DRIVERS
-  entry, and drop the commit message claim about the bootloader handing
-  over an initialized port.
-- Validate the DP link rate before the PLL is touched, so that an
-  unsupported rate no longer leaves PLL1 disabled.
-- Honour set_rate, set_lanes and set_voltages independently, and keep the
-  negotiated lane count in the driver, so that a caller that only updates
-  the voltage swing and pre-emphasis levels, as dw-dp does, works with an
-  uninitialised lanes field. Validate all of the options before any of
-  them is applied.
-- Program the TX voltage swing and pre-emphasis levels per lane instead
-  of applying the settings of lane 0 to all lanes.
-- Add .init to the USB3 PHY ops and only touch the PHY registers while
-  the PHY is powered.
-- Track the active and the requested mode separately and reprogram the
-  PHY on the next power-on only when the alt mode or the plug orientation
-  has changed, instead of enabling the APB clock a second time.
-- Reset the PHY when it is reprogrammed, and only reprogram it when the
-  register table actually changes, so that an active USB link is left
-  alone when the mode changes between USB and USB+DisplayPort.
-- Handle the deprecated DisplayPort pin assignment F as a USB+DP state,
-  like the other Type-C mux drivers do.
-- Report the DisplayPort lane count only after the PHY has been powered
-  on.
-- Ignore Type-C mux states of alt modes other than DisplayPort, which
-  used to be mistaken for a DisplayPort state because the state numbers
-  overlap.
-- Describe the two PHYs with #phy-cells = <1> instead of child nodes,
-  reference the common USB switch binding, describe the Type-C graph
-  connection, and drop the cix,default-conf property.
-- Keep the binding example limited to the PHY node and its graph ports,
-  and drop the stubbed USB and DisplayPort consumers.
+Changed from v4:
+- https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+1. rebased to v7.4-rc1
+2. Apply Andy's tag to patch 1, 2.
+patch 3:
+1. Add this patch as Andy's request for simpler bulk api handling.
+patch 4:
+1. Add reversed recovery operation in phy bulk operator APIs like the
+   reset subsystem.
+2. Use int instead unsigned int to simplifiy the error check.
+3. Fix wrong error handling in phy_bulk_get()
+4. Fix document of the existed bulk API.
+patch 5:
+1. Remove unnecessary num_phys and device node check in the bulk getter
+   API. Now it expects user will give a valid input.
+2. Add devm_phy_bulk_get() and related helper function
+3. Add devm_phy_bulk_put_all() for future porting
+4. Make all dummy handler follows the same semantics in other subsystem.
+patch 6:
+1. Add missing doc of the all function
+patch 7,8:
+1. Add these two patches as an example for phy bulk API.
 
-Patch 1 is unchanged from v2.
+Changed from v3:
+- https://lore.kernel.org/linux-phy/20260923023304.78428-1-inochiama@gmail.com/
+patch 5:
+1. Fix spell error in the document.
 
-Gary Yang (2):
-  dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-  phy: cix: add Sky1 USB/DP combo PHY driver
+Changed from v2:
+- https://lore.kernel.org/linux-phy/20260904083709.425893-1-inochiama@gmail.com/
+patch 1:
+1. Add Andy's tag
+2. Update comment for phy_add_device_link
+patch 2:
+1. Add Andy's tag
+2. Update comment for changed function
+patch 3:
+1. Remove all unused function and make the dependency as static things.
+2. Update comments for struct phy_bulk_data and left functions
+patch 4:
+1. Remove all unused function and make the dependency as static things.
+patch 5:
+1. Add phy document for these newly added apis.
 
- .../bindings/phy/cix,sky1-usbdp-phy.yaml      |  150 ++
- MAINTAINERS                                   |    4 +-
- drivers/phy/cix/Kconfig                       |   16 +
- drivers/phy/cix/Makefile                      |    1 +
- drivers/phy/cix/phy-cix-usbdp.c               | 1419 +++++++++++++++++
- drivers/phy/cix/phy-cix-usbdp.h               |  257 +++
- 6 files changed, 1846 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.c
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.h
+Changed from v1:
+- https://lore.kernel.org/linux-phy/20260831025319.94886-1-inochiama@gmail.com/
+patch 1:
+1. Update document.
+patch 2:
+1. Fix document format.
+2. Fix several document description.
+patch 3:
+1. Split into two patches: one for non devm helpers, one for devm helpers.
+2. All the bulk helper now use unsigned int for counts.
+3. Fix multiple the while loop statement.
+4. Rename of_phy_get_parent_count() to of_phy_get_count().
+5. Fix some 80 line function problems.
+6. Use PTR_ERR_OR_ZERO() to simplify the error handle.
+7. Fix zero value in the document
+8. Use two separate release function for devm helpers.
+
+Inochi Amaoto (8):
+  phy: core: Add common helper to add phy phandle device link
+  phy: core: Add common helper for get phy phandle by index
+  phy: core: Make phy_put() ignore NULL and error pointers
+  phy: core: Add phy bulk data helper functions
+  phy: core: Add managed phy bulk data helper functions
+  doc: phy: Document some bulk helper functions
+  PCI: cadence: Use phy bulk data api to simplify the logic
+  ata: ahci_imx: Use bulk PHY APIs for calibration PHYs
+
+ Documentation/driver-api/phy/phy.rst          |  40 ++
+ drivers/ata/ahci_imx.c                        |  54 +-
+ drivers/pci/controller/cadence/pcie-cadence.c |  62 +-
+ drivers/pci/controller/cadence/pcie-cadence.h |   2 +-
+ drivers/phy/phy-core.c                        | 546 ++++++++++++++++--
+ include/linux/phy/phy.h                       |  69 +++
+ 6 files changed, 644 insertions(+), 129 deletions(-)
 
 --
-2.50.1
+2.56.1
 
 
 -- 
