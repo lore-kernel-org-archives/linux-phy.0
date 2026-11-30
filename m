@@ -2,105 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10E2606A33B
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 01:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E0A606A337
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 01:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A83iLwbv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=SGbPDr7L;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=MjCFQwxX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vW0vIa3m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R9zHsMl8gqaf2T3XvEO36HzyffggMLnLwubnlisunCc=; b=A83iLwbvbcwZpJDzqQdmFIdSE8
-	+xvbbhTCH7WeMEmfyrdZyhr1ONU7quyUo2obAhFNoZBWfnDlEQCgZYFrJPOjjGtrDI4g+oW3gsnFb
-	iU+YhwvlA4iuwW1+hAXaEergwZTKWq4+GPbN31n/tmvuQcsHdH2iI2vMhx+Pro9ZwLlEbr983V3pb
-	7bJmsYrBXKG4VGZExvHPdaGd1L0XVOOoXGopuQGrCI7g5e7MBUt/C9jbImgdZcCCzPP/5p4yvpsTC
-	wWYAiqL1F4xZ6nnbzdheLc96gX23e0F4UCcHq/Tf33NJBG104hpuGdG5KmBjcJuMc9R/pR7lLGmyb
-	+FkTJF/w==;
+	bh=dDkp5mYVwVO6sLiWMZORjG7yr1RoREedQo4x9bPlOOs=; b=vW0vIa3m0zi1J1TC3OdV8jocrm
+	czSFRJ7X8Fk730Rp8vk1UI4HUCsvEf5sXH7w0govWn4JQy124O1J1s1BC791csJZhncBotFLGiO7C
+	LuLNw/5hy9287yupLxngsG0v+w5mH6G2LabSrAktO/n5DEhhmcbrEiYTA7msMv2BEuufWmikFCviZ
+	dIyAe0nDWavwze8S2LcVr7w/UCuqP1nBfLJx4Sq/4W5HtitngomAZZ1Xb/tCwT2BQVgNkZdRTXt3Y
+	gx55cOU7rPMc2hzzqlhAfhggfJaIdLyGfirbV2t4tmmDXb1IissZOAHq4CqgAzG7lXg5Ls/gC/qB7
+	w8InHD4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXq29-00000002nrU-3tA6;
-	Mon, 30 Nov 2026 01:18:22 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xXqFc-00000002qQ3-1FmY;
+	Mon, 30 Nov 2026 01:32:16 +0000
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXq1h-00000002nYH-0MJd;
-	Mon, 30 Nov 2026 01:17:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=eII4VEZd1DBzTvl/ECZlU9GtaeX0+mdZLvF2NPQgbdw=; b=SGbPDr7LjnDYPpSnnJGThl+dTM
-	vg5MFLSxxkHpM78WpkERnNSLVPAf790d4Q9SeC31iqo/6sEWA/7rXitJ+bCx/jSiMBeenJciPAUQr
-	Szz591yQiiWZ7U77a308biuewuTlwO6Oc0pUfC/Qb/hKGlcu3LA5YiklmpmauJT1gPYT4LJ0Dof/l
-	euvlkvHGBjmy/yUDpoH6SZOa2L5NP4y3lHG1YUNG5B2E9z2XhqupcN61aLD76C5gwT8ZtiJPA90so
-	MxG3F/WOuInCHRXpQPQ01BgLF7iKF+deC2zkE1wA5DhZoikBXu3R4ld8HsuSYk+e7Mih+Kb/ZVX+p
-	CZ7tya/A==;
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXq1Y-00000009Ml5-24Pq;
-	Mon, 30 Nov 2026 01:17:50 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 5546444BB3;
-	Mon, 30 Nov 2026 12:17:24 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001444;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eII4VEZd1DBzTvl/ECZlU9GtaeX0+mdZLvF2NPQgbdw=;
-	b=MjCFQwxX1bg/ikXAlyzUEBj/jdqcy5gyIbnnpkF8Ym87fFrIPR0Oq2AKAJcKwDf1jdRHYm
-	iTmySSxmKnyV3DVXK3sfOyIzNCog99wboNAlOc1APuFfAYBJmOZ0QGY+hm45Ixl9vBK31I
-	bvGL6UnZ6PNN/Ah60zhnHvPG0HV0OcuoCoqbCqr0DbVOYaJjwJ7jihtxvpOmAD2xkbHvn9
-	PE510XSTfNUABcblVfv7FwommyFKOFPpqNpfBmXVK4BxFfgQ0djZ2yvhVabQxIRcoYH8cr
-	kG3sMgP07Ph1SITtch7QzxJ5TDh0jGOkLZnrua2Dp43yUOZrzZnF+Zk8nln4Mg==
-X-GPT-Reason: legitimate; the email is a technical patch submission
-	for a Linux kernel (arm64: dts: allwinner) which aligns perfectly
-	with the personal/professional mailbox of alastair@d-silva.org;
-	the sender domain (d-silva.org) matches the recipient domain, indicating
-	a trusted internal or personal communication; there are no phishing
-	indicators, no malicious URLs, and the content is a standard technical
-	"Signed-off-by" contribution.
-From: Alastair D'Silva <alastair@d-silva.org>
+	id 1xXqFZ-00000002qOH-0kR8;
+	Mon, 30 Nov 2026 01:32:15 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=f/XVJI0J9FQJ622s1aFUVeLPF1PTFx0wGCvaynLKYNwUAcyXRxPygelQ+e4E8gy1SzPevK7/A5kFXF3HvjlI6YHEcdAW3XEUIR5ONp6N1Fee+ShAbjc6DcNFUW1G68vFPrm4J9xjS3UDmdRi/KZ3KG2/ilggsQHJ++C1kTLgwleHswN6R8JykpwBsw3z31GBn0F/UeHFQFJ5sLRTKNBOZNjK7rA06QUtqJ6leFVYxLWoBIzxv1seW5BLkiglg9Cb02eB5Aja+CGrHN5keDtE2ypQf+G6cj7hPisqDTFpsz8wsKCJxEOL+GD3k3ZddxNjTJLl0jbNkJggCYWT5TZijg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uZbg+HafXKfZ6Nx4NiC9AWmU7/CLW+GDS1T89LzQ1Uo=;
+ b=kGUFIcF08XL2mZUf+ItsYLBu7ifyoIRdyU8DwEhGGMUpry4DX1TJq51djpf3KKIWv76/bT7o4wkt5rV6YyfSTZMEvz8VeRXF6BfScZH3aDjevmlKT4KtX2OdUb1BxkRMS4sEdCL7SrngmTw4ITaT+ExRy7gxuUdmKDROGmSjZgCBWZnrovcKHyB0a9xd79Trey1QIEryVCODySmmjaOsNsWdKKu5dOcGLCtD/1xJpEPVOXxVAKTObnAj4arorHMKuX8Do6ytFojgob6/5LOeES5yT/rt1K/ql+cPbBtMTzsiqVIhHuAce5LHwho0OENaIXbtMWom8A74LQGemHImYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from SG2PR06CA0236.apcprd06.prod.outlook.com (2603:1096:4:c8::18) by
+ SE3PR06MB9137.apcprd06.prod.outlook.com (2603:1096:101:323::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
+ 2026 01:32:03 +0000
+Received: from OSA0EPF000000CC.apcprd02.prod.outlook.com
+ (2603:1096:4:c8:cafe::71) by SG2PR06CA0236.outlook.office365.com
+ (2603:1096:4:c8::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 01:32:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ OSA0EPF000000CC.mail.protection.outlook.com (10.167.240.58) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 01:32:02 +0000
+Received: from hongliang-System-Product-Name (unknown [172.20.64.180])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 3A0B8427EFC7;
+	Mon, 30 Nov 2026 09:32:01 +0800 (CST)
+From: Hongliang Yang <hongliang.yang@cixtech.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Gary Yang <Gary.Yang@cixtech.com>,
+	Fugang Duan <fugang.duan@cixtech.com>
+Cc: linux-phy@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 9/9] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
-Date: Mon, 30 Nov 2026 12:16:23 +1100
-Message-ID: <20261130011623.3475209-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
+	cix-kernel-upstream@cixtech.com,
+	Hongliang Yang <hongliang.yang@cixtech.com>
+Subject: [PATCH v9 0/2] phy: Add CIX Sky1 USB3 PHY support
+Date: Mon, 30 Nov 2026 09:31:58 +0800
+Message-ID: <20261130013200.2967788-1-hongliang.yang@cixtech.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSA0EPF000000CC:EE_|SE3PR06MB9137:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0072ce7e-d914-428d-c456-08df4e81bc3f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102130727099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|18002099003|5023799004|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: gS7xyg5F6+wqjigzeqnqvmvG+I6BRGwijyIkW20a4r2UuQQ7hlcq4NMv9J7nQrJZ/X8WTLWcpUmE8X2r2rGoZRiVSr51ddD6HDZqAUcVpUdI9dpExdtBe0/Mex2its2z4PjjRxGiwahnfkKHLbLjZp0l5CygsPhW2wGwCP0pNXgU+Z2NyujikIsf3y9ODPynoWGWMIRWID38OWQvxOwJ/Yra79Vhbix0ZVpWKUf5GMhSwKgsl1IhS/gKf6S4EH4lMZqgGVGOUWSy4OnLHpumRHbXeB5lE900YAQXjIdfojHDOoEmA54GyKRLPkh1qCEv+YGBEWTXB5n+mVI1rsQ9ndnkO+1AhYtYogLOomQwnt7oJSD5F80F9MCdhvbfyMvKwjjg6094yECc24pvCNzbYad9RleWpADrhZcHK3WsScZagBCZ0fwLZfHLIpp21JTKKuLIzu/XFpBG4/i6FnLvdQfas8B5ReHQPAGPV/sxaTY0GKOuQCNuChDl/aP431dikdIxNrsoIksmejHgmnyhnvWZmRfkLwBojNHLQMqQxiWVfwnh5oDX4w3Xj/kJ/+gltm7rUwleV0Up1eNdMOgPwEagFrj9iLNv9nTP3TBcKVbsXY0JrIPWq/Ra7r8LOfdLvzvJKwViypYhYgNyB0qiTLLQfkFOB2hQTmKfzB/Y7lPRJQrHCXf9gXUwRAg3oEpiuFSOXkkOGfDFTcZSUdWvPw==
+X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102130727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: OwUNorAlDqkhBkiRiDX+zhdgAxr18xllnuvwuedn/2vQaeVJgQ5S7tL0uaDlC5l8EoyFWY+wnyL1qc8dAPG/nNaLv42H9wyJ1Kp/C6x7CfuVOd0YuzacKm4anc6qjf2ijC7yRYdpWaC2FqKzKtrJk7Ozd0pOXeJ5a9hjvZODul1JThArU7BzZ0bawU0+1tzgrmVdrug42FWt+asuMa9hsKaxiJ4+8oBTEEbzxkoS1tKQ/hdQNcNE6/vzHcVseR8Vfc3uvnhEflB1yCOhcNAN7WsI/L6e7YFQvKXi5CPsYdHQzgOdSX5XnQLncCu8cu80AhbHBmWh18L5qGkW+eLBe//vQnQ0EF7qnL2rh5rImnKAOjmpUAmhdh2g5M0+izABrodSL+3shwv2hoy1ZKDotS+AAMaxQS7GkAeM6sN8e6NUB+/4IUyx77+WAk89U6xK
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 01:32:02.3690
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0072ce7e-d914-428d-c456-08df4e81bc3f
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource: OSA0EPF000000CC.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR06MB9137
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_011748_854333_174AC627 
-X-CRM114-Status: GOOD (  10.29  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261129_173213_240008_A5F84446 
+X-CRM114-Status: GOOD (  16.07  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,57 +120,91 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
-Radxa Cubie A7Z.
+This series adds support for the USB3 PHY integrated in the CIX Sky1
+SoC: the device tree binding and the PHY driver. It is a PHY series
+only; the arm64 device tree nodes belong to the SoC subsystem and will
+be sent separately once the binding is accepted. The PHY and the
+USBSSP controller series were split in v4 and are posted independently.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+The PHY provides the SuperSpeed lanes for the two USB3 Type-A (USB4
+and USB5) Cadence USBSSP controllers of the SoC. There is one PHY
+block with two lanes: they share one register block, the same clocks
+and resets, and one initialization sequence, so the binding describes
+the block as a single provider with #phy-cells = <0> and both
+controllers reference the same phandle. The PHY core reference counts
+the phy_init() and phy_exit() calls accordingly.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..b5dd25981a5f 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -102,6 +102,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -117,6 +121,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&ohci1 {
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
-@@ -347,3 +355,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
-+
-+&usbphy {
-+	status = "okay";
-+};
+v5 described one child node per lane. v6 collapsed them into the parent
+node, but nothing in the binding or in the changelog said where the
+second lane went. The second lane did not go anywhere: it is the second
+lane of the same block and has no registers, clocks or resets of its
+own. The binding description and the commit message now say that.
+
+Tested on Radxa Orion O6 (Sky1) together with the USBSSP controller
+series: the PHY probes and USB 3.x devices enumerate at SuperSpeed. The
+series applies on top of v7.4-rc1.
+
+Changes in v9:
+- Address the driver review comments of Manivannan Sadhasivam: describe
+  the PHY block in the file header instead of naming the internal IP,
+  get and enable the clocks with the bulk API (the two clocks are
+  always handled together) and check that both are present, add the
+  missing blank lines before return statements, and use lower case for
+  the remaining hexadecimal literal.
+
+Changes in v8:
+- Rely on the PHY core for serialization and reference counting of
+  phy_init() and phy_exit() instead of a driver-local mutex and counter,
+  and call the Sky1 init and exit functions directly from the PHY
+  operations; the per-SoC callback structure and its duplicate error
+  messages are gone.
+- Drop the register macros that the initialization sequence does not
+  use from the private header.
+
+Changes in v7:
+- Removed the arm64 dts from the series; it is a separate SoC patchset.
+- Describe the two lanes as one PHY provider and say why, instead of
+  dropping the per-lane child nodes without an explanation.
+- Renamed the register header to phy-cix-usb3.h: it holds the register
+  map of the USB3 PHY, and the usbdp name suggested a USB/DP combo PHY.
+- Fixed the module description and the Kconfig help text.
+
+Changes in v6:
+- Dropped the per-port child nodes; the PHY node itself is the provider
+  with #phy-cells = <0> and the driver exports a single PHY instance
+  shared by both controllers.
+- Selected REGMAP in the PHY Kconfig.
+- Used dev_err_probe() for the reset, clock and regmap acquisition
+  failures in the probe path.
+
+Hongliang Yang (2):
+  dt-bindings: phy: Add CIX Sky1 USB3 PHY
+  phy: cix: Add CIX Sky1 USB3 PHY driver
+
+ .../bindings/phy/cix,sky1-usb3-phy.yaml       |  78 +++++
+ MAINTAINERS                                   |   2 +
+ drivers/phy/Kconfig                           |   1 +
+ drivers/phy/Makefile                          |   1 +
+ drivers/phy/cix/Kconfig                       |  21 ++
+ drivers/phy/cix/Makefile                      |   6 +
+ drivers/phy/cix/phy-cix-usb3.c                | 316 ++++++++++++++++++
+ drivers/phy/cix/phy-cix-usb3.h                | 180 ++++++++++
+ 8 files changed, 605 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usb3-phy.yaml
+ create mode 100644 drivers/phy/cix/Kconfig
+ create mode 100644 drivers/phy/cix/Makefile
+ create mode 100644 drivers/phy/cix/phy-cix-usb3.c
+ create mode 100644 drivers/phy/cix/phy-cix-usb3.h
+
 -- 
-2.53.0
+2.54.0
 
 
 -- 
