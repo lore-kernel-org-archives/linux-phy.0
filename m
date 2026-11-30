@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959EE606A31C
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 11:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD535606A325
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 11:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bfvS9oG3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=piuTZn98
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gc1WsHpH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0HekHyK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8MRYKEH0jtZXz43h50LJwxfdKUQ/2I0O4WvpiEE1wMg=; b=bfvS9oG3pcUnfXCGQMigd2RHNP
-	H/FzD2ZzYKnyVCrmf98ojEPH7X+kmcpletgW9hiqRKbUtSDg/BY7L/gr0omWvPMVvM4H/HeDu2MSX
-	doWTqozc+Jka/5dQ5HVJoawgYgIcZaU3epfzvyKJAjlUKHfHxBD9p5ZUqB+ql4UhlyyNkmLxoQMG7
-	M8AjgNYauG/H4dNFrEJKDH+dEfEvouQqBEnf0Qd9F0ufuR3kc8y1Chk/1bN9pDva5h7w7C4hUGGme
-	0rX5bDkQOL0RJlmFKVaOn4fhAoJqoR5yfH2EbfyzDMCee/n8ZMd9cBSuQ2YRYV9Jenz1G1KHser6b
-	OcV18tZQ==;
+	bh=O+eB+mC52mPC8Br9pli843IZqdwZKYxxXj9JGQDTT8o=; b=Gc1WsHpHtHCeofuiAF6RaFRoA6
+	5Gn+jJTq2XkCHIHivJuAo42VHiMBBr1HrBOADi6QVrYIeoJI5lgeFXZo3sbUuVeRhxyqE8shBgpp6
+	+3Fgln/g+POi3QJ/zzBOb+TSiynHXtwZ9W22J4A7/NgD8uzqY+r22biN14jrMfkj4uGkgyQSDh31A
+	rTrjNLuz+2599v+Jyuwm6lMgBfayFwmOJ2uT+vUkFJHK0v7eGpn7rYaI/pe4RBysHatFe1tKZx8GG
+	bJtZi7K/7k/IhaAYf/K1mnurULwbmymH8unetcBOY80BtxQ9Z+ZKAv9UyhVyzbnj7PcLnomrF3eR3
+	H5RS0+Lw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzUl-00000004K1u-1Qe5;
-	Mon, 30 Nov 2026 11:24:31 +0000
-Received: from mail-vk1-xa33.google.com ([2607:f8b0:4864:20::a33])
+	id 1xXzW9-00000004KAp-2BO1;
+	Mon, 30 Nov 2026 11:25:57 +0000
+Received: from mail-ua1-x932.google.com ([2607:f8b0:4864:20::932])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzUi-00000004K0s-09td
+	id 1xXzW5-00000004KAA-1Un5
 	for linux-phy@lists.infradead.org;
-	Mon, 30 Nov 2026 11:24:30 +0000
-Received: by mail-vk1-xa33.google.com with SMTP id 71dfb90a1353d-5ec20398b05so8547807e0c.1
-        for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 03:24:27 -0800 (PST)
+	Mon, 30 Nov 2026 11:25:54 +0000
+Received: by mail-ua1-x932.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so5453295241.3
+        for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 03:25:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796037867; x=1796642667; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796037952; x=1796642752; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-        b=piuTZn98l9vHVKLnH1vA+FQ087GHbyloLDkXpU5+vkSkw6AJ185Z2WZ2TJol3ZduPO
-         hiUbW8JthtkgzIMCmsaib8vkrOzi1t8NS+zK6SGp0KOh/Zxy64zxMhX/nXtMkAcjiqvy
-         vtQnpx6FGuIflW1/JD/x4fsyKnfahdnmRVfqUBcUr25ImC/p5Bu0i6ywk5e//m6s62t/
-         KsKAvMAb1Lu2jUirAhxFu7lx8t7qXNp4Zb2lRu7n6qf0RVi56Qzdn8/oEZ6ZoPyjnXeu
-         oTbU8LzG8/OrqysCosxZodMtJQj+dDhWSRa16wMbDcuqBI+ZLUcJX1H0az8Ky9Geqm5G
-         sAHg==
+        bh=67p42Ur4a4Bar066ZWMmJIoHasjU5SPFeoexw1QiZaQ=;
+        b=c0HekHyKyIHsUK2OcuhS85d8ZyBdfM6qTk0+kBlpCxvo9ZxnVCACbA4BLbo0TbbJ/j
+         UD2vbmKBLjL5EDzdiUihsJLVL+vpnUe6tEgIfmLVnnUfvCGfeSuPCbVDv6y9NMpRoJdk
+         SbRmav1cqMXncROanlYGCEQWCW4kuZ3koNsmkkcdHUMOhPv84GvmTBeL0IQMORQnVHPN
+         vpGLCLCAeO09gR6ZQ+S9PrIMOAn8oDgIrtomz0Z1DbgERrrki2aKHIL3+ESzPJKehqck
+         X/WWZN17bCyS+OOMscvrrugUfqoBJ2G54kXDjksRmYw0Wanh9NcfGrRWo1bd7/xmChWa
+         S3fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037867; x=1796642667;
+        d=1e100.net; s=20260707; t=1796037952; x=1796642752;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-        b=HFFu+PRPNRX0NeMxwj1xDdOo8mzle7m2LdV6UnLhTwQ68DY8V1vLIaCjK6u5A8zRPJ
-         Jo/Cd6so1hPenu22/M1I+D+5PnmflYF+Qb2extJLYYzCLEWiJf0kS297ogTwMEoL4nty
-         PPV76z1ZKszJY/gxsqpLMybVv/yGjjl6ZZpdqGbLc/BSOrXPnbCq4zH6iepI5ZBcYp6K
-         hbRpaBroZ0j8CTCKKtvbzbfoGx5F/SwkfKQxxL7y4mFqDDZYe8bAFLJV2ak9ecJbv2S+
-         B1NQqleel1vMbMlKU/tCGQn8pVNEyebxrPGWDS79xboZkVLybiKp/cpWSJeXsJoNZM+a
-         ePOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEv02kx475mG5gPsu71+IBEV3LDZ1Zzvzq/zZP14sW+QgthRS3nZUBTnNW590QbsEit5p4GPchVAMU=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/eUrzAbqx83YDb71uGZcTR5D2VleFaDM9MOzGA+YZqQwEIkeFg
-	rYgavsyixO1P/G0XdOtLuIZSwkwnxGmegtVw6W5AV3ZeBfW7YjY5b4Mn
-X-Gm-Gg: AZFdTZfK/fjhcjwgawFwnAXSuG0+Xs7AtXNaThrlzT6kABBSQBUZCiBJwA7yaBrXYdr
-	5JNAgzhGLGr/GLG8roPY/Wb5Mbpazlpgifc9BYH0RrUsvkZlzIovOejaQLCKEOGoN9RkOih/1Rc
-	68lBozctIdpHrdMncw8fJi0aJXna7ToMWZ43CA3uYTiC/E80NoppIcnRJFrjUsGas8DAKtemfcL
-	rs3v1auTksUpoe/vCt8+k0YNEcpC1sqp9pTjoQx+Fzh3q6/JdS7p8eZXQ4QIMZlsqZ4GdYHu77L
-	C2snmA8AVzCShT8GolcCODJjsGubLCWVCCrX0H2uTHxr4APg80RlAHuFb3lByyiJe85nHlf1o/v
-	RV+rjhrIQO61fwgkkwNmCOJFoTvGJhBYy/ESSJZtsMnB/ghWEsB4zt5uuhCchgODTGs9zzdcRYK
-	Q5DOeZcgc9pju6IUP/V5j+C22LP3JkoH4xkMoXnqnN+rMNO4p3+XXs/wgdpg6xEDkwakGoFOoBX
-	KdWrDYvsx4Ijl0vr5mMqUUC/65Guo51d26ntIkRZiFX5OGQjBm669+MPbPN4MOSL8+g7jUZRWtD
-	UEdyJ8VBo204aOlxv9KxU5tCDEzfJqr7V9UDWchkiM56lmJCOpqFoe90PrHn4Ja6xLSgOYJzlKx
-	Vmmk5POccidjr3/ym6HxY2WKgJ1lRlgPfQmaf2x8O3IJ94br321kGCcgncRuR3kFXv35Y6Q==
-X-Received: by 2002:a05:6122:4d08:b0:5ea:a1ad:6376 with SMTP id 71dfb90a1353d-5ee8adf13e9mr21512136e0c.1.1796037866718;
-        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
+        bh=67p42Ur4a4Bar066ZWMmJIoHasjU5SPFeoexw1QiZaQ=;
+        b=gcnUv8+Cg8F5QfZcv73qfZ8F9DGHFd/Emsbigod9GIE1tnK8tzE1t1bw/d5LiU8KTb
+         vNr51XVXaXjow2SP6LYE6WtooaNIpSnV4oS4/QKkHcfk6BCQhsNbLPwhWTny3Hinovp2
+         4bip+eHtOjkm2fIEu7tEZJ3i+uv8bu1Im91dmF7kLP77M95ceWo1rNiG9wFRn4NRn9PD
+         /ATnftR/AgElrEkSQkAFkgXMfo4wuOiZT1bXKSz12kqsqbAxbDarDy1/rr/W9aM+n/88
+         X+rgbEuDO27hd3tM/f4wGDJ6NjJEstlQQm4cqf15jJ752wr9p+L/pm6sJvvN45TC3GoY
+         xtIg==
+X-Forwarded-Encrypted: i=1; AL+hErFSGoI5HD4Z/90Ef2lxznd8SF7rrhZILcOOICGEnQIMm+WOjrfqV+EKHLtuzapTwiTpfqI9KXIHAIc=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Yft/dDJBwaLM1hGnxUJCfAxmBj55aA8AT0VjYj412sb6l71Gp
+	TLGiBPaRi5vN7Ln6Wva0fF4YFhxfSxTw7/aRjtsMykOZ4eTby2eoYdWS
+X-Gm-Gg: AZFdTZf+K0Nni1ESa4YNt/QATejWO3EWeourlUX+qN8a1VunyqX2BgRo4mkybLQECE+
+	lTahrmajSA44whgznLIYjmstSNNfWoYGwHeUKmnQgyuKiPFSHiDIoo13FlTP6jLDCDkzPVBCWnr
+	A+qDI7PQFnpW1PVKz5GGLAM6ByoRxhzoLDtKPcYZi9jzz1t9pHEWzgk3oBuHeVtY3nH0HHzlobP
+	rNMv4Deg7NnNHK9z/ln65LQCydbWsGiNwD0J+Ig5JnJrtTCYX3GXV/9ONbUCe0tMG9dwBn8SOE8
+	6xTeFvXP/7RBiKt72ShmejdmEMMrvV12hUSz6EwdY+iPXEN//+if/IK+SPd6dp/qMRCT+ihO+B9
+	bAIit5h8mjzykynytkoaC4dypM5lTYQo3opb5D59EGSY0SHicX0xhnUNsCB9D8GR2kfRmaG26Yv
+	suq0tWeZCS9zCytP6QP49SoMbpiws6T6t4l3YGNVzl5NBqna4Dipz/vy3NXXvLvhUAXACDe6Dkx
+	hRUrf32eGubm9q/IlLTBDj9jgW7auV3eWuULJu4k2PMW4QtxiZLcM/RF3gx0es/HkFArweZY1wa
+	OR968Ift8MaQ0RHpQPBLn1U185P6MuxlCgW0wfgdjx+1tlsOOVeUN+neNkdEjIsZIO2nmUlOQVO
+	1TxB24A+NqTL9sVMgkhtTQOkoFw322fmJnoDX2+SqnbZrj1dW
+X-Received: by 2002:a05:6102:580a:b0:7ce:6289:314 with SMTP id ada2fe7eead31-7d7393fd96emr20346647137.14.1796037951855;
+        Mon, 30 Nov 2026 03:25:51 -0800 (PST)
 Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:ea7b:56e6:1aaf:485f])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b6641d6sm32480880e0c.17.2026.11.30.03.24.19
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e08a02asm33582313241.11.2026.11.30.03.25.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
+        Mon, 30 Nov 2026 03:25:51 -0800 (PST)
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 To: Alastair D'Silva <alastair@d-silva.org>
 Cc: Vinod Koul <vkoul@kernel.org>,
@@ -97,17 +97,17 @@ Cc: Vinod Koul <vkoul@kernel.org>,
 	linux-sunxi@lists.linux.dev,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
-Date: Mon, 30 Nov 2026 08:24:08 -0300
-Message-ID: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733 support
+Date: Mon, 30 Nov 2026 08:25:37 -0300
+Message-ID: <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130011623.3475209-2-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-2-alastair@d-silva.org>
+In-Reply-To: <20261130011623.3475209-5-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-5-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_032428_804378_74505C6D 
-X-CRM114-Status: GOOD (  10.86  )
+X-CRM114-CacheID: sfid-20261130_032553_435423_00CD2D62 
+X-CRM114-Status: GOOD (  11.21  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,24 +131,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Alastair,
 
-On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
-> to the two PHY reference clocks.
+On Mon, 30 Nov 2026 12:16:18 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
+> Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 out
+> of reset and SIDDQ while any PHY is active.
 
-My A733 PHY binding v2 [1] already adds this compatible with the D1
-fallback, and Krzysztof acked it. Your patch adds the same compatible
-without the fallback and requires a third clock.
+This overlaps with my A733 USB PHY v2 [1], which adds the same
+compatible and of_match entry.
 
-On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-left enabled by firmware, so this doesn't establish that the clock
-is unnecessary.
+My patch clears SIDDQ in HCI_PHY_CTL before deasserting the PHY reset.
+Your PHY0 reset and SIDDQ handling might be complementary, but 4/9
+doesn't include that early clear.
 
-Is there a manual reference or a test showing that the PHY needs
-this clock explicitly? Could we keep the D1 fallback when combining
-the binding changes, if it's still appropriate?
+On my Cubie A7Z, the current order had USB1 enumeration failures in 3/40
+warm boots with a separate local PHY tuning change, and 1/31 without
+it. The early clear had no failures in 60 warm and 10 cold boots.
+I haven't established why the order matters, and the comparison
+within the interleaved run wasn't conclusive.
 
-[1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
+My driver patch has Manivannan's Reviewed-by, and the binding has
+Krzysztof's Acked-by.
+
+Would it make sense to base your changes on my v2 and keep both the
+early SIDDQ clear and your PHY0 handling? I can test the combined
+code on my A7Z.
+
+[1] https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
 
 Thanks,
 Vinicius
