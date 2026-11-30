@@ -2,67 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F10606A320
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 09:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D949606A685
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 09:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JGWEBTeE;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=bzuQYfT/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CQ442rZc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFoTiJ0r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4AvK0+kOhnp+XiCfSMqS5GVboTo7YixoP3PNgeNEPrY=; b=JGWEBTeE32/5FP7fRZxKVJoHuw
-	WW2/wH3+6s2xJpE/8QhkgquMN5jkMm+h9c/8YdUJQQ2ZbgRWRFUZ5asDRAJq4FPc1u3ZZ+a839CmJ
-	MYvKgk4eSGRAIzIdBGvo606LApr52YhfFZS0EencRi+F3o1NRy+dgtqucCtoOmSpOjYmVLkouVAyo
-	kxfAbxe6nWwdwujxdUrZiCcR5pi2TKX7CBGkJ89Jlh83n8Q1Xt1U9YGOO4NCaLxJ/TNjyA/YFszvz
-	p1pIk3dqvyjS0w4PSdBtrMpPrxk6R0fLDlbdysOacBZJ/YlE414DAzDS9FbFFYkyu+NPdpjBFZK+4
-	xoWOvM4A==;
+	bh=JOlpq7ZGFxybAfaj0vAPXxTgsqfXhYXwCGfR5sNih34=; b=CQ442rZcpCbVja2JDuxPaHnYQm
+	CUL4LRz7cJ0NQLwfpsszixNlDCAgFyyqerBGPXjlgdX23Zr2ercBmaT8T5KXs8VoowBCo4WKrysvu
+	u3NGnyA1MC53sBPuz8zgcG7vLRahicGOm/MJsGpSIgSJUxKdYb2F2MhvrF3DPlBImcPfbx/Hazzot
+	tNOCJyzHUK6SUIEGKl8lNKW2evwrlEvwj2aKH9GwZ5WbpWjPLuyTVQbOL05SshexHDeFKWdWDZkVi
+	1+WOT60/TSN791aKqauTzp1K7aURBJ5kD+8xTpKoUQFg+HnlBX6pQHmJXPkFeUIrHHzeGA5oFKirr
+	r/zxJXkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxXS-00000003ufQ-21W7;
-	Mon, 30 Nov 2026 09:19:10 +0000
-Received: from mail-m1045.netease.com ([154.81.10.45])
+	id 1xXxmF-00000003wgo-11ws;
+	Mon, 30 Nov 2026 09:34:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxXM-00000003ueR-2sys;
-	Mon, 30 Nov 2026 09:19:08 +0000
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 567f21436;
-	Mon, 30 Nov 2026 17:18:56 +0800 (GMT+08:00)
-Message-ID: <98be600c-2595-495f-a648-5861b418bf09@rock-chips.com>
-Date: Mon, 30 Nov 2026 17:18:57 +0800
+	id 1xXxmE-00000003wgW-1XBi
+	for linux-phy@lists.infradead.org;
+	Mon, 30 Nov 2026 09:34:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B854E41239;
+	Mon, 30 Nov 2026 09:34:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45BB61F00919;
+	Mon, 30 Nov 2026 09:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796031265;
+	bh=ZnOOaGqU0Zx2W760mN+zWoz9X6OJJpSNomgNwyOniBY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=BFoTiJ0rLvFTkWSxG9bmMbrNzP7ye+Xxfn/QA+yxmwBKp64GntgArwSlPaClfQKk1
+	 3kfVrmpPP2QAOqyg2lGHP2xIOxjJpb6x32Mv+2/JbXL7zMPt6Oo4TFCroh8TPkGzo8
+	 pvbzhTLInoPE/f9rkFARC1w7+i9Woj2X7MEVREyuMEognOGHeQsed6UrIA0CC8/f1T
+	 iaJSz6kExtFjj8NHeMeb2UzfHMVkEPBpQptne819d3au76IdIBsKi/5kpkx4frnSge
+	 l2e2MCDXnxJrnFmxpYDHCX4TqUFQpzQ7FEJyyfpyGZWALLw0O1rVgFbxYwJfjRGQxV
+	 SaR2wBxX19vVQ==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pci@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261114-monaco_ep-v3-0-7fe227cdfac0@oss.qualcomm.com>
+References: <20261114-monaco_ep-v3-0-7fe227cdfac0@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/6] PCI: qcom-ep: Add PCIe Endpoint
+ support for Monaco
+Message-Id: <179603125980.22856.6633130298071699280.b4-ty@b4>
+Date: Mon, 30 Nov 2026 15:04:19 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] phy: rockchip: samsung-hdptx: Power down the lanes on
- phy_power_off()
-To: aiyengar1990@gmail.com, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
-X-HM-Tid: 0aa22bc00f5303a8kunmc22ff9a4a3eebf
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTEhKVkNNSBgfQkxPHxpJHVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=bzuQYfT/sllaASQK2XkhOYNCYM8Gxulk3ruHJ6wm4oSTxy5KJHdyFqY5h6lUoNzrgfsCuBSI47c+wNQnML/qtMyEo0ryrQdrupHJFbJStIWNpwZ5amEug2pgRjl1zlpi5DZXjRDWz+sZeRjCx/zRVZEKXcCUDh3num+yekJODdU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=beS7yPT+t1hLLma5YLQC064TYBJiY4zqNohFJa3SZGA=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_011905_313907_5D198150 
-X-CRM114-Status: GOOD (  32.11  )
-X-Spam-Score: -2.1 (--)
+X-Mailer: b4 0.16.0
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,125 +78,46 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Arun,
-
-On 11/10/2026 3:16 PM, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
-> 
-> Since the PHY became a clock provider, rk_hdptx_phy_power_off() does
-> nothing but drop the shared usage count, and the PHY is only really
-> disabled when that count reaches zero.  The count is also held by every
-> clock consumer of the PHY PLL, so with a clock reference outstanding
-> the lanes keep driving the link after the HDMI controller has asked for
-> the PHY to be powered off.
-> 
-> On RK3588 a clock reference is almost always outstanding: the VOP lists
-> the PHY clock among its clocks so it can source its DCLK from it, and
-> the Rockchip power domain driver puts every clock of a device under
-> pm_clk, which prepares the PHY clock (i.e. bumps the usage count)
-> whenever the VOP is runtime active.  As soon as any other video port is
-> in use, e.g. a DP output, switching the HDMI CRTC off therefore leaves
-> the HDMI lanes enabled and the TMDS clock on the cable, so the sink
-> never sees the link go away.  The lanes stay on until the whole VOP
-> goes to runtime suspend.
-> 
-> The lanes belong to the PHY consumer alone, whereas the PLL is shared
-> with the clock consumers.  Hence disable the lane output and hold the
-> lanes in reset in rk_hdptx_phy_power_off() regardless of the usage
-> count, and keep leaving the PLL to the count.  This is the state the
-> PHY is in between PLL and lane bring-up anyway, and the next
-> rk_hdptx_phy_power_on() restores the lanes through the regular
-> rk_hdptx_post_enable_lane() path, so no additional PLL re-init is
-> needed.  The vendor driver does the same: its power_off callback only
-> clears the lane enable bits, leaving the PLL to the clock refcount.
-> 
-> The DP mode is left untouched: its PLL is not exposed as a clock and
-> the lanes are torn down by rk_hdptx_dp_reset() from the usage count.
-> 
-> Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider support")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> The problem was found on an Orange Pi 5 (RK3588S): with the HDMI output
-> switched off, clk_summary still showed clk_hdmiphy_pixel0 at
-> prepare/enable count 1/1, held by the VOP through pm_clk, so
-> phy_power_off() never reached rk_hdptx_phy_disable() and the PHY lanes
-> stayed on across DPMS off. Rockchip's vendor kernel only clears the
-> lane enable register (LNTOP_REG0207) in its power_off callback too.
-> 
-> Tested on the same board: a trace of the PHY register writes shows each
-> HDMI CRTC ACTIVE=0 commit writing 0 to LNTOP_REG0207 from
-> rk_hdptx_phy_power_off(), the lanes staying off for the 3 s off window,
-> and power_on writing 0xf back with the picture returning. A run of 102
-> off/on transitions over a range of TMDS modes, checked with a camera on
-> the TV, gave a correct picture every time, no "Failed to get PHY lane
-> lock" message, and three suspend-to-idle cycles resumed normally. The
-> patch has been in the board's kernel since.
-> 
-> This patch was developed with Claude (Anthropic) as a coding assistant:
-> it wrote the code and the commit message, and I reviewed and tested it
-> as described above.
-> ---
->   drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 +++++++++++++++
->   1 file changed, 15 insertions(+)
-> 
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> index 6879eecc5a9f..751bb503dcfe 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> @@ -1768,10 +1768,25 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
->   	return ret;
->   }
->   
-> +static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
-> +{
-> +	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
-> +			   FIELD_PREP(LANE_EN_MASK, 0));
-> +	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
-> +}
-> +
->   static int rk_hdptx_phy_power_off(struct phy *phy)
->   {
->   	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
->   
-> +	/*
-> +	 * The lanes are owned by the PHY consumer alone, hence shut them
-> +	 * down right away.  The PLL is shared with the clock consumers, so
-> +	 * leave its fate to the usage count.
-> +	 */
-> +	if (phy_get_mode(phy) != PHY_MODE_DP)
-> +		rk_hdptx_lane_disable(hdptx);
-> +
->   	return rk_hdptx_phy_consumer_put(hdptx, false);
->   }
->   
-> 
-
-We recently ran into the same issue, so this approach looks good
-to me:
-
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
-
-TIP: The commit message seems a bit long (AI tends to describe
-everything in great detail, which loses the focus). Could we
-trim it down? I think the core point is that phy power_off
-disables the lane output directly while keeping the PLL running
-for the clock consumers.
-
-Best regards,
-Damon
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+Ck9uIFNhdCwgMTQgTm92IDIwMjYgMDY6NDM6MDIgKzA1MzAsIEtyaXNobmEgQ2hhaXRhbnlhIENo
+dW5kcnUgd3JvdGU6Cj4gVGhpcyBzZXJpZXMgYWRkcyBQQ0llIEVuZHBvaW50IG1vZGUgc3VwcG9y
+dCBmb3IgdGhlIE1vbmFjbyAoUUNTODMwMCkKPiBTb0MsIHdoaWNoIGhhcyB0d28gUENJZSBjb250
+cm9sbGVycyBjYXBhYmxlIG9mIG9wZXJhdGluZyBhcyBFbmRwb2ludHMuCj4gCj4gLSBQYXRjaCAx
+IGRvY3VtZW50cyB0aGUgZGVkaWNhdGVkIDE2IEdUL3MgeDQgUU1QIFBDSWUgUEhZIGNvbXBhdGli
+bGUKPiAgIGZvciBRQ1M4MzAwLCBjb3JyZWN0aW5nIGFuIGVhcmxpZXIgZ2FwIHdoZXJlIHRoaXMg
+UEhZIHZhcmlhbnQgaGFkIG5vCj4gICBRQ1M4MzAwLXNwZWNpZmljIGNvbXBhdGlibGUgb2YgaXRz
+IG93bi4KPiAtIFBhdGNoIDIgZG9jdW1lbnRzIHRoZSBRQ1M4MzAwIGNvbXBhdGlibGUgZm9yIHRo
+ZSBQQ0llIEVuZHBvaW50Cj4gICBjb250cm9sbGVyIGJpbmRpbmcsIHdpdGggU0E4Nzc1UCBhcyBp
+dHMgZmFsbGJhY2suCj4gLSBQYXRjaCAzIGFkZHMgdGhlIGNvcnJlc3BvbmRpbmcgRW5kcG9pbnQg
+UEhZIHJlZ2lzdGVyIGNvbmZpZ3VyYXRpb24KPiAgIHRvIHRoZSBRTVAgUENJZSBQSFkgZHJpdmVy
+LCByZXVzaW5nIHRoZSBleGlzdGluZyBTQTg3NzVQIHByb2dyYW1taW5nCj4gICBmb3IgdGhlIDE2
+IEdUL3MgeDIgUEhZIGFuZCBhZGRpbmcgYSBuZXcgY29uZmlndXJhdGlvbiBmb3IgdGhlIDE2Cj4g
+ICBHVC9zIHg0IFBIWS4KPiAtIFBhdGNoIDQgZml4ZXMgY2xvY2stZW5hYmxlIG9yZGVyaW5nIGlu
+IHRoZSBxY29tLWVwIGNvbnRyb2xsZXIgZHJpdmVyOgo+ICAgc29tZSBwbGF0Zm9ybXMgcmVxdWly
+ZSB0aGUgaW50ZXJjb25uZWN0IGJhbmR3aWR0aCB2b3RlIHRvIGJlIHNldAo+ICAgYmVmb3JlIGVu
+YWJsaW5nIGNsb2Nrcywgb3RoZXJ3aXNlIGNlcnRhaW4gY2xvY2tzIGNhbiBnZXQgc3R1Y2sgb2Zm
+Lgo+IC0gUGF0Y2ggNSBmaXhlcyB0aGUgZXhpc3RpbmcgcGNpZTFfcGh5IG5vZGUncyBjb21wYXRp
+YmxlIHN0cmluZyB0bwo+ICAgbGlzdCB0aGUgbmV3IFFDUzgzMDAtc3BlY2lmaWMgY29tcGF0aWJs
+ZSBmaXJzdCwgYWhlYWQgb2YgdGhlCj4gICBTQTg3NzVQIGZhbGxiYWNrLCBtYXRjaGluZyB0aGUg
+b3JkZXIgdXNlZCBlbHNld2hlcmUgaW4gdGhpcyBzZXJpZXMuCj4gLSBQYXRjaCA2IGFkZHMgdGhl
+IEVuZHBvaW50IGRldmljZSB0cmVlIG5vZGVzIGZvciBib3RoIE1vbmFjbyBQQ0llCj4gICBjb250
+cm9sbGVycywgY292ZXJpbmcgcmVnaXN0ZXIgcmVnaW9ucywgY2xvY2tzLCBpbnRlcnJ1cHRzLAo+
+ICAgaW50ZXJjb25uZWN0cywgSU9NTVUgbWFwcGluZ3MsIHJlc2V0cywgcG93ZXIgZG9tYWlucywg
+YW5kIFBIWQo+ICAgY29ubmVjdGlvbnMuCj4gCj4gWy4uLl0KCkFwcGxpZWQsIHRoYW5rcyEKClsy
+LzZdIGR0LWJpbmRpbmdzOiBQQ0k6IHFjb20tZXA6IEFkZCBRQ1M4MzAwIGNvbXBhdGlibGUKICAg
+ICAgY29tbWl0OiBjOGNkYzlmZTM5ZDczMTM4MjQ2YTdiYmJjN2QyMDJlZDk4MDlkOGZlCls0LzZd
+IFBDSTogcWNvbS1lcDogU2V0IGluaXRpYWwgaW50ZXJjb25uZWN0IGJhbmR3aWR0aCBiZWZvcmUg
+ZW5hYmxpbmcgY2xvY2tzCiAgICAgIGNvbW1pdDogZTZiYzk3M2NlMmIyNzNmMGU0OGExYzczMDA2
+ZmRkNjU1MzJkM2I1MAoKQmVzdCByZWdhcmRzLAotLSAK4K6u4K6j4K6/4K614K6j4K+N4K6j4K6p
+4K+NIOCumuCupOCuvuCumuCuv+CuteCuruCvjQoKCgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlz
+dApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5v
+cmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
