@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93220606A325
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08EF606A32F
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xACeYuy7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=JoG7ztns
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aIpJmw6d;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=TUD63maU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AynB+7AwcoaK7TIgTT1FSaL7MeAf1xTR2tgFQQtM5+4=; b=xACeYuy7BS3L8zdsrXq8+2ROFQ
-	/HXHsJOQAya4qAlCjDOnJY4Fdfrr4bKaPKG2ujp3wn13OeXoPtCD9Y5mAYChgLxHXFnwwtKmoZ8w0
-	+Gy8GnZQFpoafwQPd8I6WH3hSiuK8xMC3YA7ddhZz2yFIu2k/741+ItRJ5YktOCHq0Yh6CPUS42zK
-	m4gfCpHvK3dmsXYh5P/KQaU/ei2+jqRLznusH/5G82PVTjSLOSIt5BTM18vN4XmfKAeQeRd9OwT4v
-	dQnDjQr73gfO3ij+GkTMDa591mU8HZVWJNizjxl+4u70cx+sFaxMM9fxKl3qorC4Z3rx7LrzZIy1g
-	DiN5tq3w==;
+	bh=1qSuhypuHIEEeG7DT33Q/7vQVmBqkH/OQ9WPr2ggXUs=; b=aIpJmw6dQiRbaawyREK9Ep+UnM
+	vRNgZ8rBN+7OzHbhJFZW+msj9htXl1HOS2wXJmnHthpeR+xg0vSN185OlOUk/NEP/C2NuUt1wADi8
+	m8e4jUb3LCWfEx/HJn44eh5GqUv9n1s+C22kv1ZYRbQqdpukYc/pXppCpVAzdsOsDwXZW2Ht+h1oG
+	2PAeGlzC8XmckhxUr+t2gM9tXJToOJRFX8hT0AwH2LNB/5Pz51FgEBDRtymVpKUhrFQFsmVjm+kEN
+	epvh/ZbUmcpU0128rrUv0qcsaxEI1AtixIKxDzFi2fdB+sk3oSPgS2KTJzoK7UQm9E3igVlnr/ech
+	OxUcam9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2G-00000003IQG-0pb6;
-	Mon, 30 Nov 2026 05:34:44 +0000
+	id 1xXu2U-00000003IVQ-2QMl;
+	Mon, 30 Nov 2026 05:34:58 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2B-00000003IOg-2lig;
-	Mon, 30 Nov 2026 05:34:43 +0000
+	id 1xXu2I-00000003IQf-0bcK;
+	Mon, 30 Nov 2026 05:34:48 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 45369411A9;
-	Mon, 30 Nov 2026 16:34:28 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id BEA514585E;
+	Mon, 30 Nov 2026 16:34:37 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016868;
+	t=1796016877;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=tl7bfdM7PlCL1A2+RtaZ4cRiX2o+bTKgJHBcUhdng74=;
-	b=JoG7ztns6/mLmsEpOzUmHFmMWlYkAv57uC54x3QLQHu1w8fsPlfAk5MDkJsBiqyQzoiCzT
-	u22PcWNwiujiOHKvvtR8mUV2nKMmIMzlLt8euBxzJLxB30Djsho4YxlXNKqNIfJQYwVCKw
-	XflYNqer6X8C1qa6aMOZg4uoY9B/SWkQvwxmihOb2lZQlbsjYdpcmceoO+SZoMlb3dzfs/
-	nAoYMYnCEwKocqw5A4seFiAuiSsoLAyT972lGCHE75d5z4QqCzbu7sdAxzzfcqQD2hbCl0
-	z19evktCQdB6SvxKRX/RMKyPo0ZV/58pQPXtLpYIQrQzOlPRHwvsEMwCZbQ5Ew==
-X-GPT-Reason: legitimate; the email is a technical Linux kernel
-	patch submission which perfectly matches the personal mailbox
-	of alastair@d-silva.org; the content is a detailed hardware support
-	update for Allwinner A733 USB 3.0 and includes specific file paths,
-	commit hashes, and prerequisite links to lore.kernel.org; the From
-	domain (d-silva.org) aligns with the recipient's identity, and
-	the technical nature of the body (drivers, DT nodes, and CLI-style
-	diffs) is consistent with open-source development rather than
-	marketing or phishing.
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LMyaIeOekCuLTnuJbssjNi7FJvFc27BdHLPchlDN+WM=;
+	b=TUD63maUa5r9c2k5mn3L+W8Z+vsHI3SqrlTdHb6GqDvyoIyaGBGHgmauU699T68veFPQNi
+	L3+MWxOgEQkPv76u7m41g/lGSGt2vu+D0x3T5RD55ylJnstkERiiWNcOfrxD357zOny++Z
+	/kbkhxKU8kPYq6K4Qp0BzaJlGMe5G2v2SSn53Q+GipT6CcGPPzZcHtR5KEFe71a/3Yg6sV
+	74lWqR3C9+cFMxc2f590Ab12woG03OiKc6k2RARWEkD9sThdwXH7nt2Os++R1T6boebFFv
+	PG0QzGVD0GWB4oN1L9NAlQyigd6bzYpzgJ+OiZeYfAiTVkI9cmdd3nLo4icwzQ==
+X-GPT-Reason: legitimate; the email is a technical patch submission
+	for a Linux kernel/device tree project which perfectly matches
+	the mailbox (alastair@d-silva.org) and the sender's identity
+	(alastair@d-silva.org); the content describes a specific hardware
+	binding (Allwinner A733 USB 2.0 PHY) and uses standard developer
+	"Signed-off-by" conventions; the link to devicetree.org is consistent
+	with the technical topic and there are no indicators of marketing,
+	phishing, or urgency.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -78,15 +78,17 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 00/14] arm64: dts: allwinner: Add Allwinner A733 USB 3.0 support
-Date: Mon, 30 Nov 2026 16:33:55 +1100
-Message-ID: <20261130053428.253765-1-alastair@d-silva.org>
+Subject: [PATCH v2 01/14] dt-bindings: phy: allwinner,sun60i-a733-u2phy: Add Allwinner A733 USB 2.0 PHY
+Date: Mon, 30 Nov 2026 16:33:56 +1100
+Message-ID: <20261130053428.253765-2-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
+References: <20261130053428.253765-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_213442_184879_FDC22171 
-X-CRM114-Status: GOOD (  13.66  )
+X-CRM114-CacheID: sfid-20261129_213447_716682_7574192F 
+X-CRM114-Status: GOOD (  12.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,119 +99,93 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhpcyBzZXJpZXMgYWRkcyBVU0IgMy4wIHN1cHBvcnQgZm9yIHRoZSBBbGx3aW5uZXIgQTczMyBT
-b0MgYW5kCmVuYWJsZXMgaXQgb24gdGhlIFh1bmxvbmcgT3JhbmdlUGkgNCBQcm8gYW5kIFJhZHhh
-IEN1YmllIEE3QSwgQTdTLCBhbmQKQTdaIGJvYXJkcy4KCkl0IGFkZHMgdGhlIFVTQiAyLjAgVVRN
-SSBQSFkgZHJpdmVyLCBVU0IgMy4wIG1vZGUgd2l0aCBUeXBlLUMKb3JpZW50YXRpb24gc3dpdGNo
-aW5nIGZvciBDb21ib1BIWTAsIFVTQjIgQ0NVIGdhdGVzLCBEV0MzIGdsdWUKc3VwcG9ydCwgYW4g
-eEhDSSBXMUMgcG9ydCBjaGFuZ2UgcXVpcmssIGFuZCBEVCBub2Rlcy4KClZlcmlmaWVkIG9uIHRo
-ZSBYdW5sb25nIE9yYW5nZVBpIDQgUHJvIHdpdGggYSBTdXBlclNwZWVkICg1MDAwTSkgVVNCCjMu
-MCBmbGFzaCBkcml2ZS4gVGhlIFJhZHhhIEN1YmllIEE3QSwgQTdTLCBhbmQgQTdaIGJvYXJkIGNo
-YW5nZXMgYW5kClVTQi1DIG9yaWVudGF0aW9uIHN3aXRjaGluZyBhcmUgdW50ZXN0ZWQgb24gaGFy
-ZHdhcmUuCgpDaGFuZ2VzIGluIHYyOgotIERyb3AgPGxpbnV4L21vZF9kZXZpY2V0YWJsZS5oPiBm
-cm9tIHBoeS1zdW42MGktdTJwaHkuYyAoVXdlCiAgS2xlaW5lLUvDtm5pZykuCi0gQWRkIENMS19N
-QlVTX01TSV9MSVRFMiAoIm1idXMiKSB0byB0aGUgQTczMyBEV0MzIGJpbmRpbmcgYW5kIERUIG5v
-ZGUKICBzbyB1bnVzZWQtY2xvY2sgY2xlYW51cCBkb2VzIG5vdCBnYXRlIHRoZSBEV0MzIG1lbW9y
-eSBwYXRoLgotIEFkZCBUeXBlLUMgb3JpZW50YXRpb24gc3dpdGNoaW5nIHRvIGNvbWJvcGh5MCAo
-YmluZGluZyBhbmQgZHJpdmVyKS4KLSBFbmFibGUgVVNCIDMuMCBvbiB0aGUgUmFkeGEgQ3ViaWUg
-QTdBLCBBN1MsIGFuZCBBN1ouCgpQcmVyZXF1aXNpdGUgc2VyaWVzOgotIGFybTY0OiBkdHM6IGFs
-bHdpbm5lcjogQWRkIFh1bmxvbmcgT3JhbmdlUGkgNCBQcm8gc3VwcG9ydCAodjIpOgogIGh0dHBz
-Oi8vbG9yZS5rZXJuZWwub3JnL3IvMjAyNjExMjcwNjUzNDMuMTQ0OTY3NS0xLWFsYXN0YWlyQGQt
-c2lsdmEub3JnCi0gYXJtNjQ6IGR0czogYWxsd2lubmVyOiBBZGQgUmFkeGEgQ3ViaWUgQTdBIHN1
-cHBvcnQ6CiAgaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8yMDI2MTEyNjE3MjI1My4xMDk3ODM4
-LTEtYW5kcmUucHJ6eXdhcmFAYXJtLmNvbQotIGFybTY0OiBkdHM6IGFsbHdpbm5lcjogQWRkIFJh
-ZHhhIEN1YmllIEE3UyBzdXBwb3J0ICh2Nik6CiAgaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8y
-MDI2MTEyNi1hNzMzLWN1YmllLWE3cy1kdC12Ni0wQGdtYWlsLmNvbQotIGFybTY0OiBkdHM6IGFs
-bHdpbm5lcjogQWRkIFJhZHhhIEN1YmllIEE3WiBzdXBwb3J0ICh2Mik6CiAgaHR0cHM6Ly9sb3Jl
-Lmtlcm5lbC5vcmcvci8yMDI2MTEyNTEzMTQzNS4zMzE5MC0xLXZpbmljaXVzLmVkdWFyZG8ucGVk
-cm9zYUBnbWFpbC5jb20KLSBBZGQgQWxsd2lubmVyIEE3MzMgKHN1bjYwaSkgUENJZSBhbmQgQ29t
-Ym8gUEhZIHN1cHBvcnQ6CiAgaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8yMDI2MTEyNTA2Mjk0
-OC4xMjM0Njc3LTEtYWxhc3RhaXJAZC1zaWx2YS5vcmcKLSBBbGx3aW5uZXIgQTczMyBQQ0stNjAw
-IHBvd2VyIGRvbWFpbiBmaXggYW5kIERUIG5vZGUgKGluY2x1ZGVkIGluCiAgcHJlcmVxdWlzaXRl
-LXBhdGNoLWlkIGJlbG93KS4KCkFsYXN0YWlyIEQnU2lsdmEgKDE0KToKICBkdC1iaW5kaW5nczog
-cGh5OiBhbGx3aW5uZXIsc3VuNjBpLWE3MzMtdTJwaHk6IEFkZCBBbGx3aW5uZXIgQTczMyBVU0IK
-ICAgIDIuMCBQSFkKICBkdC1iaW5kaW5nczogcGh5OiBhbGx3aW5uZXIsc3VuNjBpLWE3MzMtY29t
-Ym9waHk6IEFkZCBjb21ib3BoeTAgVVNCCiAgICAzLjAgc3VwcG9ydAogIGR0LWJpbmRpbmdzOiBj
-bG9jazogc3VuNjBpLWE3MzM6IEFkZCBVU0IyIGJ1cyBhbmQgc3lzIGNsb2NrIElEcwogIGNsazog
-c3VueGktbmc6IHN1bjYwaS1hNzMzOiBBZGQgVVNCMiBidXMgYW5kIHN5cyBjbG9ja3MKICBkdC1i
-aW5kaW5nczogdXNiOiBhbGx3aW5uZXIsc3VuNjBpLWE3MzMtZHdjMzogQWRkIEFsbHdpbm5lciBB
-NzMzIERXQzMKICBwaHk6IGFsbHdpbm5lcjogQWRkIEFsbHdpbm5lciBBNzMzIFVTQiAyLjAgUEhZ
-IGRyaXZlcgogIHBoeTogYWxsd2lubmVyOiBzdW42MGktY29tYm9waHk6IEFkZCBVU0IgMy4wIFBI
-WSBtb2RlIHN1cHBvcnQKICB1c2I6IGR3YzM6IEFkZCBBbGx3aW5uZXIgQTczMyBEV0MzIHN1cHBv
-cnQKICB1c2I6IGhvc3Q6IHhoY2k6IEFkZCBXMUMgcG9ydCBjaGFuZ2UgcXVpcmsgZm9yIEFsbHdp
-bm5lciBBNzMzCiAgYXJtNjQ6IGR0czogYWxsd2lubmVyOiBzdW42MGktYTczMzogQWRkIFVTQiAz
-LjAgY29udHJvbGxlciBhbmQgUEhZcwogIGFybTY0OiBkdHM6IGFsbHdpbm5lcjogc3VuNjBpLWE3
-MzMtb3JhbmdlcGktNC1wcm86IEVuYWJsZSBVU0IgMy4wCiAgYXJtNjQ6IGR0czogYWxsd2lubmVy
-OiBzdW42MGktYTczMy1jdWJpZS1hN2E6IEVuYWJsZSBVU0IgMy4wCiAgYXJtNjQ6IGR0czogYWxs
-d2lubmVyOiBzdW42MGktYTczMy1jdWJpZS1hN3M6IEVuYWJsZSBVU0IgMy4wCiAgYXJtNjQ6IGR0
-czogYWxsd2lubmVyOiBzdW42MGktYTczMy1jdWJpZS1hN3o6IEVuYWJsZSBVU0IgMy4wCgogLi4u
-L3BoeS9hbGx3aW5uZXIsc3VuNjBpLWE3MzMtY29tYm9waHkueWFtbCAgIHwgIDI2ICsKIC4uLi9w
-aHkvYWxsd2lubmVyLHN1bjYwaS1hNzMzLXUycGh5LnlhbWwgICAgICB8ICA1OCArKwogLi4uL3Vz
-Yi9hbGx3aW5uZXIsc3VuNjBpLWE3MzMtZHdjMy55YW1sICAgICAgIHwgMTA2ICsrKwogLi4uL2R0
-cy9hbGx3aW5uZXIvc3VuNjBpLWE3MzMtY3ViaWUtYTdhLmR0cyAgIHwgIDI1ICsKIC4uLi9kdHMv
-YWxsd2lubmVyL3N1bjYwaS1hNzMzLWN1YmllLWE3cy5kdHMgICB8ICA4NSArKysKIC4uLi9kdHMv
-YWxsd2lubmVyL3N1bjYwaS1hNzMzLWN1YmllLWE3ei5kdHMgICB8ICA4NSArKysKIC4uLi9hbGx3
-aW5uZXIvc3VuNjBpLWE3MzMtb3JhbmdlcGktNC1wcm8uZHRzICB8ICAzMSArCiAuLi4vYXJtNjQv
-Ym9vdC9kdHMvYWxsd2lubmVyL3N1bjYwaS1hNzMzLmR0c2kgfCAgNjIgKysKIGRyaXZlcnMvY2xr
-L3N1bnhpLW5nL2NjdS1zdW42MGktYTczMy5jICAgICAgICB8ICAxMCArLQogZHJpdmVycy9waHkv
-YWxsd2lubmVyL0tjb25maWcgICAgICAgICAgICAgICAgIHwgIDE4ICstCiBkcml2ZXJzL3BoeS9h
-bGx3aW5uZXIvTWFrZWZpbGUgICAgICAgICAgICAgICAgfCAgIDEgKwogZHJpdmVycy9waHkvYWxs
-d2lubmVyL3BoeS1zdW42MGktY29tYm9waHkuYyAgIHwgNjgyICsrKysrKysrKysrKysrKysrLQog
-ZHJpdmVycy9waHkvYWxsd2lubmVyL3BoeS1zdW42MGktdTJwaHkuYyAgICAgIHwgMjMyICsrKysr
-KwogZHJpdmVycy91c2IvZHdjMy9jb3JlLmMgICAgICAgICAgICAgICAgICAgICAgIHwgIDE4ICst
-CiBkcml2ZXJzL3VzYi9kd2MzL2NvcmUuaCAgICAgICAgICAgICAgICAgICAgICAgfCAgIDggKwog
-ZHJpdmVycy91c2IvZHdjMy9kd2MzLWdlbmVyaWMtcGxhdC5jICAgICAgICAgIHwgIDE1ICstCiBk
-cml2ZXJzL3VzYi9kd2MzL2dsdWUuaCAgICAgICAgICAgICAgICAgICAgICAgfCAgIDYgKwogZHJp
-dmVycy91c2IvZHdjMy9ob3N0LmMgICAgICAgICAgICAgICAgICAgICAgIHwgIDEwICsKIGRyaXZl
-cnMvdXNiL2hvc3QveGhjaS1odWIuYyAgICAgICAgICAgICAgICAgICB8ICA1MyArLQogZHJpdmVy
-cy91c2IvaG9zdC94aGNpLXBsYXQuYyAgICAgICAgICAgICAgICAgIHwgICAzICsKIGRyaXZlcnMv
-dXNiL2hvc3QveGhjaS5oICAgICAgICAgICAgICAgICAgICAgICB8ICAgMiArCiAuLi4vY2xvY2sv
-YWxsd2lubmVyLHN1bjYwaS1hNzMzLWNjdS5oICAgICAgICAgfCAgIDIgKwogMjIgZmlsZXMgY2hh
-bmdlZCwgMTUwNiBpbnNlcnRpb25zKCspLCAzMiBkZWxldGlvbnMoLSkKIGNyZWF0ZSBtb2RlIDEw
-MDY0NCBEb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvcGh5L2FsbHdpbm5lcixzdW42
-MGktYTczMy11MnBoeS55YW1sCiBjcmVhdGUgbW9kZSAxMDA2NDQgRG9jdW1lbnRhdGlvbi9kZXZp
-Y2V0cmVlL2JpbmRpbmdzL3VzYi9hbGx3aW5uZXIsc3VuNjBpLWE3MzMtZHdjMy55YW1sCiBjcmVh
-dGUgbW9kZSAxMDA2NDQgZHJpdmVycy9waHkvYWxsd2lubmVyL3BoeS1zdW42MGktdTJwaHkuYwoK
-CmJhc2UtY29tbWl0OiA5NDM3MDQ2OTUzYjJmYjNiZjU1YjM2NTgyNDUwZWEwMjY3ZGY4MmE3CnBy
-ZXJlcXVpc2l0ZS1wYXRjaC1pZDogMTk2OTEwOTk3NzRiZDNkYzQxZjU2NTg1YzAzZGRlZmI3YmRj
-NmY5YwpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IDg1ZGIwM2RmMzM5NGNkY2IyNzgwYTBkYTEyMmE3
-NGIyYzFmZTIyMGQKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiBhM2U4ODNkYTUwYmYwM2U4ZjUyMjQ0
-NGRlZjY2ZmVjN2Y5OTZmZmJlCnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogYzY4ODk2OTlhNmRjMTNj
-MzM2Y2U0Y2Y0NjU5ZTIxYjU1MWU5YTlmYwpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IGVmMmYwMzQ0
-NDUyMDkyZWRiMjIyMWI5M2M0NGEzZTgyY2I4OTZhMmQKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiBj
-NTk4NDgwZjc1M2UzNmI3ZjYyMzAxMjliODY0YzU1OWI5ZjE4NWQ1CnByZXJlcXVpc2l0ZS1wYXRj
-aC1pZDogZjg2YjQ2OGE4OTZhNDBmMTMyYWRmY2JhODg1NzAwMzI3ZGZmMWJjNQpwcmVyZXF1aXNp
-dGUtcGF0Y2gtaWQ6IGE3MzNlNmJiZjZkZTc3ZGQ5ZjI2MGU2NTkxMjg5NGZkNGQ5N2FhNzgKcHJl
-cmVxdWlzaXRlLXBhdGNoLWlkOiAwOTBjNWZmNzhkNGUyMTUwODA0YWE4ZDI5NDU4MWNkMzM4YjFl
-OTcxCnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogYWYwYWViY2FlN2MzOGQ1ODM1NDkyNTExOWM0MTIx
-NzhiNTgyMWI1ZQpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IGJlYjhhMDk4YmExNDcyNGUzMTZmZjI0
-M2JkZjhlMDBlNzI5MjQzYzEKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiA2MzM0MmM1ZWMzOGU4ZWI5
-ZTU1YzhjNzRkM2M1YTgxYTYzMGQ1ZjY5CnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogMWRjOGQ3MGY4
-MDY3NGM5OGIyYjE1ZDA5NTU2ZGQyN2Y2NDNiMjBkYQpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IDQ1
-NTU4NjA1ODZlZjUwZjI3YmY3ODdhMjNmNmJhNjkzZTljM2IwZDYKcHJlcmVxdWlzaXRlLXBhdGNo
-LWlkOiAwMjc5ZjI4MWNkNTljZjU0YmNlZWUzOWIwZmE0ZDBiNmE3Yjg3YzQ4CnByZXJlcXVpc2l0
-ZS1wYXRjaC1pZDogMTQ0MjRiZDgzMjRiNmNhZTJiOGM0ZDY4NDBkZjBkYjYyNmQxMzg1ZgpwcmVy
-ZXF1aXNpdGUtcGF0Y2gtaWQ6IDdiNDI3MjhiYzgyNzFlNWRmZDU3ZmZmZWM0N2E3ZjU3NDVlZmYz
-NTcKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiA3NGY1YzdkMDY2NDc3MDI0YTM3NGE3ODliMzE4MGU4
-NDEzOThmYjA3CnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogMzA5YTVhM2NhNWIyMTY5MTU5MDcyNjNk
-ZWE3MDI0MjYzYWJmMWQxYwpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IDU1ZTU0M2I5ODU0YzdhZTJm
-YTg2OTY5MjMzZDA1Y2NhZGQzNzkyZTkKcHJlcmVxdWlzaXRlLXBhdGNoLWlkOiBjZmNhZDg1MjI0
-ZTI4OGVjMjE2OGU3ZjI0NWI0YTFjNjNlOWEzNGE3CnByZXJlcXVpc2l0ZS1wYXRjaC1pZDogMThk
-YWRiOWMxZTQxMTQxZDAxNTQyMmI2NThiN2RkMGQxNTNiN2Q2OQpwcmVyZXF1aXNpdGUtcGF0Y2gt
-aWQ6IDQ3YTg2M2Y1MzNlZTlhZTE1ODllMjU2MThmMjdhNzI4MmEwZjhkMzcKcHJlcmVxdWlzaXRl
-LXBhdGNoLWlkOiA1NDE4MWNlMDBhNzhmOWY2OTAzMWQzOTY0ZjE0YmY4MDBkZDk4ZTBmCnByZXJl
-cXVpc2l0ZS1wYXRjaC1pZDogNWE2ZDZkYWM0ZjZiNDJlZGY5MTFmYmNhMjA3ODUwOGU5NzdiZGNl
-OQpwcmVyZXF1aXNpdGUtcGF0Y2gtaWQ6IGU5MTlkOTU5MWU5N2UzYjY5ZmE4NjYyNWE4Njg1ODNl
-ZTc0ZDE2ZGIKLS0gCjIuNTMuMAoKCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBo
-eUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2xpbnV4LXBoeQo=
+Add DT binding schema for the Allwinner A733 USB 2.0 PHY.
+
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+ .../phy/allwinner,sun60i-a733-u2phy.yaml      | 58 +++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml
+
+diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml
+new file mode 100644
+index 000000000000..7291311d3c4d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/allwinner,sun60i-a733-u2phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Allwinner A733 USB 2.0 PHY
++
++maintainers:
++  - Alastair D'Silva <alastair@d-silva.org>
++
++properties:
++  compatible:
++    const: allwinner,sun60i-a733-u2phy
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: OTG bus clock
++      - description: USB subsystem AHB clock
++
++  clock-names:
++    items:
++      - const: bus
++      - const: ahb
++
++  resets:
++    maxItems: 1
++
++  "#phy-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - resets
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
++    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
++
++    phy@6b00000 {
++        compatible = "allwinner,sun60i-a733-u2phy";
++        reg = <0x06b00000 0x800>;
++        clocks = <&ccu CLK_BUS_OTG>,
++                 <&ccu CLK_AHB_USB_SYS>;
++        clock-names = "bus", "ahb";
++        resets = <&ccu RST_BUS_OTG>;
++        #phy-cells = <0>;
++    };
+-- 
+2.53.0
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
