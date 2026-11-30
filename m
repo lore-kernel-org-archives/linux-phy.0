@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B00606A327
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 01:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7369C606A32D
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 01:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y1DI+joa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2BmT9dRr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KlJ1lewq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=heFFrEt5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,43 +14,43 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=86iYEM6btjtq18hG4WelDfKydeTrJsefPovlIWalCok=; b=y1DI+joalKqjtWwaGJ/I+Uin8y
-	uD2sO+M9hnvn0sB4aeBpN50KQ1UV+kqn70OKmH4/o72OVU5ptKmhebJ8xJfJNR7BHb/AoMI4XG4Br
-	i27tRG5NlPqVZ+34G+mszLCW+/eetr9+OeoxvPcO8XtL+0xeHkVy7vQWGX1bnnolGGqSl7kIAQ+JK
-	6XTa9A8nCDriLGQS6ODCJkpobOApf3fP9qxAKmO6+Zlte1kh9SVovpKBKeGOcNWhrctzDn37Lk6Yt
-	sTk6MP6tN7Wr8pmANf0nHtoQ1dGIjjThdaWhxL/Z5R/kQrYnBnTwQBb1X6VHxzKbGq5Ig/xz2dKdw
-	MWPqcL1A==;
+	bh=L+qahQQPq2uVqNE8QNBLfWse+3E1RUoPSo/ndC2rwrk=; b=KlJ1lewqns+YzWcxsPZ7b3GyAs
+	9gb3NMYza3xfC5H5WaO2rBKntKcK774ERGlHpvMw0kW9AL8R0P9ruz0HmczDlUSkaN+maPaDXauqy
+	1uSfmTctVyOE1Nk/wtAjW3Umminp9wSD2UzgWTn/LG+Er/zIjMJueUmRtwMdHZLbuF5L+qTOplP3r
+	3vgDIX/s/h7IS1JLSqwlvKgLvkPvfE54NvE8qfMApTP7Sr/qEJCJPdm3GgOW/SSMmzVOKjg2RdSo2
+	JEtwXxt1wG42iLyRdmK6tzLr0Mq6xUHDCBv0o/YopbUvLFH5rGQ8XmStriGytetA6zz7x3yY5oBgT
+	WfMQS1Og==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXq11-00000002nC4-0TBQ;
-	Mon, 30 Nov 2026 01:17:12 +0000
+	id 1xXq1E-00000002nI0-0s09;
+	Mon, 30 Nov 2026 01:17:24 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXq0e-00000002mye-3K7p;
-	Mon, 30 Nov 2026 01:16:50 +0000
+	id 1xXq0l-00000002n34-0vS5;
+	Mon, 30 Nov 2026 01:16:56 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 50CB445857;
-	Mon, 30 Nov 2026 12:16:37 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 1A3AA45861;
+	Mon, 30 Nov 2026 12:16:47 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001397;
+	t=1796001407;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qmFt2y1qFG8Z/f/0OwsJjRke/gX9/7vTLShsOzVks/8=;
-	b=2BmT9dRraa/F885E6emM9nf/TpvYL4ESvQxGGWi6qlBa3481arGgHP4NB+/dQRVFwdprR4
-	og5xgP+mesfwr7RLLLxwmmH+kFoLXmjj6Ma59eW20W9yfMkNrW1OGL15GWwd645TWUBQDQ
-	+1PbajjoGx7iriadM/CoPIJJ5JqZIijq66XUvd6GStjHAmWK3rwyKvLWVAmfI3Efz/CY52
-	3fy8mGAdwrTkTli1GN/l6KNSHouwiL5J0PBOgEWUJr4kRdgSTFNkT1WSypItCIxcahnhaj
-	iWPyAzsWaWpvZXyBhMN+1z9VerLiMWJBRglPzU8QCuqVX0b3wf4SV4WZqSeiTw==
-X-GPT-Reason: legitimate; This is a technical, non-promotional email
-	regarding a Linux kernel patch (dt-bindings) that aligns perfectly
-	with the recipient's identity (alastair@d-silva.org); the sender's
-	domain (d-silva.org) matches the recipient's domain, indicating
-	a personal/professional correspondence; the content is highly specific
-	technical documentation without any marketing, urgency, or phishing
-	indicators; and there are no suspicious links or authentication
-	failures shown.
+	bh=+gnemFabxPi+E2F8l9PM8xebHJFgLWfmZ/835Kdgwfk=;
+	b=heFFrEt5sLVDEe3O/ddqRWYtkK8YwTGDRWY3Ls9uoP79peSbUAi+cYxkq3jIs7awLji+cO
+	MtiA1CYMG5Aul3DIHRy92EHOaAoXTu/EPGWI5r4FsdlUj/uE4igat9PXWWRA9AtFrFODyZ
+	ZcEORyb8dm3mi+ydSEGz1R+6b1LZB26ZYE6me6YHc5xp/EV4c3nkhD30MJR443w4C+LILT
+	MqWBrf4hPk46G0A6s8MF6d6w/khr6n0OekU41wJM72II70N4A/uanThdNIBj2adTa70Iro
+	W7e4FgZD9ces2nWGaVGHVICslog19MgY6HUzoOVno8VGuU5JtYGyrOh7E/Vzxw==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+	communication. The message content is a technical software patch
+	(Linux kernel style) that aligns perfectly with the sender's identity
+	(Alastair D'Silva) and the recipient's mailbox (alastair@d-silva.org),
+	showing a clear personal/professional relationship. There are
+	no phishing indicators, no urgency or scare tactics, no suspicious
+	links, and the From/Return-Path domains are consistent with a
+	personal/professional domain.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -75,17 +75,17 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 2/9] dt-bindings: usb: generic-{ehci,ohci}: Add Allwinner A733
-Date: Mon, 30 Nov 2026 12:16:16 +1100
-Message-ID: <20261130011623.3475209-3-alastair@d-silva.org>
+Subject: [PATCH v2 3/9] usb: ehci-platform: Increase EHCI_MAX_CLKS to 5
+Date: Mon, 30 Nov 2026 12:16:17 +1100
+Message-ID: <20261130011623.3475209-4-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
 References: <20261130011623.3475209-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_171649_456186_7C6DE051 
-X-CRM114-Status: GOOD (  10.46  )
+X-CRM114-CacheID: sfid-20261129_171655_421347_5ED415F7 
+X-CRM114-Status: GOOD (  10.36  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,84 +106,30 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Allwinner A733 EHCI and OHCI compatible strings to the generic
-EHCI and OHCI bindings.
+The Allwinner A733 EHCI controllers require 5 clocks (bus EHCI, bus
+OHCI, OHCI module, AHB USB SYS, and MBUS MSI-Lite2).
 
-The A733 EHCI controller requires 5 clocks (bus EHCI, bus OHCI, OHCI
-module, AHB USB SYS, and MBUS MSI-Lite2) and the OHCI controller
-requires 4 clocks. Constrain the clock counts for the A733 compatibles.
+Increase EHCI_MAX_CLKS from 4 to 5 so ehci-platform enables all five
+clocks.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../devicetree/bindings/usb/generic-ehci.yaml   | 17 ++++++++++++++++-
- .../devicetree/bindings/usb/generic-ohci.yaml   |  5 ++++-
- 2 files changed, 20 insertions(+), 2 deletions(-)
+ drivers/usb/host/ehci-platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/usb/generic-ehci.yaml b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-index 908b02d9175e..ae376b8d7c04 100644
---- a/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-+++ b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-@@ -21,6 +21,7 @@ properties:
-               - allwinner,sun50i-h616-ehci
-               - allwinner,sun55i-a523-ehci
-               - allwinner,sun5i-a13-ehci
-+              - allwinner,sun60i-a733-ehci
-               - allwinner,sun6i-a31-ehci
-               - allwinner,sun7i-a20-ehci
-               - allwinner,sun8i-a23-ehci
-@@ -98,7 +99,7 @@ properties:
+diff --git a/drivers/usb/host/ehci-platform.c b/drivers/usb/host/ehci-platform.c
+index f61f095cedab..cf40b7b8d1c1 100644
+--- a/drivers/usb/host/ehci-platform.c
++++ b/drivers/usb/host/ehci-platform.c
+@@ -40,7 +40,7 @@
+ #include "ehci.h"
  
-   clocks:
-     minItems: 1
--    maxItems: 4
-+    maxItems: 5
-     description: |
-       In case the Renesas R-Car Gen3 SoCs:
-         - if a host only channel: first clock should be host.
-@@ -217,6 +218,20 @@ allOf:
-       required:
-         - access-controllers
-         - clocks
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-ehci
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 5
-+    else:
-+      properties:
-+        clocks:
-+          minItems: 1
-+          maxItems: 4
+ #define DRIVER_DESC "EHCI generic platform driver"
+-#define EHCI_MAX_CLKS 4
++#define EHCI_MAX_CLKS 5
+ #define hcd_to_ehci_priv(h) ((struct ehci_platform_priv *)hcd_to_ehci(h)->priv)
  
- unevaluatedProperties: false
- 
-diff --git a/Documentation/devicetree/bindings/usb/generic-ohci.yaml b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-index 7a8c3c231815..65d057f247fe 100644
---- a/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-+++ b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-@@ -21,6 +21,7 @@ properties:
-               - allwinner,sun50i-h616-ohci
-               - allwinner,sun55i-a523-ohci
-               - allwinner,sun5i-a13-ohci
-+              - allwinner,sun60i-a733-ohci
-               - allwinner,sun6i-a31-ohci
-               - allwinner,sun7i-a20-ohci
-               - allwinner,sun8i-a23-ohci
-@@ -210,7 +211,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: rockchip,rk3588-ohci
-+            enum:
-+              - allwinner,sun60i-a733-ohci
-+              - rockchip,rk3588-ohci
-     then:
-       properties:
-         clocks:
+ #define BCM_USB_FIFO_THRESHOLD	0x00800040
 -- 
 2.53.0
 
