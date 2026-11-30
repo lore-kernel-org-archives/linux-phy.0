@@ -2,74 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2753B606A334
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 20:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78BA606A320
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 22:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3+x6K4WG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8Gfk2OR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHmgUuxe;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3QSEFIP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AmOXgVG1qdxhjMRnNGG6SzmJpCb2rYbTXeOPoznRmqQ=; b=3+x6K4WG38FuEG8mqiLISzMIEe
-	Er9JwtC13Yxh1ZGtCnat7mzkgB+DFpWWknY8R6GVRm3rk7u7ygvDzh8EK5/X8q/1mig2kGRQs0Tia
-	G88jhwoJzrq5LJSGCQs+oB6ToWoKGGSZ5W89GpflVYzHXDcMXycmXiOo0pBzia414EzJCQNEyXkQf
-	OzdFdv9cD3KtGx+IUXs/AkQQmC1AkmoAO8/P3sNUUHgAvqj7/wyD1F/bwmA7KwMiP1QbaRXj8/y7h
-	4cAi24nLXz1pmudYrNKYeizdCDLFHa9hS6X6nmwkgrFAc4PN/I2P9k0aBWwnxNJULoFtny22sQ4I3
-	7SvVF4VA==;
+	bh=O+Pqs0jxX5RWmYR8v9P6c1EdGzenJC9VLdAgy5i4bM8=; b=qHmgUuxexuRQzIlFkSMJPzb4dB
+	13OWJiiSO8p5iuHCgEZYIQd29LPYlgm3XLITKgk4gbdamuJ1lz/TuZTEZN/ZvnExwiV5oVw7eowik
+	EQfREbR77j1uWHQkeBaln6PaYASGZUiWI2S2uM+eQX0zV10ywJFJhD/i4HTHqZtL/ooKwwrCYlQfG
+	KFia8TVReOWhAYwWRaXadoSDvo9LXrtk8CSCS7EN9TpSTjZCmiXwlExxo5W6AgOrqmgKYnvT550a1
+	f2ISCpLmfsfBxrBCU8+Ueee20i7DurqEhcFpsYipvnwyiXekCLlvA1EDP3D3CSLUHIruab9i4EoBL
+	7MuIcflA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY7pQ-00000005nIh-3Sy0;
-	Mon, 30 Nov 2026 20:18:24 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xY9Zn-00000005xUK-19y2;
+	Mon, 30 Nov 2026 22:10:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY7pK-00000005nIH-3u8y;
-	Mon, 30 Nov 2026 20:18:20 +0000
+	id 1xY9Zm-00000005xU3-0kch;
+	Mon, 30 Nov 2026 22:10:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 724D74247B;
-	Mon, 30 Nov 2026 20:18:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DB51F0089A;
-	Mon, 30 Nov 2026 20:18:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6981F60EE7;
+	Mon, 30 Nov 2026 22:10:21 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796076621;
+	b=pd6h7EThJA2U84uapAyS08kDcdL4g9y4By7EQ8FHF37y0pgK60AsmD+uTd6LZyalmq+x
+	 DlTZ9w7jitneu6+MsAd+XvFNmR5QIVqol3JksBfYxTBBvpMi6o+s1ZjvVetX1PCAG3AOz
+	 +nRxm4v4uZW5ERWbK7Yx+WZMDSKpTdJnVaWCNRhHz3oaHirwefunrZaNkaqcm0AubWU/l
+	 /dZJqeWbq+COZEsG3KXBwAWPEdQALvTJa/IE/Mkm3SS0Xwcg1NY2DPPdEd0TY533IKU6v
+	 M+G3P6n9/nkBb6IVyoMy2/Aj/3MnT+AtoTuv44GGX3+wGvBBQ8cAQ8/R1uAvaWYP4dg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796076621;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7sm1LAnjAAGHxCx2FgNNVEwiiZeByzwNfAhNDPr6R9U=;
+	b=YY+rCTCIcTQixcWVDDncLRief4COMYUKrjeqzrOccG78URsJsy9LFSDYdyYh8AYkDxwY
+	 HVvZT1Kk2N60qjPXyrUnZoPXa9m8R+14QFfRRsfzEtiD68GPBo/+rIAnmQU6/u/wzgvZl
+	 WkdermMGvRld80AGKchIzPy7hSlqUYBKY9Lx9agLvoE0ao1N7IiustnZ3A8mRxGQPIzCM
+	 TquRYCFWoKaQnX07yJAl6pqnKSJASF/yAmHM+x5n098402AYwOfnpXtPRUgVlK5GGOiLy
+	 SCdCJ5YbBmi1o4D7K/EK34OVV0qUhyBuC4IFmvK1M251yac+XEhNNs7KMkrlsW2YwIQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EBDDF1F0089A;
+	Mon, 30 Nov 2026 22:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796069897;
-	bh=QsZsg8IQ1S6oJ14hMiIFTifRGjrjYSeKIMeb+v0jAgw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=K8Gfk2ORpgxBO7vjzoMkhKU92I9DDd0NG7FZ1U9QjqQYKzg80pUg0UAxl633MzOZx
-	 J2NcydLPidqVxW7U2MTusQ1XDWdsUWVIsiPuf68/21/2xjWJVsH2zEC23tA80PFJSh
-	 qiKDazkjKv2C+1FGSBmJf1F00qnJ0VqhMMx9S6Q5ILI30HCil2hr7c9pkrO0z1Gcq9
-	 6pBE0f7z5JgxgjS3D+iXk/rn9Omksv4I2Boaef1zKTs3cdjehMNi3BPwOTuxsTWcf5
-	 HJiIYn7zIkuk3eDDv40QzxQ7u5WuJmFBTC45bKUMxMsPq/PftqhWbYU8m7Vjvnz+Te
-	 98EeW1qdJpBJg==
-Date: Mon, 30 Nov 2026 14:18:16 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
- binding
-Message-ID: <20261130201816.GA347006@bhelgaas>
+	s=k20260515; t=1796076621;
+	bh=7sm1LAnjAAGHxCx2FgNNVEwiiZeByzwNfAhNDPr6R9U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=U3QSEFIPE4zGi7RNoajHdTxoGr7vVOxK8IvJVVPU2HlTKHY35rzie8HHCI7xFnS6f
+	 d5OpH4Zxv+VsFZMia6JqVhkN/mMvahVrVV8NsHEcSGsJAfljGyTU1Tc2JaP6fWa137
+	 a6uRZmdz6R0FHv9YZ+B/E4L76odqZPF/b2DnAY5Mh7a7QrQEGM/TZe4oQOUZ0A/HaW
+	 ez5jdt1ZTiymH1uftIGxJSyHJhk0FC+BZqhRXNcE3vXYFnjjyG2q7XEUnkfs/vvR7/
+	 9X4NfROA2xl5proRvrwno1ECF/12MDPjQ83ATSyDtmdnZ9VCbSda3gzgRS/FlBhmky
+	 qk+XyUoEGGQwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7A2604EA48;
+	Mon, 30 Nov 2026 22:10:07 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 22:10:06 +0000
+Subject: [PATCH v2] phy: rockchip: samsung-hdptx: Power down the lanes on
+ phy_power_off()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261130052450.177136-4-alastair@d-silva.org>
+Message-Id: <20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf4XM2jG0ChpX/odh0ccUxgBtWkQM4
+ d8F3Ls8ybnnzpAoMiW4ZTNEGjmx71eQhwxMo/qakO3KIHNZCiFybGwYJmxVTwnDO3rnsLDWlHR
+ ySmsJ6zBEcjzt0Uf14/TSTzLDVtqMhtPg42d/HcXm/T0YBQo00l0LfaG8VOd73Sluj8Z3UC3L8
+ gVn4a9ixgAAAA==
+X-Change-ID: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>, linux-phy@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796076607; l=2576;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=Xhg05OARGgha7fJKcNt8qWPIaLG/FBx85kBz8bSMms4=;
+ b=BPOlIsey2zcApXWyh1naldKOgkctA5taEXdOT3sGrNEC29t+ms3WTMeeNslrur8JYay1zkTaD
+ Ao7T2daoTr8DXrsFDKzRXpRDAZ9wlIZljrX/3FnfE2K3eWJdKeEHiMG
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,26 +114,90 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
-> Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
-> Root Complex controller.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Please structure in a way that allows multiple Root Ports per
-controller.  Even if no current devices will have multiple RPs, future
-ones might, and it's helpful to use a similar structure across
-drivers.  See
-https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
-for examples.
+Since the PHY became a clock provider, rk_hdptx_phy_power_off() only
+drops the usage count, which the consumers of the PHY PLL clock hold
+too. On RK3588 the VOP holds it while runtime active, so with another
+output in use the HDMI lanes keep driving the link after HDMI is
+switched off.
+
+Disable the lanes directly in rk_hdptx_phy_power_off() and keep the PLL
+running for the clock consumers. DP mode is unchanged.
+
+Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider support")
+Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an Orange Pi 5 (RK3588S): 102 HDMI off/on transitions over a
+range of TMDS modes, picture back every time, lanes off (LNTOP_REG0207
+= 0) while off; three suspend-to-idle cycles resumed normally.
+
+Developed with Claude (Anthropic) as a coding assistant; I reviewed and
+tested it.
+---
+Changes in v2:
+- Shorter commit message (Damon); no code change
+- Collected Reviewed-by tags
+- Link to v1: https://patch.msgid.link/20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com
+---
+ drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+index 6879eecc5a9f..751bb503dcfe 100644
+--- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
++++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+@@ -1768,10 +1768,25 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
+ 	return ret;
+ }
+ 
++static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
++{
++	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
++			   FIELD_PREP(LANE_EN_MASK, 0));
++	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
++}
++
+ static int rk_hdptx_phy_power_off(struct phy *phy)
+ {
+ 	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
+ 
++	/*
++	 * The lanes are owned by the PHY consumer alone, hence shut them
++	 * down right away.  The PLL is shared with the clock consumers, so
++	 * leave its fate to the usage count.
++	 */
++	if (phy_get_mode(phy) != PHY_MODE_DP)
++		rk_hdptx_lane_disable(hdptx);
++
+ 	return rk_hdptx_phy_consumer_put(hdptx, false);
+ }
+ 
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
 
 -- 
 linux-phy mailing list
