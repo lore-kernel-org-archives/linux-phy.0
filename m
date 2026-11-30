@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3F9606A327
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A64A606A31C
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R3kP69m7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHdxhMkD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KDVObXRY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmjhJ7wp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,49 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MVdxpGYGyVbhlfR2GfMrJ5ij71td/0v1d7BDwO+UUJI=; b=R3kP69m7/VU2fLJgvXWWGRBpUe
-	eKzjPi7e7ssg+7Z+c6djWb6pyW6LzQV0/0NDHXl6jsJtvYVkJ1qSTio8ETg5VMQM84JSsjy6YfFiL
-	5w7wrLHF2no4jvxnCAAeCY60dOx2vZynyixbVMS6x9q2r2f4wMrAC2NxFy4dQqRQo/Z6hn0AuzIdI
-	hvcul/rbmFmeQQ03IXKCGBZioHiepgLB+u+Ne7ZtTJYGak6IB80viTk3N3X3j/30/1TomnxAgNRzP
-	vuX+xXIulJqqZlK+VYmtm0T0Y8jaf4RIN/ZR+RQNpeNYF76whpjsbHuYpvgDXVYddeJpPiVTyh4lP
-	XoPyfSTw==;
+	bh=ZAHTYwsM08ejhFHE5rqAMbkxEDLfQIvklrf4Qu9Jc2c=; b=KDVObXRY695jJ0POnQRIgbMqMi
+	62/+ghML5ZJqxqTaGMhhy2knogY+Bdnx6qlFUM8ceb6z0/M+OfUlWRlayge5GVNEuGN9kSyL4e3Tn
+	iAEwi/BO49+N5GGDw5+5WjIHHiDnMqm2hyr8yLa+Zy5BKKjOFjLg/YVwKp42SQdvWGuJWb78s+YHV
+	j991QHOvg2Ha5BZKOO6Qn4f8dNfjGqa3WT27vN7O6lIdIAWWlfF2Au/I4j+YYOCs+5wCiMV9zyd3U
+	qrczAb7lghFUWFRWNpj8wMzIiB5TJb+gbVZDVpLSqTVaWdB+jqtW6crZXX8bQPYWy0mBDxUgUXLck
+	ux1o+UnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqs9-00000002vEU-0RiR;
-	Mon, 30 Nov 2026 02:12:05 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXqsW-00000002vOd-1959;
+	Mon, 30 Nov 2026 02:12:28 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrx-00000002vAa-12gf
+	id 1xXqrx-00000002vAb-1lQe
 	for linux-phy@lists.infradead.org;
 	Mon, 30 Nov 2026 02:11:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F3F8E44964;
-	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087FC1F0092F;
+	by sea.source.kernel.org (Postfix) with ESMTP id 2578D4496D;
+	Mon, 30 Nov 2026 02:11:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275DB1F0092C;
 	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004712;
-	bh=0IOE/kzMN16ikQTITsKzUkAF5MCGLr8ScjPW7El3Wtk=;
+	s=k20260515; t=1796004713;
+	bh=cJjEAcJfAnucihTXPQ7C34g/chRm2QvtTfSV3mO7OVs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RHdxhMkDOuQtDzZb7VhBnwKc/gPlfFIQ3/pw4mlDSkGkU+YLjx0nuzo6omXWHN67k
-	 YIMnDLvNgPWHj7SymjIchJPIy8F1umEtFKDxRxeiXTPx0hroGMMXitoxjh+i9Xknrj
-	 /dugyiD/NMnIihejx75VAEL2D6C6N876jZ2xLwMhRvF8P3HXeLq2XCI/9ef/Q9foAP
-	 jM4bihRuecoLlHjvdZmNE80x0YhD1eNGF+IE4TpFCnsl0bc9ZSeM1yL/dkutLVO0TT
-	 a7WE1jdniTf/9J2wnGEE2ctLcp8D33NorXNjcqZ3PBpITUUtOx64twfRLoJcxwcIh8
-	 GH5Sh27cgNUlw==
+	b=fmjhJ7wpIUfdMdCfcsMZpDTOumuCv1DpJzXSMHesaNI8Jg+BTaMQneedQZAXKbw6c
+	 GOVu+KzfBBxO8bvdstEMkGTyx+/r+5/ANzmfjr3N5CXCDipQVD+LlHsoFUJG62CXRO
+	 ZfJxXEsz2BVZSsGGj7kKHw/iLcQ2QVJeuo9zT0jecoKCex3sI63negfOuSR19QzMKu
+	 2vHoGojK/8Nvqi/85Q3CAYwi8veZeL6UKzpWGeABErmn5YUjo8En0YqcAOmVGa8VB5
+	 FTt2JMIjmJtu0LYtNIIirXWABPgNAuBGl+yI8WxABpzcfwnB8VffJCX9pgD4XCaYtV
+	 OEiG/i7unO0tQ==
 Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
-	linux-phy@lists.infradead.org, Manivannan Sadhasivam <mani@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH] phy: renesas: rcar-gen2: Propagate clock enable errors
-Message-ID: <20261130-illegal-woodlouse-of-piety-ffc636@quoll>
-References: <179598033817.2.15012984859573277634.pattern-ext-090.11@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Vinod Koul <vkoul@kernel.org>, linux-phy@lists.infradead.org, 
+	Manivannan Sadhasivam <mani@kernel.org>
+Subject: Re: [PATCH] phy: cadence: cdns-dphy: Handle TX clock enable failures
+Message-ID: <20261130-worthy-shapeless-ibis-b05fba@quoll>
+References: <179598033780.2.12207855005478822008.pattern-ext-083.10@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <179598033817.2.15012984859573277634.pattern-ext-090.11@gmail.com>
+In-Reply-To: <179598033780.2.12207855005478822008.pattern-ext-083.10@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,27 +78,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> On R8A7790 Lager, xHCI bring-up initializes the R-Car Gen2 USB PHY.
-> If the USBHS clock has no existing enable reference, the CPG/MSSR
-> provider can time out waiting for the gate to report enabled.
+> On TI K3, the Cadence DSI bridge calls phy_power_on() during display
+> bring-up. Either D-PHY clock can fail to prepare if its TI SCI firmware
+> request fails.
 > 
-> rcar_gen2_phy_init() ignores the clock error and accesses the PHY mux.
-> If those accesses complete, the PHY core records a successful init and
-> a later exit can disable and unprepare a reference it never acquired.
+> cdns_dphy_power_on() ignores both clk_prepare_enable() return values.
+> This loses the original error and can lead to PHY register access
+> without a required clock. Cleanup may then release a clock reference
+> that was never acquired, triggering common clock framework warnings.
 > 
-> Check clk_prepare_enable() before accessing the mux. On failure, release
-> the channel reservation with WRITE_ONCE() so init can be retried, and
-> return the original error. The clock helper unwinds its own references.
+> Return the original error before programming the PHY. If enabling the
+> PLL reference clock fails, release only the PSM clock. Later failures
+> after both clocks are enabled release them in reverse order.
 > 
-> Static call-path review, an ARM shmobile
-> object build, git diff --check, and checkpatch passed. No runtime or
-> hardware reproduction was performed.
+> Verification included static review
+> of the clock and PHY core paths, git diff --check, checkpatch.pl on the
+> diff, and a warning-free W=1 arm64 driver object build with the TI SCI
+> clock provider enabled. No runtime or hardware reproduction was performed.
 > 
-> Fixes: 1233f59f745b ("phy: Renesas R-Car Gen2 PHY driver")
+> Fixes: 7a343c8bf4b5 ("phy: Add Cadence D-PHY support")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/phy/renesas/phy-rcar-gen2.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+>  drivers/phy/cadence/cdns-dphy.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
