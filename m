@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3C8606A329
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 02:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20834606A33B
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 02:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FDMMZsf4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeBBfy7r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b+2jfrfs;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxIoElAB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,52 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XtG5UQgU99Za9pCyVFsHAJoKx6p+yjRrO4e2Cjw29FY=; b=FDMMZsf4p2z/E/4RdN32yRcIUK
-	liiKSscKL+CzkggUHydeFL7vtHIiIfEwhNYnQO6twvxTMRcLBSGqUWqGchJmte5zXEj2g+GyT+sRl
-	hvHu9K99bsiualA5OTlKzqNvS5F2fglgtScXG2N9c7kaxg5KIsD0p9MyERZJYlMATXmgIggvqqo8i
-	WhzqMMoisoTFsq42w0EOFs44Dn84CDcQGraBsJ4Srb7Y+PUVc6n6aHDiP/jzQwf2mYKxoWrH+HBcN
-	LlJVobxsTrSYe8vBV0ivvg1xnL3oF9wS1sotrDjfrjir/sXGUDPwVhJBZ3XMqg7LaOFVibsnoHz1A
-	XfBBeZkA==;
+	bh=4lXFYTLsIjK+ucTNRLFPiR8dARAlNkFZU+/mwaw2jfE=; b=b+2jfrfsc1RrRquSArzVT0SAzG
+	1hPZEZrEH9t+YR3Msejxt93DMKbRaPV2PtNfxPOWeaXg0yuMljVuGgvXQ8YcLmgBzdXn62074kSF+
+	Pp4KjX6eOhJu9/8fb8XbvejTzyo3z2REnGvb5Wn/yZmSTdxJvOO6xPPHEOTLv0hzEzslud9N9me9/
+	7FtFP7o6WF22ANAl3HpJe/IbAv5Ywve9S6irnWVyWvQZJbGL6zbw1NuBKwFtUF2seeTgttBm8adbk
+	p39hD3CKxjGuaqREYWJ5lWZ4jKd3ZEqVEl4XdN8OHo7hYlSWm86cxhuXTAy7MSF+tThIOVOYgoOIM
+	T4H6dRIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXr4F-00000002wfc-1nIQ;
-	Mon, 30 Nov 2026 02:24:35 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXr71-00000002wxX-3gK2;
+	Mon, 30 Nov 2026 02:27:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXr4E-00000002wfO-02YL;
-	Mon, 30 Nov 2026 02:24:34 +0000
+	id 1xXr6z-00000002wwm-313o;
+	Mon, 30 Nov 2026 02:27:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DEFC060148;
-	Mon, 30 Nov 2026 02:24:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889631F000C1;
-	Mon, 30 Nov 2026 02:24:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 09CAA43F8E;
+	Mon, 30 Nov 2026 02:27:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F911F000C1;
+	Mon, 30 Nov 2026 02:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796005472;
-	bh=DLIVIvyOVTYtiNN3o7C4fxpie77nc7uIm/Uc+9VVQx0=;
+	s=k20260515; t=1796005644;
+	bh=LEdwshZhh3161UAdTiuQDiB4FPoUu4xs04O0wGbipjE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IeBBfy7rqCmGQU6YTY5PoP8tlYs8tSoD1fmV9UgadrG6MmZlHpNfaKrwqe2whLUFZ
-	 4rBytue3YerPwJmOvD9eAYkx57HrXEmDXIGeTiJM6h8gdy5CnLLbZZvXb4YmexGU2Z
-	 YQNF+r2jiT3tOZ/AKVjMeAN/r6ACbTv81P1p9dgHpCXTfXJUOBz7JCNEZCGqBbesV/
-	 ctcXbCRqYHH4uJIoO+1TwoEBxb/+Cht8sSaDK1KKWtjBdxiqUdt2cnID1sIa+Ha4Bm
-	 8qI9pMxHE+Yi/VWirRzIuEBeiZfAk/CsOnXXZAowL39nIYrUGV6nkG/utWim5BhHAy
-	 B60+WR+VtTc5g==
-Message-ID: <692f18d2-11c8-439e-b89d-c77fc1b129fa@kernel.org>
-Date: Mon, 30 Nov 2026 03:24:24 +0100
+	b=LxIoElABv85hbatA+tTIZchN2V2SubHuw43/mBQH2cm5KQ9c2cy3EW2Krur/SN2gF
+	 i5hPX7Po39Hyy03/yZfejBccEAIYUUFITVZycBbc8Vz+ka5PHI0VWszcoI9Q+T+BCj
+	 NIlut3HqtnhH3dlI3oNn9X5Wnbng8VWiqkp31ABpaPWvUykad6CkN7r0aYITVBokx3
+	 bvR00hJfKfCqIReXPGXROL8jv/qLpv3aysmlYwACOPuQH3cM4ENyBQEPsIT99SnZqj
+	 1t6S1H66f2XHpy5L/8/FlXVw11UCwPFDB0mVZXUqy8xEmiOzGcK8TUqm+mdAFPbvvX
+	 Fyqhh1dEz8kKg==
+Message-ID: <49581990-7e96-4026-8215-5b3e3e608b60@kernel.org>
+Date: Mon, 30 Nov 2026 03:27:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: phy: Add CIX Sky1 USB3 PHY
-To: Hongliang Yang <hongliang.yang@cixtech.com>, Vinod Koul
- <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Gary Yang <Gary.Yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>
-Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+Subject: Re: [PATCH v8 1/2] dt-bindings: phy: Add CIX Sky1 USB3 PHY
+To: Hongliang Yang <hongliang.yang@cixtech.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Gary Yang <Gary.Yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>,
+ linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  cix-kernel-upstream@cixtech.com
-References: <20261130013200.2967788-1-hongliang.yang@cixtech.com>
- <20261130013200.2967788-2-hongliang.yang@cixtech.com>
+References: <20261117022858.2210212-1-hongliang.yang@cixtech.com>
+ <20261117022858.2210212-2-hongliang.yang@cixtech.com>
+ <20261121-friendly-slim-jackal-fecccb@quoll>
+ <20261122033600.25806-1-hongliang.yang@cixtech.com>
+ <20261122034004.27137-1-hongliang.yang@cixtech.com>
+ <20261130013215.2967912-1-hongliang.yang@cixtech.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -105,7 +109,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261130013200.2967788-2-hongliang.yang@cixtech.com>
+In-Reply-To: <20261130013215.2967912-1-hongliang.yang@cixtech.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,30 +122,26 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 30/11/2026 02:31, Hongliang Yang wrote:
-> Add device tree binding for the CIX Sky1 USB3 PHY, the SuperSpeedPlus
-> PHY of the two USB3 Type-A ports of the SoC.
+On 30/11/2026 02:32, Hongliang Yang wrote:
+> The v9 series is out:
 > 
-> The two lanes are not separate devices: they live in one register
-> block, share the same clocks and resets, and are brought up by the
-> same initialization sequence. The node is therefore a single PHY
-> provider with #phy-cells = <0>, referenced by both controllers, and the
-> driver reference counts phy_init() and phy_exit() so that the block is
-> set up once for all of them.
+> https://lore.kernel.org/all/20261130013200.2967788-1-hongliang.yang@cixtech.com/
 > 
-> Signed-off-by: Hongliang Yang <hongliang.yang@cixtech.com>
-> ---
-> Changes in v7:
+> The binding is unchanged. The reason it stays a single provider: it is one
+> instance of the PHY IP with two lanes. Both lanes share the register
+> block, the APB clock, the reference clock and the reset pair, and the
+> driver programs them in one sequence. The per-lane registers are the two
+> PMAs inside that instance; the SoC has no per-lane clock, reset or power
+> control.
 
-So we had some talks, some reviews, invested time and now you just
-ignore it. OK, we shall ignore your patches as well.
+What is the point of such message if you ignore the review?
 
 Best regards,
 Krzysztof
