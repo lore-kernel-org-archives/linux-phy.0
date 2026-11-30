@@ -2,76 +2,177 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B82606A31C
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 12:00:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5BE606A6B8
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 12:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4/PPxsrx;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRCvUhrY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hLitVSgC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PPDyInTz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PTlce41J
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zIvcFJTMSeNF/dYriw3kl+EmqdXJT7QFQ1bu6gy31QI=; b=4/PPxsrxDNvZIvDUGQONSmkGJ7
-	K28mh+seBpoQ0YgcxzFpZG99tEs/ymEYc7QhZx744eDvFmiLCIWPnXuHJR6zoff8XBIXmMFpeOdso
-	gQBvr/nS8ElUfOIvDs1Gk0cAGSjA4ZJ8rT+AM9yQk/KXvNVdrk4+gZNUU22pSotA1YgSW6OL3fhtm
-	mzd3kGoO3tuggmbCR8cEVbIcxPpf/apHeNttO55bTo9vZvItnuJ6YHYKzNm5fkQslv65HbT+2dvcB
-	rNJjkoGDxSxeinTXDEtp0JydDwYAoP4LXXHcop82xtTN0K5iiqe4ubUptaSanVVTKREMyskuOLxd7
-	V5GWHOtQ==;
+	bh=biIEJSmGvWoZDPEa/zIY65x3DLBrX/FdJBV2KMYwV5U=; b=hLitVSgCfYDLNNWzzwvf/hW951
+	zA0hHLsEIZHFpngh96urkExFHKzn1T858609MtD37SP5t67YMQdfYqd9WgXg6jrcouxONVoA1BJEh
+	B3QNs6hhI/WdOOXPI7ZVZdSpgLkH/IwQbyqEyKZyM1TAJ7ye3wKzFkLWxvowjEfQkTIQI4D9TAx1T
+	4NarKQdxdoAesNH/AuOjiNwOTPLWLw293GkL00bWnID4Wrq9wgWP0eBkTfqY/P4tqIQAKm55uSO6S
+	/Y096RLv/iXOLazUZnCDjqao414kW4DD+SGB/Z/ITV3U/eoip1xx7GLCd2mNsl/I0OEvKtY2CQwU+
+	EwY4/DSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY041-00000004S3e-37Ts;
-	Mon, 30 Nov 2026 12:00:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY0CI-00000004T1G-143z;
+	Mon, 30 Nov 2026 12:09:30 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY03r-00000004Ryf-0dWL;
-	Mon, 30 Nov 2026 12:00:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 816A261F7E;
-	Mon, 30 Nov 2026 12:00:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF811F00896;
-	Mon, 30 Nov 2026 12:00:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796040046;
-	bh=dpEL23IkveGlOYHlv0T8I9/5nWNT9NsBHtDgA7JRTyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oRCvUhrYGcO02D1ok9T797/Yf7wcjbvvh3fEf0TU6qv1qhKtfChvqAuNnXICO7PHp
-	 KZV/0cEM9eR9Rvz9Qwym9x8DTzWnA8XJy2AQ6FwnsGvdRp9HApn+DKuOkcFaollpR6
-	 rtb3zTQMTL9iAX+Pwu1vwKsdxKyWNCnTVJqjdvDY=
-Date: Mon, 30 Nov 2026 13:00:42 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/14] arm64: dts: allwinner: Add Allwinner A733 USB
- 3.0 support
-Message-ID: <2026113058-tucking-snipping-b716@gregkh>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	id 1xY0CF-00000004T0K-1KLX
+	for linux-phy@lists.infradead.org;
+	Mon, 30 Nov 2026 12:09:28 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Xf7s3935113
+	for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 12:09:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=; b=PPDyInTzZ4KYpsd3
+	9wrCDfJP8cbV1IUtXe07gMv5Wti3lLnNqbj7Lu2bM0koYFqjWtLW+SJdwOMhVDwY
+	3nRCPGqaoYYemLeNtfQL2PMWT6oFWeJS/wxhOVC114tqiCIBfo7GE+m9yRB16Fye
+	wsteg3VuERvekXWfsCavq2s2OrmP3xOKWUngnfM5n04Fm2T6/u4mufyPSKPY7LhW
+	Jz67k0U2YXGydJ0gdcFNuOE8RAyJxWMA8fQkz68f3zOvmhF7b0OrFBlhrWmIrwD9
+	qN/HYPAb81XYPkOJ0lqGsNh3YacVuNKNxJ/aKR7Pvz/0XmcaTYRMnXPSq8xYonna
+	iKpjhg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyjq81-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 12:09:26 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-945e8a244bfso103167085a.3
+        for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 04:09:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796040565; x=1796645365; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=;
+        b=PTlce41J5tlAXp5q0yixqOmD7HAk5wMiOt1y/qnvlj6SfRohwUSj6kNeKopYyXWRTK
+         UZywzOnOw/y6VGxMaOgPQtI+qMVxjke97iqu9zke+U8uhvxKLbwF5g9Et32v4UKj8Ml1
+         ZNiN+ZhL70w3D2pu5UVHsMbdaXiQJGE5StbYXVtLoek50msc7mSKWlOkv6tEv/L94e0H
+         klArt0KlmARbuObky9zx1Xoc+c33kGgDwAPooa+9WbOgNT4iL5+2GDFOZq3C0mcPz8k8
+         O4n6q+4/fxfG2cqQoNA2Eaob9p9h9S1iMpqPW3MTyP3WKstp/LkHqOtQerEVj9XTHdhK
+         fmpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040565; x=1796645365;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IloxefkNwV6VK3uJpw9b68dLbSB+GpIhDCL92Hjf8zc=;
+        b=JKiBIJ+2zwTXDjL+uWm25jx6NVZIR10yyykcOTeeuuyuFbeR+vextCI08zgNuFnvCX
+         Ioxodpab2eqU9S1LOIPUKSLuYH7kI6iLcRRxk1hP2ty9AwnqsKiYMKRgZpkevQqaUWD8
+         pDcxQ68kHBfc5NJ10Cf9D5S93V1SKVsVAdupcgbynY/4zgM0kLS2byunRvfIMJuV8f42
+         61E+OkiaOsYGiFG+AmyDJbWwNTwcc971FhhbA3aq19bB9Qxzu2RDt3HlT8w6S5j1Spjh
+         eyk9fLim/Lk0+SqutuDAn7r8VPEY7DGhX6OBml78+t3ZyIUpZXB1r2Tb1IaXA2IiNeJQ
+         1jqA==
+X-Forwarded-Encrypted: i=1; AL+hErEjaHBQCbExlFisu3EnctK+UNtVXNcjNeHnrKt6efu7BXEMCS8NfyFSsIsDXF4sWUWJ3b/Y6OjHM2U=@lists.infradead.org
+X-Gm-Message-State: APuU4Z/+TQ/tdFTSjrf9P8dPhPPFQsra39XePKPbYX+um1mffZ9L1Zcn
+	eZgyPr3k8k9aDprm/IAxM1c0flAH4UrFdiDOk436orbXAHFwQfnPs5fdDat6hyZzMEWgrAx8pat
+	UKELtxy+Ou2xsvc2E7ZJn5idP+4grlm3NwLz9XD1yw8zImBTc6FFRhTmJ7dQ0/2PwjHTD
+X-Gm-Gg: AZFdTZcWlmv6vFTD+ChCkNjru1foSOCCFdEFDAd+kZTQ2dYGloX5vvee2HX1JYuzo9c
+	p9yWxgd7X9i1Cjhu4ZxpKhd7XAOM1dOS2DgzFDfdrPVX+/NXzjy0Le3gSCLJzp7vWSdxd/cS2m1
+	9eUmInMIkjMG5wLAxM80oyP17e1S7phPBmP/RXr1LM8kW+eW1D2UlD9g357hTKpXqA/Vbc0Y8zX
+	V7n3mQdn5z5x9ps88cN748VxgQP3BqXXxUVEfRNvizwem3G4qm42OiR82NLVs9GNOJG+8MdZrpv
+	rmxGaagzslXASRIfZ1UaDXgG95mRpcFoYqxfg2BJcglJ21nOmrAFq5OL8gst1A8sjq6/YtBpUAz
+	RyHY9mbUiK6WWCsHpHIh7Lavk+5967pYEc+iXyPRfcJdcV/SSgRjKZjFPy8gzIYivkeyKRAw=
+X-Received: by 2002:a05:620a:5632:b0:949:a1be:c22a with SMTP id af79cd13be357-949ba9dfabamr5534603285a.3.1796040565318;
+        Mon, 30 Nov 2026 04:09:25 -0800 (PST)
+X-Received: by 2002:a05:620a:5632:b0:949:a1be:c22a with SMTP id af79cd13be357-949ba9dfabamr5534597585a.3.1796040564784;
+        Mon, 30 Nov 2026 04:09:24 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfeda1sm1206494866b.6.2026.11.30.04.09.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:09:24 -0800 (PST)
+Message-ID: <34fd1f24-0bc8-4b72-9544-ec4d74312232@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 13:09:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
+        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com>
+ <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com>
+ <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com>
+ <20261127231445.3623202-1-lightofmysoul@gmail.com>
+ <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
+ <20261130103715.791471-1-lightofmysoul@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130103715.791471-1-lightofmysoul@gmail.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXw3cYgi8nKmWD
+ K12zASkHWlsk0gOknZ7yGPt1ipjKCbem7lx6nl/DsB/SyjXdd24wBlNLif1Oy+7yTqSdL8Xl3PP
+ PMBv2AlRPoKTylmo6gxzmAREkOaE7nlqQUB3R0OoW9/yHvzyohFdIOSZMKQ18Y6lzKX2RG8kC32
+ CwgkERrTCfQO3OSvlp6WUByA1NTDJi4sXwHMav2NMlPw6qxY2ik+m1G/4gun6WmwISqEOleWA68
+ PGH3YT2Y10DNuwG0Ey3ULSroY5RzftPTQqV7kiqiIFhUFXA1SpI6i5fHYEj/HwPlWHgfZmnnjb9
+ jSKcHEVsDhPtg1Qp6p4mYJPdY1SYQ6Bugaa0KiLptEuFrctdEVdqRqHxv9ZXV+9bIX0nIv7okVN
+ J1yi4lT4DsJEuRE7C1StNnfrmbMWs7b6wio3pqewheiAuXPE0Xjc+nAxW3pi0EdKwys8MucWxgn
+ 5hfqBxVQSzdD01uGryw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX1xGryuN84Htg
+ z/j/JqQXGUM3Tfqsa9pY7vbdESU0LWfREet4qPG5a9e97zjHNQffOozUb8NonMiWC70cv08I5CU
+ uxzgb+Fmm4a+K+ojPKT2gruPt736hU4=
+X-Proofpoint-ORIG-GUID: 39u4mUhF--Ab70UPKwK1-gaWRrlzahNW
+X-Proofpoint-GUID: 39u4mUhF--Ab70UPKwK1-gaWRrlzahNW
+X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d6776 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=jk2iGotJ2Xi8wipvegsA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ suspectscore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_040927_461211_EEC32B34 
+X-CRM114-Status: GOOD (  17.03  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,34 +185,33 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:33:55PM +1100, Alastair D'Silva wrote:
-> This series adds USB 3.0 support for the Allwinner A733 SoC and
-> enables it on the Xunlong OrangePi 4 Pro and Radxa Cubie A7A, A7S, and
-> A7Z boards.
+On 11/30/26 11:37 AM, Stanislav Aleksandrov wrote:
+> On Mon, Nov 30, 2026 at 09:40:08AM +0100, Konrad Dybcio wrote:
+>> Do we know if all of these revisions shipped in production?
 > 
-> It adds the USB 2.0 UTMI PHY driver, USB 3.0 mode with Type-C
-> orientation switching for ComboPHY0, USB2 CCU gates, DWC3 glue
-> support, an xHCI W1C port change quirk, and DT nodes.
+> 1. The vendor firmware has r00-r22 and r25 devicetree overlays.
+>    The bootloader selects the highest one that is not above
+>    the board id.
+> 2. My headset was bought very early. Its board id is 24, so r22 is
+>    selected.
+> 3. The r25 overlay was added in a firmware update (I610UEU2AZCI),
+>    about half a year after the headset release.
 > 
-> Verified on the Xunlong OrangePi 4 Pro with a SuperSpeed (5000M) USB
-> 3.0 flash drive. The Radxa Cubie A7A, A7S, and A7Z board changes and
-> USB-C orientation switching are untested on hardware.
+> So, I assume that only two versions of the headset were sold: the
+> initial one with the Sony panels (rev22 overlay) and rev25 with the
+> Samsung panels. I do not have a rev25 headset to confirm it.
 
-You are mixing driver changes for different subsystems and dts stuff all
-in the same patch series, making it impossible for any one subsystem to
-take these.  Aren't they supposed to be broken up so that they can get
-merged properly?
+OK then it indeed sounds like we should support both. Let's
+split it up.
 
-thanks,
-
-greg k-h
+Konrad
 
 -- 
 linux-phy mailing list
