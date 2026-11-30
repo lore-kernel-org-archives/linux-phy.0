@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313AA606A31C
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CE9606A31C
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iooEPkgF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=XqrJwoN/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=inQdUiGY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,43 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cd7xU1YARM9wzEenc97/F9DtaRYIXohAQb+GHeiH5fo=; b=iooEPkgFfED1X9oCLsCGEf8T2u
-	k06FFZTm77EZdhrTO/1NRAogSVoT0Rn7zP0vX58BAVvW4cllTR1D44e8ty1f5g/Vo0Sw0ptDc1VJd
-	JULfGOvH4K6uUKtY2Lx9F6/rZSR4LI/GrYqrtE3k4yLCE/u+omweURskfBfPMTVfdHGRWCCkeXLSV
-	OpTlTbJbZCuCE8HA7FtJVdc47kdGogY+5bnbFd0JOVzcMpDuyxgD+YlBJfsmD/3wXQiubqMvaiqqS
-	/YKIdqfnXwrRHMxJCsGUjXE9ygSEWZENjIqOldtj5UKQAzFNmy5GiXVK6vgZhl6MYF7gkMWQqV67R
-	BF/I0vzg==;
+	bh=nVcfVRJR57jTTZWNyTcqwnyHb6uZIgOAT9EkxLdyNC0=; b=inQdUiGYIzEeP4W47QRz4+ADpv
+	yL5HczCKtOSlM1dSx3MK8LJoJxifmULQqthtd3N4PmEUwc0O84ZCnegaH5i7SN3rQBDv00hF1wXkB
+	2RbPclLxU7mFOJt/yemtAkH+rTs0KyObRXK9r/R5jxgEQ6Ko3aiPgPCWibBt7KYUC34VgLSYIU+cM
+	1rhN59cW4Ktnf4V5YTXn4+MWkfWV7dPjMigC56m8L158/0VPYkRr35pJbSV2HnwC0iKBPjrWBno1h
+	JoZGwnp4KQIQ7B8hZwo3KlpHXvZ7Yo1OhyCA1+AUd8xvmmryJN+uWf3YMTvg7Z5ZXX3ZfmIHvm8Vq
+	RwZPdHfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtuR-00000003H6a-3on2;
-	Mon, 30 Nov 2026 05:26:39 +0000
+	id 1xXtub-00000003HCG-48tp;
+	Mon, 30 Nov 2026 05:26:50 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtti-00000003Gk1-3RVW;
-	Mon, 30 Nov 2026 05:25:57 +0000
+	id 1xXttp-00000003Gop-0eOF;
+	Mon, 30 Nov 2026 05:26:04 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 92E9C45857;
-	Mon, 30 Nov 2026 16:25:46 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 2221745861;
+	Mon, 30 Nov 2026 16:25:53 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016346;
+	t=1796016353;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/sgs6O5uG6bur0lkBS8Bwi7NhjhmhznhD3ccfBsmf24=;
-	b=XqrJwoN/YvyRPq1faJi14ScjzUHh4h1Hj3dcH17JpQOOlfleLd2t6UExtMe41bltlFDv7s
-	SM11ScMjCM0v8QDw0Hj9JzpruKOOQpD4A0QYHesRn0nTuNl3CNt0FSrZQDy9V39EgDIhMA
-	V8Sw4e2nYnf9v/c4zv9x0FNxHpSl9aiQUEXK4u4GqRJnO9hzSNU0TQLVwZHcB0GuTMOJkJ
-	Fpy308NvJqy4EMoxK0Zb9zCsmVRoBJdj8aolc9ZyGYgEjiZ7MMx9yXOEDDnVKUdvyZWL6O
-	1BKftu5CR1OGpCeMs4xIPxkAgTRjh62I/NbMBBInrsvn8SvJapW2pRKa8ZKJjw==
-X-GPT-Reason: legitimate personal/technical correspondence. The
-	content is a technical patch description related to hardware/software
-	development (Linux kernel/Device Tree), which aligns perfectly
-	with the sender's identity (alastair@d-silva.org) and the mailbox
-	purpose. There are no signs of marketing, phishing, urgency, or malicious
-	links; the email uses a standard technical "Signed-off-by" signature
-	and describes specific hardware components (Cadence Combo PHY,
-	Radxa Cubie A7S) consistent with professional engineering communication.
+	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
+	b=n+BohfTryMwWYx8pwFeg8SHzdvYyrzfg4G4ph9c2+KzhOxwo5VedufmybulZIMo9Emjbx9
+	4zCxlzh0JVpnAK0W7GgNcFkpYs+zE1DWbZb7C88U7/tVC2F9OHQ/BvLahWo7LLaPKpCB+z
+	wKuKE/7e180DW8ZdAREB2MGgkQpF4dutWJENQ8T1p96xQONaqy9xr5l/FXz64aKn/DWHyC
+	gyd3ickvymcEk263mxYPMNIxlpjj1xYELToVOaqX24EK0P+ipR7hlTa7DlSjGAlXawE3qD
+	/4JTvB9+3y5qecfFC5Fj/hlfV1ykCdkPUAe0ABpKVy+z2nqRdmkCJOrz7Mdehg==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+	correspondence. The sender identity (alastair@d-silva.org) perfectly
+	matches the intended mailbox (alastair@d-silva.org), and the content
+	describes a specific technical patch for hardware drivers (arm64/allwinner).
+	There are no indicators of phishing, no suspicious links, no urgency
+	or fear tactics, and the "Signed-off-by" line confirms a standard
+	developer workflow for open-source software.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -76,18 +75,17 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 8/9] arm64: dts: allwinner: cubie-a7s: Enable PCIe
-Date: Mon, 30 Nov 2026 16:24:49 +1100
-Message-ID: <20261130052450.177136-9-alastair@d-silva.org>
+Subject: [PATCH v2 9/9] arm64: dts: allwinner: cubie-a7z: Enable PCIe
+Date: Mon, 30 Nov 2026 16:24:50 +1100
+Message-ID: <20261130052450.177136-10-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
 References: <20261130052450.177136-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_212555_959014_1AD6912C 
-X-CRM114-Status: UNSURE (   8.69  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261129_212601_847409_3D214260 
+X-CRM114-Status: GOOD (  10.17  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,22 +107,22 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Enable the Cadence Combo PHY and PCIe Root Complex for the 16-pin FPC
-PCIe connector on the Radxa Cubie A7S.
+PCIe connector on the Radxa Cubie A7Z.
 
 Use CLDO5 for the 1.8V PHY supply, PD20 for PCIe power enable, and PD22
-for PERST# per the v1.10 schematic.
+for PERST# per the v1.10, v1.11, and v2.00 schematics.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 21 +++++++++++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 21 +++++++++++++++++++
  1 file changed, 21 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-index 98a878a2d739..de69fcc2709a 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-@@ -59,6 +59,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0_sys>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 049e6b67c23a..48c09a00d126 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -60,6 +60,16 @@ reg_ps: regulator-ps-output {
+ 		vin-supply = <&reg_vcc5v0>;
  	};
  
 +	reg_vcc3v3_pcie: regulator-vcc3v3-pcie {
@@ -134,13 +132,13 @@ index 98a878a2d739..de69fcc2709a 100644
 +		regulator-max-microvolt = <3300000>;
 +		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
 +		enable-active-high;
-+		vin-supply = <&reg_vcc5v0_sys>;
++		vin-supply = <&reg_vcc5v0>;
 +	};
 +
- 	reg_vcc5v0_sys: regulator-vcc5v0-sys {
+ 	/* Board wide 5 V supply from the USB-C connector. */
+ 	reg_vcc5v0: regulator-vcc5v0 {
  		compatible = "regulator-fixed";
- 		regulator-name = "vcc5v0-sys";
-@@ -68,6 +78,11 @@ reg_vcc5v0_sys: regulator-vcc5v0-sys {
+@@ -70,6 +80,11 @@ reg_vcc5v0: regulator-vcc5v0 {
  	};
  };
  
@@ -152,7 +150,7 @@ index 98a878a2d739..de69fcc2709a 100644
  &cpu0 {
  	cpu-supply = <&reg_dcdc5>;
  };
-@@ -129,6 +144,12 @@ &mmc0 {
+@@ -117,6 +132,12 @@ &mmc0 {
  	status = "okay";
  };
  
@@ -163,8 +161,8 @@ index 98a878a2d739..de69fcc2709a 100644
 +};
 +
  &pio {
- 	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
- 	vcc-pc-supply = <&reg_cldo5>;
+ 	/* VCC-IO */
+ 	vcc-pb-supply = <&reg_swout2>;
 -- 
 2.53.0
 
