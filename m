@@ -2,148 +2,175 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20149606A320
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 07:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8951C606A31C
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 08:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4M2RqgWz;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=nuvoton.com header.i=@nuvoton.com header.a=rsa-sha256 header.s=selector1 header.b=naHCZKD5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oMiNIuCr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bQOlEoy2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XDphL7mr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FqWVEX2xYLnGWAr9dS/KG0kP7K5RbjC/tolFeFrUiS8=; b=4M2RqgWz2sgyEmUYdWmv0hsmLQ
-	dN2tzBUQYHC49RrDordSpu27Oz0f6LMZ6Q+7mcpjCNbCBKtHi/gVprlaZwiJ1lOrUyZzZRkXJtC5D
-	pQNrz6pyJB6yGusKO5EHJkQg0bBH22jLzU5Ge0P3MPTOhVN9+9c/hkb6f6ngy/mFRb2Tz0Ajjyja0
-	EGKZpSSXxGO2NQTXEa+MWjyfsgCQGTHWmyiPyfdsfr27KgjZRukJszMsTRThd6Qha0NkHpfE1mqGA
-	Z4LBZJbX6hyxb+HPKYwFUyfLg3KqfyLFQfsGrGfTGKSqI2cmxG7f6BjFbFsHD6dg3UXhXCRXvdMTJ
-	i1mxOe8g==;
+	bh=wXdUT2SRaVK98H0hATAxRiptZEvkKr/L8Pzp0ZVQq94=; b=oMiNIuCrLqTaxJgztxn8eebyAE
+	A+IYeIZsuds++3pDhe8V0ok9W7sSy6YICjktj3iEd1F3STRVWhGc6VIKsj1wPhIqOe1z7LAhAbmS0
+	JlAVT5JQMGgY7A7Irt8ifDGj5rimLMMmMr6E7WgWEzaVzDmw6W9sx4J3pPKiWlMUOoBdezbpDdTjz
+	8ZDxebpokHKlHbhP2rH7ZEc69qeyeY01JmKW3cBZ6jii2w1WiZYx8KxTi32MZOigRTrv+ogiG0YHc
+	U3Xl+N6nQT1OUojGs2sFBaGQxPhVMFPXzSdnjmq+Tn2byPWb6eXQJ6IES4XM3/hOKZlR1k21HxBs7
+	hYkS2o9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXw3m-00000003d5c-3Z2U;
-	Mon, 30 Nov 2026 07:44:26 +0000
-Received: from mail-koreacentralazon11013013.outbound.protection.outlook.com ([40.107.44.13] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xXwvv-00000003nXi-1DPR;
+	Mon, 30 Nov 2026 08:40:23 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXw3g-00000003d24-0ToW;
-	Mon, 30 Nov 2026 07:44:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZHBrYs651BRUefYibC5RP9yaTHzCcWR7bGhPXXD9aQZf7AuPh4duxR7/05w9g2yW4BtEN5jBOmOuWx7adh0T/0qUehKajJ1a6RxFJbyy8UEtGJ04GsoSc6t11f4oyqdejLPtoEDT8y7RZlZ3N0QbQj+Q3xKKzoklhPeLYmjCRcyhi9YT0jgcWPV5B9yeo4u0HhPwrm+2lmjQqV9gjPnJ34JsLCSjnc01yV4IkG2ZYiWbDd4kzPoI4x0jpBBOJ77K7zDv3R0j/9P9joaSdvRkqyr28ebuPub/n3+cFOuG3cvf8QMKm8kFmK7+gII0FeUOuGM/zU9LcWzPbMzJlpJYNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=S3ox5ulR55iKgBH0kNwNHGIxt7xbZ8ypIzBafX1FVXc=;
- b=E5VRkZxBw70WE8fCRQSfWgCtyNu6UuS01iYqDBUpSgT4RZ3lc8YgRUQ3IbPiQ+pV0ZC8/FYto1R/BqtcGYlcBhnjj0NqWNjnyYlWF6i9cGEcor6nfg1+HSU56m8vj5XW7wNpvv6td/yFsFEtQQBwVvfTsVXcp4TIO7Jv5BE33BIADrZO3RMtRIprRZEhhbHGhhm/lW4xvRIxf/rfQqZcTrPl8hJnlGpzGAwJVTSWhKKAnfT4vQS474ZH57fl+AuTr35nxPabnVexCiKDwcC2QKq01/KBNLRjqxwLSHAQLZhTmbZap8h/nJJWJHvynERD5ovb+kQ/UfqCtC7b/vq0lg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nuvoton.com; dmarc=pass action=none header.from=nuvoton.com;
- dkim=pass header.d=nuvoton.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nuvoton.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=S3ox5ulR55iKgBH0kNwNHGIxt7xbZ8ypIzBafX1FVXc=;
- b=naHCZKD5sOzoObZog1zZbWyKOt7TZCeteEMfxYfZZRHVHnnQaR6sZykPUU3kruXyW9GHomD3XdcuuyGTxw/LnkST66conS5XYECwMT1Y/I1ZrBQLNNl4PP+SzQxBC7Bo4PBO6bTfP9dSWStgUH7Uvldz2Op+c7t+DjIZtn9B2gEQ/GPa4rRXZ4nGt3W87gJcobbPk2LizVhBJQrmU9Ed99sYvfbGx+gxbWEvUw8fuCc659VP++oFML0o/1b+Xw66GZAURE1jbhOStCSMVct8ny7vGJytl6GzcnNwUMnMckwZjGSJhEQYoewSi6fjPLpOZcJr1pR5VgT0rFxfYPbW9g==
-Received: from SE1PPF994939445.apcprd03.prod.outlook.com
- (2603:1096:108:1::85c) by KU2PPFA9A310A67.apcprd03.prod.outlook.com with HTTP
- via P2P; Mon, 30 Nov 2026 07:44:11 +0000
-Received: from SE1PPF994939445.apcprd03.prod.outlook.com
- ([fe80::a0d3:2634:1956:5a04]) by SE1PPF994939445.apcprd03.prod.outlook.com
- ([fe80::a0d3:2634:1956:5a04%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 07:44:11 +0000
-From: "YCLU4@nuvoton.com" <YCLU4@nuvoton.com>
-To: Joey Lu <a0987203069@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>
-CC: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Catalin
- Marinas <catalin.marinas@arm.com>, "YCHuang3@nuvoton.com"
-	<YCHuang3@nuvoton.com>, "SCHung@nuvoton.com" <SCHung@nuvoton.com>, Hui-Ping
- Chen <hpchen0nvt@gmail.com>, "linux-phy@lists.infradead.org"
-	<linux-phy@lists.infradead.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v9 4/4] phy: nuvoton: phy-ma35d1-usb2: extend to dual-port
- with OTG support
-Thread-Topic: [PATCH v9 4/4] phy: nuvoton: phy-ma35d1-usb2: extend to
- dual-port with OTG support
-Thread-Index: AQHdca7Cqbwp/CJyf0Sqw2ggCt0LvbdB74EAgAQKrgCAAF7oYA==
-Date: Mon, 30 Nov 2026 07:44:11 +0000
-Message-ID: <SE1PPF99493944556A6A1577A88D5F10FD5F54E2@SE1PPF994939445.apcprd03.prod.outlook.com>
-References: <20261111073137.381966-1-a0987203069@gmail.com>
- <20261111073137.381966-5-a0987203069@gmail.com>
- <179578192017.13164.17032072234431650540.b4-reply@b4>
- <fc0f61f4-cad1-464b-9bea-b520e9cf7e2c@gmail.com>
-In-Reply-To: <fc0f61f4-cad1-464b-9bea-b520e9cf7e2c@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-traffictypediagnostic: SE1PPF994939445:EE_|KU2PPFA9A310A67:EE_
-x-ms-publictraffictype: Email
-client-request-id: 42b065e3-0626-4a67-ab01-101dbbfd834d
-request-id: dff211f2-1e60-4b45-7f25-08df4eb5b950
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261021135927099003|261021123027099003|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261026121527099003;
-x-microsoft-antispam-message-info: tjF+xlqpVAP6+aAHVh3999teovkhmOHwV7IXJPsjqXoE5dPWrYnFzss+CLajDSTMHUnajy3QyNIWAnURLehN35dN3i7A0Jipll9emMa3IKnsMHh0+h0EjF3riJ1HWVc0tMzRKP5nLZfcw3YlxuTcZmJvVUFdAJgoPuifDC/WSuaoXevOtxW6tT0eRKpfdvsl0vPO8gHdr9MyKxeqcRH3SNIzJjR+laHXnfRhk+5LZ/Lpuu9v8C3iOuWo2tHC3LJvVidSZ5pAERar+xVjMBBglsK/FcaDR4+GI30QdBeBG+pijDvzDkD0yN5uMr4qQOt725vCOtNj7XCXzBN92GArM1N1viO5Cl1oAow9VMeQsC0SeLUHDInlF9evHCj2Y/mgNvvui8Cn3+S6X6kFzGm4JloQKEfA8zCeM1uFNZouS4MzrJGsYxcHWBEUV3oPyeqdSFhlOJQYb2SmelP4JcFU84JvfiWlY9Sz1Oxzirp3YG+xmmQNSjs198EC2GMCz8Je3sFRSS+vkJ+K8bKxtCpuG2rc+2phOGUOPUzjr+r0FlECO5e93e2hzZ+TtVEn+NXnZGEjYVFS+QScSMw2sEpmLeYQqODyB77dU98HMgPvfaaBr4jxtpyIe5pSNmTtd0vY6HgpmH9F3ftTAb3yU+C/j/8ou4zOh6moqpTjNg3LnAs=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261021135927099003)(261021123027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261026121527099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?QWRkYzRFMkdqckhOSkY3a0U1cDB3VU9iRWFCNmtoU2RwdnVDajQvNnZSWE82?=
- =?utf-8?B?NENZWFlvcW5seEFKUnhDeDlaVzFla2dGNWJTNzFZUjluNk55MmVLaFNYeVlS?=
- =?utf-8?B?Zis4NTVtVFNFZ3drVjdUTVZvZTRoOFFZVEpTS210Z043cklvcUZiL1VMTk5H?=
- =?utf-8?B?WERJUnlkcW1FQ2dMNFZWekhmSUh5RXZSaVIvNHM0TFRDN0JlZVd4QUJ3Nncy?=
- =?utf-8?B?QklkRHQ3T0RWZEIvOEE4eDN2V1dDNDFNbHd4OGczZnlYYVNZcEpJVXdRVk5s?=
- =?utf-8?B?WDNuWlhuU0RVaHB1OE1TZkpDYVpNTTZ2MjJwUDFtd0N0ek1abi9UeGg5SGti?=
- =?utf-8?B?ZGduc2dhWFJnbWQxdFgwUWFkKzJTUVQyWnFDdDN1VXBXbG1OQ1lPdDRwK1Na?=
- =?utf-8?B?eUxzMjdMYUFIUTVCMHhvdnRiWlR1WTRoOVkvNEEycmNtQkl4eDlPYlF6WXBx?=
- =?utf-8?B?MURSSHJyeU5tVWdZVXZvK2VhQ25xZWZKejlDUnhKMGgyaDI5YytZZm43MG1D?=
- =?utf-8?B?ODFwQW9SOUQ3citKTjZ0N01lOFdQeDJXclhMNlB0blhzQllCZnpGUXJoZW85?=
- =?utf-8?B?c0liMTVwREVPck0wOTNCZVJ0Y1lKbXV6dmlVenJmTDNzZnpDdUdCN01JTHZ4?=
- =?utf-8?B?U1lvc1AzT0g0aGVRaVVHdW4yb2JoZ2VEaWFUdGxLVkJpYnZGRjFLYjd4bWkz?=
- =?utf-8?B?S2pPWW1zVXpneXNJTGxKUjJhNGViSW1sMVl0NjBvTkFWNFJia0ZNUlBody9s?=
- =?utf-8?B?THV4RzVFK0sxQmlCTjhEbVJVSnhPNVNVSkZGU1piM1Q3bFl2OWxLRW1EejMr?=
- =?utf-8?B?QVVwK1VIeENVK1FFWHZNUlIwS29oaTQvRlhnN29RaDNGcE9CWGJVejNJdlJh?=
- =?utf-8?B?bFhad1ZBT2NNWis3NnB3SXJaQ0l5QkJ4TWJhdTRnaTVMYmgyQkJiV21paldM?=
- =?utf-8?B?L29KZndzSXpsdVpGN1Z3K2dRV2V5U3NWbUJsM1BJakdlanYwNkRzRTN2R0s0?=
- =?utf-8?B?RFBJd0NyNytxSS9ReFQ0MSszeWoybWIvQTNsN3FBTWp4bktxZXFBMkdFcUgr?=
- =?utf-8?B?UjMybUxJOVg3QnZpZjU2aXBvZ3hrMkVZOVVUcjYwalZSWStyUGJhRzZ2bXIv?=
- =?utf-8?B?Ti8rd0tPSnptaUExampZa0pOeXd6a2dVVWdDVVp4S1M2cEc4c1NxQTdNWWVK?=
- =?utf-8?B?WFpVcndOZjBDL0lKcWtmWEpDOFNvVjg0QWE0c05hYnF2TGZJL1dqWTJOOTRp?=
- =?utf-8?B?M1pya2tpM3pQOGVRNnZwMGp4eVRTc0UyTk5JQ0VJeDFmUk12VWpEODd0VkxG?=
- =?utf-8?B?cFV6V1R3bVI5UVYvbFdlOXdMakpLZ3FXL0RnOEQvaU90clJKNEhzVEc4b0dN?=
- =?utf-8?B?eXpicDgwdWovTER6d0thSUUyckdFZTFhMm45WVNWSFh5eE1kd2ZQOGVhWXZJ?=
- =?utf-8?B?M1FlMEVMeGROV3p1YzVLOTZpMFMvOVprM3Npa1k4RkpubFRYM2MvbXRRdm4x?=
- =?utf-8?B?UWcvd2k5VUxiK2lpdGcrZk5sbkd3Tms3Y1pjaWV1emNLeC9IUTBQUEFQaXZp?=
- =?utf-8?B?UnhKUGdFMEdmd3NqeERDeWsrTDIxQ3gvN1owdGhvODYvYktGQVRTRUxvUVVp?=
- =?utf-8?B?Q3owL1h2QVlDVnJFTSttUFZkbDJjWHBIdzE4ak02aTU3TDNPbXpZNWtxYVBr?=
- =?utf-8?B?bUR4UjU5SkFLZ0VRdVlyMjk5b0FSNzhMK0Zpb2FpcDVPbW9lRk15Nlc3b0ht?=
- =?utf-8?B?RmFNcE5NajY2RGRvNmx5ZEt3L0NzcmlRUyt3Uko2d3IvZ21xWTJTSHZSVzIz?=
- =?utf-8?B?VmZ4QzhqL2dXazJ4U0htcXBXcnE5b21GWHhjYjE2WjhvMUJ4bzJleDhXSUt3?=
- =?utf-8?B?WjNhVGJxTGtrZ0thWkN4Zm5ramlXVTdieUtVUGZmZ01ZUjNBMzliREVrL0ZS?=
- =?utf-8?B?MW5iVGcxZ3JPSThvVXJ6Qk1RcmJpMjlRbXdFZEdPUHJqZzNIZTZXZ3MyQ2p6?=
- =?utf-8?B?U01EVzhaSkhzRzdZdmF4UFhLbVBLSjR0SlpDMUJLc0ZkTlVPaUIvNlY4VCtU?=
- =?utf-8?B?RUFWdk95ZzJPUytZdlpXR1U5MWEvTXNYcVMxOGNYaXJBdDJ0WlRKU0JDUnVJ?=
- =?utf-8?B?VEp4ZHJzbUlrUlpBNmt0VHF6MHBYLzB3eUJJYm1rSlJNTkZiKzUzSzUwMHBs?=
- =?utf-8?B?ZTVJekVxYitqTkxuc2J3cG8zYVFzWHVhYkhmc2dBTXJvNXZYNUVjSWZ1NHVH?=
- =?utf-8?B?RmxIQjdsSVhlbFVzdm9hbGRsS0hLQkFDcjJXREx1YW1TOHRNR3ZuYnlkWi85?=
- =?utf-8?Q?GpJ6UjyhtZ209fUUC1?=
+	id 1xXwvp-00000003nWK-0MLM
+	for linux-phy@lists.infradead.org;
+	Mon, 30 Nov 2026 08:40:21 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GFsq2039594
+	for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 08:40:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=; b=bQOlEoy2klWIOKsd
+	bVVRjwvL9Xeew0KgEznX86oo3m6sjG0MejDlMvdmGV3q9/uBwF1rQXeaAfsjyiZu
+	q1LWyN/Lk7ZbzsvoAT9ljOp5JjK8xtFF70CpZdU4+gXcffWD4ZvqK0t5OUfZ4xH6
+	sjbaKDoE/NLpE0rpy+PM1olMpf+vDaT/LwEBOJxDfhmKvfM1TgEQNkLC8AwhE+fZ
+	boMh50AzhFxCmitovUaoJhntPQl30WPQYrnB+jCWpixpxOGC+Fs34Edicu1GU7mz
+	rPqOHkfIudy/VWRzBbKj3rhWxoF+HayXOAuUlgMBxQN4843LY2rgapj6A0qnYwyJ
+	xx+mcA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurrf6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 08:40:16 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d3ad11f50so14244931cf.0
+        for <linux-phy@lists.infradead.org>; Mon, 30 Nov 2026 00:40:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796028015; x=1796632815; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=;
+        b=XDphL7mryLOFgtZIIoxjbT50pUsv3lPJsWgJyt9JQiGA1nBLxjjyf+GXpnYABArZgT
+         ZEsFCmiYiockt/m2yp0iCbl6PDRo+m2UMFHHiX3vZ8DcAIDD9T5GDIpapvobIIRMozvj
+         ix4GWoT1X0mjXoZMteRi4L+hujRnqPJ14ofdG+PljQDE03PmxJpYhD6fH/DryQr7ra+e
+         o2AedtnWu3cKteHmmU5b13VINRJYfh/CE/u/BTYHO/hSxc5Vg/FJa3s2SoK/a+YIIEgs
+         jie9eq0VEfBr52Zni3ydv0JGjujeVY7rKQiL2ovcVULCXARPZK79ujUv1VwcNVbfANv4
+         gu6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028015; x=1796632815;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y6nsm+8eOyp76Vviae+gYp/iFo4ai5v1F8ovDNIIyNI=;
+        b=QPeFgnO/t8l1VE83XYWkeCqdTMtHzSZMvh9Vfmw+tLbKGiNZi0AKJkA5gsN+pQmb1j
+         qbB0dYjuL2GOCylhJdQ9dQVto6dFnMuiEKaGhX0K6rZNT/6aaIcHa4WVQ1tPXHWlWr8j
+         V1k1M96K5Kf57NbIBl1YpaY5maA2LFvHXV8M+hmD5ZP3NSwHc+mrNU0k9JJfAnZh+OLT
+         Hdpg6sIm8hG7QsG+VT6FK8/6AGlICESKz0HiF5kPH5NN+uGb1uSlW3ShrOXVRY8LXHKW
+         G1nuh3176mo1yszCvP7zcc7C4hIkrmqqJ8zTMuZH9SUTCPgEPBvRq2azc5u1RLPhWoG+
+         HK3A==
+X-Forwarded-Encrypted: i=1; AL+hErGX+I7w7xWamZOi6XPFDNH3lOTPb0i403i1j0qBUHZLEAzOtZk4wjenQMCENkbJ/f9GS7ZySInqkpw=@lists.infradead.org
+X-Gm-Message-State: APuU4Z/4Cv31rufDBtmfJ9O3oQhAVyw/zYcHEs5klSgils/TvkDnNfBq
+	sPZT0ku0LVRsa+1WdJBKANmVkLpN2WsOVgTxqeAQb76wZO5akAUswO50Xg5jJKmw7DpyTngI1XD
+	NRf/IONPL1F0/5Te2dtnu/7t3aFJfJa5ziOgIvkdbDVgiBhk7GCmFVQ0q8rQmD2TcCfYI
+X-Gm-Gg: AZFdTZfy2SroDBgyHB6wZbntDbS/rD1dEtbgrKuL+4l2k3y5L8kMRglVNC8h9Fm9U5P
+	1B7CJBqiBjd+LKBTpaZfOSGm3/eibT/bfGopWyzNXc/oHSzfgzWeFIhVQ8KeH8JjeitzHJkEknk
+	n2+dhCAnr/pFmmi1bj26wR3vJGmpAvdVzV1yCYhHlp3tIQGQU9LvIbqZrHp1Rah9xIPssoiyXZX
+	q7uierO0a/Ea8/fOUwoNFKwiq0xEDZYY0bQ7VZRJtmwJBA8jhRXBWVhmnZzizpp1NZBqUjvxc9O
+	j4e9CKDL4V5Ij/OoQRTgxrN9W/cfUkiSzB56XViq9r1tJ175VzxVpouP7CXRHWZ4bTuvsMJL/xv
+	FtNZ0iW5rn20ZSLQxe0c0vw8SGpIYvYOmzxZ6GOus0WoBQtClUv6lclsvcJIKrZps/3tIHxg=
+X-Received: by 2002:a05:622a:ea04:20b0:55d:3211:e2e5 with SMTP id d75a77b69052e-55d76740b19mr580978921cf.0.1796028015301;
+        Mon, 30 Nov 2026 00:40:15 -0800 (PST)
+X-Received: by 2002:a05:622a:ea04:20b0:55d:3211:e2e5 with SMTP id d75a77b69052e-55d76740b19mr580978291cf.0.1796028014776;
+        Mon, 30 Nov 2026 00:40:14 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b00117dsm1129622166b.80.2026.11.30.00.40.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:40:14 -0800 (PST)
+Message-ID: <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 09:40:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: nuvoton.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SE1PPF994939445.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dff211f2-1e60-4b45-7f25-08df4eb5b950
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 07:44:11.4905
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a3f24931-d403-4b4a-94f1-7d83ac638e07
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: WnTkhpFQ1fz+DOeu4DNOYoQi4+Wz1RmZwqrBkPzLUyRW6g/X6oHIb7nNTABqMDpbkKisw1sW2I2NqsDVx2t93A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU2PPFA9A310A67
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
+        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com>
+ <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com>
+ <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com>
+ <20261127231445.3623202-1-lightofmysoul@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261127231445.3623202-1-lightofmysoul@gmail.com>
+X-Proofpoint-GUID: gj0qvlgsChOr4i7WfFYhPw-Bm2uEPeCr
+X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d3670 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=s1-vNi7zKW0dCdZMMZgA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfXwypnmX4/bPvn
+ YCtGOdWgseSiNkxnq/dY/+r4T/9rJ3QHhQHhgDnpkKuACo6iyI3YjXAnlmEmcqHhSmF9oFbn82R
+ jIhp9kDYkvWYB/4dE4wHJQUY0j1HjTcCG3crELIiV6FP7pEK33ACdWF/+Rqil5spREVsaYggiTH
+ xkw0lF51M0AyG5SqUlzmQF29SbZM5E+RCboPJkwh82wY2z67EFiFOtNmmq9pOvV8AJCcC1QeuoL
+ 6exiusYF9+ilW9LH0jrc+Tpgy2Nkla1BI3rd5CI6IrbQqajv61w6lFRGxe32Ux633lv82oUqlvZ
+ RFBgwbZPxxUKqTujChO3dBmod5J11j+7Fq/KvkPh2CnOLPZnmrj+USnS5V+cyzyOrz4UDI0vZWu
+ sOOZwnWP28CjgkW28aswLVV63WIUAEBZlTR20efHmEobDxE7tczFxOiJFMWKNJlC5eZF6Eyd5e1
+ D6XcKGhES4STySuZOCQ==
+X-Proofpoint-ORIG-GUID: gj0qvlgsChOr4i7WfFYhPw-Bm2uEPeCr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfXwF0ARlG8h0l4
+ 1kyZSll/NY4aPYFMMf3orMKO79MmVHs6lro4GWfeLEuQ7SrL6fqNMWDPv1EAv8ru2DrAnd3SCvq
+ Xnz5AfRaP8rY27PeSoBpZBgzb/Ru9Ck=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300034
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_234421_410910_3D422735 
-X-CRM114-Status: GOOD (  14.89  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_004017_142408_3FAD786E 
+X-CRM114-Status: GOOD (  19.66  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,64 +183,41 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 11/28/26 12:14 AM, Stanislav Aleksandrov wrote:
+> On Fri, Nov 27, 2026 at 02:58:40PM +0100, Konrad Dybcio wrote:
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> 
+> Thanks for the review.
+> 
+> I've implemented support for almost all of the hardware in my
+> local branch and I have found that the headset exists in multiple
+> revisions.
+> 
+> So, I'd like to make a split:
+> 
+> rename: halliday-samsung-xrvst2.dts -> halliday-samsung-xrvst2.dtsi
+> add: halliday-samsung-xrvst2-rev22.dts
+> add: halliday-samsung-xrvst2-rev25.dts
+> 
+> The .dts files will initially contain only compatibles.
+> The real differences between the revisions are the DMIC drive
+> strength, the display panels and their supply voltage, so the files
+> will be 'empty' until I send my sound and display series.
+> 
+> Is it OK if I send the split in a v4, or is it better
+> to do it in a follow-up?
 
------Original Message-----
-From: Joey Lu <a0987203069@gmail.com>
-Sent: Monday, November 30, 2026 10:02 AM
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>; Neil Armstrong <neil.armstrong@linaro.org>; Rob Herring <robh@kernel.org>; Krzysztof Kozlowski <krzk+dt@kernel.org>; Conor Dooley <conor+dt@kernel.org>; Arnd Bergmann <arnd@arndb.de>; Catalin Marinas <catalin.marinas@arm.com>; MS10 YCHuang3 <YCHuang3@nuvoton.com>; MS10 SCHung <SCHung@nuvoton.com>; Hui-Ping Chen <hpchen0nvt@gmail.com>; MS10 YCLu4 <YCLU4@nuvoton.com>; linux-phy@lists.infradead.org; devicetree@vger.kernel.org; linux-arm-kernel@lists.infradead.org; linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 4/4] phy: nuvoton: phy-ma35d1-usb2: extend to dual-port with OTG support
+Do we know if all of these revisions shipped in production?
 
-CAUTION - External Email: Do not click links or open attachments unless you acknowledge the sender and content.
+Konrad
 
-
-On 11/27/2026 8:18 PM, Manivannan Sadhasivam wrote:
-> On 2026-11-11 15:31 +0800, Joey Lu wrote:
->> PHY0 and PHY1 use the same power-on/reset sequence in USBPMISCR, with
->> PHY1 control bits shifted 16 positions relative to PHY0.  A separate
->> driver for PHY1 would duplicate this logic, so the existing driver is
->> extended to manage both ports.
->>
-
---------------8<-----------------
-
->> diff --git a/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> index 0b9976fb15c1..bc706356c434 100644
->> --- a/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> +++ b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> @@ -1,6 +1,12 @@
->>   // SPDX-License-Identifier: GPL-2.0
->>   /*
->> - * Copyright (C) 2024 Nuvoton Technology Corp.
->> + * Nuvoton MA35D1 USB 2.0 PHY driver
->> + *
->> + * Supports PHY0 (USB0 OTG port, shared between DWC2 gadget and
->> + EHCI0/OHCI0)
->> + * and PHY1 (USB1 host-only port, used by EHCI1/OHCI1). The hardware
->> + mux on
->> + * PHY0 switches automatically via the USB ID pin.
->> + *
->> + * Copyright (C) 2024-2026 Nuvoton Technology Corp.
-> Are you affiliated with Nuvoton? Your email doesn't say so. So you do
-> not have the authority to change the copyright (not even extend it).
-Sorry about that. I'll restore the original line and keep it unchanged.
-
-Hi Mani,
-Yes, I'm a Nuvoton employee, and this reply is sent from my company address to show that. I submitted the earlier versions from my personal mail only because the company mail setup goes through a proxy, which is unreliable for sending patches.
-I'll restore the original "Copyright (C) 2024 Nuvoton Technology Corp." line in v10 and leave the copyright untouched.
-Thanks,
-Joey Lu
-________________________________
-________________________________
- The privileged confidential information contained in this email is intended for use only by the addressees as indicated by the original sender of this email. If you are not the addressee indicated in this email or are not responsible for delivery of the email to such a person, please kindly reply to the sender indicating this fact and delete all copies of it from your computer and network server immediately. Your cooperation is highly appreciated. It is advised that any unauthorized use of confidential information of Nuvoton is strictly prohibited; and any information in this email irrelevant to the official business of Nuvoton shall be deemed as neither given nor endorsed by Nuvoton.
 -- 
 linux-phy mailing list
 linux-phy@lists.infradead.org
