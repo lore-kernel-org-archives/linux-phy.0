@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B93606A33D
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78658606A325
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 05:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R0Y1Y2ib;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=G4igDCCQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1gzzul3U;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Z7zbxYFm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yzGDxWF5btYP73E15rxWr76MIbBGPI+QDADkgpt3k1c=; b=R0Y1Y2ibFnVm8Znvuyu2YzQpm8
-	fosDsIU3Mnet+kYDFS7P+16iob5VZwmrC9M/gxt2ePndJD3QIqeDiOU9+3QpC6Bg6x5j4i3EhbIDi
-	kAuQ7Z0kwf3WuRdxImh5skO4mdEL01XWr4GDQGUzyRFE7E/5IRP2Rt1EYTGNStsTdHyar0P8clkb/
-	KWNpHXTED4KJor0O2ZcOVzZoJqQ8bdnDckUNc3VgMbPjWS8M/MQiUqISmmyzSk7dLrAmcnl/rzh1q
-	QyaXEGatBXwi7HFhjEibqNLaKjajXiCy+WWyFP+5b4DfA4xQCdd9GU3aIfdYF8GMyc1+mpsDPel8X
-	KrJz1vjA==;
+	bh=0QvYRFkHKj8cOOnjAhzxgGSkNmDzI6xQ9JG81t6hKTc=; b=1gzzul3UwSgSNfb95ElcIfAKr7
+	c9Wx2L3cZQHLyrWJ5tGwgizjEovWReAn+7TeDsps8ZFZTSPUBzoqCDZEjPodkXoPu6fncNTp9PpqC
+	AalMtxKUOsko3Ww5tnUYWIFzxCau84+wa5uTREh1ngTR1V7JzoCrKQZnqLYT9gnqyKJMVS8gIYes6
+	erm+LpgE/Sd8/Odt0b0c48hFgD3EfE5jytQzFdPWd50Gjdd5w7rmKzE+9gN6bQHcLlP/OGBMpwGnM
+	y1yEOmL6MIIlsaapV/tTEf4VkyezDGgOzV9MWBsQ/wF1Kz1G69DG00cSNK75aIIFmrv7dbs82KB5q
+	Bmu+mgNA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2s-00000003Imi-20el;
-	Mon, 30 Nov 2026 05:35:22 +0000
+	id 1xXu2x-00000003Ire-0P7M;
+	Mon, 30 Nov 2026 05:35:27 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2f-00000003IdT-0jn0;
-	Mon, 30 Nov 2026 05:35:10 +0000
+	id 1xXu2m-00000003Iip-1Cc1;
+	Mon, 30 Nov 2026 05:35:19 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id AC2FF4585E;
-	Mon, 30 Nov 2026 16:35:00 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 5BAB5411A9;
+	Mon, 30 Nov 2026 16:35:07 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016900;
+	t=1796016907;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HrJaQ4IGLrTeqJ8I6ef+9LA4sxmOsqML/877ZscWApY=;
-	b=G4igDCCQhnS6PnDsffyCR533OMdnpxqyT9Kkjxiim999oWmKMDFZAt3cmAcxGEwhqbbJPt
-	2F6WWm4eclvDhAgFkBvS3du/zD62y8hO5/2HL475FVUSVppN71mVuBhACEWnc/P8QgrACZ
-	xQkcUyT13PjnZe88MNNo6n+PlczSo78iOdE8+KV3Doo4hIpH3YKFqD/jfNhlRQBbrcbP4J
-	iYaWOP17d+mph6oHIWROStV5Z1hX8ET1Ak2x4RA2OLptFRYnf5WfDWt4OD7AhR+mOSwep5
-	9LA0pLUEuvEd4YyHDB19bGMZ0FILru6Su0+4+grmgtp+ujqr6dl9elx+ma8w2g==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	submission (Linux kernel style) which matches the sender's personal
-	domain (alastair@d-silva.org) and the recipient's personal domain
-	(alastair@d-silva.org); there are no phishing indicators, no sense
-	of urgency, and no external links; the content is a standard developer
-	"Signed-off-by" message regarding hardware clock implementations.
+	bh=JCSeTpgopOcif1bJoo+H4cKUUk6+2/9HgDaudXmyCaU=;
+	b=Z7zbxYFmOl6OrqQCJIJk6MWU7Ml3y2a8wyj7wtNus0fO3u89shTiiwNsyAUFOMt2By+upf
+	2ZZ3Lnt6EU9ncblRixZoraoOIUSCz5509kapP3PT0iuaf2VoezEnUzhZaHV2PNeujoJ4We
+	ayaN9z+ki6QMrChy9DPL3FbeywTTnjKTXMuCJ1Kd4k5GXRz/jmibtXPFv9rH/hiDynNrbF
+	qzOYpfz82DgCONCptWKOApR8Wzvob5aj5wlZCBgBb0bhts/gPfimLY361T0UF1D2UI0BST
+	tvGlhbySsC7TTG30ucWQj7Vq2OiqpD9iZxB10FUwqYy/Yj2wXEjdA/2MdsRStQ==
+X-GPT-Reason: legitimate; The email is a technical patch submission
+	related to the Linux kernel or a similar open-source project, which
+	aligns perfectly with the mailbox purpose for a domain like d-silva.org.
+	The sender domain (alastair@d-silva.org) matches the From header
+	and the signed-off-by identity, providing strong consistency. The
+	content is a standard technical contribution regarding a device
+	tree binding (dt-bindings), and the URL domain (devicetree.org)
+	is a highly relevant and reputable site for this specific technical
+	topic.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -76,17 +79,17 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 04/14] clk: sunxi-ng: sun60i-a733: Add USB2 bus and sys clocks
-Date: Mon, 30 Nov 2026 16:33:59 +1100
-Message-ID: <20261130053428.253765-5-alastair@d-silva.org>
+Subject: [PATCH v2 05/14] dt-bindings: usb: allwinner,sun60i-a733-dwc3: Add Allwinner A733 DWC3
+Date: Mon, 30 Nov 2026 16:34:00 +1100
+Message-ID: <20261130053428.253765-6-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
 References: <20261130053428.253765-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_213509_609169_A3E092E7 
-X-CRM114-Status: GOOD (  11.61  )
+X-CRM114-CacheID: sfid-20261129_213516_879890_95B4D757 
+X-CRM114-Status: GOOD (  12.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,57 +110,126 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement CLK_BUS_USB2 and CLK_USB2_SYS gate clocks for the A733 USB 3.0
-controller.
+Add DT binding schema for the Allwinner A733 DWC3 USB 3.0 controller.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- drivers/clk/sunxi-ng/ccu-sun60i-a733.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../usb/allwinner,sun60i-a733-dwc3.yaml       | 106 ++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-dwc3.yaml
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-index 958a2a2bcf76..ef22e82a4e05 100644
---- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-@@ -1317,6 +1317,8 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(usb2_mf_clk, "usb2-mf", usb2_mf_utmi_paren
- 				      BIT(31),	/* gate */
- 				      0);
- 
-+static SUNXI_CCU_GATE_HWS(bus_usb2_clk, "bus-usb2", ahb_hws, 0x135c, BIT(0), 0);
+diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-dwc3.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-dwc3.yaml
+new file mode 100644
+index 000000000000..081e019c0cb9
+--- /dev/null
++++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-dwc3.yaml
+@@ -0,0 +1,106 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-dwc3.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- static SUNXI_CCU_M_DATA_WITH_MUX_GATE(usb2_u3_utmi_clk, "usb2-u3-utmi", usb2_mf_utmi_parents,
- 				      0x1360,
- 				      0, 5,	/* M */
-@@ -1569,6 +1571,8 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(isp_clk, "isp", isp_parents, 0x1860,
- 
- static SUNXI_CCU_GATE_DATA(res_dcap_24m_clk, "res-dcap-24m", hosc, 0x1a00, BIT(3), 0);
- 
-+static SUNXI_CCU_GATE_HWS(usb2_sys_clk, "usb2-sys", mbus_hws, 0x1b30, BIT(0), 0);
++title: Allwinner A733 SuperSpeed DWC3 USB Controller
 +
- static const struct clk_parent_data apb2jtag_parents[] = {
- 	{ .hw = &sys_24M_clk.hw },
- 	{ .fw_name = "losc" },
-@@ -1855,6 +1859,8 @@ static struct ccu_common *sun60i_a733_ccu_clks[] = {
- 	&usb2_mf_clk.common,
- 	&usb2_u3_utmi_clk.common,
- 	&usb2_u2_pipe_clk.common,
-+	&bus_usb2_clk.common,
-+	&usb2_sys_clk.common,
- 	&pcie_aux_clk.common,
- 	&pcie_axi_slv_clk.common,
- 	&serdes_phy_clk.common,
-@@ -2189,8 +2195,10 @@ static struct clk_hw_onecell_data sun60i_a733_hw_clks = {
- 		[CLK_FANOUT1]		= &fanout1_clk.common.hw,
- 		[CLK_FANOUT2]		= &fanout2_clk.common.hw,
- 		[CLK_FANOUT3]		= &fanout3_clk.common.hw,
-+		[CLK_BUS_USB2]		= &bus_usb2_clk.common.hw,
-+		[CLK_USB2_SYS]		= &usb2_sys_clk.common.hw,
- 	},
--	.num	= CLK_FANOUT3 + 1,
-+	.num	= CLK_USB2_SYS + 1,
- };
- 
- static const struct ccu_reset_map sun60i_a733_ccu_resets[] = {
++maintainers:
++  - Alastair D'Silva <alastair@d-silva.org>
++
++allOf:
++  - $ref: snps,dwc3-common.yaml#
++
++properties:
++  compatible:
++    const: allwinner,sun60i-a733-dwc3
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: USB2 bus clock
++      - description: USB2 main function reference clock
++      - description: USB2 suspend clock
++      - description: USB subsystem AHB clock
++      - description: USB3 UTMI clock
++      - description: USB2 PIPE clock
++      - description: USB2 system clock
++      - description: USB MBUS DMA clock
++
++  clock-names:
++    items:
++      - const: bus_early
++      - const: ref
++      - const: suspend
++      - const: ahb
++      - const: utmi
++      - const: pipe
++      - const: sys
++      - const: mbus
++
++  resets:
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++  phys:
++    items:
++      - description: USB 2.0 PHY
++      - description: USB 3.0 ComboPHY
++
++  phy-names:
++    items:
++      - const: usb2-phy
++      - const: usb3-phy
++
++  vbus-supply:
++    description: Regulator supplying VBUS in host mode.
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - clock-names
++  - resets
++  - power-domains
++  - phys
++  - phy-names
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/phy/phy.h>
++    #include <dt-bindings/power/allwinner,sun60i-a733-pck-600.h>
++    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
++
++    usb@6a00000 {
++        compatible = "allwinner,sun60i-a733-dwc3";
++        reg = <0x06a00000 0x100000>;
++        interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH 0>;
++        clocks = <&ccu CLK_BUS_USB2>,
++                 <&ccu CLK_USB2_MF>,
++                 <&ccu CLK_USB2_SUSPEND>,
++                 <&ccu CLK_AHB_USB_SYS>,
++                 <&ccu CLK_USB2_U3_UTMI>,
++                 <&ccu CLK_USB2_U2_PIPE>,
++                 <&ccu CLK_USB2_SYS>,
++                 <&ccu CLK_MBUS_MSI_LITE2>;
++        clock-names = "bus_early", "ref", "suspend",
++                      "ahb", "utmi", "pipe", "sys", "mbus";
++        resets = <&ccu RST_BUS_USB2>;
++        power-domains = <&pck600 PD_USB2>;
++        phys = <&u2phy>, <&combophy0 PHY_TYPE_USB3>;
++        phy-names = "usb2-phy", "usb3-phy";
++        dr_mode = "host";
++    };
 -- 
 2.53.0
 
