@@ -2,85 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B28E606A325
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 23:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A22606A327
+	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 23:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sqPH/0H3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=M8oUjilX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pj2bc/M1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZfvImNRt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tRsVNKMwwwq379mAtHAWW0DIUBErSAqilEP467p6pes=; b=sqPH/0H34RNt7vaiGR3IyulkXd
-	rQ28szBTipZYx0jipgKIF1/wBgOGfBe4KO7eF/b4h0+j/H2vsGhpfAfVYINoAoio8xCm1SCwSRlt2
-	sBAy+lRohm27Vu/X0Fdg9+qUauWbrk+JOOYZUZtsJ7k1UmSYN/3yH0fFAte4aXvzFXGaPg/3nLPRW
-	664au5X+6lQhk3KxZr73EodgJgK+U+wLtPo9zC1NLPSh2Bx8NfzJk1psMaqEUkUU/XW+6sI9T4Xhf
-	cy7njI4LRvQFAvooaLMB2tbkd5qdr4LyQRSlAHYAfBDrp1nF8qxYuU4bdOWdtQZINtSmdGzh6cfgA
-	tIonR5EQ==;
+	bh=qhsYf++kCMxJN0Sp9vYuGvQwa5Iyh/6GkoX+HetbwT8=; b=Pj2bc/M1KLVqu8XPQfnwyHJRRl
+	A/YYx9IWv3H9QK9IonHJO9RWyiZV58P8Dbqnj1pkgguGNOZCueelGkRaMSB2Z70gOunO+/p49kG58
+	WFTSbNjpsVukAzqj7M4gBiCmttyeB/oJFB73ml4UIUo8q7yKgDNOAWmSnol/+DTwExv6XqzcJ/dW5
+	XNn4yMkcBh4y2cpMXWAVfwt+YBMXnhqfQKsRylFeDPNYtvoeSO5NiqO3XQx6K7zk5Zz7BLFGKVDkN
+	eL2VwHxVPyfEA4mKCbbJpQM1dzRlrbBWfhMMRlP7PpBjWvdJI2geVWRZd3TOWRtvmA6us7LApQgJO
+	2qrekUnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAO7-0000000620U-1JYk;
-	Mon, 30 Nov 2026 23:02:25 +0000
-Received: from mout-p-101.mailbox.org ([2001:67c:2050:0:465::101])
+	id 1xYATY-000000062LL-24YZ;
+	Mon, 30 Nov 2026 23:08:00 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAO0-000000061z8-3BEb
-	for linux-phy@lists.infradead.org;
-	Mon, 30 Nov 2026 23:02:19 +0000
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdffq2x6zz8vbp;
-	Tue, 01 Dec 2026 00:02:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796079731;
+	id 1xYATU-000000062Kr-3LYK;
+	Mon, 30 Nov 2026 23:07:58 +0000
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 405AB4015C;
+	Tue,  1 Dec 2026 10:07:49 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796080069;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=51Fu7bb4JaykEZBRIqWIjBGhzvQuyD1n4m3STTrbVPA=;
-	b=M8oUjilX+5qzXvArNYT9do1y11pzWRFPic+oR/46LhoIz2MoW3LTz1oqz1TxqVpk3VZlOl
-	ScWw9duTQigvTvgqqMUc4l2zbebYWxS+Egv9DY3Q7dNRd3GyoNdR0okaccFPTytMMTLS9R
-	pz3/+S0KKorO3Fi8aXbVstwik/XsfO2G4iQMltOJvuRZNra0BoBidR+ttpzCJrd+7s0fHe
-	afXXqGbRQBBUA+TlYozX51IBAevBIgBNtZBZi2nOT9AiIcTt8n2T2lnjc9UGMka2eAXuaC
-	QxGlIVx9VmVKU0gOraqlpYvxmjG6MnpXYR8C3ae4b+f7P3YatlHbwU5htSAhVw==
-Message-ID: <76cc2ebc-9e5c-48eb-8219-4577045f01ac@mailbox.org>
-Date: Tue, 1 Dec 2026 00:01:40 +0100
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=c1mIpYdfKawDaTvkXH/PLlChfmfNXCgtmMW1R8/Av00=;
+	b=ZfvImNRtip2nuZWY2PNq6DxrQ9NZVUCipz2XCJF77EyuDwpg6boRGu48z2iB7SJDpi6JwQ
+	XHBzsZSx1d7FdNNnAQK3JF2RAJekbVkSzIK74wWCiCW70CMjNdO3LzQ0Uk/pmneuzDPuby
+	dT/ADBtxvlWxeXyAfM2m5Y0jye7ifVQMoCZ1Xj5cVhHeRiccJ8dQqNo5fFao1WMf7K6NIq
+	ha64JIHUBPGmA2mKHHeoFfrsmMPzniRbLhqnB9yvL2BW153qQHkbF6im0L/WBfvF8u4DZ6
+	x5vUHs6mTmsMx+hDNzxaUKPmSsKpGfcWQ3yx6fZZd2w4vQRjOB6cPpLveuDDyw==
+Message-ID: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
+ Add Allwinner A733
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:07:49 +1100
+In-Reply-To: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-2-alastair@d-silva.org>
+	 <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+User-Agent: Evolution 3.56.2-9 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
- driver for R-Car X5H
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
- Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
- <hai.pham.ud@renesas.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Tam Nguyen <tam.nguyen.xa@renesas.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
- <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
- <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
-X-MBO-RS-ID: 55076f5fe042fec51f1
-X-MBO-RS-META: sfijdxa6b565n4czofcdk4hs39xy1n9i
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_150217_120463_0C7233CE 
-X-CRM114-Status: GOOD (  25.22  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261130_150756_990822_03C3AD42 
+X-CRM114-Status: GOOD (  14.38  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,169 +103,66 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 5:42 PM, Geert Uytterhoeven wrote:
 
-Hello Geert,
-
->> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv, const int chs, const int chd,
+On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
 > 
-> unsigned int first, unsigned int last
+> On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
+> > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
+> > to the two PHY reference clocks.
 > 
->> +				     const u32 cntxt2, const u32 txreq)
+> My A733 PHY binding v2 [1] already adds this compatible with the D1
+> fallback, and Krzysztof acked it. Your patch adds the same compatible
+> without the fallback and requires a third clock.
 > 
-> No need for all the consts
+> On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
+> specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
+> left enabled by firmware, so this doesn't establish that the clock
+> is unnecessary.
 > 
->> +{
->> +	int ch;
->> +
->> +	for (ch = chs; ch <= chd; ch++) {
+> Is there a manual reference or a test showing that the PHY needs
+> this clock explicitly? Could we keep the D1 fallback when combining
+> the binding changes, if it's still appropriate?
 > 
-> unsigned int ch = ...
+> [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
 > 
-> Or perhaps drop ch and just increase first?
+> Thanks,
+> Vinicius
 
-Can you please clarify this "Or perhaps ..." part ?
+Hi Vinicius,
 
->> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
->> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
->> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
->> +	}
->> +}
+Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
+an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
 
-[...]
+- With `CLK_BUS_OTG = 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
+  (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
+  is unaffected.
+- With `CLK_BUS_OTG = 1` (even with `RST_BUS_OTG = 0`): `phy_ctrl` reads
+  `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
 
->> +static int mp_phy_init_pcie4(struct phy *phy)
->> +{
->> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
->> +
->> +	if (priv->num_lanes[phy->id] == 2) {
-> 
-> switch ()?
-> 
-> However, I am wondering if the below can be refactored / simplified.
-> The loops seem to run from 0 to num_lanes / 2 - 1, with a.o. some
-> special handling for the first iteration?
+I also booted your v2 series on the OrangePi 4 Pro without
+`clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt = 0`) and
+the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
 
-This is the refactored outcome already.
+I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
+fallback. Since none of the four A733 boards enable USB0, we can leave
+`CLK_BUS_OTG` for when PHY0/USB0 is used.
 
-Yes, channel 0 is special. In case of x2/x4 mode, channels 0 or 2 / 0+1 
-or 2+3 are used for PCIe0 or PCIe1 respectively ; in case of x8 mode, 
-all four channels are used for PCIe0. But there are exceptions regarding 
-the reset pulses and clock settings, please see comments in the code below.
-
->> +		if (phy->id == 0) {
->> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
->> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
->> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
->> +		} else if (phy->id == 1) {
->> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
->> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
->> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
->> +		}
->> +	} else if (priv->num_lanes[phy->id] == 4) {
->> +		if (phy->id == 0) {
->> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
->> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
->> +			/* No reset pulse here. */
->> +		} else if (phy->id == 1) {
->> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
->> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
->> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
->> +		}
->> +	} else if (priv->num_lanes[phy->id] == 8) {
->> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
->> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
->> +		/* No clk settings here. */
->> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
->> +	}
->> +
->> +	return 0;
->> +}
-> 
->> +static int mp_phy_init(struct phy *phy)
->> +{
->> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
->> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
->> +	int ret;
->> +
->> +	if (chan->initialized)
->> +		return 0;
->> +
->> +	/*
->> +	 * Note: Current source code support for Ethernet, PCIe initialization
->> +	 * is based on the bare metal code shared by the board team.
->> +	 */
->> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
->> +	if (ret < 0) {
->> +		dev_err(priv->dev,
->> +			"Failed to power on domain for channel %d: %d\n",
->> +			phy->id, ret);
-> 
-> %pe and ERR_PTR(ret)?
-
-pm_runtime_get_sync() does not return error pointer ?
-
-[...]
-
->> +static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
->> +{
->> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
->> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
->> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
->> +	struct device *dev = &pdev->dev;
->> +	int i, ret;
-> 
-> unsigned int i
-> 
->> +
->> +	ret = device_property_read_u32_array(dev, "renesas,phy-type", phy_type, 8);
->> +	if (ret < 0)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY configuration\n");
->> +
->> +	ret = device_property_read_u32_array(dev, "renesas,external-ref-clock",
->> +					     ext_ref_clk, 4);
->> +	if (ret < 0)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock configuration\n");
->> +
->> +	ret = device_property_read_u32_array(dev, "renesas,output-repeat-ref-clock",
->> +					     out_ref_clk, 4);
->> +	if (ret < 0)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock out configuration\n");
->> +
->> +	/* Test whether the supplied configuration is valid. */
->> +	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
->> +		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
->> +		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
->> +		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
->> +		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
->> +		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
->> +		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
->> +		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
->> +		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
-> 
-> memcmp()
-
-The phy_type[] array on the left is u32[], but the 
-mp_phy_valid_configs[i].phy_type array on the right is u8[] to conserve 
-space, so memcmp() won't work here. I could convert the former into u8[] 
-but I'm not convinced doing it only for the sake of using memcmp() is 
-good. Then again, this conditional also does not look great.
-
-[...]
+Regards,
+Alastair
 
 -- 
-Best regards,
-Marek Vasut
+Alastair D'Silva
 
 -- 
 linux-phy mailing list
