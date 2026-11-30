@@ -2,44 +2,46 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14DB606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F316D606A32D
 	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 09:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Flkv08Il
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GPdYYmRS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5FzrCLFuC5GXvYAcpeR5nhwmNJl4SRxdaLUXe35pMqo=; b=Flkv08IlG7eLhoCWYCToTKmXXN
-	itiITaMwd0a1noauhdddBj1+4TvmLvqrm1jqXBJIf1IrxM1HO91lrG6o5qNa8ixOClrHB/yD4a9Bu
-	4lJlU+lKTUewtQGE2sz6Nquky9Q+aH0nbazu92ZBXpR8g6qs5fv7a3WLLre7B1xsekc1AcIzYSqpa
-	2auh0Ar7X6lEBdpupi1rA6Yzk20rTY05+GreAY7aGRZeR5IzPyWkjxPuq9/pLM1KSQJb4xyPl2lwQ
-	Cp9nxweNNfnXUvjiIneC8vg/bgW/8R+c54KfpTVI0KsKWWpytpEaJQFwo4vbrR0BchF2kFuqhE28A
-	KYnhNMVQ==;
+	bh=AI2+CY+aA+SQSvbfOaPF3mTgLGR8x4tt4958je0VT3I=; b=GPdYYmRSY/pB5bl29LGF84Ge68
+	z6/0blHbBYYmNItyD3nkle/NIS9uXyprEfBAWR8lGFG3hOnGVtOxJQ13bKpSSsG9PZ7PmIUNs2wzN
+	qXLL1v3WE1WYvaxMNB6ACJp01CQ/nhL4XMYf/3BeXMPhBZbCH/RP7ev0q/tJRk0XT4E8VSDNXJZaT
+	qEuf3EvDJFHeDBBynOaNflgXAy3XWhDtzBJmCyzjVD147r642rPr4dK38t8XBvp8CYqC/PDWFuyY7
+	gyIDT0aDpJqjFnNFBlf1TZly4c6/26TBZzA6SJtLJ/k5HbGEJrXpN32+nGpUPj2TQDXO0WJS0wJil
+	qbWUx8XA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxN4-00000003tkd-2QzK;
+	id 1xXxN4-00000003tkZ-2Am2;
 	Mon, 30 Nov 2026 09:08:26 +0000
 Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxN0-00000003tjZ-1EHd
+	id 1xXxN0-00000003tjY-1EZR
 	for linux-phy@lists.infradead.org;
 	Mon, 30 Nov 2026 09:08:25 +0000
 Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-03 (Coremail) with SMTP id rQCowAAnMZL+PA1r5QcaAg--.2969S3;
-	Mon, 30 Nov 2026 17:08:17 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowAAnMZL+PA1r5QcaAg--.2969S2;
+	Mon, 30 Nov 2026 17:08:16 +0800 (CST)
 From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 30 Nov 2026 17:07:47 +0800
-Subject: [PATCH v5 1/2] dt-bindings: phy: add binding for T-Head TH1520 USB
- PHY
+Subject: [PATCH v5 0/2] phy: add support for TH1520 USB PHY
+Date: Mon, 30 Nov 2026 17:07:46 +0800
+Message-Id: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261130-b4-th1520-usb-phy-v5-1-230a05b7e5bf@iscas.ac.cn>
-References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
-In-Reply-To: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw6CMBBFf8V0bUmnDwRX/odhUcpIx0UhLRCQ8
+ O8CujzJueeuLGEkTOx+WVnEiRJ1YQdzvTDnbWiRU7Mzk0LmADLnteaDByMFH1PNe79w5dCovDT
+ gjGX7ro/4ovlsPqsfp7F+oxuO0GF4SkMXl/N00of37wslCtBaZ1AWStyAA/94DO1MoW3sg5KzK
+ bMuc4FV27Z9AREM+sy+AAAA
+X-Change-ID: 20261126-b4-th1520-usb-phy-3ce536951c5a
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -50,30 +52,31 @@ To: Vinod Koul <vkoul@kernel.org>,
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
  Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
- Conor Dooley <conor.dooley@microchip.com>
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Drew Fustini <fustini@kernel.org>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.15.0
-X-CM-TRANSID: rQCowAAnMZL+PA1r5QcaAg--.2969S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4UXFW5tw13AF4UXw4Dtwb_yoW8trWrpa
-	93CryfJFnagrn3uw4SqF10yF1ftrZ5ZF1Fqr17Ww10gws0gF1Fq3sIkF1UZF48Jr48XFW7
-	uF4Y9Fy7KF12k3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJw
-	A2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1l
-	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
-	jcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0x
-	kIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjfU8XdbUUUUU
+X-CM-TRANSID: rQCowAAnMZL+PA1r5QcaAg--.2969S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uryDuw1rAFy8Ar1DZFyDGFg_yoW8ur15pa
+	yfGr4Fyr1DtF9Ika1fGr18Ca4Sk3Z3Zry3JryxGw15Za1UCFy8Z3s0kFn8Zr1DGrW8Z3yU
+	Ka98WFy3uF1IyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9F14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
+	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
+	sGvfC2KfnxnUUI43ZEXa7sRidbbtUUUUU==
 X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_010822_729382_4F144353 
-X-CRM114-Status: GOOD (  11.46  )
+X-CRM114-CacheID: sfid-20261130_010822_729161_12146042 
+X-CRM114-Status: GOOD (  10.07  )
 X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,108 +90,69 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TH1520 SoC features a Synopsys USB 3.0 FemtoPHY with some custom
-glue logic configuring PHY parameters.
+This patchset is split from the "Add TH1520 USB support" patchset,
+with only the PHY binding/driver part.
 
-Add a binding for it.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 ---
- .../bindings/phy/thead,th1520-usb-phy.yaml         | 75 ++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+Changes in v5:
+- Removed the platform device pointer in the PHY data struct as it's
+  never used.
+- Added Drew's and Manivannan's R-b to the driver.
+- Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxingda@iscas.ac.cn
 
-diff --git a/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
-new file mode 100644
-index 0000000000000..0d2494a71b2bd
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/thead,th1520-usb-phy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: T-Head TH1520 USB PHY
-+
-+description: |
-+  The T-HEAD TH1520 USB PHY is a Synopsys USB 3.0 FemtoPHY glued with some
-+  custom logic to configure PHY parameters.
-+
-+maintainers:
-+  - Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+  - Wei Fu <wefu@redhat.com>
-+  - Drew Fustini <dfustini@tenstorrent.com>
-+
-+properties:
-+  compatible:
-+    const: thead,th1520-usb-phy
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#phy-cells":
-+    const: 0
-+
-+  clocks:
-+    items:
-+      - description: PHY bus clock
-+      - description: PHY reference clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: ref
-+
-+  resets:
-+    items:
-+      - description: PHY bus reset
-+      - description: PHY reset
-+
-+  reset-names:
-+    items:
-+      - const: bus
-+      - const: phy
-+
-+  avdd33-usb3-supply:
-+    description: |
-+      3.3V power supply for the PHY, named AVDD33_USB3 in the SoC pin list.
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#phy-cells"
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - avdd33-usb3-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    phy@ec030000 {
-+      compatible = "thead,th1520-usb-phy";
-+      reg = <0xec030000 0x10000>;
-+      #phy-cells = <0>;
-+      clocks = <&clk_misc 1>, <&clk_misc 3>;
-+      clock-names = "bus", "ref";
-+      resets = <&rst_misc 6>, <&rst_misc 7>;
-+      reset-names = "bus", "phy";
-+      avdd33-usb3-supply = <&avdd33_usb3>;
-+    };
+Changes in v4:
+- Added Conor's R-b to the binding.
+- Make exit callback always success to prevent PHY state machine desync
+  with clk/rst state as suggested by Sashiko.
+- Re-wrap some comments targetting full 80 columns.
+- Use dev_err_probe for PHY creation error handling, to prevent spamming
+  the kernel log with -EPROBE_DEFER.
 
--- 
-2.56.0
+Changes in v3:
+- Re-add avdd33-usb3-supply to the required DT properties list.
+- Add reg to the required DT properties list, as this is a MMIO
+  peripheral.
+- Use fsleep() to replace udelay(), and add proper inclusion of
+  linux/delay.h for this function. (fsleep() suggested by Drew and
+  inclusion suggested by Sashiko)
+- Adapt Drew's suggestion on the wording of the commit message's 2nd
+  paragraph.
+
+Changes in v2:
+- Lifted avdd33-usb3-supply from required DT properties list.
+- Removed unreferenced register names.
+- Changed the behavior to leaving bus clock on instead of binding it to
+  the regmap.
+- Removed early return for reset deassert failure in phy exit callback.
+- Tweaked the Kconfig item (removed default value and added "select
+  REGMAP_MMIO).
+
+---
+Icenowy Zheng (2):
+      dt-bindings: phy: add binding for T-Head TH1520 USB PHY
+      phy: add a driver for T-Head TH1520 USB PHY
+
+ .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
+ drivers/phy/Kconfig                                |   1 +
+ drivers/phy/Makefile                               |   1 +
+ drivers/phy/thead/Kconfig                          |  12 ++
+ drivers/phy/thead/Makefile                         |   2 +
+ drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++++++++
+ 6 files changed, 267 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
+
+Best regards,
+--  
+Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
 
 -- 
