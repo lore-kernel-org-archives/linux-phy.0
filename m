@@ -2,64 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361E606A327
-	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 14:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00394606A32C
+	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 15:27:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aIZ6apOb;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aiXaryYX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vQPLpMsE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dfHHYceI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NsKbUo1Ku72+eUMeHPJPHGWf26pypFHugywLY/HFs4s=; b=aIZ6apObFkKIpTv1kw52oVrEIE
-	15xN/4ZQNNBFG7rKiL6RqD1lwTOM/ZD7CriMeskE4axtX/sItodhScs2hyl0PhspOLRW5KonYbfsG
-	Tm3AN7UrshW1+/3XDJ1UVjKZXxn42LqJd78nld6dbGUmOgD14nA4fnHi3DMRbklJYqQUkWDYxTO5T
-	XzjsaTGDN81G7Pn5KdFtLKtgulRLA/IoUZUzXPWr42qZN+bVV3CUe2i7Vm3h/ftLK+h1f1wiLzYWJ
-	4tuaOhqtoPAzLX2yRRB8u+6giqOv6XV31GTBl2bzGwQUjknMciFQOvjoKgCGZLbFc6xaazXdB5qmR
-	9JeNqmOw==;
+	bh=GVPivKv0eRNwRfABXGjkZTYOWtXuwH5lW99uaR4avLE=; b=vQPLpMsEeBkE5Jzs6A/Kmjs8qT
+	FcaD2Uv0d9wFwvDHoiIHSaj5B3n/vl6yIZPRVRx8XL8TrHrJc93TufM847viU6mkV0xr5OP16L5Ks
+	T/Tj5RVVn3EYNb9ny7nPmVMM0w1LHqploHQsRLl/MC2g3GgVaTd015efGdunPurPf04rh/PDwBe30
+	UodSjKIT7cs3rpVeE2JfP2C4Bto+uyFsb6Od6sCNFkxpVrVHSMDN3LQ5W8JtemFqa41doj0TcgR+S
+	fKg7M1Mou37GcUgGFm032z0zWKxXlm9D8b9nFGGcSY6tRtuSBfEExHpyVP7ygD/rTk18Psrjf54dR
+	bj+A2Psw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOk5-00000008NZO-4Ah3;
-	Tue, 01 Dec 2026 14:22:02 +0000
-Received: from sender6-pp-f112.zoho.com ([165.173.180.112])
+	id 1xYPls-00000008XvF-2GnA;
+	Tue, 01 Dec 2026 15:27:56 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOk3-00000008NYV-3s7G;
-	Tue, 01 Dec 2026 14:22:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796134906; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=eULF8TfWCcwAAY00EZwyhDZnUOqb33kUpbZH9iiseylJb7KuXzF/SXwf9c7pblyW+AhEuAkmc8GX4MDVn3/XC2KXGMGYNG/r2wvORbJWoeIOAoT8lXlDa1twFl9fjua0UWGMMLVK/vkm9yjnlWhUEAz4l1gJT7PIoWbEw70vk5U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796134906; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; 
-	b=hTwznx5jrmmk31xlegS0JISX8sjVBMtibjfPzInu3spGB8Wl0NGOubkFPgirtNKVC1cKO/enVtBOYIidNwqFF51bnNlvWcvLadxFNI5q3er13+tR6rRjvuR1Q2hjHpAn1ZAlW8a5fGDCm48G9fCoiGnT2zjnVwVal6Rs9mFuP6I=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=aiXaryYXedDgwexJneUayA/EqjVFdFgpMw3UR8vNtxJNONJSwTY+h8ogz2ew///FUXkguMlIYNtm1XurZDX2YmyyPIP2pbZ0ejmOlKUSMO8ih5T9YkMCobvXJC9Vr6HEcIH4Sajad/FPesKiTwynRhDvaQqBoDeH+tE4Z4RHEGk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796134903460646.647221506776;
-	Tue, 1 Dec 2026 06:21:43 -0800 (PST)
-Message-ID: <11bf1e03-1856-4fd6-8378-4423d2ad4337@collabora.com>
-Date: Tue, 1 Dec 2026 15:21:39 +0100
+	id 1xYPlq-00000008Xsu-04W4
+	for linux-phy@lists.infradead.org;
+	Tue, 01 Dec 2026 15:27:55 +0000
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E1E7F201A9C;
+	Tue, 01 Dec 2026 16:27:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796138867;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lQZoiBNj3aZqpkys7gC++te5OrUBjf54ahYwXzPup1w=;
+	b=dfHHYceIdwlbKf1redegdV5MwdFnnS1uGqMhQlSnPigwoC3t26dC2sezFilGudo0l0hT1g
+	fJPVQF9ihgtyS2d+ziK5bcwe2tyO1wOuSh4ajgEz6OVpTOZ4zhQZR/HrmVW7SWeYfEV0W3
+	sRfvx51B/m+b1jd1/k63zrFY4s58s25UJvNO8z3VEuv8AzlammJCmvDtHcAO8yZDfU0LE9
+	Y8qxjYLOvjpigdYFB0tfI4OYbXGbaCG+8ymJp/Rv/G1qiOFIsLyprdol1yGbko9bXEewIM
+	8cXnhjvuGElBB0cpElvBRk2V54i+y7CiYceh4ehBY+/XQo1CTl1qH3Yxn69OYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796138867;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lQZoiBNj3aZqpkys7gC++te5OrUBjf54ahYwXzPup1w=;
+	b=dFGojdVI/oBase9hioYK/330X8NQPyLM+/sgkyHDn2RqmO9b2YdXvadmJzC4CUi88WntXC
+	QEoMNtjvgAOQJe4GYOScAG58UN/uChdAJS+1oTbIeLwSwrPvhH5W1E3PU6Y9WaYF2V2RHL
+	dNNQ4HFGot7ShYIph004dGQpjc9a49FD1lj4E5S/IH0+Otk2lt6vDitGr1VPqslXz9tSYZ
+	6CGSys4aunVdWATlqS7K9uxzW9hAuTALSbj2AHYvDamUvJofrMJ2JFv3UeWojnL7S3FSfQ
+	QSYfVpnnbe9se/gO1x1lTj+Urm9TVeg1S5BwKfRxDn2W8Lba3LWwYzN8Gckhdg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796138867; a=rsa-sha256;
+	cv=none;
+	b=HHTnka7ei8iECkCVcqXGF3OybBRxAIaB5d4EHYZLmKMVTJcO5DvKs4tcmeWuEHN1sjK5yD
+	ui9v9i03+aiAe3FmDLL9x5A4JtHSYyNVqPu51GHHrGRZ5tnfpXbX3q4d37o1m8X1ScUZ5A
+	MsZvIHXOkOewjhvqd99RmbJq2Cts2C+W1UBDTLD1kYZDOTIzFwX5ExW7elHNgfdxt0Q0yp
+	qrPMwtq0uw7FvTTpvZNLnlleqlXqiU3BCxvI8PpzISfGXo9aSeaWd0BkXeLCREsg0rBkVe
+	Ja5MUH+f9K2SC6ZHykb1Ndl4k/rLX1+nGpOZIbJmAihvK34O5f0/Tcojm1cGYA==
+Message-ID: <9175cd8f50d4670af16b3937e157e742e51ee8e6.camel@pengutronix.de>
+Subject: Re: [PATCH v5 2/2] phy: add a driver for T-Head TH1520 USB PHY
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Wei Fu
+ <wefu@redhat.com>,  Drew Fustini <dfustini@tenstorrent.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Drew Fustini
+	 <fustini@kernel.org>, Manivannan Sadhasivam
+	 <manivannan.sadhasivam@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 16:27:47 +0100
+In-Reply-To: <9f418e1edd7fb5f94d03a94483e6f6f610d47a16.camel@iscas.ac.cn>
+References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
+			 <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
+		 <9ced310aaca0a27c526fe010a66a3e7e7ed87ab3.camel@pengutronix.de>
+	 <9f418e1edd7fb5f94d03a94483e6f6f610d47a16.camel@iscas.ac.cn>
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
-To: Pengpeng Hou <hppiscas@163.com>, vkoul@kernel.org
-Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
- linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261130131402.81012-1-hppiscas@163.com>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <20261130131402.81012-1-hppiscas@163.com>
-X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_062200_022082_BE8C6E72 
-X-CRM114-Status: GOOD (  16.01  )
+X-CRM114-CacheID: sfid-20261201_072754_215487_8869FC6A 
+X-CRM114-Status: GOOD (  20.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,75 +101,52 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pengpeng,
-
-Thanks for your patch.
-
-On 11/30/26 14:14, Pengpeng Hou wrote:
-> phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
-> select REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
-
-Please add
-Cc: stable@vger.kernel.org
-here and make sure that you send the patch to the stable address :-)
-
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-
-Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-
-Best regards,
-Michael
-
-> ---
-> AI assistance: gpt 5 (patch preparation and review).
-> 
->  drivers/phy/rockchip/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
-> index 39759bb..0b9be5a 100644
-> --- a/drivers/phy/rockchip/Kconfig
-> +++ b/drivers/phy/rockchip/Kconfig
-> @@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
->  	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
->  	select GENERIC_PHY
->  	select GENERIC_PHY_MIPI_DPHY
-> +	select REGMAP_MMIO
->  	help
->  	  Enable this to support the Rockchip MIPI DCPHY with
->  	  Samsung IP block.
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> 
-> 
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+T24gRGksIDIwMjYtMTItMDEgYXQgMjA6NTAgKzA4MDAsIEljZW5vd3kgWmhlbmcgd3JvdGU6Cj4g
+5ZyoIDIwMjYtMTItMDHkuoznmoQgMTE6MjIgKzAxMDDvvIxQaGlsaXBwIFphYmVs5YaZ6YGT77ya
+Cj4gPiBPbiBNbywgMjAyNi0xMS0zMCBhdCAxNzowNyArMDgwMCwgSWNlbm93eSBaaGVuZyB3cm90
+ZToKPiA+ID4gVGhlIFVTQiBQSFkgb24gVC1IZWFkIFRIMTUyMCBTb0MgaXMgYSBTeW5vcHN5cyBV
+U0IgMy4wIEZlbXRvUEhZLCB3aXRoCj4gPiA+IHNvbWUgUEhZIHBhcmFtZXRlcnMgZXhwb3J0ZWQg
+YXMgYW5vdGhlciBzeXN0ZW0gY29udHJvbGxlciBhbG9uZyB3aXRoIGl0Lgo+ID4gPiAKPiA+ID4g
+QSBmZXcgUEhZIHBhcmFtZXRlcnMgaGF2ZSB1bnVzYWJsZSBkZWZhdWx0cy4gQWRkIGEgZHJpdmVy
+IHRoYXQgcHJvZ3JhbXMKPiA+ID4gdGhlbSBiZWZvcmUgcmVsZWFzaW5nIHRoZSBQSFkgZnJvbSBy
+ZXNldCBpbiBhZGRpdGlvbiB0bwo+ID4gPiBjbG9jay9yZXNldC9yZWd1bGF0b3IgbWFuYWdlbWVu
+dC4KPiA+ID4gCj4gPiA+IFJldmlld2VkLWJ5OiBEcmV3IEZ1c3RpbmkgPGZ1c3RpbmlAa2VybmVs
+Lm9yZz4KPiA+ID4gUmV2aWV3ZWQtYnk6IE1hbml2YW5uYW4gU2FkaGFzaXZhbSA8bWFuaXZhbm5h
+bi5zYWRoYXNpdmFtQG9zcy5xdWFsY29tbS5jb20+Cj4gPiA+IFNpZ25lZC1vZmYtYnk6IEljZW5v
+d3kgWmhlbmcgPHpoZW5neGluZ2RhQGlzY2FzLmFjLmNuPgo+ID4gPiAtLS0KPiA+ID4gIGRyaXZl
+cnMvcGh5L0tjb25maWcgICAgICAgICAgICAgICAgfCAgIDEgKwo+ID4gPiAgZHJpdmVycy9waHkv
+TWFrZWZpbGUgICAgICAgICAgICAgICB8ICAgMSArCj4gPiA+ICBkcml2ZXJzL3BoeS90aGVhZC9L
+Y29uZmlnICAgICAgICAgIHwgIDEyICsrKwo+ID4gPiAgZHJpdmVycy9waHkvdGhlYWQvTWFrZWZp
+bGUgICAgICAgICB8ICAgMiArCj4gPiA+ICBkcml2ZXJzL3BoeS90aGVhZC9waHktdGgxNTIwLXVz
+Yi5jIHwgMTc2ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKPiA+ID4gIDUg
+ZmlsZXMgY2hhbmdlZCwgMTkyIGluc2VydGlvbnMoKykKPiA+ID4gCj4gPiBbLi4uXQo+ID4gPiBk
+aWZmIC0tZ2l0IGEvZHJpdmVycy9waHkvdGhlYWQvS2NvbmZpZyBiL2RyaXZlcnMvcGh5L3RoZWFk
+L0tjb25maWcKPiA+ID4gbmV3IGZpbGUgbW9kZSAxMDA2NDQKPiA+ID4gaW5kZXggMDAwMDAwMDAw
+MDAwMC4uYmEwY2VhYzU0YzFiMAo+ID4gPiAtLS0gL2Rldi9udWxsCj4gPiA+ICsrKyBiL2RyaXZl
+cnMvcGh5L3RoZWFkL0tjb25maWcKPiA+ID4gQEAgLTAsMCArMSwxMiBAQAo+ID4gPiArIyBTUERY
+LUxpY2Vuc2UtSWRlbnRpZmllcjogR1BMLTIuMC1vbmx5Cj4gPiA+ICtjb25maWcgUEhZX1RIMTUy
+MF9VU0IKPiA+ID4gKwl0cmlzdGF0ZSAiVVNCIFBIWSBkcml2ZXIgZm9yIFQtSGVhZCBUSDE1MjAg
+U29DIgo+ID4gPiArCWRlcGVuZHMgb24gQVJDSF9USEVBRCB8fCBDT01QSUxFX1RFU1QKPiA+ID4g
+KwlkZXBlbmRzIG9uIENPTU1PTl9DTEsKPiA+ID4gKwlkZXBlbmRzIG9uIEhBU19JT01FTQo+ID4g
+PiArCWRlcGVuZHMgb24gT0YKPiA+ID4gKwlkZXBlbmRzIG9uIFJFU0VUX0NPTlRST0xMRVIKPiA+
+IAo+ID4gRHJvcCB0aGlzLCBvbmx5IHJlc2V0IGNvbnRyb2xsZXIgZHJpdmVycyBuZWVkIHRvIGRl
+cGVuZCBvbgo+ID4gUkVTRVRfQ09OVFJPTExFUi4KPiAKPiBJIHRoaW5rIHRoaXMgZHJpdmVyIHdv
+dWxkIG5vdCBtYWtlIHNlbnNlIGlmIHRoZSByZWFsIHJlc2V0IG9wZXJhdGlvbnMKPiBhcmVuJ3Qg
+YXZhaWxhYmxlIChiZWNhdXNlIHRoaXMgZHJpdmVyIHR1bmVzIHNvbWUgTU1JTyBQSFkgcGFyYW1l
+dGVycyB3aGlsZQo+IHB1dHRpbmcgdGhlIFBIWSBpbnRvIHJlc2V0KS4KClRoZSBkcml2ZXIgd29u
+J3Qgd29yayBpZiB0aGUgcmVzZXQgY29udHJvbGxlciBkcml2ZXIgLSBJIGFzc3VtZQpSRVNFVF9U
+SDE1MjAgLSBpcyBtaXNzaW5nLCBlaXRoZXIuCgpJIGRvbid0IHRoaW5rIEtidWlsZCB0aGUgcmln
+aHQgdG9vbCB0byBlbmZvcmNlIHN1Y2ggcnVudGltZQpkZXBlbmRlbmNpZXMgcGVyIGRyaXZlci4K
+CnJlZ2FyZHMKUGhpbGlwcAoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxp
+c3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
+dGluZm8vbGludXgtcGh5Cg==
