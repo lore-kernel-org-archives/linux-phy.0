@@ -2,113 +2,164 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EC2606A320
-	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 08:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C99F606A32F
+	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 08:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JQdBuKCr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=a+wWDmev;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8XJ26ae
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aVuCRr+a;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JkLpUUv+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ivonSIcU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=E9X0iMjaiejw85LCvxXo/auTjM0Kt1ZXl3r36DsglTQ=; b=JQdBuKCr2Qo1JWrIRuj468eS1x
-	dw+ibIlQbNluTX9r5runlelSIG9qVxL/GhT4EMvj7BHcqXlhyTOuwHsnB59jGUIn0bMctMvOfInVn
-	pPcKqU3zJc3bjQQPrEYF9DtqhHz9JSOt7zmOles23s2YBcvTVo4ddnYbbfGUZDQTAtqslb5dYMgJS
-	KxKsR+6nBRH7Z9G5vPk8Mqg/3juUQJRwDxgfNXPfha5aeGrvtat47tq3dZy1ZmE4do24sdJSNAENx
-	/2PEpJqUDJqifURdp7RE+qzFWFd/b/1eQ+KTQAufwEGfQm21fCIoaikUjClU1b3t0M9vQ48Mg8fyB
-	tH7sWDtQ==;
+	bh=KDOht0gqqFLumoOG/YNqSXDH1WC3JZ1x5JNyNic5C0I=; b=aVuCRr+aKqLWxviWwhiOw2WrSn
+	+dlh+dN11Q6pdWjqSzZzjQ705YmtSU4zC2LHj5qDDWZ9gxyo8nkNJ2DhNeUJmlw6jj6TVB7Rm7rmN
+	4xQQE4TSELAp0HOWTkv9In4H4cFYVdwQSr1IIecX/Qj0fe5UhVdMx0ax69tdaYTycYaD9i4ERZP54
+	YXH/FUbhs5PlO/FcdMMZpqrSdOWytGNfzY6xSApzZsXxcR/beZpg/WHXhIXZArHQvkFRWWsBq428Y
+	xEXOhXVRTUa4/mbQuABEQftQjyljKwneClN8aJO73vZUnp0AyoxElGyAmPRE2BFyOBBUe2oVaoHYR
+	wlKzmXVw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJLz-000000073IS-1dAz;
-	Tue, 01 Dec 2026 08:36:47 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYJMY-000000073S1-0KE5;
+	Tue, 01 Dec 2026 08:37:22 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJLx-000000073G0-196b
-	for linux-phy@bombadil.infradead.org;
-	Tue, 01 Dec 2026 08:36:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Q4Oiw/R1niluaHaS4Gk2VnHftO8z6G9dCEPgAB1Mch8=; b=a+wWDmevR9d0ooI+G1TJTeCQcN
-	x8Q1TAjwOGnY//gfWrTtrQYz/MFdEAZTbSner3efomWvccC2P1u9KryHHG5QMaPiBXtPUvY26cPcJ
-	0axtkmMcErJESmT0rQ2Gqx2VTBHRiX3o3FP/6wJAiHp2cD4pugiSvoIPAfagrJX0z3he62ypkgYiL
-	vcZicivNXppVg3gvYxkZLY5anFoW7Eq0mvgE3P0OSFrzo/3po4qG/s5im37FBn//mXEMIzwwKbwnh
-	B38F1cRu90loP82mikk7Cl5uzN/PXIDVNudoDtO5BsASBOagjSdxJOunGtszZcAkgz6NiWx+u7SrH
-	RV9Ope5A==;
-Received: from mgamail.intel.com ([192.198.163.12])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJLr-0000000AntN-2K8h
+	id 1xYJLt-000000073Dp-30E6
 	for linux-phy@lists.infradead.org;
-	Tue, 01 Dec 2026 08:36:43 +0000
+	Tue, 01 Dec 2026 08:37:19 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16mg1S469077
+	for <linux-phy@lists.infradead.org>; Tue, 1 Dec 2026 08:36:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=; b=JkLpUUv+XzI7zVkt
+	tF+av1CsD1nlkRV+SJmnxOXMTLgbdctveOK0HgQx/im32/0qbE6utiA++l6AGoOO
+	VPrDO5kJU/vUSfztvK/v4zSFXYodXEEXI8dGYIGrd9MNV3WREKnUNpAj3jPLmJQS
+	kYHx63PqU8mo8/dOlK5y0iGtdR2OtA6lA0iXmNxyNHIUdAaGvl9n4eiVCfID2s1v
+	PzdeuJDC4z2ZVwP1XGoGrYiyDQJcw20p/AGH/yh/kDviOqtpb0EPpH0BTZkpMdUT
+	9Jv1sfh+CBx4cTabIJhxfbrB/hlgT3Trpj/nXgT4ZH/8Jy/KZjCqBxRzo0gWSfnH
+	CSPHDQ==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sa20ebu-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 08:36:37 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so10238571a91.0
+        for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 00:36:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796114196; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AB0ziQbCerB7VoBJpiNKENyySbHqYdaBjQZ51Jh4Btx7lel2v+uXXmJ5ZuvkD8xVQu
+         8vIVJX2C3R9Se2sR62UX6HjAOhZaqRJUF2nketqOd1KlaLXHCDYWmB5YPa4jhgYg1Omm
+         jj55LnQ5v24tmh7Fg6wtfSmJDvU4O+iY3EbhiCpFtqECmpSiTtUeM/KglnS+ZK+LdTQy
+         WOBaMO6XjkZWBWCvswuUzim/z2laU71xjtDvrLE6Q/c2T/KEDyPOhAxjw/uLbCR1zL43
+         uvUTfsxKgP8uX7Xa7dWsn45iYyW3gL7OahotI+qp/577UdFeifBs2iJjy1UeJX/rr1Gs
+         59Tw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
+        fh=h/XyKKicAQ3eVjnI0/Qh55n1rIzKnEBzpao5w9sDKb4=;
+        b=W+MMSeLbOcEn+UflEYaFfMxXcyi7P5Hv/7RZF83Hg+HESTx3Bt3Bice9psU0PUM4eD
+         1lyBEsObUpIK7gt3WBMosX7erPByJRFQb55V2lpT80e5kCH73xPQCiR15mlStKL1QR96
+         lFyQIaINlp7XifRaT/BfwwYEJn6IBtAQ+UD0fc13QkE/CMmHrF6HSmPohtIXkWOi1PS1
+         lk0iES0lboyaRW/F90XW+w6brQPhEO5jH9IjkRaeoHSc6je/DOFyB7Yzzf6SjflTtx+S
+         KFmlVGTgdjLsaBaRfEgD8UvzroD3NCGZp52bR6DLmMXt8Kz0eomG6ogU0uqmjRaqx3nz
+         K/bA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796114199; x=1827650199;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Q4Oiw/R1niluaHaS4Gk2VnHftO8z6G9dCEPgAB1Mch8=;
-  b=Q8XJ26aeQHXwVGQ9FkcB35x2BpvWdT8RW8FWI3fF36OxMeNKbODBVnRW
-   mZv12FjHaRiSS5SCtcyTtTRfNzhvf97d+eOM0xNwsKbS147J7LxpEJOco
-   tbW2gt8zW8gyDofdUOLlky13Eh96fONkJhWkUpSHnWpgFqcXc37hWJJAz
-   9kZtRfgoBB5vxaXi4pmHoJgSAZLY/0mM3XXB3+P3R0iUfOdI6c7B4BlkD
-   8MCCldmf6mU23ujPetdO9iKJ6VcqictelSLtD9Mj+CdS+x+vfLyED7ATd
-   5jAPDLVRGVhWqhX+YGIovT/PQMv8uQ61pVo4HndOobudwKpds3dXDJnuM
-   A==;
-X-CSE-ConnectionGUID: MtaKRA/IRvGnrxVs7vBhCA==
-X-CSE-MsgGUID: d1BG5uHwRBiELS1qRdAQ3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4885618"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4885618"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:36:25 -0800
-X-CSE-ConnectionGUID: OgOdGSIkTNu0ONbNdbOOrw==
-X-CSE-MsgGUID: W4uduKFoRSeMLuh8dqN94Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13555404"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa009.jf.intel.com with ESMTP; 01 Dec 2026 00:36:19 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 332CA98; Tue, 01 Dec 2026 09:36:18 +0100 (CET)
-Date: Tue, 1 Dec 2026 09:36:18 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4
- router driver
-Message-ID: <20261201083618.GV953667@black.igk.intel.com>
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
+        d=oss.qualcomm.com; s=google; t=1796114196; x=1796718996; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
+        b=ivonSIcUHcx8wVCzH+QjIWeH8LO/KYzV4dzxUcCHtVCYsyqyKi9nAC+srQ3nyToEmZ
+         yyvlbzrlHCbThLI3p6qxohSZZ+lcO5ENJNTp0B3IgbHPpeBhniw80R6ONQxYtVgdaPWO
+         55vQv06xuYNbHJZvWDGes/cLmmNcEa7uDEbBx8zVmn2kly7yX646ooxCj+xAEVv2zrH0
+         eO0TydxexPNmhOp3mfqp3GTnB7yy0zjRJBvK43JBTNs+3Mad66naHIAUcCbx+k3q2rhw
+         mi64OQT4bKkzb3+Eozl+IhkhXg9NG95gGecFfflAGs79Qz7mjr5BZwZh5XLH+uzzY4du
+         EY7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114196; x=1796718996;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
+        b=eofsigsmJuU51KKkT9hj4SpRws3RVXr9YLZJX4HSXv1UFYERtN3sddq9yUlWR9HTeo
+         UB8fYuo1WMuJ5nrKotq2UP4mVnOGxsfQcetbwOmkphfuKoiYkFVdOqkBPwW26Oaf/mLk
+         oRnDzSXnb7yjl+3D4DSsRqtOQ6nU8WpT4KzY3I6S45ChtzLzY4/pgtdTLqKNoxXsbUC9
+         A5K3iXyvoPf1iW5iodMDr41725odN5KMYgjimt6MxQbgvOCh7hjVbhQINmyzrug/kJnC
+         jcDDtDwkChB4YF4Q0rIQljM9GnHsHlF+K+G+cFfCztoYSQwDgV7KsjdN1i+ui3ssrv8V
+         4nyQ==
+X-Forwarded-Encrypted: i=1; AL+hErERpAqruCIVMgNijCBjijD7KvLJyviUAylf7Lj5qYqI6QJELarDM06E6/wwsBNSZEIWyZet9aHyLIM=@lists.infradead.org
+X-Gm-Message-State: APuU4Z94/y0zO1Ze4vFK4RlR8V5Uxu7BbBOsNdhb9DS460OIqCQhPbGH
+	1bb2t3zIReTJ2xLF0O4+sNxwRygsEBvWLVslxggpddcPaqWNmWl9+gw6A/T7mDtSNkHFi7W1/hL
+	aVrXZTBgWwYYGnwnBXCskp6/EPWSrawSaQECwMEqfpU3WDdO8NI+xx4xF9mT7EpMtHkvAvT1cGp
+	Cl26VM1AHG4H8d8vCBmFFIl99oL+k7NAkQnKGp6+KndBo=
+X-Gm-Gg: AZFdTZcl9llGxa+noQrvx7cf9yCmuXs1ux1GneIT0pklntOraAk9QOXFIBlXwY7F9ze
+	7Vws7K3WNM0XjI6pErJ9RZE1G+lnW/4ZoJl43OVryaKSHO/Nh+jS9L6goLRJmNAwSCuP2O+Gu+G
+	vDLhu+S5WNwVbQoDCugFunBrB3331NBwRS+n7e3hicG3l/Kv9hj0LQeY3ZZw==
+X-Received: by 2002:a17:90b:5287:b0:3b0:d35d:bb86 with SMTP id 98e67ed59e1d1-3b41c8fe261mr36257143a91.15.1796114195824;
+        Tue, 01 Dec 2026 00:36:35 -0800 (PST)
+X-Received: by 2002:a17:90b:5287:b0:3b0:d35d:bb86 with SMTP id
+ 98e67ed59e1d1-3b41c8fe261mr36257112a91.15.1796114195334; Tue, 01 Dec 2026
+ 00:36:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
+References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com> <20261120-zx29usb-v1-3-b0433258e51b@gmail.com>
+ <CAPx+jO_zuvcNnBWqUKJHJ246xEDb=FbN6FYKcrN+p6ERmjg2tQ@mail.gmail.com> <qBBdBMwWSaK2Eq9RGMmPfg@gmail.com>
+In-Reply-To: <qBBdBMwWSaK2Eq9RGMmPfg@gmail.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 09:36:24 +0100
+X-Gm-Features: Aa3M54qZCp23OmPo4t32xjWJdJKFa4uUaaXXh1cJPFf2BmV1k5GPCJlVqOBSdug
+Message-ID: <CAPx+jO-TqJzaamp+d8mEyKKYKP3a_qyXimh=GTRzTPRyR9Ok6Q@mail.gmail.com>
+Subject: Re: [PATCH 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
+To: =?UTF-8?Q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>,
+        Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+        Navid Ghahremani <ghahramani.navid@gmail.com>,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
+        linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
+X-Authority-Analysis: v=2.4 cv=A8/5rKWG c=1 sm=1 tr=0 ts=6b0e8715 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=BqzBqfVobp0Nmh0kSMIA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-GUID: Z1l9Jl8o8IiDbmgkihLb0Myr6aFYLTSg
+X-Proofpoint-ORIG-GUID: Z1l9Jl8o8IiDbmgkihLb0Myr6aFYLTSg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfXyxfNfFU5WokS
+ 5cH+bYwgRPSh5ZGVTXiaILYmwJ9bVobxn9qYfODbT7/EeiR4I52HF+mTumjrsRSqGmzrJR1aV5w
+ o0G0T942uQ90qKo6pME5HrJGZKTJV6Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfX1zPtektAhRQR
+ z20UpRYrDzimMunwEfeBwq4TZExaR1A5I2h1b+zjmXbOdPOm/lQL+vZ36yNEPH4xcQGonEGpDAp
+ QSTAGaZh8CaxGMFRdtAUj7ERateTHUS3kIA/zwpGL5TeQo0I4wPeDuVvmlFfEQH5u9LXw8fsRwx
+ k2+N64U512zo7bxbNB6AKtP9NIBDaYSK6uSWAVUrsIF1LU6NwKP/b6wMvg0bg4G0aQCSZzoGlWD
+ 6B6rb139rt/5sDf03Cz2wli1nirGmrnNZWGTPnCZj7BhjTAIjlT8pE3b6M0S/np3gqcwoysGNSJ
+ 1WSmgDArlkN3ns+GsoyxUZfQmw/IzIyOKV2o3YiFhdnGFlX3+7AQTsch4Vz7biefrBCGzrgHp8/
+ u6Y0u3poJUkxiawyQDiSr4Aj6pyP8h8wJjjVDqJm8+FzGjfKxr7lw4UXvFAyh6wrUljYHl3trLB
+ 7I2VSy4qn8er/uWZtog==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 spamscore=0
+ malwarescore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010034
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_083640_502294_E98CE3DD 
-X-CRM114-Status: GOOD (  48.07  )
-X-Spam-Score: -2.3 (--)
+X-CRM114-CacheID: sfid-20261201_003641_946279_CCD2E7E2 
+X-CRM114-Status: GOOD (  27.32  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,765 +169,48 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
-> Introduce a driver for the in-house Qualcomm USB4 router driver.
-> It consists of resource enablement, uC firmware loading and
-> communication, Type-C infrastructure and power state handling.
-> 
-> Unlike many other implementations, the power state of both the router
-> and the native protocol controllers has to be manually coordinated,
-> which much of this driver ends up doing.
-> 
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> ---
->  drivers/thunderbolt/Kconfig   |   13 +
->  drivers/thunderbolt/Makefile  |    3 +
->  drivers/thunderbolt/eeprom.c  |   17 -
->  drivers/thunderbolt/qcom.c    | 2299 +++++++++++++++++++++++++++++++++++++++++
->  drivers/thunderbolt/qcom.h    |  251 +++++
->  drivers/thunderbolt/tb.h      |   20 +
->  drivers/thunderbolt/tb_regs.h |    3 +
->  7 files changed, 2589 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/thunderbolt/Kconfig b/drivers/thunderbolt/Kconfig
-> index 294b3227a54582536433cbb391057b99bb9df352..94654d3e41137b630fc4723adc4949d8df8b0617 100644
-> --- a/drivers/thunderbolt/Kconfig
-> +++ b/drivers/thunderbolt/Kconfig
-> @@ -64,6 +64,19 @@ config USB4_DMA_TEST
->  	  To compile this driver a module, choose M here. The module will be
->  	  called thunderbolt_dma_test.
->  
-> +config USB4_QCOM
-> +	tristate "Qualcomm USB4/Thunderbolt Support"
-> +	depends on USB4
-> +	depends on OF
-> +	depends on ARCH_QCOM || COMPILE_TEST
-> +	depends on COMMON_CLK && PM
-> +	help
-> +	  Say Y here to add support for the USB4 and Thunderbolt host
-> +	  routers found on Qualcomm SoCs.
-> +
-> +	  To compile the driver as a module, choose M here. The module
-> +	  will be called thunderbolt_qcom.
-> +
->  config USB4_STREAM
->  	tristate "Stream data over Thunderbolt/USB4 cable"
->  	depends on USB4_CONFIGFS
-> diff --git a/drivers/thunderbolt/Makefile b/drivers/thunderbolt/Makefile
-> index beb054c3126b1445d26b4c14de039d23367a5100..8f56afd7d6b47e95324adbd95f50692ca7b3582d 100644
-> --- a/drivers/thunderbolt/Makefile
-> +++ b/drivers/thunderbolt/Makefile
-> @@ -11,6 +11,9 @@ thunderbolt-$(CONFIG_USB4_CONFIGFS) += configfs.o
->  thunderbolt-${CONFIG_USB4_KUNIT_TEST} += test.o
->  CFLAGS_test.o += $(DISABLE_STRUCTLEAK_PLUGIN)
->  
-> +thunderbolt_qcom-objs := qcom.o
-> +obj-${CONFIG_USB4_QCOM} += thunderbolt_qcom.o
-> +
->  thunderbolt_dma_test-${CONFIG_USB4_DMA_TEST} += dma_test.o
->  obj-$(CONFIG_USB4_DMA_TEST) += thunderbolt_dma_test.o
->  
-> diff --git a/drivers/thunderbolt/eeprom.c b/drivers/thunderbolt/eeprom.c
-> index 2acfe83928b6d8cc95520479f90b595d7137b829..74be3295a0a241f17c833d143d0674e18ffb9bb0 100644
-> --- a/drivers/thunderbolt/eeprom.c
-> +++ b/drivers/thunderbolt/eeprom.c
-> @@ -197,23 +197,6 @@ static int tb_eeprom_read_n(struct tb_switch *sw, u16 offset, u8 *val,
->  	return tb_eeprom_active(sw, false);
->  }
->  
-> -static u8 tb_crc8(u8 *data, int len)
-> -{
-> -	int i, j;
-> -	u8 val = 0xff;
-> -	for (i = 0; i < len; i++) {
-> -		val ^= data[i];
-> -		for (j = 0; j < 8; j++)
-> -			val = (val << 1) ^ ((val & 0x80) ? 7 : 0);
-> -	}
-> -	return val;
-> -}
-> -
-> -static u32 tb_crc32(void *data, size_t len)
-> -{
-> -	return ~crc32c(~0, data, len);
-> -}
-
-Maybe make this separate preparatory patch?
-
-> -
->  #define TB_DROM_DATA_START		13
->  #define TB_DROM_HEADER_SIZE		22
->  #define USB4_DROM_HEADER_SIZE		16
-> diff --git a/drivers/thunderbolt/qcom.c b/drivers/thunderbolt/qcom.c
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..721feeccd7364e21bb1e2ecb2d97967bee5bc5cf
-> --- /dev/null
-> +++ b/drivers/thunderbolt/qcom.c
-> @@ -0,0 +1,2299 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <linux/align.h>
-> +#include <linux/clk.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/devm-helpers.h>
-> +#include <linux/errno.h>
-> +#include <linux/firmware.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/mfd/syscon.h>
-> +#include <linux/module.h>
-> +#include <linux/overflow.h>
-> +#include <linux/phy/phy.h>
-> +#include <linux/pinctrl/consumer.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
-> +#include <linux/pm_opp.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/pm_wakeirq.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/reset.h>
-> +#include <linux/slab.h>
-> +#include <linux/soc/qcom/smem.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/units.h>
-> +#include <linux/usb/pd.h>
-> +#include <linux/usb/typec_altmode.h>
-> +#include <linux/usb/typec_mux.h>
-> +#include <linux/usb/typec_tbt.h>
-> +#include <linux/usb/typec.h>
-> +#include <linux/workqueue.h>
-
-Are you sure you need all of these?
-
-> +
-> +#include "nhi.h"
-> +#include "nhi_regs.h"
-> +#include "qcom.h"
-> +#include "tb.h"
-> +
-> +/*
-> + * The router's operational ability is directly tied to the mode and power state of the QMPPHY
-> + * (and thus to cable presence). The router (transitively) sources its clocks from the PHY,
-> + * although it may operate in reduced capacity even when it's off (by muxing its inputs to the
-> + * 19.2 MHz XO clock source). That 'reduced mode' allows for register access, but not TBT linkup.
-
-TB or Thunderbolt
-
-Ditto everywhere
-
-> + *
-> + * At probe time, that mechanism is used to bootstrap the router regardless of the plug state
-> + * (since forcefully switching the PHY to USB4 mode would disrupt a USB3/DP link on that port).
-> + * Then, upon a USB4/TBT3 typec_mux event the PHY is reconfigured, the clocks are reconfigured to
-> + * follow, the uC is brought online and a BEGIN_HSE command is sent to the router, which can take
-> + * a couple seconds to complete.
-> + *
-> + * Upon unplug, the router has to be immediately torn down (including the clocks scaffolding and
-> + * the PHY) to unblock the port for a potentially soon-to-be-plugged USB3/DP device.
-> + *
-> + * Suspend/resume sequences require a handshake with the uC, as that influences the state of some
-> + * clocks and failing to follow that ends up in a hard crash of the entire platform.
-> + *
-> + * This is modeled as an explicit state machine (enum qcusb4_hw_state), with all transitions
-> + * serialized by state_lock:
-> + *
-> + *   OFF --probe--> IDLE <--reconcile--> LINK
-> + *                    \                   /
-> + *                     +---> ASLEEP <----+   (runtime/system sleep, uC handshake)
-> + *
-> + * The Type-C callbacks record what state they want (->desired_state) and kick the reconcile work,
-> + * which runs the IDLE <-> LINK transitions. Cable removal is LINK -> IDLE, which cycles the domain
-> + * and the router through a full sleep (TBT layer _SLP first, then the uC handshake) to hand the PHY
-> + * back, then cold-restarts the router on XO (a sleep exit would have the FW go for the PHY it no
-> + * longer has), so the TBT core sees a regular unplug. The PHY must never be taken away outside of
-> + * that handshake. For the same reason, sleep entered from IDLE is exited through a cold restart, as
-> + * the cable may have been plugged in meanwhile. Two gates protect against unclocked access from
-> + * outside the state machine: uc_online for FW commands and mmio_ok for the PCIe reset controller.
-> + */
-> +
-> +/* ROUTER_CS registers */
-> +#define ROUTER_CS_CS_1			0x4
-> +#define ROUTER_CS_CS_5			0x14
-
-CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
-same perhaps prefix them QCOM_ or so to avoid confusion?
-
-> +
-> +#define is_usb4v2(q)			((q)->match_data->entries[(q)->instance_idx].usb4v2_capable)
-
-Maybe inline function instead to make this somewhat more readable.
-
-> +
-> +/* LANEn_CS registers */
-> +#define UC_RAM_DROM_OFFSET_V1		0xdf20
-> +#define UC_RAM_DROM_OFFSET_V2		0xff20
-> +#define UC_RAM_DROM_OFFSET(q)		(is_usb4v2((q)) ? \
-> +					 UC_RAM_DROM_OFFSET_V2 : UC_RAM_DROM_OFFSET_V1)
-> +
-> +#define LANEn_CS_CS_1(q)		(is_usb4v2(q) ? 0x58 : 0x50)
-> +#define LANEn_CS_CS_1_ADAPTER_STATE	GENMASK(29, 26)
-> +#define LANEn_CS_CS_18(q)		(is_usb4v2(q) ? 0xac : 0xa4)
-> +#define LANEn_CS_CS_19(q)		(is_usb4v2(q) ? 0xb0 : 0xa8)
-
-Here also depending on where these are used but maybe more readable is to
-have a separate function or block.
-
-> +
-> +/* PORT_GROUP registers */
-> +#define PORT_GROUP_LANE_CFG		0x0
-> +#define LANE_CFG_CLx_SUPPORT(q)		(is_usb4v2(q) ? GENMASK(21, 19) : GENMASK(23, 21))
-> +#define PORT_GROUP_FCM_2_CFG		0x64
-> + #define FCM_2_CFG_DIS_ANY_HOPID	BIT(6)
-
-I prefer not to indent these. Let's try to be consistent across.
-
-> +
-> +/* SIDEBAND registers */
-> +#define SIDEBAND_TX_CTRL		0xc
-> + #define SB_TX_CTRL_TX_ENABLE		BIT(31)
-> +
-> +/* UC_PER registers */
-> +#define UC_PER_CONTROL			0x1000
-> + #define PER_CONTROL_UC_ENABLE		BIT(0)
-> +#define UC_PER_SW_TRIGGERS_UC_IRQ	0x100c
-> +#define UC_PER_FW_INT_STATUS_SET	0x1010
-> +#define UC_PER_FW_INT_CLR		0x1018
-> + #define PER_FW_INT_CLR_CLR		BIT(0)
-> +#define UC_PER_FW_INT_MASK		0x101c
-> + #define PER_FW_INT_MASK_FW_INT		BIT(0)
-> +
-> +/* CFG registers */
-> +#define CFG_SYS_CLK_CGC			0x0
-> + #define SYS_CLK_CGC_SYS_CLK_EN_USBAP	BIT(7)
-> +
-> +/* USBAP_CONFIG registers */
-> +#define USBAP_CFG_SYNC_RST_USB3		0x0
-> + #define RST_USB3_RST			BIT(0)
-> +#define USBAP_CFG_USB4_MODE		0x4
-> + #define USB4_MODE_USB4_MODE		BIT(0)
-> +#define USBAP_CFG_RXTERM_BACKDOOR_CTRL	0x10
-> +#define USBAP_CFG_RXTERM_BACKDOOR_STS	0x14
-> + #define RXTERM_RX_TERM			BIT(0)
-> +#define USBAP_CFG_PHYSTATUS_EN		0x18
-> + #define PHYSTATUS_EN_EN		BIT(0)
-> +
-> +/* PCIEAP_CONFIG registers */
-> +#define PCIEAP_CONFIG_SYNC_RST		0x0
-> + #define PCIEAP_SYNC_RST_PCIE		BIT(0)
-> +#define PCIEAP_CONFIG_IRQ_STATUS	0x0c
-> + #define PCIEAP_IRQ_PE_DEASSERT		BIT(3)
-> + #define PCIEAP_IRQ_PE_ASSERT		BIT(2)
-> +#define PCIEAP_CONFIG_IRQ_MASK		0x10
-> +#define PCIEAP_CONFIG_IRQ_CLEAR		0x14
-> +
-> +/* PCIEAP (USB4 v2 router) registers */
-> +#define PCIEAP_TX_CFG			0x0
-> + #define PCIEAP_TX_CFG_EN_FLUSH_MISSING_SOP	BIT(22)
-> +
-> +/* ROUTER_CONFIG registers */
-> +#define ROUTER_CONFIG_CS_6		0x18
-> + #define CS_6_ROUTER_READY		BIT(24)
-> +#define ROUTER_CONFIG_CS_7		0x1c
-> +#define ROUTER_CONFIG_CS_8		0x20
-
-Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
-datasheet but if you invented them then I suggest rethink the naming so
-that it's not that confusing ;-)
-
-> +
-> +struct qcom_usb4_fw_event {
-> +	u8 opcode;
-> +	u8 params[];
-> +} __packed;
-
-Please check if you really need the __packed.
-
-> +struct qcom_usb4_fw_events {
-> +	__le16 num_entries;
-> +	__le16 entry_size;
-> +	__le32 next_entry_index;
-> +	__le16 num_unread_entries; /* This only guarantees num_unread >= num_entries */
-> +	u8 res[6];
-> +	struct qcom_usb4_fw_event entries[];
-> +} __packed;
-> +
-> +#define FW_EV_BUF_SIZE			SZ_8K
-> +
-> +enum qcom_usb4_fw_cmd {
-> +	FW_CMD_BEGIN_HSE = 0x1,
-> +
-> +	FW_CMD_ENABLE_PHY_PRESETS = 0x2,
-> +#define PHY_PRESETS_DEFAULT (BIT(0) | BIT(1) | BIT(5) | BIT(6) | BIT(10) | BIT(11))
-
-Also perhaps move these outside of the enum?
-
-And while there maybe kernel-doc?
-
-> +
-> +	FW_CMD_LIMIT_LOGLEVEL = 0x3,
-> +#define LOG_LEVEL_ALL			0
-> +#define LOG_LEVEL_WARN			1
-> +#define LOG_LEVEL_ERR			2
-> +#define LOG_LEVEL_NONE			3
-> +
-> +	/* Only makes sense to call this after FW_MSG_SLEEP_READY */
-> +	FW_CMD_COMPLETE_SLEEP = 0x4,
-> +
-> +	/* Reconfigure the internals to restore the link (or handle an in-sleep disconnect) */
-> +	FW_CMD_WAKEUP = 0x5,
-> +#define WAKEUP_REASON_DEVICE		0
-> +#define WAKEUP_REASON_CBL_DIS		1
-> +#define WAKEUP_REASON_CBL_CON		2
-> +#define WAKEUP_REASON_SYSTEM		3
-> +
-> +	/* The router alone can't differentiate between physical and logical disconnects */
-> +	FW_CMD_PHYS_DISCONNECT = 0x6,
-> +
-> +	FW_CMD_DEPRECATED	= 0x7,
-
-This is not used anywhere so drop it (also ditto similar if there are).
-
-> +
-> +	/* USB4v2 introduced more tuning presets */
-> +	FW_CMD_ENABLE_PHY_PRESETS_MSB = 0x8,
-> +
-> +	/* Notify the uC that we're done with the Host Router Reset */
-> +	FW_CMD_HRR_DONE = 0x9,
-> +
-> +	FW_CMD_WA_DONE = 0xa,
-> +#define WA_DONE_USBAP_RXTERM		1
-> +};
-> +
-> +/* Must be called with the mux clocks enabled */
-> +static int qcusb4_select_rx_clock_source(struct qcom_usb4 *qcusb4,
-> +					 bool fast_clock)
-
-qcom_usb4_?
-
-> +{
-> +	struct clk *rx0 = qcusb4->mux_clks[MUX_CLK_PHY_RX0].clk;
-> +	struct clk *rx1 = qcusb4->mux_clks[MUX_CLK_PHY_RX1].clk;
-> +	unsigned long rate = fast_clock ? ULONG_MAX : 19200000;
-> +	int ret;
-> +
-> +	clk_disable_unprepare(rx0);
-> +	clk_disable_unprepare(rx1);
-> +
-> +	/* No error unwinding on purpose, failure here is borderline impossible and catastrophic */
-> +	ret = clk_set_rate(rx0, rate);
-> +	if (ret) {
-> +		dev_err(qcusb4->nhi.dev, "Failed to select RX0 clock source: %d\n", ret);
-
-"failed .."
-
-To be consistent with the rest of the driver.
-
-Ditto everywhere.
-
-> +		return ret;
-> +	}
-> +
-> +	ret = clk_set_rate(rx1, rate);
-> +	if (ret) {
-> +		dev_err(qcusb4->nhi.dev, "Failed to select RX1 clock source: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = clk_prepare_enable(rx0);
-> +	if (ret) {
-> +		dev_err(qcusb4->nhi.dev, "Failed to re-enable the RX0 clock: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = clk_prepare_enable(rx1);
-> +	if (ret)
-> +		dev_err(qcusb4->nhi.dev, "Failed to re-enable the RX1 clock: %d\n", ret);
-
-It's fine if these fail that they are set to prepared and configured?
-
-> +
-> +	return ret;
-> +}
-> +
-> +static int __qcusb4_fw_cmd(struct qcom_usb4 *qcusb4, enum qcom_usb4_fw_cmd msg, u32 args)
-
-__qcom_usb4_?
-
-> +{
-> +	u32 cmd;
-> +	u32 val;
-> +
-> +	lockdep_assert_held(&qcusb4->uc_cmd_lock);
-> +
-> +	/* The uC is either down, or about to be */
-> +	if (!qcusb4->uc_online) {
-> +		dev_warn_ratelimited(qcusb4->nhi.dev,
-> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
-> +				     msg, args);
-
-Does this happen how often? Is ratelimited needed? Maybe this can be debug
-instead or drop completely?
-
-> +		return -EAGAIN;
-> +	}
-> +
-> +	pm_runtime_mark_last_busy(qcusb4->nhi.dev);
-> +
-> +	cmd = FIELD_PREP(GENMASK(31, 8), args) |
-> +	      FIELD_PREP(GENMASK(7, 0), msg);
-> +
-> +	writel(cmd, qcusb4->uc_per + UC_PER_SW_TRIGGERS_UC_IRQ);
-> +
-> +	if (readl_poll_timeout(qcusb4->uc_per + UC_PER_SW_TRIGGERS_UC_IRQ,
-> +			       val, !val, 10, 10 * USEC_PER_MSEC)) {
-
-Maybe #define for the timeout?
-
-> +		dev_err(qcusb4->nhi.dev, "Firmware failed to clear cmd 0x%08x\n", cmd);
-> +		return -ETIMEDOUT;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int qcusb4_fw_cmd(struct qcom_usb4 *qcusb4, enum qcom_usb4_fw_cmd msg, u32 args)
-> +{
-> +	guard(mutex)(&qcusb4->uc_cmd_lock);
-> +
-> +	return __qcusb4_fw_cmd(qcusb4, msg, args);
-> +}
-> +
-> +/*
-> + * Send a command that the FW acks with an event. The completion is re-armed under uc_cmd_lock,
-> + * so that a stale ack from an earlier command can't satisfy the wait.
-> + */
-> +static int qcusb4_fw_cmd_wait(struct qcom_usb4 *qcusb4, enum qcom_usb4_fw_cmd msg, u32 args,
-> +			      struct completion *done, unsigned int timeout_ms)
-> +{
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &qcusb4->uc_cmd_lock) {
-
-		int ret;
-
-> +		reinit_completion(done);
-> +
-
-Drop this empty line.
-
-> +		ret = __qcusb4_fw_cmd(qcusb4, msg, args);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	if (!wait_for_completion_timeout(done, msecs_to_jiffies(timeout_ms)))
-> +		return -ETIMEDOUT;
-> +
-> +	return 0;
-> +}
-> +
-> +enum qcom_usb4_fw_msg {
-> +	FW_MSG_MESSAGE = 0x1,
-> +	FW_MSG_ERR = 0x2,
-> +	FW_MSG_TEST_RES = 0x3,
-> +	/* Fires after a successful handling of FW_CMD_COMPLETE_SLEEP */
-
-You can use kernel-doc as well to document these.
-
-> +	FW_MSG_SLEEP_DONE = 0x4,
-> +	/* Fires after a packet with opcode = USB4_SB_OPCODE_ROUTER_OFFLINE is handled */
-> +	FW_MSG_EXIT_OFFLINE = 0x5,
-> +	/* Fires after any sort of (incl. logical) disconnect has been detected */
-> +	FW_MSG_DISCONNECT = 0x6,
-> +	/* Fires after a successful handling of ROUTER_CS_5.SLP becoming set */
-> +	FW_MSG_SLEEP_READY = 0x7,
-> +	/* "A specific software workaround must be applied immediately" */
-> +	FW_MSG_TRIGGER = 0x8,
-> +#define WA_TRIGGER_USBAP_RXTERM		3
-> +
-> +	/* "found hotplug with HopId > 1" */
-> +	FW_MSG_CHAINED_HOTPLUG = 0x9,
-> +	/* Fires after a HRR request arrives, needs to be acked with FW_CMD_HRR_DONE */
-> +	FW_MSG_HOST_RESET = 0xa,
-> +	FW_MSG_HSE_STATS = 0xb,
-> +	FW_MSG_FOM_STATS = 0xc,
-> +};
-
-Move this to the top of the file.
-
-> +
-> +static void qcom_usb4_fw_clear_irq(struct qcom_usb4 *qcusb4)
-> +{
-> +	/* Clear the irq - this resets the unread message counter on the FW side */
-> +	writel(PER_FW_INT_CLR_CLR, qcusb4->uc_per + UC_PER_FW_INT_CLR);
-> +	readl(qcusb4->uc_per + UC_PER_FW_INT_CLR);
-> +}
-> +
-> +static bool qcom_usb4_fw_event_ring_valid(struct qcom_usb4 *qcusb4, u32 data_off,
-> +					  u16 total_entries, u16 entry_size, u32 *ring_size)
-> +{
-> +	u32 entries_size;
-> +
-> +	if (!total_entries || entry_size < sizeof(struct qcom_usb4_fw_event))
-> +		return false;
-> +
-> +	if (check_mul_overflow((u32)total_entries, (u32)entry_size, &entries_size))
-
-You really need the casts here and below?
-
-> +		return false;
-> +
-> +	if (check_add_overflow((u32)sizeof(struct qcom_usb4_fw_events),
-> +			       entries_size, ring_size))
-> +		return false;
-
-Functions that modify the passed parameters should do so only when they
-actually succeed.
-
-> +
-> +	if (*ring_size > FW_EV_BUF_SIZE)
-> +		return false;
-> +
-> +	if (data_off > qcusb4->uc_ram_size - *ring_size)
-> +		return false;
-> +
-> +	return true;
-> +}
-> +
-> +/*
-> + * The FW exposes a ring buffer with no 'event processing done' acking (i.e. the event may be gone
-> + * before we process it).
-
-I think you should wrap these.
-
-> + *
-> + * Accessing that data happens by directly reading the uC's RAM at a given offset.
-> + * The uC is clocked by the SYS clock (part of qcusb4->mux_clks), so care must be taken to disable
-> + * this IRQ, to prevent system crashes.
-> + */
-> +static irqreturn_t qcom_usb4_fw_irq_handler(int irq, void *data)
-> +{
-> +	struct qcom_usb4 *qcusb4 = data;
-> +	u16 total_entries;
-> +	u16 entry_size;
-> +	u32 ring_size;
-> +	u32 data_off;
-> +
-> +	if (unlikely(!qcusb4->fw_ev_rb_base)) {
-
-Drop the unlikely.
-
-It reads better actually if you do:
-
-	if (qcusb4->fw_ev_rb_base)
-		return IRQ_WAKE_THREAD;
-
-	data_off = readl(qcusb4->uc_per + UC_PER_FW_INT_STATUS_SET);
-	...
-
-> +		data_off = readl(qcusb4->uc_per + UC_PER_FW_INT_STATUS_SET);
-> +		if (!IS_ALIGNED(data_off, sizeof(u32)) ||
-> +		    data_off > qcusb4->uc_ram_size - sizeof(struct qcom_usb4_fw_events)) {
-> +			dev_err_ratelimited(qcusb4->nhi.dev,
-> +					    "Invalid FW event ring offset 0x%x\n",
-> +					    data_off);
-> +			qcom_usb4_fw_clear_irq(qcusb4);
-> +			return IRQ_HANDLED;
-> +		}
-> +
-> +		total_entries = lower_16_bits(readl(qcusb4->uc_ram + data_off));
-> +		entry_size = upper_16_bits(readl(qcusb4->uc_ram + data_off));
-> +
-> +		if (!qcom_usb4_fw_event_ring_valid(qcusb4, data_off, total_entries,
-> +						   entry_size, &ring_size)) {
-> +			dev_err_ratelimited(qcusb4->nhi.dev,
-> +					    "Invalid FW event ring: off=0x%x entries=%u size=%u\n",
-> +					    data_off, total_entries, entry_size);
-> +			qcom_usb4_fw_clear_irq(qcusb4);
-> +			return IRQ_HANDLED;
-> +		}
-> +
-> +		qcusb4->fw_ev_rb_base = qcusb4->uc_ram + data_off;
-> +		qcusb4->fw_ev_total_entry_num = total_entries;
-> +		qcusb4->fw_ev_entry_size = entry_size;
-> +		qcusb4->fw_ev_ring_size = ring_size;
-> +		qcusb4->next_fw_ev_idx = 0;
-> +	}
-> +
-> +	return IRQ_WAKE_THREAD;
-> +}
-> +
-> +static int qcusb4_usbap_rxterm_wa(struct qcom_usb4 *qcusb4)
-> +{
-> +	struct device *dev = qcusb4->nhi.dev;
-> +	u32 val;
-> +	int ret;
-> +
-> +	val = readl(qcusb4->usb_cfg + USBAP_CFG_PHYSTATUS_EN);
-> +	writel(val & ~PHYSTATUS_EN_EN, qcusb4->usb_cfg + USBAP_CFG_PHYSTATUS_EN);
-> +
-> +	val = readl(qcusb4->usb_cfg + USBAP_CFG_SYNC_RST_USB3);
-> +	writel(val | RST_USB3_RST, qcusb4->usb_cfg + USBAP_CFG_SYNC_RST_USB3);
-> +
-> +	ret = reset_control_assert(qcusb4->usb_pipe_reset);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Couldn't assert usb_pipe reset\n");
-> +
-> +	usleep_range(100, 150);
-> +
-> +	val = readl(qcusb4->usb_cfg + USBAP_CFG_PHYSTATUS_EN);
-> +	writel(val | PHYSTATUS_EN_EN, qcusb4->usb_cfg + USBAP_CFG_PHYSTATUS_EN);
-> +
-> +	val = readl(qcusb4->cfg + CFG_SYS_CLK_CGC);
-> +	writel(val & ~SYS_CLK_CGC_SYS_CLK_EN_USBAP, qcusb4->cfg + CFG_SYS_CLK_CGC);
-> +
-> +	ret = reset_control_deassert(qcusb4->usb_pipe_reset);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Couldn't deassert usb_pipe reset\n");
-> +
-> +	usleep_range(100, 150);
-> +
-> +	val = readl(qcusb4->usb_cfg + USBAP_CFG_SYNC_RST_USB3);
-> +	writel(val & ~RST_USB3_RST, qcusb4->usb_cfg + USBAP_CFG_SYNC_RST_USB3);
-> +
-> +	val = readl(qcusb4->usb_cfg + USBAP_CFG_RXTERM_BACKDOOR_CTRL);
-> +	writel(val | RXTERM_RX_TERM, qcusb4->usb_cfg + USBAP_CFG_RXTERM_BACKDOOR_CTRL);
-> +
-> +	return qcusb4_fw_cmd(qcusb4, FW_CMD_WA_DONE, WA_DONE_USBAP_RXTERM);
-> +}
-> +
-> +static irqreturn_t qcom_usb4_fw_irq_thread(int irq, void *data)
-> +{
-> +	struct qcom_usb4 *qcusb4 = data;
-> +	struct qcom_usb4_fw_events *fw_events = qcusb4->fw_events_buf;
-> +	struct device *dev = qcusb4->nhi.dev;
-> +	u32 entry_size = qcusb4->fw_ev_entry_size;
-> +	u16 num_new_entries, num_to_end;
-> +	void __iomem *entries;
-> +	u32 next_entry_index;
-> +
-> +	if (!qcusb4->fw_ev_rb_base || !qcusb4->fw_ev_ring_size) {
-
-How this can happen BTW?
-
-> +		qcom_usb4_fw_clear_irq(qcusb4);
-> +		return IRQ_HANDLED;
-> +	}
-> +
-> +	/*
-> +	 * Clear before reading the write index. Otherwise an event written in between gets its IRQ
-> +	 * cleared, but not read, and sits in the ring until something else fires the IRQ.
-
-Wrap these too. Ditto everywhere.
-
-> +	 */
-> +	qcom_usb4_fw_clear_irq(qcusb4);
-> +
-> +	next_entry_index = readl(qcusb4->fw_ev_rb_base +
-> +				 offsetof(struct qcom_usb4_fw_events, next_entry_index));
-
-Would this read better if it is called "index"? Ditto for the other long
-names where it makes things more readable.
-
-> +	if (next_entry_index >= qcusb4->fw_ev_total_entry_num) {
-> +		dev_err_ratelimited(dev, "Invalid FW event index %u/%u\n",
-> +				    next_entry_index, qcusb4->fw_ev_total_entry_num);
-
-Same question about the ratelimit here. Seems it is common to get invalid
-events from the FW?
-
-> +		return IRQ_HANDLED;
-> +	}
-> +
-> +	/* Check for ringbuffer rollover */
-> +	if (next_entry_index < qcusb4->next_fw_ev_idx)
-> +		num_new_entries = qcusb4->fw_ev_total_entry_num - qcusb4->next_fw_ev_idx
-> +				  + next_entry_index;
-> +	else
-> +		num_new_entries = next_entry_index - qcusb4->next_fw_ev_idx;
-> +
-> +	/* Grab the header and the new entries (wrapping around) from the uC's RAM */
-> +	memcpy_fromio(fw_events, qcusb4->fw_ev_rb_base, sizeof(*fw_events));
-> +	entries = qcusb4->fw_ev_rb_base + offsetof(struct qcom_usb4_fw_events, entries);
-> +	num_to_end = min_t(u16, num_new_entries,
-> +			   qcusb4->fw_ev_total_entry_num - qcusb4->next_fw_ev_idx);
-> +	memcpy_fromio((void *)fw_events->entries + entry_size * qcusb4->next_fw_ev_idx,
-> +		      entries + entry_size * qcusb4->next_fw_ev_idx, entry_size * num_to_end);
-> +	memcpy_fromio(fw_events->entries, entries, entry_size * (num_new_entries - num_to_end));
-> +	/* Make sure we get the events before proceeding */
-> +	mb();
-> +
-> +	if (le16_to_cpu(fw_events->num_unread_entries) >= qcusb4->fw_ev_total_entry_num)
-> +		dev_warn_ratelimited(dev, "FW event ring overflowed, events were lost\n");
-> +
-> +	for (int i = 0; i < num_new_entries; i++) {
-> +		struct qcom_usb4_fw_event *ev;
-> +		u16 payload_size = qcusb4->fw_ev_entry_size - sizeof(*ev);
-
-Reverse-christmas tree where possible.
-
-> +
-> +		ev = (void *)fw_events->entries +
-> +		     (qcusb4->fw_ev_entry_size * qcusb4->next_fw_ev_idx++);
-
-This is hard to parse and easy to get wrong so perhaps split it to a couple
-of statements. Also check if you need the cast here.
-
-> +
-> +		switch (ev->opcode) {
-> +		case FW_MSG_MESSAGE:
-> +			dev_warn(qcusb4->nhi.dev, "FW MSG: %.*s\n", payload_size, ev->params);
-> +			break;
-> +		case FW_MSG_ERR:
-> +			if (payload_size < 3) {
-> +				dev_err(dev, "Malformed FW error event\n");
-> +				break;
-> +			}
-> +
-> +			u8 error = ev->params[0];
-> +			u16 extradata = (ev->params[2] << 8) | ev->params[1];
-
-Please then make this a block with {
-}
-
-> +
-> +			dev_err(qcusb4->nhi.dev, "Received FW error: %u (data: 0x%x)\n",
-> +				error, extradata);
-> +			break;
-> +		case FW_MSG_SLEEP_DONE:
-> +			complete(&qcusb4->sleep_acked);
-> +			dev_err(qcusb4->nhi.dev, "FW Sleep done\n");
-
-dev_err()?
-
-> +			break;
-> +		case FW_MSG_EXIT_OFFLINE:
-> +			dev_err(qcusb4->nhi.dev, "FW exit offline\n");
-
-???
-
-Okay I stoped here for now. As you say this is RFC so not yet production
-quality ;-) Thanks for posting, though. I now understand better the
-challenges "more OS control" poses. But we are getting there.. :)
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+T24gVGh1LCBOb3YgMjYsIDIwMjYgYXQgNzowOeKAr1BNIFN0ZWZhbiBEw7ZzaW5nZXIKPHN0ZWZh
+bmRvZXNpbmdlckBnbWFpbC5jb20+IHdyb3RlOgo+Cj4gSGkgVWxmLAo+Cj4gVGhhbmtzIGZvciB0
+aGUgcmV2aWV3IQo+Cj4gQW0gRG9ubmVyc3RhZywgMjYuIE5vdmVtYmVyIDIwMjYsIDE1OjI2OjIw
+IE9zdGFmcmlrYW5pc2NoZSBaZWl0IHNjaHJpZWIgVWxmCj4gSGFuc3NvbjoKPiA+IFRoaXMgZG9l
+c24ndCBiZWxvbmcgaW4gdGhpcyBwYXJ0aWN1bGFyIGRyaXZlciwgYnV0IHJhdGhlciBpbiB0aGUg
+Z2VucGQKPiA+IGNvcmUuIEluIGZhY3QsIHdlIGhhdmUgYSBwcm9wb3NlZCBwYXRjaCBbMV0gdGhh
+dCBpcyBiZWluZyBkaXNjdXNzZWQ7Cj4gPiBidXQgdGhlIGJpZ2dlciBxdWVzdGlvbiBpcyBpZiB3
+ZSBuZWVkIGdlbnBkIHByb3ZpZGVyIGRyaXZlcnMgdG8gYmUKPiA+IHJlbW92YWJsZSBhdCBhbGwu
+Cj4gPgo+ID4gV2hhdCBpcyB5b3VyIHVzZSBjYXNlIGZvciB0aGlzPwo+Cj4gSXQncyBleHRyYXBv
+bGF0ZWQgZnJvbSB0aGUgY2xvY2sgc3lzdGVtIG1haW50YWluZXIncyByZXF1ZXN0IHRvIGtlZXAg
+Y2xrCj4gZHJpdmVycyBidWlsZGFibGUgYXMgbW9kdWxlcy4gVGhlIHBtZG9tYWluIGlzIGV2ZW4g
+bGVzcyBjcml0aWNhbCB0aGFuIGNsayBhbmQKPiBjYW4gZWFzaWx5IGJlIHVubG9hZGVkIGFuZCBy
+ZWxvYWRlZCwgZXZlbiB0aG91Z2ggSSBkb24ndCBzZWUgbXVjaCBwcmFjdGljYWwKPiBhcHBsaWNh
+dGlvbi4KPgo+IEkgc2VlIHRoZSBmb2xsb3dpbmcgb3B0aW9ucywgaW4gb3JkZXIgb2YgcHJlZmVy
+ZW5jZToKPgo+IDEpIFNpbXBseSByZW1vdmUgdGhlIGRldmljZV9saW5rX2FkZCgpIGNhbGwgZnJv
+bSB0aGUgZHJpdmVyIGFuZCBhZGQgYSBsaW5lIHRvCj4gdGhlIHBhdGNoIGRlc2NyaXB0aW9uIHRo
+YXQgdGhpcyBpcyBkZWxpYmVyYXRlIHRvIG1heWJlIHNodXQgdXAgU2FzaGlrby4KPgoKSSBzdWdn
+ZXN0IHRvIHN0YXJ0IHdpdGggdGhhdCBhbmQgY29uc2lkZXIgYSBmaXgvaW1wcm92ZW1lbnQgb24g
+dG9wLgoKPiAyKSBTZXQgLnN1cHByZXNzX2JpbmRfYXR0cnMgPSB0cnVlIGFuZCBtYWtlIHRoZSBv
+cHRpb24gYm9vbC4KPgo+IE5vdGUgdGhhdCB0aGUgTUZEIHBhcmVudCBpcyB0cmlzdGF0ZSBhbmQg
+dW5iaW5kYWJsZSwgYnV0IHRoYXQgc2hvdWxkIGJlIG9rIGFzCj4gdGhlIHBtZG9tYWluIGNvbnN1
+bWVycyB0YXJnZXQgaXRzIG93biBub2RlLgo+Cj4gLnN1cHByZXNzX2JpbmRfYXR0cnMgPSB0cnVl
+IGNvbWJpbmVkIHdpdGggdHJpc3RhdGUgaXNuJ3QgZ29pbmcgdG8gaGVscC4gVW5saWtlCj4gdGhl
+IHBoeSBzdWJzeXN0ZW0sIHBtZG9tYWluIGRvZXNuJ3QgaG9sZCBhIHJlZmVyZW5jZSB0byB0aGUg
+ZHJpdmVyLCBzbyB5b3UgY2FuCj4gcm1tb2QgdGhlIHBtZG9tYWluIGRyaXZlciB3aGlsZSB0aGVy
+ZSBhcmUgYWN0aXZlIGNvbnN1bWVycy4KClllYWgsIHdlIG5lZWQgdG8gbWFuYWdlIG1vZHVsZV9p
+bml0L2V4aXQgYXMgd2VsbCwgdG8gcHJldmVudCB0aGUKbW9kdWxlIGZyb20gYmVpbmcgdW5sb2Fk
+ZWQuCgpPbiB0aGUgb3RoZXIgaGFuZCwgaWYgdGhlcmUgcmVhbGx5IGlzIGEgdXNlIGNhc2UgZm9y
+IHRoaXMsIHBlcmhhcHMgd2UKc2hvdWxkIGFjY2VwdCB0aGUgcGF0Y2ggdGhhdCBpcyBmb3IgZGlz
+Y3Vzc2lvbiBbMV0uIElmIHlvdSB0aGluayBpdAptYWtlcyBzZW5zZSwgcGxlYXNlIHJlcGx5IHRv
+IHRoYXQgcGF0Y2guCgpLaW5kIHJlZ2FyZHMKVWZmZQoKWzFdCmh0dHBzOi8vbG9yZS5rZXJuZWwu
+b3JnL2FsbC8yMDI2MTExMi0wMS1wbS1kZXZpY2UtbGluay12MS0xLTg5MzJlMDg2MjM3OEBrZXJu
+ZWwub3JnLwoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3RzLmluZnJh
+ZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGlu
+dXgtcGh5Cg==
