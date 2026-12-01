@@ -2,67 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43B5606A32E
-	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 09:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA0E606A332
+	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 10:09:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZLQHoZxu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ReWLpxoM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GpyE0Y5p;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:To:Subject:Cc:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2TZ+XS/SPn8FOgnCN/IoY3DQx69IaV8puvvoMNfD/3g=; b=ZLQHoZxufvViGmfQE+dPl70GQe
-	hwz44SkmrYr47qWJ7qmFbV3bFQNM8zHePDVXOyTDeR6lyD1blzqYp/GS4rLq06WaPCw7n0qMITeh4
-	UkLj11RxulQzEj/fWWP4DdGLciCUz/8oAXG/xp8viUS7FG9JZXcpor8fqopPE6+GpDfswcTS7VxGy
-	SaYTLxPM3DKNL47K4JY45JSplQNwn2nfuF/E8TZHxbt2bjsGmkA+lThbqhfYAlVKj8Z+cg4eOw7q7
-	VK4zSJafgmqrT0dkyolF9YkWQVa0sPz0YYHwhnuWuQZAZA7qR94JG1RdzIawmn3fSzrc0PiDHjXU3
-	Bl/7x6eQ==;
+	bh=igEZNG0H1iLm4lN12f3I78g+Gosx9gqv3DhkqyCoO4A=; b=GpyE0Y5pb8D0kUHTOlwqSBkC4Z
+	uf91XM2XdQTp+TY9TCLasUM/xX4U3QBf9KZUydza+P5kFvz4Dmhw+qCZU3+rGhLcqL7jPLmaGqMJb
+	UH8dRYFYw5t7VoNadTX8LOwuzAoLd/mcWtcCnFXpLfISYoimODXSI0U092T0yxXq/k2Oay20BADnf
+	djaJXOliwfHJSTmH7hg83CdOu4WmWJ1D+TRL/8jcMYetZ2zKFWvUi/pLYAWtaIEsoFYzDPCrXGHzc
+	VF9Sn8q0t4shWIFo4HYUlD7vYntaAN1T9wEvxcqQyog2ifzfNpvmTBodeLNGn+2xiv9uud3++iXZ0
+	gA6CEWQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKVw-00000007GUZ-2ocG;
-	Tue, 01 Dec 2026 09:51:08 +0000
-Received: from mail-m83235.xmail.ntesmail.com ([156.224.83.235])
+	id 1xYKnX-00000007JE0-2yHq;
+	Tue, 01 Dec 2026 10:09:19 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKVs-00000007GQU-2lue;
-	Tue, 01 Dec 2026 09:51:07 +0000
-Received: from [172.16.12.48] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56aab6f55;
-	Tue, 1 Dec 2026 17:50:55 +0800 (GMT+08:00)
-Message-ID: <ef863bf1-8a74-4034-a3fe-15cdd4ca5a7f@rock-chips.com>
-Date: Tue, 1 Dec 2026 17:50:50 +0800
+	id 1xYKnV-00000007JCe-0T0D;
+	Tue, 01 Dec 2026 10:09:18 +0000
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 185E7200EA6;
+	Tue, 01 Dec 2026 11:09:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=GKuRV5S6Zvkk6KuZquCY3grintWIDiAdhTadTtFW3tzx2BLCcU0skaWEaWQrX01ihLGfQ1
+	CXr5MCe6ZLUjk9l4OSPOiaPEc8ruMUbyfsJknbDFnCPknAUaE6eQCe2U9wFklUbc31R+Wr
+	Rb0GztU+AiG9wiZVVMz4KIWW35FgrWNSNOMn4xDOYZEGftzFmdZ8kat1gWF8Oiyn9ZbBR0
+	JNZVasQiZEi0aQ6D7Io24wWl2S5qwqoJZpEg52T9Ij7deak2obg3m8I8SMM10A5ZTRGCUU
+	NZN9FxP5JpUSo9aYxfMKa38GQ8FsEZDSX+n3G2jj4YI+B3LSfJI4tObIYjOHyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=Wrg2kmW2w9GTM0YSp4pGAEMZnRsjSMUDNuwp+Id5Hiqw4CeSkJ1+5CcEzJs2GaIxhK705b
+	sZ33pqdnQyrIz5guWu++tHoeQGeMzvIkymhznauMrHdK1/1Yo1n0vtflhwE7umU/hIrP9i
+	HyL7ne7V4v+WjPD2792hNYLLh7IB3WMsi31iE9NRbQlOFmcn7dvS6Oark6IYEHyA3PlZtZ
+	22pCSNun8qVVXPt2gEfCYLOGEDuQoSTD5jeEUOLCzl4HoDTMDVD8lk6T1FY1JMlkrF8SeX
+	ibZGFcotXOgbtPBtQOsCX1RlA3IxxjfxDTQcwk33BZK4ewvr+XfItjY6qqseHQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119755; a=rsa-sha256;
+	cv=none;
+	b=NCgahtfpJVYA3NU26ltMGB2RoMwCA5NMxfQuDERMKtv+AWKA6lYEtLptjf6v0aOCwS31iY
+	DpYwgZQGWHMPf6nZ2NV/eV0eUg86BT9dKaae0uTdObKbBCF2oSemrreNCZwr19jaGAnErn
+	zGZoeeuPK1z+l7kR05eonh+GJW9Zq4sJ1+jRTlViIJhustyGcU/5KJGHLSm8aWpnPGSsv/
+	YontjTXBM2tkzLF9fa3LkBDgoUi6Y9cD+eNSjtKKptRjy1mLIXyGgMbPIH3Yemd5Mhd0gJ
+	Emv55BqIBg9+7QjrKI/rOjgR6hSNTKoNhtbI4Z4spIK24n+8b1XugqlQjlvg0A==
+Message-ID: <dc8e2ba48d182c8ff9654611d61a97299b7a5856.camel@pengutronix.de>
+Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY
+ driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alastair D'Silva <alastair@d-silva.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
+ <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
+ Holland	 <samuel@sholland.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,  Mathias Nyman
+ <mathias.nyman@intel.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Enzo Adriano
+	 <enzo.adriano.code@gmail.com>, Vinicius Pedrosa
+	 <vinicius.eduardo.pedrosa@gmail.com>, linux-phy@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 11:09:14 +0100
+In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
+References: <20261130053428.253765-1-alastair@d-silva.org>
+	 <20261130053428.253765-7-alastair@d-silva.org>
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
- linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-phy@lists.infradead.org, Heiko Stuebner <heiko@sntech.de>,
- Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 4/5] phy: rockchip-snps-pcie3: Check more sram init status
- for RK3588
-To: Alexey Charkov <alchark@flipper.net>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <1766560210-100883-1-git-send-email-shawn.lin@rock-chips.com>
- <1766560210-100883-5-git-send-email-shawn.lin@rock-chips.com>
- <CAKTNdwFfQyMGJQnFU5cwQyOsXvEx4NowOT6n-jPkM4b0zGX50w@mail.gmail.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <CAKTNdwFfQyMGJQnFU5cwQyOsXvEx4NowOT6n-jPkM4b0zGX50w@mail.gmail.com>
-X-HM-Tid: 0aa23103b23203a4kunmee5e4233102361a
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGk4dHlZJQhpLSk0dGk
-	pISk1WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUJCSU5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=ReWLpxoMduJHXkfAa5SeDRMX8ooJHR65kTwBI2en359fzJ8mQw3MCicUBd5KN7XkW5Nqj30wV4/qp4EFZY6eQYibvOAcf+AFao4dD9jQEoJzmkaKw25cdRHKQRejb00aZusBC2sQOOBMTeHY/BldoCWcJxJRUHTqojiF4LnDZOU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=oX8SU9UvL166qdm03/iekn+xRbQpcXOzvyDl8oCgEvM=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_015105_384175_944CA8F3 
-X-CRM114-Status: GOOD (  24.41  )
+X-CRM114-CacheID: sfid-20261201_020917_296117_D147AD83 
+X-CRM114-Status: GOOD (  12.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -73,69 +106,49 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-5ZyoIDIwMjYvMTEvMTMg5pif5pyf5LqUIDE2OjQ2LCBBbGV4ZXkgQ2hhcmtvdiDlhpnpgZM6Cj4g
-SGkgU2hhd24sCj4gCj4gT24gV2VkLCBEZWMgMjQsIDIwMjUgYXQgMTE6MTDigK9BTSBTaGF3biBM
-aW4gPHNoYXduLmxpbkByb2NrLWNoaXBzLmNvbT4gd3JvdGU6Cj4+Cj4+IEFsbCB0aGUgbG93ZXIg
-NCBiaXRzIHNob3VsZCBiZSBjaGVja2VkIHdoaWNoIHNob3dzIHRoZSBtcGxseF9zdGF0ZS4KPj4K
-Pj4gU2lnbmVkLW9mZi1ieTogU2hhd24gTGluIDxzaGF3bi5saW5Acm9jay1jaGlwcy5jb20+Cj4+
-IC0tLQo+Pgo+PiAgIGRyaXZlcnMvcGh5L3JvY2tjaGlwL3BoeS1yb2NrY2hpcC1zbnBzLXBjaWUz
-LmMgfCAyICstCj4+ICAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9u
-KC0pCj4+Cj4+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9yb2NrY2hpcC9waHktcm9ja2NoaXAt
-c25wcy1wY2llMy5jIGIvZHJpdmVycy9waHkvcm9ja2NoaXAvcGh5LXJvY2tjaGlwLXNucHMtcGNp
-ZTMuYwo+PiBpbmRleCBmNWE1ZDBhZi4uNmNjMzhlMyAxMDA2NDQKPj4gLS0tIGEvZHJpdmVycy9w
-aHkvcm9ja2NoaXAvcGh5LXJvY2tjaGlwLXNucHMtcGNpZTMuYwo+PiArKysgYi9kcml2ZXJzL3Bo
-eS9yb2NrY2hpcC9waHktcm9ja2NoaXAtc25wcy1wY2llMy5jCj4+IEBAIC00Myw3ICs0Myw3IEBA
-Cj4+ICAgI2RlZmluZSBSSzM1ODhfUENJRTNQSFlfR1JGX1BIWTBfTE4xX0NPTjEgICAgICAweDEx
-MDQKPj4gICAjZGVmaW5lIFJLMzU4OF9QQ0lFM1BIWV9HUkZfUEhZMV9MTjBfQ09OMSAgICAgIDB4
-MjAwNAo+PiAgICNkZWZpbmUgUkszNTg4X1BDSUUzUEhZX0dSRl9QSFkxX0xOMV9DT04xICAgICAg
-MHgyMTA0Cj4+IC0jZGVmaW5lIFJLMzU4OF9TUkFNX0lOSVRfRE9ORShyZWcpICAgICAgICAgICAg
-IChyZWcgJiBCSVQoMCkpCj4+ICsjZGVmaW5lIFJLMzU4OF9TUkFNX0lOSVRfRE9ORShyZWcpICAg
-ICAgICAgICAgICAoKHJlZyAmIDB4ZikgPT0gMHhmKQo+IAo+IFRoaXMgYnJlYWtzIFBDSWUzeDQg
-b24gbXkgUmFkeGEgUk9DSyA1Qiwgd2hpY2ggdGhlbiBjYW5ub3QgZmluZCBpdHMKPiBOVk1lIHJv
-b3QgZmlsZXN5c3RlbS4gU2ViYXN0aWFuJ3Mgcm9ja2NoaXAtZGV2ZWwgYnJhbmNoIGNhcnJpZXMg
-dGhpcwo+IHNlcmllcywgYW5kIGtlcm5lbHMgYnVpbHQgZnJvbSBpdCBmYWlsIHdpdGg6Cj4gCj4g
-ICAgcGh5IHBoeS1mZWU4MDAwMC5waHkuMTM6IGxvY2sgZmFpbGVkIDB4NywgY2hlY2sgaW5wdXQg
-cmVmY2xrIGFuZCBwb3dlciBzdXBwbHkKPiAgICByb2NrY2hpcC1kdy1wY2llIGE0MDAwMDAwMC5w
-Y2llOiBwaHkgbG9jayBmYWlsZWQKPiAgICByb2NrY2hpcC1kdy1wY2llIGE0MDAwMDAwMC5wY2ll
-OiBwcm9iZSB3aXRoIGRyaXZlciByb2NrY2hpcC1kdy1wY2llCj4gZmFpbGVkIHdpdGggZXJyb3Ig
-LTExMAo+IAo+IFRoZSBSSzM1ODggVFJNIChWMS4wLCBQYXJ0IDEpIGRlc2NyaWJlcyBQQ0llM1BI
-WV9HUkZfUEhZezAsMX1fU1RBVFVTMQo+IGFzIGZvbGxvd3M6Cj4gCj4gICAgYml0IDAgICAgIHNy
-YW1faW5pdF9kb25lCj4gICAgYml0IDEgICAgIHBjc19wd3JfZW4gICAgIChyZXNldCB2YWx1ZSAx
-KQo+ICAgIGJpdCAyICAgICBwbWFfcHdyX2VuICAgICAocmVzZXQgdmFsdWUgMSkKPiAgICBiaXQg
-MyAgICAgbXBsbGFfc3RhdGUKPiAgICBiaXRzIDU6NCAgcmVzZXJ2ZWQKPiAgICBiaXQgNiAgICAg
-bXBsbGJfc3RhdGUKPiAKPiBTbyB0aGUgbG93ZXIgZm91ciBiaXRzIGFyZSBub3QgYWxsIFBMTCBz
-dGF0ZXM6IGJpdHMgMSBhbmQgMiBhcmUgcG93ZXIKPiBzd2l0Y2ggZW5hYmxlcywgYW5kIHRoZSBv
-bmx5IFBMTCBhbW9uZyB0aGVtIGlzIE1QTExBLCB3aGlsZSBNUExMQiBpcwo+IGJpdCA2Lgo+IAo+
-IE9uIHRoaXMgYm9hcmQgTVBMTEEgaXMgb2ZmIGV2ZW4gb24gYSB3b3JraW5nIGxpbmsuIFdpdGgg
-dGhpcyBwYXRjaAo+IHJldmVydGVkLCBQSFkwX1NUQVRVUzEgYW5kIFBIWTFfU1RBVFVTMSBib3Ro
-IHJlYWQgMHg0NyBvbmNlIHRoZSBsaW5rCj4gaGFzIHRyYWluZWQgYXQgOCBHVC9zIHg0OiBTUkFN
-IGluaXRpYWxpc2VkLCBNUExMQiBydW5uaW5nLCBNUExMQSBvZmYuCj4gV2hlbiB0aGUgY2hlY2sg
-ZmFpbHMgdGhleSByZWFkIDB4Nywgc28gbmVpdGhlciBQTEwgaXMgcnVubmluZyB5ZXQgYXQKPiB0
-aGF0IHBvaW50LCBhbmQgY2hlY2tpbmcgZm9yIE1QTExCIGluc3RlYWQgd291bGQgZmFpbCB0b28u
-CgoKU29ycnkgZm9yIGxhdGUgcmVzcG9uc2UuIG1wbGxhIGlzIGZvciBHZW4xIGFuZCBHZW4yLCBh
-bmQgbXBsbGIgaXMgZm9yCkdlbjMuIFNvIHlvdSBvYnNlcnZlZCBtcGxsYSBvZmYgb24gYSB3b3Jr
-aW5nIGxpbmsgYmVjYXVzZSB0aGUgbGluawppcyBpbiBHZW4zLiBPdGhlcndpc2UsIGluIEdlbjEg
-b3IgR2VuMiBsaW5rLCBtcGxsYSBzaG91bGQgd29yayBpbnN0ZWFkCm9mIG1wbGxiLiBTbyBiZWZv
-cmUgaW5pdGlhbGl6aW5nIGxpbmssIG1wbGxhIHNob3VsZCBiZSBjaGVja2VkIGluIApnZW5lcmFs
-LiBDb3VsZCBtcGxsYV9zdGF0ZSA9IDEgaWYgd2UgYWxsb3cgbW9yZSB0aW1lb3V0IGhlcmUsIG9y
-IGl0Cm5ldmVyIGhhcHBlbmVkPwoKCgo+IFJldmVydGluZyBvbmx5IHRoaXMgcGF0Y2gsIHdpdGgg
-dGhlIHJlc3Qgb2YgdGhlIHNlcmllcyBhcHBsaWVkCj4gKHJvY2tjaGlwLWRldmVsIGF0IGQ3NDM2
-MzQ2ZmMzMSwgdjcuNC1yYzIpLCBicmluZ3MgUENJZTN4NCBhbmQgdGhlCj4gTlZNZSBiYWNrLgo+
-IAo+IFdoYXQgaXMgdGhlIGNoZWNrIG1lYW50IHRvIGNhdGNoPyBJZiBpdCBpcyBQTEwgbG9jaywg
-d2hpY2ggYml0cywgYW5kCj4gYXQgd2hhdCBwb2ludCwgd291bGQgYmUgcmlnaHQgZm9yIGEgbGlu
-ayB0aGF0IHJ1bnMgb24gTVBMTEI/Cj4gT3RoZXJ3aXNlLCBzcmFtX2luaXRfZG9uZSAoYml0IDAp
-IGFsb25lIGxvb2tzIGxpa2UgdGhlIHJpZ2h0IGNvbmRpdGlvbgo+IGhlcmUuCj4gCj4gQmVzdCBy
-ZWdhcmRzLAo+IEFsZXhleQo+IAoKCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBo
-eUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2xpbnV4LXBoeQo=
+On Mo, 2026-11-30 at 16:34 +1100, Alastair D'Silva wrote:
+> Add USB 2.0 PHY driver for the Allwinner A733 DWC3 controller.
+> 
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  drivers/phy/allwinner/Kconfig            |  12 ++
+>  drivers/phy/allwinner/Makefile           |   1 +
+>  drivers/phy/allwinner/phy-sun60i-u2phy.c | 232 +++++++++++++++++++++++
+>  3 files changed, 245 insertions(+)
+>  create mode 100644 drivers/phy/allwinner/phy-sun60i-u2phy.c
+> 
+> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig
+> index 7518c4b5c379..f8dc4931378b 100644
+> --- a/drivers/phy/allwinner/Kconfig
+> +++ b/drivers/phy/allwinner/Kconfig
+> @@ -68,3 +68,15 @@ config PHY_SUN60I_COMBOPHY
+>  	help
+>  	  Enable this to support the SerDes ComboPHY controller on
+>  	  Allwinner A733 SoCs.
+> +
+> +config PHY_SUN60I_U2PHY
+> +	tristate "Allwinner A733 USB 2.0 PHY driver"
+> +	depends on ARCH_SUNXI || COMPILE_TEST
+> +	depends on HAS_IOMEM && COMMON_CLK && OF
+> +	depends on RESET_CONTROLLER
+
+Drop the dependency on RESET_CONTROLLER, this is only needed for reset
+controller drivers. The consumer API functions have stubs.
+
+regards
+Philipp
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
