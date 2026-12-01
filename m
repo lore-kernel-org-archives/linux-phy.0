@@ -2,94 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1D7606A32A
-	for <linux-phy@archiver.kernel.org>; Mon, 30 Nov 2026 23:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4226C606A681
+	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 00:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HklKnKUp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=CGKMw/Ub
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XISMRpX1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=BbX0Lj1x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Date:Cc:To:From:Subject:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Lb4w6Bnlr9GJXHrA0GhUh72grvPLfzRXWCR9RcmKUjk=; b=HklKnKUpomZN/0Sh8eKddsoDyD
-	CE+T5IApXxvIdm2+Y9pQ4zPGv7jpl2sF03+0iIo9YT/VcH+NO9Kgx2HgggCTNzBsGnLCKRD+ERtzT
-	3vlAQHjmQpYXuRaQMPDwGiwzdEE0uMs8BgKCroyZGkF1+wuEHqxPN5u1bRdB+X7cU+xNSft7IBs5x
-	3DtRHQ9tapkctEVvJC4Z3JQTSuAXIDeb7CA7A/LLDMzqnQWtWaZLh6MppjCgS7YcTT1wgtLnBm7dm
-	dZsLQK02GP2OilaR8wbDWU3scG4qSuweCX/BqcOAkuD6OHm5y/38TxG5BcJoN1f+00d3CBXXlgmqK
-	vvSXCDIw==;
+	bh=vHHGIvJB2Tw8CRq3jhBXO7u6dUPUWujxS4ZXwAJV9O8=; b=XISMRpX1wQOGsxAIrC8lqVmRlF
+	PUaScOQy8NyMRkqxL1ZK2JihR63ugy9jVS9XPuiiOr1hbdMIq3YDyVU5ItkOppTYrakceBSMBKLrG
+	w5kxysMq0WmSUBJXqVDPjf/1M4PNZSB9xB3kX54fcnnXhVwygXSYu2oEFahMx9DpI7wUYa9Mo3miQ
+	ki1uPc2vv1cHnT1q2k+9BLMbCIdN+Ed/SRF7bqzab4hSHD20/n27MuGmS+Fh2po+WY0XBvayBy60a
+	rUSV0XtkEuY+Gwz4mseQiuQMwtFk+fPh+X9hlVUOzO4HCQVbsndqWiSxCRdXqVMfcxrYyVwplWIQz
+	euHhajjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAhb-000000062mQ-2lM3;
-	Mon, 30 Nov 2026 23:22:31 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xYBbe-000000066wP-3d0Z;
+	Tue, 01 Dec 2026 00:20:26 +0000
+Received: from mout-p-202.mailbox.org ([80.241.56.172])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAhY-000000062li-3NmY;
-	Mon, 30 Nov 2026 23:22:30 +0000
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id B73244015C;
-	Tue,  1 Dec 2026 10:22:23 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796080943;
+	id 1xYBbb-000000066vG-1IWC
+	for linux-phy@lists.infradead.org;
+	Tue, 01 Dec 2026 00:20:25 +0000
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jdhNv3mpZzMlF5;
+	Tue, 01 Dec 2026 01:20:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796084415;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=MVvHd96zDIGPBll45puxntrsxHDWx6HaqCRYXxM4hV8=;
-	b=CGKMw/UbfTl/C4PH4mGZ9KpkSCtdH+nRxXjyTprnnRWyFhhG7pl8+c30aZY9ZvxyhBXdZD
-	9gGMFfMbzLRk1szkH9U0RIHPeRhgaSO9BR2swpnu3jQR+4UptMeNFA/ZHyrfKDRsMYsvcX
-	KGLS0upbmIkTzWzzt2J0ecCkKgDfoFoOqXRa/6ZS1HzBzCv+3eg6f5QBKRTfP7QElZAsnf
-	Z1Vx9x8Sy/l7kAzaz+UmtwO80GnjioZ4G7ScTYvMxNI3z+YCdFf9f0JQMdapb2LC9Eloy8
-	J3k/Vxdzy80Fwhv47fJLVeBIPnIK2X/1HXsMK8Whc4KSdb5j8NCrVo1BMq59Ew==
-Message-ID: <be3b18bffdbeff56ea98da7927316b98f4dd2079.camel@d-silva.org>
-Subject: Re: [PATCH v2 2/2] phy: sun4i-usb: clear SIDDQ before the PHY reset
- on A733
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Vinod Koul
-	 <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam	
- <mani@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski	
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
- <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
- Holland	 <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, Xu
- Rao	 <raoxu@uniontech.com>, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:22:23 +1100
-In-Reply-To: <20261116105544.669029-3-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com>
-	 <20261116105544.669029-3-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-User-Agent: Evolution 3.56.2-9 
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=0gPpT/EAZOiBDWIb+BqVonCX9cER9ebV8Yam2a1TuOI=;
+	b=BbX0Lj1xD5F/gXW3OOqzR5YqBNFhw8Ow+SEGarLI5nNISnfKLflM3TeNJNeQ7OLka6Sffy
+	2pHagklVWfgyOYjXXM3qrtsDzLOl1pAplaui01I1iYaxP7pw2fvoH1t1LvY25hw2EBqr9i
+	JlcGLcfmlA17iAWidHel6R3/qizEbke73azp6mteWh/c2FzQp0mnLR59+T6P5oEITKfPSM
+	o8gLuX4FX7YLaCsfFM88Q+JfJbdNaMIOIyBBCzFKayY0RL2ebcKnm1eaSSUFoZhQphvU4O
+	odjGiAiVReP/BszRkfI7ja8jUc7cSdUHDK3TDFNvdKD/fPzQlonPBaS9ybgt7g==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-phy@lists.infradead.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Hai Pham <hai.pham.ud@renesas.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Phong Hoang <phong.hoang.wz@renesas.com>,
+	Rob Herring <robh@kernel.org>,
+	Tam Nguyen <tam.nguyen.xa@renesas.com>,
+	Thanh Quan <thanh.quan.xn@renesas.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v3 1/3] dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car X5H
+Date: Tue,  1 Dec 2026 01:19:31 +0100
+Message-ID: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MBO-RS-ID: 3037475ae2e17246072
+X-MBO-RS-META: z3chtb6ijb8frm6igjdpqmgzzuy5h3hj
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_152229_002310_306C9347 
-X-CRM114-Status: GOOD (  23.17  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_162023_654554_DA592764 
+X-CRM114-Status: GOOD (  15.85  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,94 +90,222 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCAyMDI2LTExLTE2IGF0IDA3OjU1IC0wMzAwLCBWaW5pY2l1cyBQZWRyb3NhIHdyb3Rl
-Ogo+IHN1bjRpX3VzYl9waHlfaW5pdCgpIGRlYXNzZXJ0cyB0aGUgUEhZIHJlc2V0IGZpcnN0IGFu
-ZCBjbGVhcnMgU0lERFEgaW4KPiB0aGUgUE1VIEhDSV9QSFlfQ1RMIHJlZ2lzdGVyIGFmdGVyd2Fy
-ZHMuIFRoZSBvcmRlciBjb21lcyBmcm9tIHRoZSBIMwo+IHN1cHBvcnQgYW5kIHRoZSByZWFzb24g
-Zm9yIGl0IGlzbid0IGRvY3VtZW50ZWQuCj4gCj4gT24gYSBDdWJpZSBBN1ogKEE3MzMpLCB0aGUg
-V2ktRmkgbW9kdWxlIG9uIFVTQjEgc29tZXRpbWVzIGNhbWUgdXAKPiBhdCBmdWxsIHNwZWVkIG9u
-IHRoZSBPSENJIGNvbXBhbmlvbiBhbmQgZmFpbGVkIGVudW1lcmF0aW9uIHdpdGggLTYyLgo+IFRo
-aXMgaGFwcGVuZWQgaW4gMyBvZiA0MCB3YXJtIGJvb3RzIHdpdGggYSBzZXBhcmF0ZSBsb2NhbCBQ
-SFkgdHVuaW5nCj4gY2hhbmdlIGFwcGxpZWQuCj4gCj4gV2l0aCB0aGF0IHR1bmluZyBkaXNhYmxl
-ZCwgdGhlIGN1cnJlbnQgb3JkZXIgZmFpbGVkIG9uY2UgaW4gMzEgd2FybQo+IGJvb3RzLiBDbGVh
-cmluZyBTSUREUSBiZWZvcmUgcmVsZWFzaW5nIHJlc2V0IGhhZCBubyBmYWlsdXJlcyBpbiA2MAo+
-IHdhcm0gYm9vdHMgaW4gdGhlIHNhbWUgaW50ZXJsZWF2ZWQgcnVuLCBvciBpbiAxMCBjb2xkIGJv
-b3RzLgo+IFdoeSB0aGUgb3JkZXIgbWF0dGVycyBpcyBub3QgdW5kZXJzdG9vZC4KPiAKPiBUaGUg
-dmVuZG9yIEJTUCBjbGVhcnMgU0lERFEgd2hpbGUgdGhlIFBIWSBpcyBzdGlsbCBpbiByZXNldCwg
-aW4gaXRzCj4gY29tbW9uIGhvc3QgcGF0aC4KPiAKPiBBZGQgYSBjb25maWcgZmxhZyBmb3IgdGhl
-IGVhcmx5IGNsZWFyIGFuZCBzZXQgaXQgb25seSBmb3IgdGhlIEE3MzMsCj4gd2hvc2UgY29uZmln
-IGlzIG90aGVyd2lzZSB0aGUgRDEgb25lLiBUaGUgb3RoZXIgU29DcyBrZWVwIHRoZSBjdXJyZW50
-Cj4gb3JkZXI6IHRoZSBtYW51YWxzIGRvbid0IHNwZWNpZnkgb25lIGFuZCB0aGV5IHdlcmVuJ3Qg
-dGVzdGVkLgo+IAo+IFNpZ25lZC1vZmYtYnk6IFZpbmljaXVzIFBlZHJvc2EgPHZpbmljaXVzLmVk
-dWFyZG8ucGVkcm9zYUBnbWFpbC5jb20+Cj4gLS0tCj4gwqBkcml2ZXJzL3BoeS9hbGx3aW5uZXIv
-cGh5LXN1bjRpLXVzYi5jIHwgMzUgKysrKysrKysrKysrKysrKysrKysrKystLS0tCj4gwqAxIGZp
-bGUgY2hhbmdlZCwgMzAgaW5zZXJ0aW9ucygrKSwgNSBkZWxldGlvbnMoLSkKPiAKPiBkaWZmIC0t
-Z2l0IGEvZHJpdmVycy9waHkvYWxsd2lubmVyL3BoeS1zdW40aS11c2IuYyBiL2RyaXZlcnMvcGh5
-L2FsbHdpbm5lci9waHktc3VuNGktdXNiLmMKPiBpbmRleCBlMmZiZjhjY2Y5OWUuLmM5MTgwODVh
-OTI4MSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BoeS9hbGx3aW5uZXIvcGh5LXN1bjRpLXVzYi5j
-Cj4gKysrIGIvZHJpdmVycy9waHkvYWxsd2lubmVyL3BoeS1zdW40aS11c2IuYwo+IEBAIC0xMDUs
-NiArMTA1LDcgQEAgc3RydWN0IHN1bjRpX3VzYl9waHlfY2ZnIHsKPiDCoCBib29sIHBoeTBfZHVh
-bF9yb3V0ZTsKPiDCoCBib29sIG5lZWRzX3BoeTJfc2lkZHE7Cj4gwqAgYm9vbCBzaWRkcV9pbl9i
-YXNlOwo+ICsgYm9vbCBzaWRkcV9iZWZvcmVfcmVzZXQ7Cj4gwqAgYm9vbCBwb2xsX3ZidXNlbjsK
-PiDCoCBpbnQgbWlzc2luZ19waHlzOwo+IMKgfTsKPiBAQCAtMjUzLDYgKzI1NCwxOSBAQCBzdGF0
-aWMgdm9pZCBzdW40aV91c2JfcGh5X3Bhc3NieShzdHJ1Y3Qgc3VuNGlfdXNiX3BoeSAqcGh5LCBp
-bnQgZW5hYmxlKQo+IMKgIHdyaXRlbChyZWdfdmFsdWUsIHBoeS0+cG11KTsKPiDCoH0KPiDCoAo+
-ICtzdGF0aWMgdm9pZCBzdW40aV91c2JfcGh5X2NsZWFyX2hjaV9waHlfY3RsKHN0cnVjdCBzdW40
-aV91c2JfcGh5ICpwaHkpCj4gK3sKPiArIHN0cnVjdCBzdW40aV91c2JfcGh5X2RhdGEgKmRhdGEg
-PSB0b19zdW40aV91c2JfcGh5X2RhdGEocGh5KTsKPiArIHUzMiB2YWw7Cj4gKwo+ICsgaWYgKCFw
-aHktPnBtdSB8fCAhZGF0YS0+Y2ZnLT5oY2lfcGh5X2N0bF9jbGVhcikKPiArIHJldHVybjsKPiAr
-Cj4gKyB2YWwgPSByZWFkbChwaHktPnBtdSArIFJFR19IQ0lfUEhZX0NUTCk7Cj4gKyB2YWwgJj0g
-fmRhdGEtPmNmZy0+aGNpX3BoeV9jdGxfY2xlYXI7Cj4gKyB3cml0ZWwodmFsLCBwaHktPnBtdSAr
-IFJFR19IQ0lfUEhZX0NUTCk7Cj4gK30KPiArCj4gwqBzdGF0aWMgaW50IHN1bjRpX3VzYl9waHlf
-aW5pdChzdHJ1Y3QgcGh5ICpfcGh5KQo+IMKgewo+IMKgIHN0cnVjdCBzdW40aV91c2JfcGh5ICpw
-aHkgPSBwaHlfZ2V0X2RydmRhdGEoX3BoeSk7Cj4gQEAgLTI3MCw2ICsyODQsMTAgQEAgc3RhdGlj
-IGludCBzdW40aV91c2JfcGh5X2luaXQoc3RydWN0IHBoeSAqX3BoeSkKPiDCoCByZXR1cm4gcmV0
-Owo+IMKgIH0KPiDCoAo+ICsgLyogU29tZSBTb0NzIHdhbnQgU0lERFEgY2xlYXJlZCB3aGlsZSB0
-aGUgUEhZIGlzIHN0aWxsIGluIHJlc2V0LiAqLwo+ICsgaWYgKGRhdGEtPmNmZy0+c2lkZHFfYmVm
-b3JlX3Jlc2V0KQo+ICsgc3VuNGlfdXNiX3BoeV9jbGVhcl9oY2lfcGh5X2N0bChwaHkpOwo+ICsK
-PiDCoCByZXQgPSByZXNldF9jb250cm9sX2RlYXNzZXJ0KHBoeS0+cmVzZXQpOwo+IMKgIGlmIChy
-ZXQpIHsKPiDCoCBjbGtfZGlzYWJsZV91bnByZXBhcmUocGh5LT5jbGsyKTsKPiBAQCAtMzIxLDEx
-ICszMzksOCBAQCBzdGF0aWMgaW50IHN1bjRpX3VzYl9waHlfaW5pdChzdHJ1Y3QgcGh5ICpfcGh5
-KQo+IMKgIGNsa19kaXNhYmxlX3VucHJlcGFyZShwaHktPmNsazIpOwo+IMKgIH0KPiDCoAo+IC0g
-aWYgKHBoeS0+cG11ICYmIGRhdGEtPmNmZy0+aGNpX3BoeV9jdGxfY2xlYXIpIHsKPiAtIHZhbCA9
-IHJlYWRsKHBoeS0+cG11ICsgUkVHX0hDSV9QSFlfQ1RMKTsKPiAtIHZhbCAmPSB+ZGF0YS0+Y2Zn
-LT5oY2lfcGh5X2N0bF9jbGVhcjsKPiAtIHdyaXRlbCh2YWwsIHBoeS0+cG11ICsgUkVHX0hDSV9Q
-SFlfQ1RMKTsKPiAtIH0KPiArIGlmICghZGF0YS0+Y2ZnLT5zaWRkcV9iZWZvcmVfcmVzZXQpCj4g
-KyBzdW40aV91c2JfcGh5X2NsZWFyX2hjaV9waHlfY3RsKHBoeSk7Cj4gwqAKPiDCoCBpZiAoZGF0
-YS0+Y2ZnLT5zaWRkcV9pbl9iYXNlKSB7Cj4gwqAgaWYgKHBoeS0+aW5kZXggPT0gMCkgewo+IEBA
-IC0xMDEzLDYgKzEwMjgsMTUgQEAgc3RhdGljIGNvbnN0IHN0cnVjdCBzdW40aV91c2JfcGh5X2Nm
-ZyBzdW41MGlfaDYxNl9jZmcgPSB7Cj4gwqAgLnNpZGRxX2luX2Jhc2UgPSB0cnVlLAo+IMKgfTsK
-PiDCoAo+ICtzdGF0aWMgY29uc3Qgc3RydWN0IHN1bjRpX3VzYl9waHlfY2ZnIHN1bjYwaV9hNzMz
-X2NmZyA9IHsKPiArIC5waHljdGxfb2Zmc2V0ID0gUkVHX1BIWUNUTF9BMzMsCj4gKyAuZGVkaWNh
-dGVkX2Nsb2NrcyA9IHRydWUsCj4gKyAuaGNpX3BoeV9jdGxfY2xlYXIgPSBQSFlfQ1RMX1NJRERR
-LAo+ICsgLnBoeTBfZHVhbF9yb3V0ZSA9IHRydWUsCj4gKyAuc2lkZHFfaW5fYmFzZSA9IHRydWUs
-Cj4gKyAuc2lkZHFfYmVmb3JlX3Jlc2V0ID0gdHJ1ZSwKPiArfTsKPiArCj4gwqBzdGF0aWMgY29u
-c3Qgc3RydWN0IG9mX2RldmljZV9pZCBzdW40aV91c2JfcGh5X29mX21hdGNoW10gPSB7Cj4gwqAg
-eyAuY29tcGF0aWJsZSA9ICJhbGx3aW5uZXIsc3VuNGktYTEwLXVzYi1waHkiLCAuZGF0YSA9ICZz
-dW40aV9hMTBfY2ZnIH0sCj4gwqAgeyAuY29tcGF0aWJsZSA9ICJhbGx3aW5uZXIsc3VuNWktYTEz
-LXVzYi1waHkiLCAuZGF0YSA9ICZzdW41aV9hMTNfY2ZnIH0sCj4gQEAgLTEwMjksNiArMTA1Myw3
-IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3Qgb2ZfZGV2aWNlX2lkIHN1bjRpX3VzYl9waHlfb2ZfbWF0
-Y2hbXSA9IHsKPiDCoCDCoCAuZGF0YSA9ICZzdW41MGlfYTY0X2NmZ30sCj4gwqAgeyAuY29tcGF0
-aWJsZSA9ICJhbGx3aW5uZXIsc3VuNTBpLWg2LXVzYi1waHkiLCAuZGF0YSA9ICZzdW41MGlfaDZf
-Y2ZnIH0sCj4gwqAgeyAuY29tcGF0aWJsZSA9ICJhbGx3aW5uZXIsc3VuNTBpLWg2MTYtdXNiLXBo
-eSIsIC5kYXRhID0gJnN1bjUwaV9oNjE2X2NmZyB9LAo+ICsgeyAuY29tcGF0aWJsZSA9ICJhbGx3
-aW5uZXIsc3VuNjBpLWE3MzMtdXNiLXBoeSIsIC5kYXRhID0gJnN1bjYwaV9hNzMzX2NmZyB9LAo+
-IMKgIHsgLmNvbXBhdGlibGUgPSAiYWxsd2lubmVyLHN1bml2LWYxYzEwMHMtdXNiLXBoeSIsCj4g
-wqAgwqAgLmRhdGEgPSAmc3VuaXZfZjFjMTAwc19jZmcgfSwKPiDCoCB7IH0sCgpUZXN0ZWQgb24g
-YW4gT3JhbmdlIFBpIDQgUHJvIGVudW1lcmF0aW5nIHRoZSBvbmJvYXJkIFVTQiAyLjAgaHViLCBh
-IFVTQiBkcml2ZSBjaGFpbmVkCm9mZiBvbmUgb2YgdGhlIHBvcnRzLCBhbmQgY29uZmlybWVkIHRo
-ZSBwYXJ0aXRpb24gdGFibGUgd2FzIHJlYWQgYnkgdGhlIGtlcm5lbC4KClJldmlld2VkLWJ5OiBB
-bGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz4KVGVzdGVkLWJ5OiBBbGFzdGFp
-ciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz4KCi0tIApBbGFzdGFpciBEJ1NpbHZhCgot
-LSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpo
-dHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
+Document Renesas Multi-Protocol PHY present in R-Car X5H (R8A78000) SoC.
+This is a multiplexing PHY block with inputs from five IPs, and outputs
+to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+The inputs can be multiplexed to the four IO blocks as needed.
+
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Hai Pham <hai.pham.ud@renesas.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Phong Hoang <phong.hoang.wz@renesas.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Tam Nguyen <tam.nguyen.xa@renesas.com>
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>
+Cc: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Cc: Vinh Nguyen <vinh.nguyen.xz@renesas.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-renesas-soc@vger.kernel.org
+---
+V2: - Clarify clocks, power-domains, resets, which part of the PHY they control
+    - Drop no longer necessary renesas,num-lanes, the lane count for the PHY
+      purposes could be inferred from the PHY mode
+    - Increase #phy-cells to 2, to discern lanes in ethernet mode
+V3: - Reorder phy-cells below reg
+    - Add description: to phy-cells
+    - Switch renesas,phy-type to uint32-matrix, document and constraint its fields
+    - Expand renesas,external-ref-clock description and add constraints
+    - Expand renesas,output-repeat-ref-clock description and add constraints
+---
+ .../bindings/phy/renesas,rcar-gen5-mpphy.yaml | 151 ++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+
+diff --git a/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+new file mode 100644
+index 0000000000000..7aa8fe18e151c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+@@ -0,0 +1,151 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/renesas,rcar-gen5-mpphy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Renesas R-Car Generation 5 Multi-Protocol PHY
++
++maintainers:
++  - Marek Vasut <marek.vasut+renesas@mailbox.org>
++  - Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
++
++properties:
++  compatible:
++    items:
++      - const: renesas,r8a78000-mpphy   # R-Car X5H MPPHY
++      - const: renesas,rcar-gen5-mpphy  # R-Car Gen5 MPPHY
++
++  reg:
++    maxItems: 1
++
++  '#phy-cells':
++    const: 2
++    description:
++      The first cell is the PHY ID within the MP-PHY, the second cell is the lane
++      within the PHY (applicable only to Ethernet).
++
++  clocks:
++    items:
++      - description: PHY0 module STOP clock gating
++      - description: PHY1 module STOP clock gating
++      - description: PHY2 module STOP clock gating
++      - description: PHY3 module STOP clock gating
++      - description: MPPHY common part module STOP clock gating
++
++  clock-names:
++    items:
++      - const: mpphy01
++      - const: mpphy11
++      - const: mpphy21
++      - const: mpphy31
++      - const: mpphy02
++
++  power-domains:
++    items:
++      - description: PD_MPP0 power domain
++      - description: PD_MPP1 power domain
++      - description: PD_MPP2 power domain
++      - description: PD_MPP3 power domain
++
++  power-domain-names:
++    items:
++      - const: mpp0
++      - const: mpp1
++      - const: mpp2
++      - const: mpp3
++
++  resets:
++    items:
++      - description: PHY0 phy0_phy_reset, and if Ethernet mode also XPCS 0-1 reset
++      - description: PHY1 phy1_phy_reset, and if Ethernet mode also XPCS 2-3 reset
++      - description: PHY2 phy2_phy_reset, and if Ethernet mode also XPCS 4-5 reset
++      - description: PHY3 phy3_phy_reset, and if Ethernet mode also XPCS 6-7 reset
++      - description: MPPHY common part module reset
++
++  reset-names:
++    items:
++      - const: mpphy01
++      - const: mpphy11
++      - const: mpphy21
++      - const: mpphy31
++      - const: mpphy02
++
++  renesas,phy-type:
++    description: PHY multiplexing configuration for each PHY within the MP-PHY.
++    $ref: /schemas/types.yaml#/definitions/uint32-matrix
++    minItems: 4
++    maxItems: 4
++    items:
++      items:
++        - description: PHY mode (PCIe, USB, Ethernet)
++          enum: [2, 4, 7]
++        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet 0..3)
++          minimum: 0
++          maximum: 3
++
++  renesas,external-ref-clock:
++    description: |
++      PHY external reference clock select for each PHY within the MP-PHY.
++      In case PHYn clock input is supplied from external pad, set position
++      n to 1. In case PHYn clock input is supplied from repeated PHY(n+1)
++      clock inside the MP-PHY, set position n to 0.
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 4
++    maxItems: 4
++    items:
++      enum: [0, 1]
++
++  renesas,output-repeat-ref-clock:
++    description: |
++      PHY repeat reference clock select for each PHY within the MP-PHY.
++      In case PHYn clock input is tied to ground, and PHYn clock should
++      be supplied from repeated PHY(n+1) clock inside the MP-PHY, then
++      set position (n+1) to 1 make PHY(n+1) repeat clock toward PHYn
++      inside the MP-PHY.
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 4
++    maxItems: 4
++    items:
++      enum: [0, 1]
++
++required:
++  - compatible
++  - reg
++  - '#phy-cells'
++  - clocks
++  - clock-names
++  - power-domains
++  - power-domain-names
++  - resets
++  - reset-names
++  - renesas,phy-type
++  - renesas,external-ref-clock
++  - renesas,output-repeat-ref-clock
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/phy/phy.h>
++
++    phy@c9a00000 {
++        compatible = "renesas,r8a78000-mpphy", "renesas,rcar-gen5-mpphy";
++        reg = <0xc9a00000 0x100000>;
++        #phy-cells = <2>;
++
++        clocks = <&scmi_clk 340>, <&scmi_clk 341>, <&scmi_clk 342>,
++                 <&scmi_clk 343>, <&scmi_clk 344>;
++        clock-names = "mpphy01", "mpphy11", "mpphy21", "mpphy31", "mpphy02";
++        power-domains = <&scmi_devpd 17>, <&scmi_devpd 18>,
++                        <&scmi_devpd 19>, <&scmi_devpd 20>;
++        power-domain-names = "mpp0", "mpp1", "mpp2", "mpp3";
++        resets = <&scmi_reset 340>, <&scmi_reset 341>, <&scmi_reset 342>,
++                 <&scmi_reset 343>, <&scmi_reset 344>;
++        reset-names = "mpphy01", "mpphy11", "mpphy21", "mpphy31", "mpphy02";
++
++        renesas,phy-type = <PHY_TYPE_PCIE 0>, <PHY_TYPE_PCIE 0>,
++                           <PHY_TYPE_XPCS 2>, <PHY_TYPE_USB3 1>;
++        renesas,external-ref-clock = <1 1 1 1>;
++        renesas,output-repeat-ref-clock = <0 0 0 0>;
++    };
+-- 
+2.53.0
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
