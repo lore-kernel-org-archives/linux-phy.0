@@ -2,69 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D80A606A32D
-	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 13:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361E606A327
+	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 14:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2cGiRdQw;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=courrier-s1 header.b=NP3yny4O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aIZ6apOb;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aiXaryYX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:To:Subject:
-	From:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DDdepUXwH2RR2tssZYxcZyl9EzmHJiJFK4h4Xu1KpMg=; b=2cGiRdQwvAh2o17dDjxPdz4gV9
-	avx6hfPc1Ks0/m6mZwXMLvANQa1e70nT1vmvCf4PlgWlBriy5Tjm9FCiWTcoPQe+hx2+EyOx3ynn2
-	I4eWjpfH92pac0NY2CcRGQwXoDM2VXPFwmE4LOS//QFBwBK0eWiz8V2LduOVGq2ENGV2fe0Eg0hOB
-	PMKU1+sQotMyz18Obi6bNEAeoDP6xAv482GhPam4LOwdm5G359PqJJPewKEIqb6bd/E8sWBUc/y+k
-	HYuxB162/CrhOUJ/6bD0RahkOXjuiJjkVurxAJrh+ye7mkxNzgQn6u7I56nY9WnKnqRkr5I17UtjT
-	bsartNow==;
+	bh=NsKbUo1Ku72+eUMeHPJPHGWf26pypFHugywLY/HFs4s=; b=aIZ6apObFkKIpTv1kw52oVrEIE
+	15xN/4ZQNNBFG7rKiL6RqD1lwTOM/ZD7CriMeskE4axtX/sItodhScs2hyl0PhspOLRW5KonYbfsG
+	Tm3AN7UrshW1+/3XDJ1UVjKZXxn42LqJd78nld6dbGUmOgD14nA4fnHi3DMRbklJYqQUkWDYxTO5T
+	XzjsaTGDN81G7Pn5KdFtLKtgulRLA/IoUZUzXPWr42qZN+bVV3CUe2i7Vm3h/ftLK+h1f1wiLzYWJ
+	4tuaOhqtoPAzLX2yRRB8u+6giqOv6XV31GTBl2bzGwQUjknMciFQOvjoKgCGZLbFc6xaazXdB5qmR
+	9JeNqmOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOLr-00000008Kon-2XT4;
-	Tue, 01 Dec 2026 13:56:59 +0000
-Received: from courrier.aliel.fr ([2a01:4f9:c011:1c83::1])
+	id 1xYOk5-00000008NZO-4Ah3;
+	Tue, 01 Dec 2026 14:22:02 +0000
+Received: from sender6-pp-f112.zoho.com ([165.173.180.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOLn-00000008Kna-3LHm;
-	Tue, 01 Dec 2026 13:56:57 +0000
-Message-ID: <ff8689a0-01a6-4165-8652-bd189b4b0689@aliel.fr>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aliel.fr;
-	s=courrier-s1; t=1796133410;
-	bh=k/6UHGJloP2AMUA7IdvRg10Ket/jtSueifv03NXR5cM=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To;
-	b=NP3yny4OdX4mQXXLn+TdFA3NuQelc0M+M5GXxhAH8DATOdos18SWc8NgM0bkIwJWj
-	 idv26OcWbwlXX0DQImQEARYb+nec+lYgdv8FcGPm/yopYrhRfCxuJZxjasw7x06f/n
-	 2CefFCHf+IMFZcX5zPjbsT7qB5XCYE56jPERiiEI=
-Date: Tue, 1 Dec 2026 14:56:17 +0100
+	id 1xYOk3-00000008NYV-3s7G;
+	Tue, 01 Dec 2026 14:22:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796134906; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=eULF8TfWCcwAAY00EZwyhDZnUOqb33kUpbZH9iiseylJb7KuXzF/SXwf9c7pblyW+AhEuAkmc8GX4MDVn3/XC2KXGMGYNG/r2wvORbJWoeIOAoT8lXlDa1twFl9fjua0UWGMMLVK/vkm9yjnlWhUEAz4l1gJT7PIoWbEw70vk5U=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796134906; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; 
+	b=hTwznx5jrmmk31xlegS0JISX8sjVBMtibjfPzInu3spGB8Wl0NGOubkFPgirtNKVC1cKO/enVtBOYIidNwqFF51bnNlvWcvLadxFNI5q3er13+tR6rRjvuR1Q2hjHpAn1ZAlW8a5fGDCm48G9fCoiGnT2zjnVwVal6Rs9mFuP6I=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
+	dmarc=pass header.from=<michael.riesch@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=aiXaryYXedDgwexJneUayA/EqjVFdFgpMw3UR8vNtxJNONJSwTY+h8ogz2ew///FUXkguMlIYNtm1XurZDX2YmyyPIP2pbZ0ejmOlKUSMO8ih5T9YkMCobvXJC9Vr6HEcIH4Sajad/FPesKiTwynRhDvaQqBoDeH+tE4Z4RHEGk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796134903460646.647221506776;
+	Tue, 1 Dec 2026 06:21:43 -0800 (PST)
+Message-ID: <11bf1e03-1856-4fd6-8378-4423d2ad4337@collabora.com>
+Date: Tue, 1 Dec 2026 15:21:39 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [PATCH v5 02/12] dt-bindings: phy: amlogic: document the Amlogic
- Meson HDMI TX PHY
-To: Rob Herring <robh@kernel.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-References: <20261127-meson-drm-create-hdmitx-phy-v5-0-88c43eb95468@aliel.fr>
- <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
- <20261130143715.GA412731-robh@kernel.org>
+Subject: Re: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
+To: Pengpeng Hou <hppiscas@163.com>, vkoul@kernel.org
+Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
+ linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261130131402.81012-1-hppiscas@163.com>
 Content-Language: en-US
-In-Reply-To: <20261130143715.GA412731-robh@kernel.org>
+From: Michael Riesch <michael.riesch@collabora.com>
+In-Reply-To: <20261130131402.81012-1-hppiscas@163.com>
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_055656_280189_91A400BA 
-X-CRM114-Status: GOOD (  13.35  )
+X-CRM114-CacheID: sfid-20261201_062200_022082_BE8C6E72 
+X-CRM114-Status: GOOD (  16.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,63 +81,62 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 15:37, Rob Herring wrote:
-> On Fri, Nov 27, 2026 at 04:27:03PM +0100, Ronald Claveau wrote:
->> Add a YAML binding for the HDMI TX PHY found on Amlogic Meson SoCs.
->> It covers the GXBB, GXL and G12A variants, which are described by
->> their own compatible strings:
->>
->>   - amlogic,meson-gxbb-hdmi-tx-phy
->>   - amlogic,meson-gxl-hdmi-tx-phy
->>   - amlogic,meson-g12a-hdmi-tx-phy
->>
->> The PHY is a child of the HHI system controller.
->>
->> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
->> ---
->>  .../bindings/phy/amlogic,meson-hdmi-tx-phy.yaml    | 33 ++++++++++++++++++++++
->>  1 file changed, 33 insertions(+)
->>
->> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
->> new file mode 100644
->> index 000000000000..c5dd1036c375
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
->> @@ -0,0 +1,33 @@
->> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/phy/amlogic,meson-hdmi-tx-phy.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Amlogic HDMI TX PHY
->> +
->> +maintainers:
->> +  - Ronald Claveau <linux-kernel-dev@aliel.fr>
->> +
->> +properties:
->> +  compatible:
->> +    enum:
->> +      - amlogic,meson-gxbb-hdmi-tx-phy
->> +      - amlogic,meson-gxl-hdmi-tx-phy
->> +      - amlogic,meson-g12a-hdmi-tx-phy
->> +
->> +  "#phy-cells":
->> +    const: 0
+Hi Pengpeng,
+
+Thanks for your patch.
+
+On 11/30/26 14:14, Pengpeng Hou wrote:
+> phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
+> select REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
 > 
-> You have no resources here. Make the parent node the phy provider. You 
-> can use a auxillary device if you need a separate driver.
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
 > 
-
-Thank you for the feedback, I will send a new proposal accordingly.
-
-> Rob
+> The issue was found by our static-analysis tool and manually reviewed.
 > 
+> Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
 
+Please add
+Cc: stable@vger.kernel.org
+here and make sure that you send the patch to the stable address :-)
 
--- 
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+
+Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
+
 Best regards,
-Ronald
+Michael
+
+> ---
+> AI assistance: gpt 5 (patch preparation and review).
+> 
+>  drivers/phy/rockchip/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
+> index 39759bb..0b9be5a 100644
+> --- a/drivers/phy/rockchip/Kconfig
+> +++ b/drivers/phy/rockchip/Kconfig
+> @@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
+>  	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
+>  	select GENERIC_PHY
+>  	select GENERIC_PHY_MIPI_DPHY
+> +	select REGMAP_MMIO
+>  	help
+>  	  Enable this to support the Rockchip MIPI DCPHY with
+>  	  Samsung IP block.
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> 
+> 
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
 
 -- 
 linux-phy mailing list
