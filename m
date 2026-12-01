@@ -2,74 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9D9606A681
-	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 08:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D16D606A329
+	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 08:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=blEUE4tc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L9EMPoDZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1EbzugdW;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XJS66FoB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jodFF+59l/0bpBmBnt+FdU1CJkvs17yySSwqP806xF4=; b=blEUE4tcC4ZnTdR0tl+9+SN1fT
-	3UwqD9LPlwRKXUnp0G5N06+D6RK+0A1qrxq/boHBe2JHiP2V/r75W75SphNAUT/895E4oAbnhzr++
-	dAd0cvcywEw2v8+fCyTHwskBgffEbxugvi3Z/gq57jnuMlZ+dEwb83nFThPc5ZUsPtF5N3tWhzFeQ
-	OXSkvDyCYrYyZ553/F1jX+T1rv7yoCIYW4CGK69gsIePN0f1tEC7udl8Ux2nCA8hKIrvIUEAbMBQf
-	iE98np0jEk3e34c5Yfi/qVhrfeD4cCDWPu6ma74bzWDbPsu/i0FZDvld9lN0dCWTlMlXEwoHLuEvC
-	zC4OCdHg==;
+	bh=MmGOI9YDFDHgJ3GGT2Xuzn+w1E7OCiVK9Kqyg+Ay4x0=; b=1EbzugdWskKU/PvQXo1eLtsQV1
+	1bgG1FwtDqY/NcrrmYKoiwptbW8zPSDKpGf84r40C+LHqkFIzZZ7i2nQA+rgY9DQfMNiw9m4bKAMK
+	k85piSzjGk/AaSA1eell7kREPVQTUsOVcCb0cYbOe5JPRMFN2rowUI2ZJBRQqNx7QpB6k1t29sg9V
+	S89dzODH0i5p71Xxnhi3u3XRv/OWpx4Cor7y8Wpv8Z9BCPzOGpnKTrfVGVRZcewMW1jkySAWasfyU
+	jIWnpqwbnpH7CYsSPD2TkmFtURzVaOXmzdEs3q7hYmtP6OQzS6kx0P4bLWQ2YkSvvk1zCRhMRu46B
+	3RY3c9+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJ3P-00000006yaQ-0wVI;
-	Tue, 01 Dec 2026 08:17:35 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJ3G-00000006yZ5-2pKT;
-	Tue, 01 Dec 2026 08:17:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796113043;
-	bh=3LjH/9Hge/uFY+GUCbNtv7h5XfkrH7nZJMaz7PdnJXQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=L9EMPoDZOivV16DIhUmdtsVog2pISjNU7czvvWjnxQh8FnUe9lvax1poeWGa21f3w
-	 I/EP5sO+YR1t/eWxuxlABlo1BFoMyveRp0yEjm3Gbtr6MGndXfxqjXuR7mrqNguH+B
-	 YCiV6055R0MvwJhUUPYR8x8c2NvlUE0QfCcjLUIhHERcMp5LUZVEnO/evDcF5+33qI
-	 SODgwvatinVR0AUUTIx1Nane5drYg/D2a3CZOKbOt2w3ynHp+csoQERy8/UdaGSkxP
-	 PZsoC12p+BCTbyaZPohGfdxShNiG5OQyu1sAi5fn+5nAUcwYQNDWqK9VmEBwsxL0xU
-	 gRUMiY30KOugQ==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C1EBA17E0883;
-	Tue, 01 Dec 2026 09:17:22 +0100 (CET)
-Message-ID: <75ad0788-985f-4405-883e-c56b280c8c50@collabora.com>
-Date: Tue, 1 Dec 2026 09:17:22 +0100
+	id 1xYJDs-000000070Sz-3C1Y;
+	Tue, 01 Dec 2026 08:28:24 +0000
+Received: from cmccmta6.chinamobile.com ([111.22.67.139])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYJDn-000000070S3-42ay;
+	Tue, 01 Dec 2026 08:28:23 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=XJS66FoBaLrP3rv4d9FHEe9oAizMKdwOZmYBTh9niRHtSbO8MsnKyvLhVnDTv9rfw6AE9nosZiXqP
+	 McsBqsQhd7Ka5VHb5iCbwWc1uWKZhyw6B1Ld7swVKd5DnktqA16/vRa0hiEu4nQHJLN7pFNE6xsLNn
+	 XL6z4aWVYZixwYAI=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b0e8515b04-60d06;
+	Tue, 01 Dec 2026 16:28:06 +0800 (CST)
+X-RM-TRANSID: 2ee16b0e8515b04-60d06
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG: 00000000
+Received: from [198.18.0.27] (unknown[223.104.153.115])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b0e8515d1c-17648;
+	Tue, 01 Dec 2026 16:28:06 +0800 (CST)
+X-RM-TRANSID: 2ee46b0e8515d1c-17648
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: vkoul@kernel.org, linux-phy@lists.infradead.org
+Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
+ p.zabel@pengutronix.de, ayaka@soulik.info, kishon@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, yana06070@163.com
+Subject: [PATCH v2] phy: rockchip-usb: fix reset control leak
+Date: Tue, 01 Dec 2026 16:28:05 +0800
+Message-ID: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: phy: mediatek,xsphy: Add support for MT8189
- SoC
-To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>
-Cc: kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_001726_935576_0B2A4CEB 
-X-CRM114-Status: UNSURE (   4.56  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_002821_916319_785DD20E 
+X-CRM114-Status: GOOD (  11.01  )
+X-Spam-Score: -2.4 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,22 +71,83 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 08:53, Louis-Alexis Eyraud wrote:
-> Add compatible for XS-PHY IP found on MT8189 SoC
-> 
-> Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+rockchip_usb_phy_init() acquires a reset control from each PHY child
+node but never releases it on probe failure or driver detach.
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+The leaked exclusive control prevents a later probe from acquiring
+the same reset. Since lookup errors are converted to NULL, subsequent
+PHY reset calls silently skip the hardware reset.
+
+Move the lookup after devm_phy_create() and use devm_reset_control_get()
+with the PHY device. Its firmware node is the original PHY child node,
+so this keeps the lookup on the same node and releases the control
+when the PHY device is released. Keep the existing handling of lookup
+errors.
+
+Found during review of reset-control lifetimes.
+
+Build-tested the driver object directly on x86_64 with W=1 and reset
+support enabled. No ARM or hardware testing.
+
+Fixes: 0f74ab59ce87 ("phy: rockchip-usb: use rockchip_usb_phy_reset to reset phy during wakeup")
+Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
+
+---
+
+Notes (rockchip-v2-20261201):
+    Changes in v2:
+    - Drop the stable Cc as requested by Manivannan Sadhasivam.
+    - Use devm_reset_control_get() on the PHY device after devm_phy_create(),
+      replacing the custom reset_control_put() action from v1.
+    
+    v1: https://lore.kernel.org/linux-phy/20261115042640.426517-1-yanxia@cmss.chinamobile.com/
+    Review: https://patchwork.kernel.org/comment/27414254/
+
+ drivers/phy/rockchip/phy-rockchip-usb.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/phy/rockchip/phy-rockchip-usb.c b/drivers/phy/rockchip/phy-rockchip-usb.c
+index c5a2853a63d3..a3adb0a01b85 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usb.c
++++ b/drivers/phy/rockchip/phy-rockchip-usb.c
+@@ -218,10 +218,6 @@ static int rockchip_usb_phy_init(struct rockchip_usb_phy_base *base,
+ 		return -EINVAL;
+ 	}
+ 
+-	rk_phy->reset = of_reset_control_get(child, "phy-reset");
+-	if (IS_ERR(rk_phy->reset))
+-		rk_phy->reset = NULL;
+-
+ 	rk_phy->reg_offset = reg_offset;
+ 
+ 	rk_phy->clk = of_clk_get_by_name(child, "phyclk");
+@@ -285,6 +281,10 @@ static int rockchip_usb_phy_init(struct rockchip_usb_phy_base *base,
+ 	}
+ 	phy_set_drvdata(rk_phy->phy, rk_phy);
+ 
++	rk_phy->reset = devm_reset_control_get(&rk_phy->phy->dev, "phy-reset");
++	if (IS_ERR(rk_phy->reset))
++		rk_phy->reset = NULL;
++
+ 	rk_phy->vbus = devm_regulator_get_optional(&rk_phy->phy->dev, "vbus");
+ 	if (IS_ERR(rk_phy->vbus)) {
+ 		if (PTR_ERR(rk_phy->vbus) == -EPROBE_DEFER)
+
+base-commit: 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3
+-- 
+2.43.0
+
+
 
 
 -- 
