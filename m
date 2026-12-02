@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CA9606A31A
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCB0606A329
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZJAbcLVt;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qfu79lpa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Si7aLgdf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=plBiiIFO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=e6QHp1wd7B1NXOEN+yM435jTofkRrRz8/iFiTzirfwM=; b=ZJAbcLVtZXz1kDL0EZvo//kvP6
-	HeT8MM8a/jGtnNNfN+zDZXKHxtAJIlW1WiyUYDJEb8v4z2JX5Jcr6+A2OYQVJx0HG/RroJ9QGNSRu
-	Xuy4p+KUwQXl/IcNnug9co1sksfsZwtJC/siGCuI3XxqN2a0CwfAvSsaMcM0iGkIHXnOyno4/7aAn
-	QGtCDNyXdoq0swHJvMCAwyHjNWyCD7NeeWY6rvwVsXXAyMswovMevWyEyy11Z9YInhtoO5jz+Ieju
-	n5g1pPce157dguxgjYR2Nt4rk4kMk/AaC1qgdqnsvgB/PrRuMsJhNDCgZ+rMif357oTufedjc6SaW
-	D2gLeo1w==;
+	bh=LvzwKApvuZpsSeH6D5Oc2HVxKcHyPYPFNWoC53liiSQ=; b=Si7aLgdf9/xZ777bQx1yEOZpyv
+	r/9b+1Us/wkGWXKA5BGFNhHF7oUNFhcaSByGFKakZMUB6yHSmJ7FBK9bYcD0lRQesjSglvGNw15+V
+	g0p70bm8qF2aGqgWU9GOBBR+r+Yzq7t9pVI2Ari1SJet6uFwlGUQp0tBLrUxnYldYbLgjFWKIdrT9
+	yv40AclRb5wKkt1kafI1E+rn0KowIFdfC0nA6pqc+/5+NFxV/4KbKNRG41OdXeMv7egYwngpfCFqn
+	YY7wBvd/8cdCX7BirTpOvwFHa7cpG6+UZOftFyLXzPY7K0X0N/MbBSgvBwIVOTPga4k1rJ7V6HbWe
+	qzpfD6lA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxu-0000000BrNW-25mF;
-	Wed, 02 Dec 2026 15:09:50 +0000
+	id 1xYlyV-0000000Brpc-27La;
+	Wed, 02 Dec 2026 15:10:27 +0000
 Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxr-0000000BrJN-1TBy
-	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 15:09:49 +0000
+	id 1xYlyR-0000000Brka-0HWF;
+	Wed, 02 Dec 2026 15:10:26 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C8C86C01336;
-	Wed,  2 Dec 2026 15:09:56 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1B96DC01336;
+	Wed,  2 Dec 2026 15:10:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C3E2D6075F;
-	Wed,  2 Dec 2026 15:09:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42DA811EA1BEC;
-	Wed, 02 Dec 2026 16:09:37 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 18B286075F;
+	Wed,  2 Dec 2026 15:10:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4768811EA1BF8;
+	Wed, 02 Dec 2026 16:10:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224182; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796224218; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=spXOf1kJDtgClXNoQlNEaof3tBmAEN5ZsIgLIeOrAGI=;
-	b=Qfu79lpaU/rmzhXYhzSX7Fhffrmf8HElKVV/t9r/k2nbprKjPeQFIYiu7yZKdIDNVoM/V5
-	sN5f8/mRdMrk5XsFQ4wIC+Mk+x838ihJhanWfjOmvu/5XUvQw5CKNFAB7hzA7c31KClko0
-	Z2/WVGKQTmA6mOpqrFOSSRwQhygg/cI0B0lC/9Mflf0tPFnbjpxqN6frjRDcWOCLPIQBQH
-	ueTnSvframhcD1pjcsaYcMztoi9bxyaxueQJw4DPcybajJHZoDZlTNraG5anUu7UUQ6F9h
-	RqrJekJ+Qyh8RfKAVAwg3XqlUUvOLfNJAoPLZM5Fyv5RGpCQbz0w2HOzDBm0UQ==
+	bh=dyx9X2abr5gnJHvwGcmcAPljnEUB94YUS2kcqeSe8LU=;
+	b=plBiiIFOjApBQTT0TnDIMbPWyF51/OzqrdQRyfrJlOCi3VsvldAPqKcECQ7ijfOosLRw6j
+	EettoYV1C1He+cUSvMZjcKxaYtHB6FEVgYmOq9hRoIzoCCAC90Nvl35NFZWRlWkti8JLa0
+	PBJbdMzeY7rvy7yn8dODeBaF1VuBBVSksfgr21CkCxQlGTsTPXXCzcrlASTcU9N0/iH6Mm
+	bT4Ji/6SGsYl3HwZ83OxFirqVgCrMeEG9a1f6W3H+w4yIfDB3iBXXnRldVZ7lJZ6/jzDKz
+	6YtKyw6kofnwJetElanhJ1cDLwI/9E/rEuCB6JbxB5dXu1E7uy52kRDueW/m1w==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:08:50 +0100
-Subject: [PATCH v2 05/22] phy: cadence-torrent: make cdns,num-lanes
- optional again
+Date: Wed, 02 Dec 2026 16:08:55 +0100
+Subject: [PATCH v2 10/22] phy: cadence-torrent: drop diag_tx_drv from DP
+ voltage coeff
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-5-0b493387347b@bootlin.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-10-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -80,13 +79,12 @@ Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
  Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- stable@vger.kernel.org
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070947_534324_0E92BB74 
-X-CRM114-Status: GOOD (  10.13  )
+X-CRM114-CacheID: sfid-20261202_071023_295664_7E402844 
+X-CRM114-Status: GOOD (  14.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,45 +105,128 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make the cdns,num-lanes property optional again by defaulting to 4 lanes
-when it is absent from the PHY node, restoring the behavior before it
-was made mandatory in a previous commit.
+The DRV_DIAG_TX_DRV register is always written with the same value
+(0x0003) regardless of the voltage swing / pre-emphasis combination, so
+the diag_tx_drv member of the DisplayPort voltage coefficient structure
+only ever held a single constant and carried no information.
 
-Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
-Cc: stable@vger.kernel.org
+Remove the diag_tx_drv member and write the constant directly at the
+call site, which also shrinks the coefficient table. Along the way, the
+structure and table are renamed to tp_dp_vltg_coeff and
+tp_dp_vltg_coeff_table for consistency with the rest of the driver.
+
+No functional change intended.
+
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 66 ++++++++++++-------------------
+ 1 file changed, 25 insertions(+), 41 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 1e178aa2ffd7..42d60102c0f8 100644
+index d626e3780cf6..28627bd23445 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -27,6 +27,7 @@
- #define REF_CLK_100MHZ		100000000
- #define REF_CLK_156_25MHZ	156250000
+@@ -445,9 +445,7 @@ static const struct cdns_torrent_vals *cdns_torrent_get_tbl_vals(const struct cd
+  * coefficients, for particular voltage swing and pre-emphasis level. Values
+  * are shared across all physical lanes.
+  */
+-struct coefficients {
+-	/* Value of DRV_DIAG_TX_DRV register to use */
+-	u16 diag_tx_drv;
++struct tp_dp_vltg_coeff {
+ 	/* Value of TX_TXCC_MGNFS_MULT_000 register to use */
+ 	u16 mgnfs_mult;
+ 	/* Value of TX_TXCC_CPOST_MULT_00 register to use */
+@@ -458,53 +456,40 @@ struct coefficients {
+  * Array consists of values of voltage-related registers for sd0801 PHY. A value
+  * of 0xFFFF is a placeholder for invalid combination, and will never be used.
+  */
+-static const struct coefficients vltg_coeff[4][4] = {
++static const struct tp_dp_vltg_coeff tp_dp_vltg_coeff_table[4][4] = {
+ 	/* voltage swing 0, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x002A,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
+-		 .cpost_mult = 0x0014},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0012,
+-		 .cpost_mult = 0x0020},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x002A}
++	{
++		{ .mgnfs_mult = 0x002A, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0014 },
++		{ .mgnfs_mult = 0x0012, .cpost_mult = 0x0020 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x002A },
+ 	},
  
-+#define DEFAULT_NUM_LANES	4
- #define MAX_NUM_LANES		4
- #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
+ 	/* voltage swing 1, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
+-		 .cpost_mult = 0x0012},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x001F},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0012 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x001F },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	},
  
-@@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 			goto put_child;
- 		}
+ 	/* voltage swing 2, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x0013},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0013 },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	},
  
--		if (of_property_read_u32(child, "cdns,num-lanes",
--					 &cdns_phy->phys[node].num_lanes)) {
--			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
--				child->full_name);
--			ret = -EINVAL;
--			goto put_child;
--		}
-+		cdns_phy->phys[node].num_lanes = DEFAULT_NUM_LANES;
-+		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].num_lanes);
+ 	/* voltage swing 3, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	}
+ };
  
- 		total_num_lanes += cdns_phy->phys[node].num_lanes;
+-
+ static void tp_reg_base_init(const struct tp_data *tp_data, u32 block_offset,
+ 			     struct tp_reg_base *ctx)
+ {
+@@ -1420,11 +1405,10 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
+ 		tp_reg_set_bits(reg_base, TX_DIAG_ACYA, TX_DIAG_ACYA_HBDC_MASK);
  
+ 		tp_reg_write(reg_base, TX_TXCC_CTRL, 0x08A4);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].diag_tx_drv;
+-		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, val);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
++		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, 0x0003);
++		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
+ 		tp_reg_write(reg_base, TX_TXCC_MGNFS_MULT_000, val);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
++		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
+ 		tp_reg_write(reg_base, TX_TXCC_CPOST_MULT_00, val);
+ 
+ 		/*
 
 -- 
 2.56.1
