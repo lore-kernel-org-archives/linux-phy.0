@@ -2,95 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E995B606A339
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF83D606A329
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZkloFzux;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Srwm+TEt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PeKAN8QW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UitQc+M4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7crTOq4mCZ/WgyFEMhyBETvbyvw9eOoyCccLOxxZRkQ=; b=ZkloFzux7SMG2cVloXzifNTMD1
-	4p1e81PCnbdvs/yGT/EiKJPhJdKqfDKqA74k6Fjp8CVQzlKG8H7UhV1rmhFdAW5c/muuKDlfh0UTR
-	caOM03Fp85SWwyn8Ek4m1i6c8Z+HUMkapfvAZPwLVlwjeF9cNLyXJ9SfrB+Y5bISNicEj3LOmFf54
-	IIwleN3Lre6ESh6PkilufNLMUzJKmKO1ltBf8rUJsQvJt8+H0MI9xBd/xuvfBzDq//L3gIIK3OHxH
-	6xGT0IZX1gi+1pyVU9DzyaG2vefSPkbTc2gqACEswVtp4g7JBmA7LATMwG5aXaem5r/b5HKtyF9Ol
-	noh9Ad5A==;
+	bh=nZXQ5zUn6Ldq9SvBini/9m4s/8BiZR6/+s5kqElQTAY=; b=Srwm+TEt/8VAorkjzDK0qk0wNH
+	17hwFQNyNFTG03BowDp/As1bNUF3bvmL10Keq3E16WzcxkMzVJLraZSO0Q9e2Il6Cpwjle2f6cfsY
+	RuRv7WYohjqiWzzCxSQdgSt446/yOd0KaaRjS/g/Mck9CekoZQpOWWUHEaMCapMuz98BzBhAf3h2t
+	BpuavbuJFlLNNxszmfA9BQQefl88hIMYrZarRCjHdgzwB7xBYoMXfyyR0M66Fivmm48m2ApKJXTgf
+	oK9B5n4H5aADmaEVAv5eNKg27Hak33Ym4pFHIDdXFZJl7LZ9SKIdatgbvxfrmkhnwz3IRIeS8q7kq
+	Mim+OHdQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnOi-0000000CFA7-2vjb;
-	Wed, 02 Dec 2026 16:41:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYlz6-0000000BsWY-30ye;
+	Wed, 02 Dec 2026 15:11:04 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnOh-0000000CF9U-0F7R;
-	Wed, 02 Dec 2026 16:41:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 033286240D;
-	Wed,  2 Dec 2026 16:41:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
-	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229693;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
-	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
-	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
-	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
-	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
-	 bOG/9dI7BcyPw==
-Date: Wed, 2 Dec 2026 10:41:30 -0600
-From: Rob Herring <robh@kernel.org>
-To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Wu <david.wu@rock-chips.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
-	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
-Message-ID: <20261202164130.GA3326332-robh@kernel.org>
-References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
- <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	id 1xYlz4-0000000BsT2-3wcc
+	for linux-phy@bombadil.infradead.org;
+	Wed, 02 Dec 2026 15:11:03 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=09J6SlXAHaVow5anesph0oxvzPctfoU1RRsTWhK0sdE=; b=PeKAN8QWJ/aIJ/L9t6SHz+//Pw
+	fAA/yw3Av2xgBzese2TkFfIRdq7nMe/4QETMF+i4FeyXZwhKt9IsZ8m3tDrDAO+MRl/lTgySkg7Fp
+	QbGIQ9HYibqUgUaHONX6qta8ABecs7Yn3O8/aXYcDehjmN3ZN7qeVoBPqfeStkiUwVlKGxpro7+AT
+	Ncey+dVI3XbjHaKAER63AkIbbbagkYxcUZMF/nXbXJocNje6+OxOoxit2VtkkCMFNvE+bXgSVblDT
+	prHrsvxGxgFYuXT9DuBDc1YpQL7O0MQF6iqWnDaQrQonHgBil+RGQifhPIRFEPZmLHVnADftrfe4v
+	ynY382VQ==;
+Received: from smtpout-04.galae.net ([185.171.202.116])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYlz1-0000000CPt3-3hB5
+	for linux-phy@lists.infradead.org;
+	Wed, 02 Dec 2026 15:11:01 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 76A63C01336;
+	Wed,  2 Dec 2026 15:11:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 70BEC6075F;
+	Wed,  2 Dec 2026 15:10:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6CF4E11EA1C07;
+	Wed, 02 Dec 2026 16:10:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224254; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=09J6SlXAHaVow5anesph0oxvzPctfoU1RRsTWhK0sdE=;
+	b=UitQc+M4cSAPASTDnYT2rzedbuo+cTWVaPCM25zF6hsqJ7ma+dFyImrca2stegm6gWWYod
+	bCH7ANo17MRzlhGJqYZJ+xrcPBm1G3xn/Plxrd/V/5eJL3vZe9tCcXDjGt80gFoKseO1Wl
+	a7/xLOTIv4nzaWf3H9LCxF3+k9BkeauRdDF1K3tSgTmY16g9jU2gIsv01aSO3Aa70c8QL7
+	m8VNV+2wlBhhJYqQlSz0Z40fppPni0Fph2bCvIo72rVTFtVPL6O8OQYDG9IBLvehtuXdrm
+	/Jvip8HWJgz/e1sQDR0jgGc7UTpji05yZFtL8yHQCGgUZqFnTREkviKrqLW4+g==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:09:00 +0100
+Subject: [PATCH v2 15/22] phy: cadence-torrent: factor out DP PLL frequency
+ update
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-15-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_151100_176544_1016F2F7 
+X-CRM114-Status: GOOD (  11.10  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,36 +115,93 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
-> From: Cunhao Lu <1579567540@qq.com>
-> 
-> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
-> Enable input buffers during mux changes for the RGMII receive clocks.
-> 
-> Signed-off-by: Cunhao Lu <1579567540@qq.com>
-> ---
->  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
->  drivers/pinctrl/pinctrl-rockchip.h |   1 +
->  2 files changed, 230 insertions(+), 1 deletion(-)
+Factor the "DP Rate Change - VCO Output settings" sequence, which was
+duplicated at the initial PHY configuration and the link rate-change
+paths, into a new tp_dp_update_pll_freq() helper.
 
+No functional change intended.
 
-> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
->  
->  static const struct of_device_id rockchip_bank_match[] = {
->  	{ .compatible = "rockchip,gpio-bank" },
-> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/phy/cadence/phy-cadence-torrent.c | 40 +++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
-This now warns as undocumented in linux-next because the GPIO binding 
-change has not been picked up.
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index de4ff3a133ff..8acba13ab827 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -1171,6 +1171,23 @@ static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
+ 			     XCVR_DIAG_HSCLK_DIV, hsclk_div_val);
+ }
+ 
++static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
++				  u32 bit_rate, bool ssc)
++{
++	/* DP Rate Change - VCO Output settings. */
++	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
++		/* PMA common configuration 19.2MHz */
++		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, bit_rate, ssc);
++	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
++		/* PMA common configuration 25MHz */
++		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, bit_rate, ssc);
++	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
++		/* PMA common configuration 100MHz */
++		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, bit_rate, ssc);
++
++	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->num_lanes);
++}
++
+ /*
+  * Perform register operations related to setting link rate, once powerstate is
+  * set and PLL disable request was processed.
+@@ -1203,18 +1220,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+ 
+ 	ndelay(200);
+ 
+-	/* DP Rate Change - VCO Output settings. */
+-	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+-		/* PMA common configuration 19.2MHz */
+-		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, dp->link_rate, dp->ssc);
+-	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
+-		/* PMA common configuration 25MHz */
+-		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, dp->link_rate, dp->ssc);
+-	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
+-		/* PMA common configuration 100MHz */
+-		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->ssc);
+-
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->num_lanes);
++	/* Reconfigure registers associated with link rate */
++	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
+ 
+ 	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
+ 	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
+@@ -1564,14 +1571,7 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
+ 	 * PHY PMA registers configuration functions
+ 	 * Initialize PHY with max supported link rate, without SSC.
+ 	 */
+-	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, link->max_bit_rate, false);
+-	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, link->max_bit_rate, false);
+-	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, link->max_bit_rate, false);
+-
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, link->max_bit_rate, link->num_lanes);
++	tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
+ 
+ 	/* take out of reset */
+ 	tp_dptx_deassert_phy_reset(tp_data);
 
-Rob
+-- 
+2.56.1
+
 
 -- 
 linux-phy mailing list
