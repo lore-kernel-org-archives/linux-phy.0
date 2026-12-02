@@ -2,57 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887EE606A322
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 04:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B21606A687
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 04:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lyk8ZUGf;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2Xr5ktw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gc7yJTg2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqlk5z1O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YSsayIgb86M7RFt4s2r/Em1GkPtDUOoK1RSFePCPFTk=; b=lyk8ZUGfsqpdyTkm3xjqZFwhH6
-	T9e8fPH53WqImnJLQHD1yQRL8m0WT96mbxcTOITP2yjtaiSb9mfqw+E873nzr3zYAUzP7ud06UZD9
-	PCIx7Sf60JWqqkYbS50wvbWsvhlzh+ZfW8Sn8jSLOQEo8FuTOGVkpsed3RDPii0AcVr5pWfOvl+qJ
-	7ugloiGBoLhfcNVeanLCF4HPXHUHlYYwe5IF2VT0lEqtHcGicPkbCV69BdqcEMb5HpyY5mFA3iCK9
-	Juhol8rZP8dJSpjghr2aYBjDT07ZqDGf3Bcf7n8Dm1ouhzGdXF+nhkgdYyfpvVVI3rHfWorj0rY08
-	pz8zrrHA==;
+	bh=RsRqo2ai4aEJTF9rv6hxhUtDzS3tmvmAPw5VxvvCR8I=; b=gc7yJTg28HhgueEz9yUz9Jkbch
+	qsX5NJ1TJL+62xgB3YNeMqXEpj7zklAJMR2k3Ur80+YmfuuKVwBklJkgrab80b1mgceC0D8agexUJ
+	AYgyZDn9/4tUlQ9rDdKMflF2bhfd1/VBgg7k4IfK6+YIO9pqs1yp35U/sl+20kgjnjayvgtNmMhiA
+	Rv50YDJ9vupXs1LDBVyBRG5dECGqpJrYxDCmMI3zlzuK4YtJTdKpAH5Q3ROKY5KeWziwInKD4kvRb
+	jLNhiXhayD3t6NFQnNRlz7plxVKHFK2SZSB+pwCmv84bq/6jEQ+qIzh/it/DhLqL2ROLsXjhP6dCP
+	muLIdkkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcKv-0000000ADWQ-0wa9;
-	Wed, 02 Dec 2026 04:52:57 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYcNG-0000000ADos-3R83;
+	Wed, 02 Dec 2026 04:55:22 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcKt-0000000ADVu-3OAC
+	id 1xYcNF-0000000ADoi-42EN
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 04:52:55 +0000
+	Wed, 02 Dec 2026 04:55:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E902C62023;
-	Wed,  2 Dec 2026 04:52:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 719E11F000C1;
-	Wed,  2 Dec 2026 04:52:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 62FD044F7A;
+	Wed,  2 Dec 2026 04:55:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9DBC1F00893;
+	Wed,  2 Dec 2026 04:55:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796187174;
-	bh=U1mrH34ATU9QGdPGmdm9dTTGUZbU6t57Qn4tGVBkJkg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G2Xr5ktwNzdwpWj6/5SxFJOIeTAljshbCeFpsgG4z8FDxcfilbWYwdln3ZKau42+h
-	 PGcdwslA6EqEZGElezm/F4Xfxq0kW+3mjduuA1DUKy4fnwdsC6Gl0mxMpyP7jAxEql
-	 XrqEA19g7dA5pjHc/vQn2SYQHqlJ+4HYsm1j34812EHUSlAs/FlcuSfrv9qEGK6aoC
-	 d72XYwC8O1+3HECbXvPiQRKLRxWojnFC+yLXW8tZm1ZCDN9y0hIXtrmvkZFER0E1Mn
-	 szG7ucqitoVx6hsXyYPZHf7rYuN6i3w/ANrkrv4Bll87uVK5JJMKFP6bYRmyfkcgrf
-	 5rHPczeqpLB3A==
-Message-ID: <sashiko-outbox-244865@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] phy: qcom: qmp-combo: Fix AON toggle register presence
- check
-To: "Elson Serrao" <elson.serrao@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
-References: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 04:52:54 +0000
+	s=k20260515; t=1796187321;
+	bh=Ox5j/zzadtqEwGnJqya0gJ0Vfs4gFVUwIaEXESa8IkU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=hqlk5z1O8Rvl9Ln5Wzx/itbF8G6mzC0IBjrKXqV5Fw/WrO/c/hKZ69i17M1NqgkcX
+	 Dng/6YriCTB1KC4SsYf5X7znyeDqR4zql3E8hF35ANWBWN72OpDJpfd/J43XY/9BHl
+	 xtM7/YjhypUqQQG6lrLIGqufTb9OvKX9Vq5x4H2ntKUbflVgs4VoVi6NkjZSDXzxFw
+	 0wNmIQpixPWueFib7tzY/SWGpINb7j5bAzYoRN+I0unBbGJycTsAJJnc1FI7/qb4UE
+	 eTlOfzD5kv6Rkby7DSo35o8hufgxlhlJU8RmQ1jO9dCFvzMrqXJ2oWsZo5WmCSddm/
+	 Ti1zQkzoSicAQ==
+Message-ID: <84c49f80-d7b2-40ba-bd39-ec209a1c431d@kernel.org>
+Date: Wed, 2 Dec 2026 04:55:17 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/5] phy: qcom-mipi-csi2: Make OPP table optional
+To: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ gjorgji.rosikopulos@oss.qualcomm.com,
+ hariram.purushothaman@oss.qualcomm.com, akapatra@quicinc.com,
+ jigarkumar.zala@oss.qualcomm.com, linux-phy@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
+ <CEfsiZFUiloKILrW63RgsDfwprRErwejn7pqfQvljSDMB2Gd7W_3-lwJciZwouH_pie9mj0TruYa-i_WuMw5Tw==@protonmail.internalid>
+ <20261201210207.1049452-3-anusha.nandi@oss.qualcomm.com>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261201210207.1049452-3-anusha.nandi@oss.qualcomm.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,57 +116,42 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-bm8gbmV3IGlzc3VlcwppbiB0aGlzIHBhdGNoLCBidXQgbm90aWNlZCAxIHJlbGF0ZWQgcHJlLWV4
-aXN0aW5nIGlzc3VlIGl0IGRvZXMgbm90CmludHJvZHVjZToKLSBbSGlnaF0gcGh5OiBxY29tLXFt
-cC1jb21ibzogcmVmZXJlbmNlIGNvdW50IGNvcnJ1cHRpb24gaW4KICBxbXBfY29tYm9fY29tX2lu
-aXQoKSBbMV0KLS0KCmNvbW1pdCBkY2NmNDQ3ZTFlNjI1NzhmMDllZmQ4MjI3NjcxYTJmODkyMmNh
-Yjk5CkF1dGhvcjogRWxzb24gU2VycmFvIDxlbHNvbi5zZXJyYW9Ab3NzLnF1YWxjb21tLmNvbT4K
-CnBoeTogcWNvbTogcW1wLWNvbWJvOiBGaXggQU9OIHRvZ2dsZSByZWdpc3RlciBwcmVzZW5jZSBj
-aGVjawoKVGhpcyBjb21taXQgYWRkcyBhIGhhc19hb25fdG9nZ2xlIGZsYWcgdG8gc3RydWN0IHFt
-cF9waHlfY2ZnIHRvIGluZGljYXRlCnRoZSBwcmVzZW5jZSBvZiBBT04gdG9nZ2xlIHJlZ2lzdGVy
-cyBpbnN0ZWFkIG9mIGNoZWNraW5nIHRoZSByZWdpc3RlcgpvZmZzZXQsIHdoaWNoIGNhbiBiZSAw
-eDAwIG9uIFYxMCBQSFlzLCBhbmQgcmVuYW1lcyB0aGUgYW9uX3RvZ2dsZSBtYXBwaW5nCnRvIGNv
-bV9hb24uCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9xdWFsY29tbS9waHktcWNvbS1xbXAt
-Y29tYm8uYyBiL2RyaXZlcnMvcGh5L3F1YWxjb21tL3BoeS1xY29tLXFtcC1jb21iby5jCj4gaW5k
-ZXggM2FjZjI4YzdkN2IyMS4uMzVmY2Y4NjgxYzYyNyAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3Bo
-eS9xdWFsY29tbS9waHktcWNvbS1xbXAtY29tYm8uYwo+ICsrKyBiL2RyaXZlcnMvcGh5L3F1YWxj
-b21tL3BoeS1xY29tLXFtcC1jb21iby5jCgpbIC4uLiBdCgo+IEBAIC00MDk1LDE3ICs0MDk4LDE3
-IEBAIHN0YXRpYyBpbnQgcW1wX2NvbWJvX2NvbV9pbml0KHN0cnVjdCBxbXBfY29tYm8gKnFtcCwg
-Ym9vbCBmb3JjZSkKPiAgCXZvaWQgX19pb21lbSAqcGNzX2FvbiA9IHFtcC0+cGNzX2FvbjsKPiAg
-CXZvaWQgX19pb21lbSAqcGNzID0gcW1wLT5wY3M7Cj4gIAl2b2lkIF9faW9tZW0gKmNvbSA9IHFt
-cC0+Y29tOwo+IC0Jdm9pZCBfX2lvbWVtICphb25fdG9nZ2xlOwo+ICsJdm9pZCBfX2lvbWVtICph
-b25fYmFzZTsKPiAgCWludCByZXQ7Cj4gIAl1MzIgdmFsOwo+ICAKPiAgCWlmICghZm9yY2UgJiYg
-cW1wLT5pbml0X2NvdW50KyspCj4gIAkJcmV0dXJuIDA7CgpbU2V2ZXJpdHk6IEhpZ2hdClRoaXMg
-cHJvYmxlbSB3YXNuJ3QgaW50cm9kdWNlZCBieSB0aGlzIHBhdGNoLCBidXQgY2FuIHFtcC0+aW5p
-dF9jb3VudApiZWNvbWUgdW5iYWxhbmNlZCBpbiBxbXBfY29tYm9fY29tX2luaXQoKSBbMV0gd2hl
-biBmb3JjZSBpcyB0cnVlPwoKV2hlbiBmb3JjZSBpcyB0cnVlLCBxbXAtPmluaXRfY291bnQrKyBp
-cyBza2lwcGVkIG9uIGVudHJ5LCBidXQgaWYKcmVndWxhdG9yX2J1bGtfZW5hYmxlKCksIHJlc2V0
-IGNvbnRyb2wsIG9yIGNsb2NrIGVuYWJsaW5nIGZhaWxzLCB0aGUKZXJyX2RlY3JlbWVudF9jb3Vu
-dCBwYXRoIHVuY29uZGl0aW9uYWxseSBkZWNyZW1lbnRzIHFtcC0+aW5pdF9jb3VudDoKCmRyaXZl
-cnMvcGh5L3F1YWxjb21tL3BoeS1xY29tLXFtcC1jb21iby5jOnFtcF9jb21ib19jb21faW5pdCgp
-IHsKCS4uLgoJcmV0ID0gcmVndWxhdG9yX2J1bGtfZW5hYmxlKGNmZy0+bnVtX3ZyZWdzLCBxbXAt
-PnZyZWdzKTsKCWlmIChyZXQpIHsKCQlkZXZfZXJyKHFtcC0+ZGV2LCAiZmFpbGVkIHRvIGVuYWJs
-ZSByZWd1bGF0b3JzLCBlcnI9JWRcbiIsIHJldCk7CgkJZ290byBlcnJfZGVjcmVtZW50X2NvdW50
-OwoJfQoJLi4uCmVycl9kZWNyZW1lbnRfY291bnQ6CglxbXAtPmluaXRfY291bnQtLTsKCglyZXR1
-cm4gcmV0Owp9CgpMYXRlciBjYWxscyB0byBxbXBfY29tYm9fY29tX2V4aXQoKSBjYW4gdGhlbiBz
-ZWUgYSBjb3JydXB0ZWQgaW5pdF9jb3VudAphbmQgZGlzYWJsZSByZWd1bGF0b3JzIGFuZCBjbG9j
-a3MgdGhhdCBhcmUgYWxyZWFkeSBkaXNhYmxlZC4KClsxXSBodHRwczovL3Nhc2hpa28uZGV2LyMv
-YnVnL2xpbnV4LTEwZDZjNTA3LTEzOTAtNGZlNS04ZmQ1LTY1MGFlYTZmNGU2OQoKLS0gClNhc2hp
-a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIwMjA0
-NDgzMS4zNTI4NDA1LTEtZWxzb24uc2VycmFvQG9zcy5xdWFsY29tbS5jb20/cGFydD0xCgotLSAK
-bGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRw
-czovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
+On 01/12/2026 21:02, Anusha Arun Nandi wrote:
+> Not every SoC the generic MIPI CSI2 PHY driver supports needs an OPP
+> table: a CSIPHY with only a single, unscaled power-domain has no
+> performance state to vote on, so running its "core" clock through
+> the OPP framework buys nothing over a plain clk_set_rate(). Add a
+> no_opp flag to struct mipi_csi2phy_soc_cfg and skip
+> devm_pm_opp_set_clkname()/devm_pm_opp_of_add_table() in probe() and
+> the OPP/performance-state handling in
+> phy_qcom_mipi_csi2_set_clock_rates() when it's set, falling back to
+> clk_round_rate()/clk_set_rate() on the timer clock only.
+
+There should definitely be a CX and MX rail for this hardware.
+
+> x1e80100 doesn't set no_opp, so this is a no-op for it. The "core"/
+> "timer" clock-name strings themselves stay hardcoded literals: every
+> SoC this driver supports uses the same two names, so there's nothing
+> to make configurable there.
+> 
+> Co-developed-by: Jigarkumar Zala<jigarkumar.zala@oss.qualcomm.com>
+> Signed-off-by: Jigarkumar Zala<jigarkumar.zala@oss.qualcomm.com>
+> Signed-off-by: Anusha Arun Nandi<anusha.nandi@oss.qualcomm.com>
+
+---
+bod
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
