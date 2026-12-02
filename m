@@ -2,90 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95A6606A31A
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E5E606A685
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 17:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l/KBNwJj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Mqfo/oDH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mAsFs9uA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTzvWdgj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Yr7ay0iL3Nv0dyygW9Io++6frbP8H7/HXDgCyVu13oc=; b=l/KBNwJjDG/1qKbTTH1jDCJpBJ
-	B3PMxbN/Ao1sZlBqfmYdCwz/FAOJl6GC7R50lQQIQR9FW3xgoezV1HrE63ALXQY5FrTEFms1N3WvK
-	vmOrLSw0J5Z1NAsAbZt196aRi66ApD48VG2BZnwU645yalLYf0svlmkY5/ORR+9wAsIYfL6aRZHCh
-	Za4SNJ3Y8JxzI/pH9aquwtA64ZE18Ghx6H1olEA/h6gXnRen3ndCbhJKVlrzy+Sb2TDokls5YIZtS
-	qKNuTa/1lZBJ4mxBlP8Wp4ZFzFwVf0Ai+KMB0hVb9dMxcY6PFHAUMrVfQLx+AOUonbELwy2F7oRyc
-	G4epyEYg==;
+	bh=h2ejV8LQreecoTYGT76NzdLuTpgOxmOFLIazUsSVqzw=; b=mAsFs9uA0cU+4MgwEmx0z/9a6P
+	u0VXU4oHrgYoAOJPS/AinTOzP9XuSsqd8U8312M9Y/XgXsSaizkTFX8c0JVk/UBc4rWfiQOXL3TYf
+	/ZcUHqT0dK/0ETep75AHYWFUCp5DH4ZaqXzSq8Fml8S66TIwYrHkVbH0SXxecAEJzZZNIH98+cf4D
+	fJz/Ktv2P/nFU44y3W52Fj7P9HPdEvOlGfNsHO9v3ypkScaWiXfT10skIyMO5zH/s6sqHLNnyTuoe
+	SUxHHWsRImObCz8XZ4R/deg2NZF25qK6vzaAXya5u9qIIn6jxNXcpwCOPfeVVc3ObYkE5C2tMFQgL
+	WvmkLaVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlyT-0000000Brne-0u91;
-	Wed, 02 Dec 2026 15:10:25 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xYnsL-0000000CK5C-3vwA;
+	Wed, 02 Dec 2026 17:12:13 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlyL-0000000Brgb-3Vp3;
-	Wed, 02 Dec 2026 15:10:22 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 1751F1A18DE;
-	Wed,  2 Dec 2026 15:10:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D83ED6075F;
-	Wed,  2 Dec 2026 15:10:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C214611EA1BF4;
-	Wed, 02 Dec 2026 16:10:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224212; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=S2It21LPPlrzuxxBKzVVEww+6gUwohJye568YQ/uzXk=;
-	b=Mqfo/oDHBEQ0aI9Zdg42hS2519R2PUUz4AtiTX9vimHQ35z1uh19wf2cXjonINGFBfNvag
-	NjfV/HhlAqCPlMDrUPN+SQp1xizsTK5p/6V69TH5ar7PocsuQ9Jqag0t5oD+1MjRnPeQZ6
-	ZLV5ny4/2xty07AKIfPXla3Ts638KZhDpY1fC9TOwe9HnequcE5PYnLr6OWK6f55KAZanc
-	pe7M40uFs0M53YJHfpFXz1LOjWXdOVXlM1JtQ0tID8lQRuaPQtH/NN55jlL+q4ci7R6OY+
-	hygITsTxnX90CdwhUK58Azfzm29twiMl/DzzrMia/LPgGXZDVOMypEuT5fNMvA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:08:54 +0100
-Subject: [PATCH v2 09/22] phy: cadence-torrent: move refclk clk_init_data
- to the stack
+	id 1xYnsK-0000000CK4q-2Pqa;
+	Wed, 02 Dec 2026 17:12:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 200A34044E;
+	Wed,  2 Dec 2026 17:12:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859B91F00897;
+	Wed,  2 Dec 2026 17:12:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231532;
+	bh=pYUVs/Du88F4RvpjlFJR1YyLhB2EIfSuHcYVmBx+NiU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JTzvWdgjHWfDKeRQrHTkEMZiRD0B/ddfW8ugC5gw4BEa4QscdL/RuVVgDPRms5BnD
+	 wIJdOYmEzmVItQb32PAGmuilqrd+VwnHFxLJrDlL+UaFurp+dfeGHw4XcFNnIQuBhp
+	 O4qQ0//kX9O4FMN1jK6Yp6tl0jYEihUuuNp/W/upfRyVVYqJax9vXHiVN6eDuc5czg
+	 CqQa0VOV6DGTnH4Apc7ohC51zRVsOQkHVUJelf5LAH1b8RLq9tb9VwddkrA+SqpbfS
+	 56W12YPOKxPA/kNKJLDVC7AyP0hqEpw5jQl/tQavNcGUFFXLNm2d37Mqc/h3G+bmZD
+	 741OVN4dSXNeQ==
+Date: Wed, 2 Dec 2026 17:12:05 +0000
+From: Lee Jones <lee@kernel.org>
+To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+	Navid Ghahremani <ghahramani.navid@gmail.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
+Message-ID: <20261202171205.GB98551@kernel.org>
+References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
+ <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-9-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_071018_064358_45B2DB45 
-X-CRM114-Status: GOOD (  17.38  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,329 +74,110 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Simplify registration of the three refclk-related clocks by building
-their struct clk_init_data on the stack instead of keeping a
-clk_init_data member in each clock structure. parent_names becomes a
-fixed-size stack array, dropping a devm_kzalloc().
+On Fri, 20 Nov 2026, Stefan D=F6singer wrote:
 
-struct cdns_torrent_derived_refclk and struct cdns_torrent_received_refclk
-are removed; each clock now embeds a plain struct clk_hw in struct tp_data.
-The container_of helpers are replaced so the clock ops reach struct
-tp_data directly and use the phy_pipe_cmn_ctrl1_0/cmn_cdiag_refclk_ovrd_4
-fields already stored there, instead of going through a per-clock wrapper.
+> This patch adds the parts of the zx297520v3 socsys controller, that can
+> be exposed via established driver APIs to the MFD host driver, so that
+> drivers in the respective subsystems can consume them. For now these are
+> a reset controller for Ethernet and maybe more, and a power domain
+> controller for USB, GSM and possibly a cryptographic engine.
+> =
 
-No functional change intended.
+> Signed-off-by: Stefan D=F6singer <stefandoesinger@gmail.com>
+> =
 
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
----
- drivers/phy/cadence/phy-cadence-torrent.c | 144 +++++++++++-------------------
- 1 file changed, 51 insertions(+), 93 deletions(-)
+> ---
+> =
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 2bdc63caec1e..d626e3780cf6 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -276,32 +276,17 @@ static const u32 tp_refclk_driver_mux_table[] = { 1, 0 };
- struct tp_refclk_driver {
- 	struct clk_hw hw;
- 	struct tp_reg_field fields[TP_REFCLK_OUT_NUM_CMN_CONFIG];
--	struct clk_init_data clk_data;
- 	u8 parent_index;
- };
- 
- #define tp_refclk_driver_to_clk_data(_hw) \
- 	container_of(_hw, struct tp_refclk_driver, hw)
- 
--struct cdns_torrent_derived_refclk {
--	struct clk_hw		hw;
--	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
--	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
--	struct clk_init_data	clk_data;
--};
-+#define tp_derived_refclk_to_tp_data(_hw) \
-+	container_of(_hw, struct tp_data, derived_refclk)
- 
--#define to_cdns_torrent_derived_refclk(_hw) \
--	container_of(_hw, struct cdns_torrent_derived_refclk, hw)
--
--struct cdns_torrent_received_refclk {
--	struct clk_hw		hw;
--	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
--	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
--	struct clk_init_data	clk_data;
--};
--
--#define to_cdns_torrent_received_refclk(_hw)	\
--	container_of(_hw, struct cdns_torrent_received_refclk, hw)
-+#define tp_received_refclk_to_tp_data(_hw) \
-+	container_of(_hw, struct tp_data, received_refclk)
- 
- enum cdns_torrent_phy_type {
- 	TYPE_NONE,
-@@ -394,8 +379,8 @@ struct tp_data {
- 
- 	struct clk_hw_onecell_data *clk_hw_data;
- 	struct tp_refclk_driver refclk_driver;
--	struct cdns_torrent_derived_refclk derived_refclk;
--	struct cdns_torrent_received_refclk received_refclk;
-+	struct clk_hw derived_refclk;
-+	struct clk_hw received_refclk;
- };
- 
- enum phy_powerstate {
-@@ -1665,28 +1650,28 @@ static int cdns_torrent_dp_multilink_init(struct tp_data *tp_data,
- 
- static int tp_derived_refclk_enable(struct clk_hw *hw)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
-+	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 1);
--	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 1);
-+	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 1);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
- 
- 	return 0;
- }
- 
- static void tp_derived_refclk_disable(struct clk_hw *hw)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
-+	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 0);
--	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 0);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
-+	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 0);
- }
- 
- static int tp_derived_refclk_is_enabled(struct clk_hw *hw)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
-+	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
- 	u16 val;
- 
--	val = tp_reg_field_read(derived_refclk->cmn_cdiag_refclk_ovrd_4);
-+	val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
- 	return !!val;
- }
- 
-@@ -1698,17 +1683,14 @@ static const struct clk_ops tp_derived_refclk_ops = {
- 
- static int tp_derived_refclk_register(struct tp_data *tp_data)
- {
--	struct cdns_torrent_derived_refclk *derived_refclk;
-+	struct clk_init_data init_data = { .flags = 0 };
- 	struct device *dev = tp_data->dev;
--	struct clk_init_data *init;
- 	const char *parent_name;
- 	char clk_name[100];
- 	struct clk_hw *hw;
- 	struct clk *clk;
- 	int ret;
- 
--	derived_refclk = &tp_data->derived_refclk;
--
- 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
- 		 tp_clk_names[CDNS_TORRENT_DERIVED_REFCLK]);
- 
-@@ -1718,23 +1700,16 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
- 		return PTR_ERR(clk);
- 	}
- 
--	init = &derived_refclk->clk_data;
--
- 	if (clk) {
- 		parent_name = __clk_get_name(clk);
--		init->parent_names = &parent_name;
--		init->num_parents = 1;
-+		init_data.parent_names = &parent_name;
-+		init_data.num_parents = 1;
- 	}
--	init->ops = &tp_derived_refclk_ops;
--	init->flags = 0;
--	init->name = clk_name;
-+	init_data.ops = &tp_derived_refclk_ops;
-+	init_data.name = clk_name;
- 
--	derived_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
--	derived_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
--
--	derived_refclk->hw.init = init;
--
--	hw = &derived_refclk->hw;
-+	hw = &tp_data->derived_refclk;
-+	hw->init = &init_data;
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -1746,26 +1721,26 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
- 
- static int tp_received_refclk_enable(struct clk_hw *hw)
- {
--	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
-+	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 1);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
- 	return 0;
- }
- 
- static void tp_received_refclk_disable(struct clk_hw *hw)
- {
--	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
-+	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
- 
--	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 0);
-+	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
- }
- 
- static int tp_received_refclk_is_enabled(struct clk_hw *hw)
- {
--	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
-+	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
- 	u16 val, cmn_val;
- 
--	val = tp_reg_field_read(received_refclk->phy_pipe_cmn_ctrl1_0);
--	cmn_val = tp_reg_field_read(received_refclk->cmn_cdiag_refclk_ovrd_4);
-+	val = tp_reg_field_read(&tp_data->phy_pipe_cmn_ctrl1_0);
-+	cmn_val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
- 
- 	return val && !cmn_val;
- }
-@@ -1778,17 +1753,14 @@ static const struct clk_ops tp_received_refclk_ops = {
- 
- static int tp_received_refclk_register(struct tp_data *tp_data)
- {
--	struct cdns_torrent_received_refclk *received_refclk;
-+	struct clk_init_data init_data = { .flags = 0 };
- 	struct device *dev = tp_data->dev;
--	struct clk_init_data *init;
- 	const char *parent_name;
- 	char clk_name[100];
- 	struct clk_hw *hw;
- 	struct clk *clk;
- 	int ret;
- 
--	received_refclk = &tp_data->received_refclk;
--
- 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
- 		 tp_clk_names[CDNS_TORRENT_RECEIVED_REFCLK]);
- 
-@@ -1798,23 +1770,16 @@ static int tp_received_refclk_register(struct tp_data *tp_data)
- 		return PTR_ERR(clk);
- 	}
- 
--	init = &received_refclk->clk_data;
--
- 	if (clk) {
- 		parent_name = __clk_get_name(clk);
--		init->parent_names = &parent_name;
--		init->num_parents = 1;
-+		init_data.parent_names = &parent_name;
-+		init_data.num_parents = 1;
- 	}
--	init->ops = &tp_received_refclk_ops;
--	init->flags = 0;
--	init->name = clk_name;
-+	init_data.ops = &tp_received_refclk_ops;
-+	init_data.name = clk_name;
- 
--	received_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
--	received_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
--
--	received_refclk->hw.init = init;
--
--	hw = &received_refclk->hw;
-+	hw = &tp_data->received_refclk;
-+	hw->init = &init_data;
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
-@@ -1865,6 +1830,9 @@ static int tp_refclk_driver_set_parent(struct clk_hw *hw, u8 index)
- 	struct tp_refclk_driver *refclk = tp_refclk_driver_to_clk_data(hw);
- 	u16 val;
- 
-+	if (index >= ARRAY_SIZE(tp_refclk_driver_mux_table))
-+		return -EINVAL;
-+
- 	val = tp_refclk_driver_mux_table[index];
- 	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], val);
- 	return 0;
-@@ -1881,23 +1849,16 @@ static const struct clk_ops tp_refclk_driver_ops = {
- 
- static int tp_refclk_driver_register(struct tp_data *tp_data)
- {
--	struct tp_refclk_driver *refclk_driver;
-+	struct clk_init_data init_data = { .flags = 0 };
- 	struct device *dev = tp_data->dev;
--	struct clk_init_data *init;
--	const char **parent_names;
--	unsigned int num_parents;
-+	const char *parent_names[ARRAY_SIZE(tp_refclk_driver_parent_idx)];
-+	u32 num_parents;
- 	char clk_name[100];
- 	struct clk_hw *hw;
--	int i, ret;
--
--	refclk_driver = &tp_data->refclk_driver;
-+	int ret;
- 
- 	num_parents = ARRAY_SIZE(tp_refclk_driver_parent_idx);
--	parent_names = devm_kzalloc(dev, (sizeof(char *) * num_parents), GFP_KERNEL);
--	if (!parent_names)
--		return -ENOMEM;
--
--	for (i = 0; i < num_parents; i++) {
-+	for (u32 i = 0; i < num_parents; ++i) {
- 		hw = tp_data->clk_hw_data->hws[tp_refclk_driver_parent_idx[i]];
- 		if (IS_ERR_OR_NULL(hw)) {
- 			dev_err(dev, "No parent clock for refclk driver clock\n");
-@@ -1909,20 +1870,17 @@ static int tp_refclk_driver_register(struct tp_data *tp_data)
- 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
- 		 tp_clk_names[CDNS_TORRENT_REFCLK_DRIVER]);
- 
--	init = &refclk_driver->clk_data;
--
--	init->ops = &tp_refclk_driver_ops;
--	init->flags = CLK_SET_RATE_NO_REPARENT;
--	init->parent_names = parent_names;
--	init->num_parents = num_parents;
--	init->name = clk_name;
-+	init_data.ops = &tp_refclk_driver_ops;
-+	init_data.flags = CLK_SET_RATE_NO_REPARENT;
-+	init_data.parent_names = parent_names;
-+	init_data.num_parents = num_parents;
-+	init_data.name = clk_name;
- 
- 	/* Enable Derived reference clock as default */
--	tp_reg_field_write(&refclk_driver->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
-+	tp_reg_field_write(&tp_data->refclk_driver.fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
- 
--	refclk_driver->hw.init = init;
--
--	hw = &refclk_driver->hw;
-+	hw = &tp_data->refclk_driver.hw;
-+	hw->init = &init_data;
- 	ret = devm_clk_hw_register(dev, hw);
- 	if (ret)
- 		return ret;
+> This series does not contain a driver for the reset child, as
+> implementing Ethernet is beyond the scope of the series and needs other
+> prerequisites (namely pincontrol).
+> ---
+>  drivers/mfd/zte-zx297520v3-crm.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> =
 
--- 
-2.56.1
+> diff --git a/drivers/mfd/zte-zx297520v3-crm.c b/drivers/mfd/zte-zx297520v=
+3-crm.c
+> index 7c29a860be3f..3d542e3dd7b8 100644
+> --- a/drivers/mfd/zte-zx297520v3-crm.c
+> +++ b/drivers/mfd/zte-zx297520v3-crm.c
+> @@ -23,6 +23,7 @@ enum zx_device_type {
+>  	TYPE_TOPCRM,
+>  	TYPE_MATRIXCRM,
+>  	TYPE_LSPCRM,
+> +	TYPE_SOCSYS,
+>  };
+>  =
+
+>  static const struct mfd_cell zx297520v3_topcrm_cells[] =3D {
+> @@ -42,6 +43,11 @@ static const struct mfd_cell zx297520v3_lspcrm_cells[]=
+ =3D {
+>  	MFD_CELL_NAME("zx297520v3-lspreset"),
+>  };
+>  =
+
+> +static const struct mfd_cell zx297520v3_socsys_cells[] =3D {
+> +	MFD_CELL_NAME("zx297520v3-socsys-reset"),
+> +	MFD_CELL_NAME("zx297520v3-socsys-power"),
+> +};
+
+Where are the drivers for these?
+
+>  static int zx297520v3_crm_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev =3D &pdev->dev;
+> @@ -77,6 +83,11 @@ static int zx297520v3_crm_probe(struct platform_device=
+ *pdev)
+>  					     "Failed to deassert reset control\n");
+>  		break;
+>  =
+
+> +	case TYPE_SOCSYS:
+> +		cells =3D zx297520v3_socsys_cells;
+> +		num_cells =3D ARRAY_SIZE(zx297520v3_socsys_cells);
+> +		break;
+> +
+>  	default:
+>  		return -ENODEV;
+>  	}
+> @@ -88,6 +99,7 @@ static const struct of_device_id of_match_zx297520v3_cr=
+m[] =3D {
+>  	{ .compatible =3D "zte,zx297520v3-topcrm", .data =3D (void *)TYPE_TOPCR=
+M },
+>  	{ .compatible =3D "zte,zx297520v3-matrixcrm", .data =3D (void *)TYPE_MA=
+TRIXCRM },
+>  	{ .compatible =3D "zte,zx297520v3-lspcrm", .data =3D (void *)TYPE_LSPCR=
+M },
+> +	{ .compatible =3D "zte,zx297520v3-socsys", .data =3D (void *)TYPE_SOCSY=
+S },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(of, of_match_zx297520v3_crm);
+> =
+
+> -- =
+
+> 2.56.1
+> =
 
 
--- 
+-- =
+
+Lee Jones
+
+-- =
+
 linux-phy mailing list
 linux-phy@lists.infradead.org
 https://lists.infradead.org/mailman/listinfo/linux-phy
