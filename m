@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D06D606A322
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 13:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E4A606A322
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 13:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VADuXevf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iNWXNz66;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N44GBZ0T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fZjEU6uT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0diL1SKn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,102 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zumrZ+1GNlFRBWPFUoQcqpbgubZyzy1wo5B9d80Duo0=; b=VADuXevfLK0wO+GHxMgPSn62im
-	N1xQ1vp8AXS5vZ1/rBPThTdoAHMMSI/d58F6ZuLl5CevEawsgInR7cxjWnHbWHNW9UzioX5nL7tdK
-	QviqQ+9YZ4UAmRGJFiTbvz1puvkm4qxYgMxfryjN2Op79g+ORqc7EJ06B26ZyeZUUFb6Qw1ZgKpXy
-	rEI/jiN2C5HwXy3ekJb4jHkDZrWf0s9OEMg9ZL454dbNVBQKFLDFmrVIOdhXO/g22uL3cWa/b8qlu
-	aanYMG91iVwR1l8TjbI+mmBTX4hNf/Ql6elsa9G8elfii/QGe8+8qcEz3SrPnZu/EGvLcgNGNckz2
-	EJjDGmNw==;
+	bh=pwOtbHmsY4XBmaVq5klpw1501JKLrDYl78sevdT4420=; b=fZjEU6uTe+kIkwYCHMFqylqS10
+	rUe+sGEjzLJe5fKIM4hSEmpG8qc7inLtX9BhCYi+0sc0XuYfjTwSHxaOTpKB7JUUKqjym6tVSOPW+
+	ACCjRpxD8uku0gk+VvzWrWr5KNOMv5zUQz1qzVzjEBDz/aRcOqzKYHG2rYxu39zumD3yDIIobj8tZ
+	JjMq5jWzlG9UFn/GrxgVcj6Bxet8zA6Rx5jPzmQTomURKTNzCQm8TIHGblJmv9Qitkmnfajnuiqm0
+	yVRO/8NE9igoY+nHWPLch8yCZYZS3dKBNNu0ct0FC9saKYw+f8/+Ll/4KL1F4kjkP7ZxlzQK16+nh
+	9sxdbD6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk40-0000000BYan-48Ue;
-	Wed, 02 Dec 2026 13:08:00 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYk4W-0000000BYgJ-0oWy;
+	Wed, 02 Dec 2026 13:08:32 +0000
+Received: from mail-pj2-x01.google.com ([2607:f8b0:4864:39::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk3z-0000000BYaV-3y55
-	for linux-phy@bombadil.infradead.org;
-	Wed, 02 Dec 2026 13:07:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=MIME-Version:Content-Transfer-Encoding
-	:Content-Type:References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=kMzNUYQjgWSkM8NoJo2VxES+vdrSn28f58+/esgexlY=; b=iNWXNz66jkI4EGHZTPGJFdtPdw
-	cJoK7z6qaxk4crZXR7g9HbFNc7ms9Oag5pbWFNQlF0npnOCeIMAZo4cZvXeotTXruM7lxBMLxo4r2
-	qR/Iuv2pbnwbMuOsXJ299jC4+TmpSZVbN0yjNm1kT/J5e9EPzsdnqwoWGzXXSrIu6JnL7ZB7E7YHr
-	s8LLOiGA80CA89X+I0WycS6PZudZ1GQZSH4SkhLP1KGy9ivPx4N9ch2YWDY/T6v/YAeY2E3oZ8HeJ
-	z5ifw10QDo5kbuodxxbHq6x2W0sbbYbwfBFT6vUiHd/YB6RWf83bRmRbKWa6b4UDWBoWH2HAqwwgQ
-	5d+n7iNA==;
-Received: from mail-pj2-x0b.google.com ([2607:f8b0:4864:39::b])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk3w-0000000CIcj-22sD
+	id 1xYk4T-0000000BYfd-4C4k
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 13:07:58 +0000
-Received: by mail-pj2-x0b.google.com with SMTP id d9443c01a7336-2f0440f49f4so90127085ad.0
-        for <linux-phy@lists.infradead.org>; Wed, 02 Dec 2026 05:07:52 -0800 (PST)
+	Wed, 02 Dec 2026 13:08:31 +0000
+Received: by mail-pj2-x01.google.com with SMTP id d9443c01a7336-2f0918f9e8eso37502705ad.0
+        for <linux-phy@lists.infradead.org>; Wed, 02 Dec 2026 05:08:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796216870; x=1796821670; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796216909; x=1796821709; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=kMzNUYQjgWSkM8NoJo2VxES+vdrSn28f58+/esgexlY=;
-        b=N44GBZ0TCdHqODQcYkqu9B2I19lqj8bIGsbvb7NGUkqfO1AZ4FjGtc2gmJRf1eT/H6
-         gCG0wW+dSvyj46+fRNHyHMKMU0rw5cl+jpKIktD6JAc6aiTeOnDjWbCIquVV7nLLnza9
-         C3zgzcrWfny8kEkr1O0S4k3+RW2iu3+Q/VGEck8jQyzXLYbVN376qZgpUDJvzYon0orA
-         pX5mO5wXx+QyC4I0Blk36cLlCRVF4uAw5mZRRYR9w3lOEO9DQrVANxEeM2ylq0/OPNdW
-         cxX99RqVCpqucdg/NNbDUuyW4+BdQ2ZEU+qLZ9Y2gI0LSQVbIfqUJWNh3TTw7VRWR9Oa
-         ZHBQ==
+        bh=cgf6v3P3sgaB8PIW3avy2Hwl3KA3oKFHkUz9h3yGV3E=;
+        b=0diL1SKng2REDB5/Uf1rF2qIfiCWOdSuyD3AMWXhFbFZHyZZnTJqREMDPkLgoExwFM
+         MWRgC4/WVhh6MRotEHgwX52b+LmaO0THAGHZ1qz4CEiss3ouJuvb3C73ehiEEGXlhEuB
+         gD/RD3SfAJgBAnQDySFlSPwO8o1DRp2zyFKtOXmATx1XrZiIYvoNL7OYK49Zjl+6/5ei
+         RcNMeeDCE3Uspe57wpajK8g+LlkAhfuiUk1CKLVyPXdFS89A8g6XBHbVfi5L79DAkFvW
+         AljIbq6ewvfoxupQhzUSBFis1EfuLu9f2kmObZy5orzESHG+g+pfCUZtiuzH26UNQw+c
+         8Pkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796216870; x=1796821670;
+        d=1e100.net; s=20260707; t=1796216909; x=1796821709;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kMzNUYQjgWSkM8NoJo2VxES+vdrSn28f58+/esgexlY=;
-        b=KDWXOdi8jk71qOMLF+uqVdk98XhUlIIxzs1pFZ1zHeeLtoW74QQMxbRFVkj9hnlFHG
-         RUsIu0+F8XmoZnYJ2RshEHrmc6lT9vJSCkwDMKiYhZbdp6fQd3WZZoZojIILy372GKNw
-         CeqWZzTLCmpfxVg3gx7A6xwcweUsBV8LNwAy2NUVjGYxlK1HfSXSkur8qYOsNBgPNYbG
-         FF/q3A2dren1/1F564czriWzgDhXhTdOQkLYt2pHQG5PgnjqECGnzwowcDeAp27731A6
-         KY1oTxuN4wHcn+FsmdtiqrDRHfLCN2dDXJFtSrLH7w8YTpOrqMVrybt7+mmrpW4ofHpH
-         cnOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGocMncz3vFUcFqZN6vSxT8Rh+63i5ybL/H9NFrL32mtGAioMrL8W/69dooPVELFnQuBpDuQH8By+E=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/pNJ8UnWb52lTCcwao6phI687SC7C09RlNvjT/3Z7brngdXfMK
-	b1tgtyy3sUl+8Njj7J+p4mfgG/Ar80rLYqYo+7ukhli8pjbWcYcWqTrC
-X-Gm-Gg: AZFdTZfy0AcTWsQrUoiXwYY3/703NqWnA8SKlyU6STa9HGJ2dAoGFC3VMMv1i7XpSUd
-	w0H58b3Qu0wD9sYYTkRYxCADazP9ZyCEwGZSGve+g2XwBAWjVQcS39AxkEUvc4ZRybMJHd/7BtH
-	5QIPZ8pGgWd0kEmTfFxzDMTiMgQmJdKbxBEBjkg5YIjhWyAp3Schoa0nZk/yJAfv16xuvm4Kwe6
-	mP1+Yw1YADXNRTpXuDfimAogtSVgT1HaZSXLTvIu5FVB6Wxf0HwnuANcjtasHRyJbhbERCr4Mng
-	GFX1ENhx2VmcSkTzRBL9VEIVfD7P4cPR/4QFoRmu/9fsAnFvanUt1/qInoHRxOr+cr3+i0HDppk
-	MiL14spyPbOC2IKR0wT3lWLwlGRMllksImqTyMIB2mK7xjxhWuHmOs8XcTKQRtoESqWZ2MKGHej
-	L9ZH9boZ2bvBJzgLG5IbnkigN4fmk9ceAgUtl/qmDSTZF/fnCzg2eb/MIthL6BQieTCJpFqj8Kl
-	Q2to/C6/h65De+Z8Vi+/J8dNMUODMZXYzOUqluU2iaW/EMOXskiSuBAjo7Vnz08du/DteQPtjmI
-	7+nH2oUa0wFj1bN6A1LGZzuzxU7qBGO5mKbx
-X-Received: by 2002:a17:90b:4e8f:b0:3ad:a462:f07f with SMTP id 98e67ed59e1d1-3b41c959e46mr45557107a91.45.1796216870562;
-        Wed, 02 Dec 2026 05:07:50 -0800 (PST)
+        bh=cgf6v3P3sgaB8PIW3avy2Hwl3KA3oKFHkUz9h3yGV3E=;
+        b=gcXpmt6Irxgf4Ub+Jai/w5hWnzl+ih1HPm7OOYT02i6QixaYAvjX0EMbaOnmKvWpcB
+         B0iTnWh2nTfxFbH3MlwiQpCNMLzewpPVm+OLvEitLez6fYM2R38be1a7mtDdNOyQOypi
+         7pQLYa1eKrkwmQ4DFjsZ3wAwFvxibgWF8+h4iKLxUTQNFEgG8j5LXflZYbm++Qel7pPT
+         EMizalCxMmwCPPXdMnY+WJFGS1UB3vzvQZ2uwfeBaavoDYGskMSqsWqe7vIUFBQLWTe2
+         nXa+OIevBr5rxrR+l/oyFt5ed9wVCLE5HGxRgvSZQQdTy7LxwDsPfGAtF8h8p1+WPtiz
+         KHng==
+X-Forwarded-Encrypted: i=1; AL+hErHMPd9mkfzK6lwUpVE2ohF2SixAcvGuYtpAdivA64yYU/SF2r5KUGh+/90vsgfrVOFZy+eQzDlM8BU=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ADVZqPi5vg9T5XLfdXa/NEQ2CbQY51e0gnCgIJFnzmF5FfsoZ
+	6vfLiOXHQcPXjEqJhs9Qmu032Zb172obak60LsNNaLSuEN5cd4kb3H1E
+X-Gm-Gg: AZFdTZfnsTS9KnpmbXJUHgKDF1DewTP8koYIjMDY0tij3UdW8RcEP28wopNC10ncH0K
+	sJvkJieUX9POaNLpwCbmqWGTHXfDVuEy9hCx9P3WTMkcfeM8N/WiK2JKlnw61Tc6w8nziyTy4v1
+	7Amp+XubldyTvdT5NwWnPs81Bp8G93V3Hf7lZ9gMosObIMs8kV05E/B/nGBZEQheMJ8gRSDK34Z
+	x7RuevyPrusGeyV9WF52g/vUPIqYzDwryXDkHS8o/YQMlyCjV4BlKXKXInmnxlRaIvPPQqRudb2
+	c/gaF1dzyW86oJY8oQqX10lA6oazhkE/1e29oGeEmRug9RUbKKxR8cKTJSu9Mu8jMyV9AxsuYE8
+	Amba+F3DSJjPZeh2io+X3nReO6k/R5pf6gWwYCi5prR6CyVaGBm26BIOGi+RvCjXa8/du6qS3EO
+	EQ1vlRY4MjiljXlYKAyGlfPdPO34HP0C0y0Pam9CF6vdjYfjyiFcf1Mxyy14M1C58ltYdq2nUqA
+	/Tk1rbhj6Ux4svkljA5bpIzoK8MaFyE890Dhy4g25vCzh4EIlzFUWLmYlsoCB5p4zrfdLKdQTXz
+	ITZ6AolM0TMHr8tbrKqDT6N0QkYFufcutDA=
+X-Received: by 2002:a17:903:38c8:b0:2ef:f555:6312 with SMTP id d9443c01a7336-2f03f20362bmr481784695ad.58.1796216908958;
+        Wed, 02 Dec 2026 05:08:28 -0800 (PST)
 Received: from localhost ([2403:2c80:6::1032])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5a17a9bd1sm9206671a91.9.2026.12.02.05.07.48
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0742996aesm169976705ad.11.2026.12.02.05.08.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:07:50 -0800 (PST)
-Date: Wed, 02 Dec 2026 21:07:44 +0800
+        Wed, 02 Dec 2026 05:08:28 -0800 (PST)
+Date: Wed, 02 Dec 2026 21:08:21 +0800
 From: Cody Kang <codykang.hk@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
  olteanv@gmail.com
-Subject: Re: [PATCH v4 03/16] dt-bindings: display: spacemit: add K3
- Innosilicon DP/eDP controller
-Message-ID: <e4456300-9128-4a34-b951-e3991f598937@gmail.com>
-In-Reply-To: <sashiko-outbox-239591@kernel.org>
+Subject: Re: [PATCH v4 13/16] riscv: dts: spacemit: k3: add display nodes
+Message-ID: <a6ed335e-dc19-4503-916b-e0e02b5120c4@gmail.com>
+In-Reply-To: <sashiko-outbox-239604@kernel.org>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-3-ce6cf7988202@gmail.com>
- <sashiko-outbox-239591@kernel.org>
+ <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
+ <sashiko-outbox-239604@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_130756_537012_F3BD774D 
-X-CRM114-Status: UNSURE (   6.73  )
+X-CRM114-CacheID: sfid-20261202_050830_057477_2B818335 
+X-CRM114-Status: UNSURE (   7.81  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,15 +113,21 @@ X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026 12:38:02 +0000, sashiko-bot@kernel.org wrote:
+On Sun, 29 Nov 2026 12:48:08 +0000, sashiko-bot@kernel.org wrote:
 [...]
-> [Severity: Low]
-> This isn't a bug, but DT binding schemas and example nodes place clocks
-> and clock-names before interrupts, following the canonical property order
-> (compatible, reg, clocks, clock-names, interrupts). Could interrupts be
-> moved after clock-names in properties, required, and the example node?
+> [Severity: High]
+> Do the clock-names "edp0_pll_pxclk" and "edp1_pll_pxclk" match what the K3
+> APMU clock driver looks up for the eDP pixel clock mux parents?
 
-Won't fix: as on patch 1, there is no such canonical order.
+[...]
+> Because syscon_apmu does not have a clock named "external_clk", the clock
+> core cannot resolve the PHY PLL parent for edp0_pxclk or edp1_pxclk, and
+> spacemit_dp_probe() -> clk_set_parent(dp->pxclk, dp->pll_clk) will fail
+> with -EINVAL when edp0 or dp1 is enabled.
+
+Not a bug: the names match the clock patch that Jerome Brunet applied
+to clk-spacemit (see the cover letter). drm-misc-next does not have it
+yet.
 
 Cody
 
