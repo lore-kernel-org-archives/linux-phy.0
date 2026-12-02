@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7C5606A322
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 22:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0092B606A32C
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 22:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9qxYC6l;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utJNmJMZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c6qka831;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsnBmtNy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,84 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+T55REbR56HNtjN5eI1LP1y1fjLTourfmO82JjyRAvA=; b=u9qxYC6lWhEbnesyoMl0etEvVH
-	0XyIX/GaKGnfy7znUx3J4/8GNQEBudvsmUgBK1nqguyYK2sGf6Hd4MlYvQMGvsgNIjXQQdIprORDX
-	QlqDla1Hrl9lgXJEnYN4jL9P/nIri7e8LzJPd43X7f+KuelZb9DWETSwnhvcGEv6btRdegmpST4vF
-	EGT3jvOpZw6CKqpac94wZ/3J9IFdTMqX0Hu3IobehExEn54WCA2hbrjzLCXJHED4J31gjq1p6qkWY
-	yOm9ZQ9HCrT+tCBJ7XMzF/sfrhMlynblNDvbeQ+z0OY6g8lsxJ0Zfo3a1skxedVnod3s6vIXmZ0i4
-	rcrZhLiw==;
+	bh=Kz1+pbeTjPeCz/jv3w7KJfPcw7XoaCj2qKLT8i7p8vE=; b=c6qka831CM9wdGPHCgWtuPNvb4
+	e2nFPWD/AJCYTnUQQu8XIQBUk/Lj1JOW0Jrkr8+CzTJT3ac7CzSThCB+kpKM5cfLeBJ18tydoIkTE
+	k5wxo+Umt2eA6FAIwvJOnW7yVSvW/r0j5ln0meeT4vsrTLWvHjZg0OJiulOC3SpICA+3+B71uvsEp
+	eRg9RIOOrNtcTK1+RQS5XyYfSIfrCFDaVLeJG97pPuhG4l9u7DK3u5CX0eggkY6/6ZMZ1GQZDYcbu
+	gnAoMuhKDtbgjO9efn2OO1CHGj/yPulP3lsbhKaKxgnEgkCFoQ/7fhMFCWIH5Rw6VmOuKPGUcP3XV
+	pb56W1Ew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtCp-0000000CxKZ-3cnN;
-	Wed, 02 Dec 2026 22:53:43 +0000
-Received: from mail-pj2-x02.google.com ([2607:f8b0:4864:39::2])
+	id 1xYtGt-0000000Cxoi-38Af;
+	Wed, 02 Dec 2026 22:57:55 +0000
+Received: from mail-pi2-x09.google.com ([2607:f8b0:4864:3a::9])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtCn-0000000CxJg-1SsK
+	id 1xYtGr-0000000CxoO-2kLs
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 22:53:43 +0000
-Received: by mail-pj2-x02.google.com with SMTP id 98e67ed59e1d1-3b5aabaaf5cso509520a91.1
-        for <linux-phy@lists.infradead.org>; Wed, 02 Dec 2026 14:53:41 -0800 (PST)
+	Wed, 02 Dec 2026 22:57:54 +0000
+Received: by mail-pi2-x09.google.com with SMTP id 41be03b00d2f7-cdd8f943737so3486535a12.1
+        for <linux-phy@lists.infradead.org>; Wed, 02 Dec 2026 14:57:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252019; x=1796856819; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796252273; x=1796857073; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
-        b=utJNmJMZT1jDqwarWhclF4KEm9WOyKiZcDH5WrHwplMQfIovteGg6Mb7oeFfQTPDre
-         Eb9/rYDbHiDohkdhKBlibv/uEEzgTMjDAodtJEbNWBKRcgKwjxpBUD3/GZltGZcvIv7y
-         4uuCcdpeDeIxvRUHXJIolsr7yeJucEY2I8fw9rkeb0l1e5rVKDr3aMzkiBYFKM8budHL
-         gm3GAIfqY7HntPp6wtVkRKuc6vlVQGH8wSb4QhJ98dXerWLC+lAJWA2GojO918AbhOdP
-         vUu+zVbLjRUBwcPzgePBQ0pc46A9tlHKIdWZ80gMmxBkaPDnzUMZXDddhDsf2MKmAHoL
-         wfiA==
+        bh=ep5P9+mJqb7GDrZ2UnbEtuGWqJ63fmlfkVF3YS/Ps54=;
+        b=QsnBmtNy8+ReExLtopgjxPHNcBVzq/zesjW1SGBYI7syzqVIK4icAlKCBaVB1ZvFuX
+         d/1nH4CGP9y8llXQxKV+D7H9nu53/3jeqmGx9Ljkv0KUrLwcUmBABYt3pqrOhp/vGrEa
+         F1M0sy8n7tFi8GqCVxHDaPZYdB4lznyLDvs99erMpySSy150rsVA9HKM2DG6fFhb0XId
+         +7jvzAgySsT8gA7ZyQCgXYojeiAuiPK9dEEqERJlg7+S411pYMuA6Z4bfZ61QkhkyEnp
+         QmbVDVavAdZZDqH7HgrvDmLmlBjgkJPEyRH3V673z7fbMgJ0rXKz1ErNw1n/rZRrvGD0
+         Nw/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252019; x=1796856819;
+        d=1e100.net; s=20260707; t=1796252273; x=1796857073;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KAIcgJzIaafuvKFnyiacFY0CuyMIr77NuVinkaGHd9w=;
-        b=Pzjaoy/Do0ib8ki1F8Y9ePMRq7jGdpGT8uEkEtYywlw3sEg3PoZJwET9K4ZueZA0yu
-         1W/wcwLRQtxz9i+nB3Th3uHoXPzC9NkDmd+gTZw8SKHbinl73A9EUBgFx34h5xHlW3Ih
-         YGuVu1bRwLawJYcLMt+I2Kcql50R9kU09018XjVX8dUcdatm7htbL20KVoBWqEROPEXS
-         MxSZaL4wbWUJQ+0Pd449vZpZhYiT+sdmS+eoDxyhgGTw1tspG1HLOu35JrxiUs8HZ4Hy
-         w5DTyhpU3CmXGenm1FLVbdkN3AvPzZpMOOo9a5G0xT9gM0S6Zl3M/QHI7YWrUbU8hjGV
-         TOwg==
-X-Forwarded-Encrypted: i=1; AL+hErG10dGZzREStTkEtsPTIaDdmFJrJYY/E7vxfURSG6x2z4rO33bTQUcSj/tk8tGoLxQruIH8mARWKIg=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/1tWJZ9qufZ1umiMGy7Mzs0A6DIHNZu0IQh9q2Ue5AHljOhwXR
-	1DhyoPqdM7qqjt5xv1fFhhBpP51jLk76HMIZPeIqDqRTo0+6a9sXSpRs
-X-Gm-Gg: AZFdTZfnc0V2kKlMIx6xzijJN6BYIyxeabW3CXFus/ZJLeXlfeSv3rtsiwndcOGf4Vx
-	3QarTWohVRXvlEjB0YJr0TG0UlGEcU2/1s7iMfeyfi5ikUpxOSVj3ES/fPUoaMfnnhbpiM90v/D
-	qZp0FV0YV97qUjDGHjoApCIp/3JoFMNAPDJwMOMU5I8srJDJbM320czK2B6ZNcruk/Q5e0Sy8Yh
-	Suos+saNnXW1gvj9O65+fYhZbyyIIl+9riJ1EAi/GH3128A1RqknqtDYgfCYo0kDFmWYOdH2pi+
-	zjQJ4rypi5sijusl64p6Q7+xLep8qvKjqjyppfVofG8xEfZkIR4ZwAXRqHwy0qIanCk8KhyWcEo
-	fONYaQsTmyF0l1+ZWFuFW7mB6SmdQ02TMxSnE2m8nl7BJNM/jAYcBIjnaxrdIvRQpqF39bgTTwP
-	mqzyPbgA2mC6y3Mcpp3wir+5HKkSTx4Gckih8jcQfqtPnp5mWEAvmh4NnEi144UwRND641WubuR
-	TGkxVV8PDwqPlM22wd5/Jtc5sYcOfqZgOu3HFuLyKj6DbjQSOJBIdOzrFbHeSNgryQ3O6MujPIf
-	y3c3I0ymAj+VZH46ZI1Wr8vi3hWe8hJdUeg=
-X-Received: by 2002:a17:90a:c106:b0:3b5:728d:2d22 with SMTP id 98e67ed59e1d1-3b5728d2f1amr12451554a91.31.1796252019076;
-        Wed, 02 Dec 2026 14:53:39 -0800 (PST)
+        bh=ep5P9+mJqb7GDrZ2UnbEtuGWqJ63fmlfkVF3YS/Ps54=;
+        b=GaWMWjEW/LF7/TgMQJ1ZwUObrQfwxmFzWH0Sjw3/WAubfcM4pKm9fU3gmwHFTK+6Iz
+         0NxgLCfj2QRVnO2q6hk3c8uhJVSa4RdBmCQj1FbctYhSBoSmd/53YWS1X8VnVmL452IM
+         U1Y68MIx+JfxztumKYuwWjYMZQMiMqzTKKA6zDm5wvTc5R1PP5lg3H2VeKjIonJQoGLU
+         V76dF0zM7wF+QtSQzMorTeVQpfOOgx6BOyStgapWcYPe8VhvbKE6RGwClddW5YpfkL8N
+         8MatNoTWEya/cwkU3jFWF2KgQd9gEB+hfdTBrpHPgivqkSzW0FT1EhTVxnDNtG+Lea4X
+         2zpA==
+X-Forwarded-Encrypted: i=1; AL+hErF6okQS5GcVdAPABQ6fDhzNeE4qDt7sLb6eCAWs8IBjBe7ANsgZ8fgqBb523HH10OpPhLkNHVlbE3U=@lists.infradead.org
+X-Gm-Message-State: APuU4Z/O2DM/1MTBVvPa4H/Z4RwDzLOELe5wU/TxCG8FUwKgjYIuOYwf
+	kF/EbcGZ1NyG08MBHFzTBN6w9L00n/+QsA0J3PiRxwZmtFVwfMJosqhm
+X-Gm-Gg: AZFdTZdhUhP0Kp2IrWdHz1BziCkBqd+nMxzU289+37c14IAB4A3AO3ZMESuNBytx802
+	V7eHRbi9BL6D8N2I61g1XzE6QhTYS0gwA3vMV+RZk7utJq0DqanRSij6MtGVYZ4VrI79Y7bB0yl
+	bNvy38j7te2JJpRdLCWjJDWnczo0QzxzKJDYrZBPN0RBLQVxvPlxRqar55TBHUPGLBu5ieDpAre
+	aXm0og2dEL2VmQnwe11XJOaFlMk5mYMp0PLWUB//+NsnFTELUKFqZETJakLO6f9Pd7O5XFtNEQX
+	cis3jt4G4FhfMUTOJUyImss/4cHQs6ZSRtvQMGE/Rc12a9DDzd1dPxLQblqNw5Gi2SEpEl4A6oK
+	DGuoMfgCAITqfR4fE6ZEo9sS74eLNmTsOYsnzeFshLI6COWM017879el6sHlqrmZ/VY+l/877Or
+	/IETBkPf52CbZ1bdiy3i6e6re9pRA4U51JhnzU5XpcNoNxSAoaz+dDin1Ll+TpBMGI1UWauMkrc
+	2O5O/g1s6BsqBMf/QxYtVpLJB1qHQskG/zUEjRpOcUYglvPhvwr2Qf2gSNrx9os1xKpv823PIYQ
+	FIubfT04yntmUhRtf1pnyr/VEAb8cEQxtPA=
+X-Received: by 2002:a05:6a00:1820:b0:8b1:1b86:71d2 with SMTP id d2e1a72fcca58-8c87bfa766cmr41579848b3a.22.1796252272712;
+        Wed, 02 Dec 2026 14:57:52 -0800 (PST)
 Received: from localhost ([2403:2c80:6::1032])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7996864sm1163158a91.14.2026.12.02.14.53.38
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b27900sm22874159b3a.47.2026.12.02.14.57.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:53:38 -0800 (PST)
-Date: Thu, 03 Dec 2026 06:53:35 +0800
+        Wed, 02 Dec 2026 14:57:52 -0800 (PST)
+Date: Thu, 03 Dec 2026 06:57:48 +0800
 From: Cody Kang <codykang.hk@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
  conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
  olteanv@gmail.com
-Subject: Re: [PATCH v4 08/16] drm/spacemit: add Saturn DPU hardware backend
-Message-ID: <71cab97c-36c9-436d-9de3-7d4c39b611e5@gmail.com>
-In-Reply-To: <sashiko-outbox-239607@kernel.org>
+Subject: Re: [PATCH v4 09/16] drm/spacemit: add Saturn DPU KMS pipeline
+Message-ID: <bc44c8f5-f864-4ec3-ae5c-d6ae3fa40335@gmail.com>
+In-Reply-To: <sashiko-outbox-239612@kernel.org>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <20261129-k3-display-v4-8-ce6cf7988202@gmail.com>
- <sashiko-outbox-239607@kernel.org>
+ <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
+ <sashiko-outbox-239612@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_145341_390590_CA79A5FD 
-X-CRM114-Status: GOOD (  12.64  )
+X-CRM114-CacheID: sfid-20261202_145753_717218_7ABE6B6D 
+X-CRM114-Status: GOOD (  14.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,44 +112,56 @@ X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026 12:49:11 +0000, sashiko-bot@kernel.org wrote:
+On Sun, 29 Nov 2026 12:54:45 +0000, sashiko-bot@kernel.org wrote:
 [...]
-> > +	irq_bit = saturn_hee_get_irq_bit(INT_CFG_RDY);
-> > +	if (irq_raw & irq_bit) {
-> > +		saturn_hee_clr_int_sts(a_crtc, irq_bit);
-> > +		timer_delete(&a_crtc->cfg_rdy_timer);
-> > +		a_crtc->ur_reported = false;
-> > +		saturn_hee_enable_irq(a_crtc, INT_CFG_RDY, false);
-> > +		handled |= irq_bit;
-> > +
-> > +		/* The lists are taken: the next vblank completes the commit. */
+> > +	/*
+> > +	 * The event releases the next commit, which rewrites the other
+> > +	 * command list and points the engine at it. Hold the event until
+> > +	 * CFG_RDY says the engine has taken this commit's lists; the
+> > +	 * interrupt then arms it for the following vblank.
+> > +	 */
 
 Will fix this comment in v5. CFG_RDY and VSYNC normally come in the
-same interrupt, so the event is sent in this pass, not at the next
-vblank.
+same interrupt, so the event is sent in that pass, not at the
+following vblank.
 
 [...]
 > [Severity: High]
-> Can spacemit_dpu_online_isr() complete a_crtc->event one frame early and
-> dispatch masked interrupts?
+> Can spacemit_dpu_online_isr() arm and complete a_crtc->event before the
+> DPU has taken and scanned out the new command lists?
 
-Not a bug: the status register shows only unmasked sources, and the
-frame that starts at that vsync already shows the new buffer (both
-checked on the board).
-
-[...]
-> [Severity: Medium]
-> Can an in-flight spacemit_cfg_rdy_timer_handler() or a late INT_CFG_RDY
-> from a timed-out commit race with spacemit_dpu_run()?
-
-Will fix in v5.
+Not a bug: a leftover CFG_RDY cannot show there. CFG_RDY is masked when
+a flush starts, or, right after an enable, already acked with the
+timing generator not running yet. CFG_RDY and VSYNC in one pass is the
+case from patch 8, see my answer there.
 
 [...]
-> [Severity: Medium]
-> Does saturn_hee_cfg_ready() immediately fire on a stale underrun bit and
-> race on a_crtc->ur_mask_armed?
+> [Severity: High]
+> Does calling drm_mode_config_create_initial_state() before
+> drm_vblank_init() leave vblank enabled on the initially disabled CRTC and
+> allow spacemit_crtc_enable_vblank() to race with runtime PM?
 
-Will fix in v5.
+See my mail to Thomas in this thread [1]. I plan to swap the two calls
+in v5.
+
+[1] https://lore.kernel.org/r/e2c0b2c3-ee2a-44d6-ae2d-7e41beaee6d4@gmail.com/
+
+[...]
+> [Severity: High]
+> What completes priv->a_crtc->event and stops DPU DMA when
+> spacemit_drm_master_unbind() runs?
+
+Will fix in v5, except the runtime PM reference: unbind cannot tell
+whether the CRTC still holds it.
+
+[...]
+> [Severity: High]
+> Can sdrm->priv be dereferenced after it is freed if an open DRM file
+> outlives spacemit_dpu_remove()?
+
+Not a bug: spacemit_dpu_remove() cannot run while a DRM file is open.
+The DPU driver sets suppress_bind_attrs, and an open file pins the
+module.
 
 Cody
 
