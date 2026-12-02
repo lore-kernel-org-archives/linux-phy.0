@@ -2,107 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76421606A325
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 15:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD89606A31A
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 15:38:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LaIKlA7r;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=MaenEEK6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fj/nU6R+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hOi/NgMt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpjxjhJ4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TkYlO4eU7rz+4IrDOny3ft70+Am/6Zzv0AlelV021ZQ=; b=LaIKlA7rpvVTNuoI9COERsbntN
-	KCuyOHIufcIssLOaKInyEbR2cYElVUiv6JMgesU7/x5QXrMbDtmBvL+S9o0jlzGHeyYcIZ8rC3/T9
-	tz6wH2SDVSd3UDPTKB41eFtgUVxRgxZcKGrckIqei4PrA3g2I/FbwNtqtm9gjwJYpvcMzQbX6ikub
-	H88cZNrFvZEFk/le3xGhBGPH2ZdG/1kSxhWXfTjjq9WAf4sXP9Js8sX2o/N7bvSJfbp5+M4ZoxPg/
-	mIdNrZ0Gi1RYDs05+czyrrqiVWTEaRZLS71sGTjLKMIvp08QBVXs6pCqp3+CYRXVLJwu2XhSUx9Za
-	kaO35ntw==;
+	bh=UEp7mmk6AM59+EWMojxcbz3e4dlfknbuQI0c2IEg5v0=; b=hOi/NgMty3pqTjTvmPCP12QGkm
+	OZxGddgf6OnuYX5BrIat/pCbKJ26dB78ubJyCQhme2ZRBBoKNuIeWMgSrEvYqAw4Cdmb3vAmEW9f3
+	qlVheZw44wpv5jsjudFSHlzlSGD11Q6RY221zf2rGcl60YE6vPE87qTNyxmn2E76w6D8P5LTOEHQs
+	p5PrwRSD9ebHPC4m6RLRklFpoDWYQ6CJrFl/7LujLGZvOIdW5txGuiIxfaBEN92dnU25/W+e9Y94c
+	Hlxj3W5pIzKdjhok+w6hi1csB8Aw0iwQfvpY+XCXdwFB+qYmY1gIHyoFCW19D3XjVwbiaO0LSndJW
+	cg72enPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzJ-0000000Bso7-0NIj;
-	Wed, 02 Dec 2026 15:11:17 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYmQ3-0000000C0Jn-0mnQ;
+	Wed, 02 Dec 2026 15:38:55 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzH-0000000BskP-1g8f
-	for linux-phy@bombadil.infradead.org;
-	Wed, 02 Dec 2026 15:11:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=5XgSJg30uvHHwKP1u7hz9RmrHL1cu80tgZYZxZRy7A4=; b=MaenEEK6llTLS8S+3qrXnUnrOh
-	mti0YNan5GNQMU1bDIgpxWTnFBqKhKLMZy05D7+FVPCN76Ajqp5BIiK9oO14C+hdYWx6XZ5WNe/Wj
-	ElIBj/UhPkbZNpnIDC4guPQZ4Yjhff6E9VNvEYXisgGlCrBUpya4uW8NJHQNpO9VIVnxDUXDrEsKu
-	3D8c3gbYc7jF5oJ93W3p5Hxu5yHeTZXOSSL7MwvOw20DYH8QboYFaWjrYlVihuMphgm9Qt1htdiO8
-	iynSTjdvPaXZ496Lhh0vwHxKBz8jtAJ3FfWIWkmeNmW2Yzew0WkTnKc3zeHJVJgiO1SNk0iIAu/oY
-	UogSea1w==;
-Received: from smtpout-03.galae.net ([185.246.85.4])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzC-0000000CPwc-0bXz
+	id 1xYmQ2-0000000C0Je-1T3T
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 15:11:12 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 7347D4E4184A;
-	Wed,  2 Dec 2026 15:11:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3EED96075F;
-	Wed,  2 Dec 2026 15:11:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3A2511EA05D1;
-	Wed, 02 Dec 2026 16:10:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224264; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=5XgSJg30uvHHwKP1u7hz9RmrHL1cu80tgZYZxZRy7A4=;
-	b=Fj/nU6R+3lqaklF2jTvfLw6aAgsCiDocDnYbFU8mB/2fmJDycR1KnLoc/QD/t8BNxotoOk
-	U4+zkbyCrwD20baKesVFjz/RsMMfJP8O/ak7XEfj7AzYvyrBUdKbNajHMfPyaO99pfxZPu
-	SMCxJQz3NPAli5s0iux6nfPArBCw7JhLOlOQ67pTHexUghQcQUoXSP8YjWu4wqfdal9xpW
-	sqNk8KUutJ5RQsMLNV5oZJbkh5QtMMaarMVaQ3Tj7WYeVaPWwq+V7awxKfdm/8EavZ+fJu
-	P1s4efItLAnLsh7/FSc3jSqGtcfZE1pwfUX0UAOD3NUqTnu4lXRsFgwRU34Gmg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:02 +0100
-Subject: [PATCH v2 17/22] phy: cadence-torrent: unify link configuration in
- the probe
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-17-0b493387347b@bootlin.com>
+	Wed, 02 Dec 2026 15:38:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1D42843358;
+	Wed,  2 Dec 2026 15:38:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506C21F00893;
+	Wed,  2 Dec 2026 15:38:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225933;
+	bh=JYIR9fB+N1gP+Kfte93qGqhsFtdcWeoXLWXYQ6fDwFM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fpjxjhJ43bLcrS3O7byT0TZaGBan+iLEnFLMuF0/WjMQw1FigbgSKuiPO8UUESd9X
+	 /cGbK4XgH41XRozB0VLx7aAP4Au9XfMIjvcGmb8fxxRIGAVf06thHQonPAWAq011uR
+	 3xE6fjpBoXpOk7XRMEuh3dCOy73/cAZXYQtL8JR7FKgd10Xh+5YxNYLzOMMe8HGawv
+	 ZP8i+WoKJ4tFS+pOr9p/ur0+2/kNzPZamzl5sBqKjPUJBbtAPOIqvSSKnEl/3E2NQ9
+	 yr1DbKwqucbroydI70T2V98Ko3s4Md5CqD5npKo6QK815ECkpioA07/dchremNn+U2
+	 Ed/6vmHmVB41w==
+Message-ID: <sashiko-outbox-246119@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 21/22] phy: cadence-torrent: rewrite Torrent PHY
+ driver
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-21-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_151111_053735_94BE228F 
-X-CRM114-Status: GOOD (  31.23  )
-X-Spam-Score: -0.2 (/)
+ <20261202-phy-cadence-torrent-ng-v2-21-0b493387347b@bootlin.com>
+Date: Wed, 02 Dec 2026 15:38:52 +0000
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,761 +63,366 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the PHY register programming out of the per-phy init path and into
-the probe, and restrict the reset handling to phy_power_on() and
-phy_power_off().
-
-Register configuration now happens once in the new tp_configure_links()
-helper, called from the probe (and from resume): it dispatches to
-cdns_torrent_phy_configure_multilink() for multi-link setups and to the
-new tp_configure_single_link() otherwise, and initializes the registers
-of each DP link. The previous special-casing -- single-link PHYs
-configured in phy_init, multi-link PHYs configured in the probe -- is
-therefore removed.
-
-Reset control is now handled solely from phy_power_on()/phy_power_off():
-the link reset is deasserted on power_on, the global torrent reset only
-when the first link comes up, and phy_power_off() asserts the link reset
-and re-asserts the global reset once the last link is down. Guarded by the
-driver lock, the `nb_phy_on` counter tracks the number of powered-on links,
-telling us when to assert/deassert the torrent reset.
-
-The DisplayPort bring-up is reworked as well: tp_phy_init() only programs
-the per-link DP registers and no longer starts the link. The link is
-actually brought up from phy_power_on() through tp_dp_run(), which
-enables the PLL and drives the power-state sequence (A2/A0). If
-phy_configure() reconfigures a link that is already powered on, the link
-is restarted after the reconfiguration; otherwise the DP PLL is left
-disabled until the link is powered up.
-
-This relies on the DisplayPort controller driver actually calling
-phy_power_on()/phy_power_off(), which the cdns-mhdp8546 driver previously
-did not; that driver is updated by the series at [1].
-
-[1] https://lore.kernel.org/all/20261124101747.2432344-1-a-kumar2@ti.com/T/
-
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
----
- drivers/phy/cadence/phy-cadence-torrent.c | 414 ++++++++++++++----------------
- 1 file changed, 198 insertions(+), 216 deletions(-)
-
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 9a2621fb3ac7..3b4d52ee7a53 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -354,6 +354,9 @@ struct tp_link {
- struct tp_data {
- 	void __iomem *base; /* DPTX registers base */
- 	void __iomem *sd_base; /* SD0801 registers base */
-+	/* Protect `nb_phy_on` and concurrent register writes */
-+	struct mutex lock;
-+
- 	u32 dp_pll;
- 	u32 protocol_bitmask;
- 	struct reset_control *phy_rst;
-@@ -367,6 +370,7 @@ struct tp_data {
- 	bool already_configured;
- 	bool ref_clks_initialized;
- 	u8 mask_used_lanes;
-+	u8 nb_phy_on;
- 
- 	struct tp_link links[MAX_NUM_LANES];
- 	int nb_links;
-@@ -994,6 +998,26 @@ static int cdns_torrent_dp_get_pll(struct tp_data *tp_data,
- 	return 0;
- }
- 
-+static int tp_dp_enable_pll(const struct tp_data *tp_data)
-+{
-+	const struct tp_reg_base *reg_base = &tp_data->reg_phy_pma_common_cdb;
-+	u16 pll_mask;
-+	u16 val;
-+
-+	pll_mask = tp_data->dp_pll;
-+
-+	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
-+	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-+
-+	/*
-+	 * Wait for PLL ready assertion.
-+	 * For PLL0 - PHY_PMA_CMN_CTRL2[0] == 1
-+	 * For PLL1 - PHY_PMA_CMN_CTRL2[1] == 1
-+	 */
-+	return read_poll_timeout(tp_reg_read, val, (val & pll_mask) == pll_mask, 0,
-+				 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
-+}
-+
- /*
-  * Enable or disable PLL for selected lanes.
-  */
-@@ -1065,6 +1089,13 @@ static int tp_dptx_set_power_state(const struct tp_data *tp_data, u32 mlane, u32
- 		mask |= PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane + i);
- 	}
- 
-+	/* Do not got to power state A3 if already off */
-+	if (powerstate == POWERSTATE_A3) {
-+		read_val = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_ACK);
-+		if ((read_val & mask) == 0)
-+			return 0;
-+	}
-+
- 	/* Set power state A<n>. */
- 	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
- 
-@@ -1097,34 +1128,37 @@ static int tp_dptx_wait_pma_cmn_ready(const struct tp_data *tp_data)
- 	return 0;
- }
- 
--static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link)
-+static int tp_dp_run(const struct tp_data *tp_data, const struct tp_link *link)
- {
--	void __iomem *addr;
--	unsigned int read_val;
- 	int ret;
- 
--	/*
--	 * waiting for ACK of pma_xcvr_pllclk_en_ln_*, only for the
--	 * master lane
--	 */
--	addr = tp_data->base + PHY_PMA_XCVR_PLLCLK_EN_ACK;
--	ret = readl_poll_timeout(addr, read_val, read_val & 1, 0, POLL_TIMEOUT_US);
--	if (ret < 0) {
--		dev_err(tp_data->dev, "timeout waiting for link PLL clock enable ack\n");
-+	ret = tp_dp_enable_pll(tp_data);
-+	if (ret)
-+		return ret;
-+
-+	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
-+	if (ret)
- 		return ret;
--	}
- 
- 	ndelay(100);
-+	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->num_lanes, true);
-+	if (ret)
-+		return ret;
- 
-+	ndelay(100);
- 	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
- 	if (ret)
- 		return ret;
- 
- 	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	ndelay(900);
-+	return 0;
- }
- 
-+
- static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
- 					 struct tp_link *link,
- 					 u32 rate, u32 num_lanes)
-@@ -1193,7 +1227,7 @@ static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
-  * set and PLL disable request was processed.
-  */
- static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
--				struct phy_configure_opts_dp *dp)
-+				const struct phy_configure_opts_dp *dp)
- {
- 	struct tp_reg_base *reg_base = &tp_data->reg_phy_pma_common_cdb;
- 	u16 pll_mask;
-@@ -1222,17 +1256,7 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
- 
- 	/* Reconfigure registers associated with link rate */
- 	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
--
--	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
--	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
--
--	/*
--	 * Wait for PLL ready assertion.
--	 * For PLL0 - PHY_PMA_CMN_CTRL2[0] == 1
--	 * For PLL1 - PHY_PMA_CMN_CTRL2[1] == 1
--	 */
--	return read_poll_timeout(tp_reg_read, val, (val & pll_mask) == pll_mask, 0,
--				 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
-+	return 0;
- }
- 
- /*
-@@ -1286,35 +1310,16 @@ static int tp_dp_verify_config(const struct tp_link *link,
- 	return 0;
- }
- 
--/* Set power state A0 and PLL clock enable to 0 on enabled lanes. */
--static void cdns_torrent_dp_set_a0_pll(struct tp_data *tp_data,
--				       struct tp_link *link,
--				       u32 num_lanes)
--{
--	u32 pwr_state = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ);
--	u32 pll_clk_en = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	u32 i;
--
--	for (i = 0; i < num_lanes; i++) {
--		pwr_state &= ~(PMA_XCVR_POWER_STATE_REQ_LN_MASK
--			     << PHY_POWER_STATE_LN(link->mlane + i));
--
--		pll_clk_en &= ~(0x01U << (link->mlane + i));
--	}
--
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, pwr_state);
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, pll_clk_en);
--}
--
- /* Configure lane count as required. */
--static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
-+static void tp_dp_set_lanes(const struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
- {
- 	u32 pma_tx_elec_idle_mask;
- 	u32 used_lane_mask;
- 	u32 all_lane_mask;
-+	u32 pll_clk_en;
-+	u32 pwr_state;
- 	u32 value;
- 	u32 mlane = link->mlane;
--	int ret;
- 
- 	used_lane_mask = ((1U << num_lanes) - 1) << mlane;
- 	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
-@@ -1345,7 +1350,17 @@ static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 nu
- 	value &= ~(1U << mlane);
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
--	cdns_torrent_dp_set_a0_pll(tp_data, link, link->max_lanes);
-+	/* Clear requested power state set PLL clock enable to 0 on all used lanes. */
-+	pwr_state = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ);
-+	pll_clk_en = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
-+
-+	for (u32 i = 0; i < link->max_lanes; ++i)
-+		pwr_state &= ~(PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane + i));
-+
-+	pll_clk_en &= ~all_lane_mask;
-+
-+	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, pwr_state);
-+	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, pll_clk_en);
- 
- 	/* release master lane reset */
- 	value |= 1 << mlane;
-@@ -1353,55 +1368,29 @@ static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 nu
- 
- 	/* update the number of used lanes */
- 	link->num_lanes = num_lanes;
--
--	/* Wait, until PHY gets ready after releasing PHY reset signal. */
--	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
--	if (ret)
--		return ret;
--
--	ndelay(100);
--
--	/* release pma_xcvr_pllclk_en_ln_*, only for the master lane */
--	value = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	value |= 1 << mlane;
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, value);
--
--	ret = tp_dp_run(tp_data, link);
--
--	return ret;
- }
- 
- /* Configure link rate as required. */
- static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
--			  struct phy_configure_opts_dp *dp)
-+			  const struct phy_configure_opts_dp *dp)
- {
- 	int ret;
- 
--	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A3);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->max_lanes, POWERSTATE_A3);
- 	if (ret)
- 		return ret;
-+
- 	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->max_lanes, false);
- 	if (ret)
- 		return ret;
--	ndelay(200);
- 
-+	ndelay(200);
- 	ret = tp_dp_configure_rate(tp_data, link, dp);
- 	if (ret)
- 		return ret;
-+
- 	ndelay(200);
--
--	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->num_lanes, true);
--	if (ret)
--		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
--	if (ret)
--		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
--	if (ret)
--		return ret;
--	ndelay(900);
--
--	return ret;
-+	return 0;
- }
- 
- /* Configure voltage swing and pre-emphasis for all enabled lanes. */
-@@ -1437,38 +1426,46 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
- 
- static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- {
--	struct tp_link *link = phy_get_drvdata(phy);
- 	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
-+	struct tp_link *link = phy_get_drvdata(phy);
-+	bool run_needed = false;
- 	int ret;
- 
-+	guard(mutex)(&tp_data->lock);
-+
- 	if (tp_data->already_configured)
- 		return 0;
- 
-+	if (link->phy_type != TYPE_DP)
-+		return -EINVAL;
-+
- 	ret = tp_dp_verify_config(link, &opts->dp);
- 	if (ret) {
- 		dev_err(&phy->dev, "invalid params for phy configure\n");
- 		return ret;
- 	}
- 
--	if (opts->dp.set_lanes) {
--		ret = tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
--		if (ret) {
--			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
--			return ret;
--		}
-+	if (opts->dp.set_lanes && opts->dp.lanes != link->num_lanes) {
-+		tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
-+		run_needed = true;
- 	}
- 
- 	if (opts->dp.set_rate) {
- 		ret = tp_dp_set_rate(tp_data, link, &opts->dp);
- 		if (ret) {
--			dev_err(&phy->dev, "tp_dp_set_rate failed\n");
-+			dev_err(&phy->dev, "Set rate failed\n");
- 			return ret;
- 		}
-+		run_needed = true;
- 	}
- 
- 	if (opts->dp.set_voltages)
- 		tp_dp_set_voltages(tp_data, link, &opts->dp);
- 
-+	/* Restart the link after reconfiguration if it was already running */
-+	if (phy->power_count && run_needed)
-+		ret = tp_dp_run(tp_data, link);
-+
- 	return ret;
- }
- 
-@@ -1479,46 +1476,65 @@ static int tp_phy_on(struct phy *phy)
- 	u16 val;
- 	int ret;
- 
-+	guard(mutex)(&tp_data->lock);
-+
- 	if (tp_data->already_configured) {
- 		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
- 		usleep_range(5000, 10000);
-+		tp_data->nb_phy_on++;
- 		return 0;
- 	}
- 
--	if (tp_data->nb_links == 1) {
--		/* Take the PHY lane group out of reset */
--		reset_control_deassert(link->lnk_rst);
--
-+	if (tp_data->nb_phy_on == 0) {
- 		/* Take the PHY out of reset */
- 		ret = reset_control_deassert(tp_data->phy_rst);
- 		if (ret)
- 			return ret;
- 	}
- 
-+	/* Take the PHY lane group out of reset */
-+	ret = reset_control_deassert(link->lnk_rst);
-+	if (ret)
-+		goto failed;
-+
- 	/*
- 	 * Wait for cmn_ready assertion
- 	 * PHY_PMA_CMN_CTRL1[0] == 1
- 	 */
- 	ret = read_poll_timeout(tp_reg_read, val, val & 1, 1000, PLL_LOCK_TIMEOUT, false,
- 				&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
--	if (ret) {
-+	if (ret < 0) {
- 		dev_err(tp_data->dev, "Timeout waiting for CMN ready\n");
--		return ret;
-+		goto failed;
- 	}
- 
--	if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
-+	if (link->phy_type == TYPE_DP) {
-+		ret = tp_dp_run(tp_data, link);
-+		if (ret < 0) {
-+			dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
-+			goto failed;
-+		}
-+	} else if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
- 		struct tp_reg_base *reg_base = &tp_data->reg_phy_pcs_lane_cdb[link->mlane];
- 
- 		ret = read_poll_timeout(tp_reg_read, val, (val & 2) == 0, 1000,
- 					PLL_LOCK_TIMEOUT, false, reg_base,
- 					PHY_PCS_ISO_LINK_CTRL);
--		if (ret == -ETIMEDOUT) {
-+		if (ret < 0) {
- 			dev_err(tp_data->dev, "Timeout waiting for PHY status ready\n");
--			return ret;
-+			goto failed;
- 		}
- 	}
- 
-+	tp_data->nb_phy_on++;
- 	return 0;
-+
-+failed:
-+	reset_control_assert(link->lnk_rst);
-+	if (tp_data->nb_phy_on == 0)
-+		reset_control_assert(tp_data->phy_rst);
-+
-+	return ret;
- }
- 
- static int tp_phy_off(struct phy *phy)
-@@ -1527,112 +1543,79 @@ static int tp_phy_off(struct phy *phy)
- 	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
- 	int ret;
- 
--	if (tp_data->nb_links != 1)
--		return 0;
-+	guard(mutex)(&tp_data->lock);
- 
--	ret = reset_control_assert(tp_data->phy_rst);
-+	ret = reset_control_assert(link->lnk_rst);
- 	if (ret)
- 		return ret;
- 
--	return reset_control_assert(link->lnk_rst);
-+	if (tp_data->nb_phy_on == 1) {
-+		ret = reset_control_assert(tp_data->phy_rst);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	tp_data->nb_phy_on--;
-+	return 0;
- }
- 
--static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
--					struct tp_link *link)
-+static int tp_dp_phy_init(struct tp_data *tp_data, struct tp_link *link)
- {
--	unsigned char lane_bits;
--	u32 val;
-+	/* check reference clock */
-+	if (tp_data->nb_links > 1) {
-+		if (tp_data->ref_clk_rate != CLK_100_MHZ) {
-+			dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
-+			return -EINVAL;
-+		}
-+	} else {
-+		switch (tp_data->ref_clk_rate) {
-+		case CLK_19_2_MHZ:
-+		case CLK_25_MHZ:
-+		case CLK_100_MHZ:
-+			/* Valid Ref Clock Rate */
-+			break;
-+		default:
-+			dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
-+			return -EINVAL;
-+		}
-+	}
- 
--	tp_reg_dptx_write(tp_data, PHY_AUX_CTRL, 0x0003); /* enable AUX */
-+	/* enable AUX */
-+	tp_reg_dptx_write(tp_data, PHY_AUX_CTRL, 0x0003);
- 
--	/*
--	 * Set lines power state to A0
--	 * Set lines pll clk enable to 0
--	 */
--	cdns_torrent_dp_set_a0_pll(tp_data, link, link->num_lanes);
--
--	/*
--	 * release phy_l0*_reset_n and pma_tx_elec_idle_ln_* based on
--	 * used lanes
--	 */
--	lane_bits = (1 << link->num_lanes) - 1;
--
--	val = tp_reg_dptx_read(tp_data, PHY_RESET);
--	val |= (0xF & lane_bits);
--	val &= ~(lane_bits << 4);
--	tp_reg_dptx_write(tp_data, PHY_RESET, val);
--
--	/* release pma_xcvr_pllclk_en_ln_*, only for the master lane */
--	val = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	val |= 1;
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, val);
--
--	/*
--	 * PHY PMA registers configuration functions
--	 * Initialize PHY with max supported link rate, without SSC.
--	 */
--	tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
-+	/* configure the number of lanes */
-+	tp_dp_set_lanes(tp_data, link, link->num_lanes);
- 
- 	/* take out of reset */
- 	tp_dptx_deassert_phy_reset(tp_data);
--}
--
--static int cdns_torrent_dp_start(struct tp_data *tp_data, struct tp_link *link, struct phy *phy)
--{
--	int ret;
--
--	ret = tp_phy_on(phy);
--	if (ret)
--		return ret;
--
--	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
--	if (ret)
--		return ret;
--
--	ret = tp_dp_run(tp_data, link);
- 
--	return ret;
-+	return 0;
- }
- 
--static int cdns_torrent_dp_init(struct phy *phy)
-+static int tp_phy_init(struct phy *phy)
- {
--	struct tp_link *link = phy_get_drvdata(phy);
- 	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
--	int ret;
-+	struct tp_link *link = phy_get_drvdata(phy);
-+	int ret = 0;
- 
--	switch (tp_data->ref_clk_rate) {
--	case CLK_19_2_MHZ:
--	case CLK_25_MHZ:
--	case CLK_100_MHZ:
--		/* Valid Ref Clock Rate */
--		break;
--	default:
--		dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
--		return -EINVAL;
--	}
-+	guard(mutex)(&tp_data->lock);
- 
--	ret = cdns_torrent_dp_get_pll(tp_data, TYPE_NONE);
--	if (ret)
--		return ret;
-+	if (tp_data->already_configured)
-+		return 0;
- 
--	cdns_torrent_dp_common_init(tp_data, link);
-+	if (link->phy_type == TYPE_DP)
-+		ret = tp_dp_phy_init(tp_data, link);
- 
--	return cdns_torrent_dp_start(tp_data, link, phy);
-+	return ret;
- }
- 
--static int cdns_torrent_dp_multilink_init(struct tp_data *tp_data,
--					  struct tp_link *link,
--					  struct phy *phy)
--{
--	if (tp_data->ref_clk_rate != CLK_100_MHZ) {
--		dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
--		return -EINVAL;
--	}
--
--	cdns_torrent_dp_common_init(tp_data, link);
--
--	return cdns_torrent_dp_start(tp_data, link, phy);
--}
-+static const struct phy_ops cdns_torrent_phy_ops = {
-+	.init		= tp_phy_init,
-+	.configure	= tp_phy_configure,
-+	.power_on	= tp_phy_on,
-+	.power_off	= tp_phy_off,
-+	.owner		= THIS_MODULE,
-+};
- 
- static int tp_derived_refclk_enable(struct clk_hw *hw)
- {
-@@ -1930,14 +1913,12 @@ static void tp_reg_bases_init(struct tp_data *tp_data)
- 	tp_reg_base_init(tp_data, block_offset, &tp_data->reg_phy_pma_common_cdb);
- }
- 
--static int tp_phy_init(struct phy *phy)
-+static int tp_configure_single_link(struct tp_data *tp_data, struct tp_link *link)
- {
--	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
- 	const struct cdns_torrent_vals *cmn_vals, *tx_ln_vals, *rx_ln_vals;
- 	const struct cdns_torrent_data *init_data = tp_data->init_data;
- 	const struct cdns_torrent_vals *link_cmn_vals, *xcvr_diag_vals;
- 	enum cdns_torrent_ref_clk ref_clk = tp_data->ref_clk_rate;
--	struct tp_link *link = phy_get_drvdata(phy);
- 	enum cdns_torrent_phy_type phy_type = link->phy_type;
- 	const struct cdns_torrent_vals *phy_pma_cmn_vals;
- 	enum cdns_torrent_ssc_mode ssc = link->ssc_mode;
-@@ -1945,16 +1926,7 @@ static int tp_phy_init(struct phy *phy)
- 	const struct cdns_reg_pairs *reg_pairs;
- 	struct tp_reg_base *reg_base;
- 	u32 num_regs;
--	int i, j;
--
--	if (tp_data->already_configured)
--		return 0;
--
--	if (tp_data->nb_links > 1) {
--		if (phy_type == TYPE_DP)
--			return cdns_torrent_dp_multilink_init(tp_data, link, phy);
--		return 0;
--	}
-+	int i, j, ret;
- 
- 	/**
- 	 * Spread spectrum generation is not required or supported
-@@ -2066,20 +2038,15 @@ static int tp_phy_init(struct phy *phy)
- 		}
- 	}
- 
--	if (phy_type == TYPE_DP)
--		return cdns_torrent_dp_init(phy);
-+	if (phy_type == TYPE_DP) {
-+		ret = cdns_torrent_dp_get_pll(tp_data, TYPE_NONE);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	return 0;
- }
- 
--static const struct phy_ops cdns_torrent_phy_ops = {
--	.init		= tp_phy_init,
--	.configure	= tp_phy_configure,
--	.power_on	= tp_phy_on,
--	.power_off	= tp_phy_off,
--	.owner		= THIS_MODULE,
--};
--
- static
- int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- {
-@@ -2106,7 +2073,6 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 		return -EINVAL;
- 	}
- 
--
- 	/**
- 	 * Get PHY types directly from subnodes if only 2 subnodes exist.
- 	 * It is possible for phy_t1 to be the same as phy_t2 for special
-@@ -2328,8 +2294,6 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 				if (ret)
- 					return ret;
- 			}
--
--			reset_control_deassert(tp_data->links[node].lnk_rst);
- 		}
- 	}
- 
-@@ -2338,12 +2302,31 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 		if (tp_data->links[node].phy_type == TYPE_PCIE_ML)
- 			tp_data->links[node].phy_type = TYPE_PCIE;
- 
--	/* Take the PHY out of reset */
--	ret = reset_control_deassert(tp_data->phy_rst);
-+	return 0;
-+}
-+
-+static int tp_configure_links(struct tp_data *tp_data)
-+{
-+	int ret;
-+
-+	if (tp_data->nb_links > 1)
-+		ret = cdns_torrent_phy_configure_multilink(tp_data);
-+	else
-+		ret = tp_configure_single_link(tp_data, &tp_data->links[0]);
-+
- 	if (ret)
- 		return ret;
- 
--	return 0;
-+	/*
-+	 * PHY PMA registers configuration functions
-+	 * Initialize PHY with max supported link rate, without SSC.
-+	 */
-+	for (u8 i = 0; i < tp_data->nb_links; ++i) {
-+		struct tp_link *link = &tp_data->links[i];
-+
-+		if (link->phy_type == TYPE_DP)
-+			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
-+	}
- }
- 
- static int tp_clk_register(struct tp_data *tp_data)
-@@ -2713,6 +2696,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	dev_set_drvdata(dev, tp_data);
-+	mutex_init(&tp_data->lock);
- 	tp_data->dev = dev;
- 	tp_data->init_data = data;
- 	tp_data->protocol_bitmask = 0;
-@@ -2772,8 +2756,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto cleanup;
- 
--	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
--		ret = cdns_torrent_phy_configure_multilink(tp_data);
-+	if (!tp_data->already_configured) {
-+		ret = tp_configure_links(tp_data);
- 		if (ret)
- 			goto cleanup;
- 	}
-@@ -3008,11 +2992,9 @@ static int tp_resume_noirq(struct device *dev)
- 	/* Enable APB */
- 	reset_control_deassert(tp_data->apb_rst);
- 
--	if (tp_data->nb_links > 1) {
--		ret = cdns_torrent_phy_configure_multilink(tp_data);
--		if (ret)
--			goto put_lnk_rst;
--	}
-+	ret = tp_configure_links(tp_data);
-+	if (ret)
-+		goto put_lnk_rst;
- 
- 	return 0;
- 
-
--- 
-2.56.1
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+OCBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBwaHk6IGNhZGVuY2UtdG9y
+cmVudDogYnJva2VuIFFTR01JSSBtb2RlIGNoZWNrIGluCiAgdHBfYWRkX3BoeV9mcm9tX29mX3N1
+Ym5vZGUoKQotIFtIaWdoXSBwaHk6IGNhZGVuY2UtdG9ycmVudDogZGl2aWRlLWJ5LXplcm8gaW4g
+dHBfZHBfdXBkYXRlX3BsbF9mcmVxKCkKLSBbSGlnaF0gcGh5OiBjYWRlbmNlLXRvcnJlbnQ6IE5V
+TEwgZGVyZWZlcmVuY2Ugb2YgYmFzZSBpbgogIHRwX2RwX2ZpbmRfdXNlZF9sYW5lcygpCi0gW0hp
+Z2hdIHBoeTogY2FkZW5jZS10b3JyZW50OiBBMyB0aW1lb3V0IG9uIHVudXNlZCBEUCBsYW5lcyBh
+bmQgcGFydGlhbAogIGxhbmUgY29uZmlnCi0gW0hpZ2hdIHBoeTogY2FkZW5jZS10b3JyZW50OiBO
+VUxMIGRlcmVmLCBkaXYtYnktemVybywgYW5kIHJlc2V0IGJ1ZyBpZgogIHByZWNvbmZpZ3VyZWQK
+LSBbTWVkaXVtXSBwaHk6IGNhZGVuY2UtdG9ycmVudDogd3Jvbmcgc3RkMSBpbml0aWFsaXphdGlv
+biBpbgogIHRwX2NhbGNfcGxsX2ZiX2Rpdl9tb2RlcygpCi0gW01lZGl1bV0gcGh5OiBjYWRlbmNl
+LXRvcnJlbnQ6IGJyb2tlbiBkdWFsLXJlZmNsayB2YWxpZGF0aW9uIGluCiAgdHBfcmVmX2Nsa19p
+bml0KCkKLSBbTWVkaXVtXSBwaHk6IGNhZGVuY2UtdG9ycmVudDogcmVqZWN0ZWQgc3RhbmRhcmQg
+c3dhcCB3aXRoIGNsazEgaW4KICB0cF9maW5kX2xpbmtfY2ZnKCkKLS0KCmNvbW1pdCAxMDdhN2M2
+YTk4MDk1MWYwMGM3NzVjNjQyN2EwOTVmMGY0OTEyMDk5CkF1dGhvcjogQmVuamFtaW4gUm9iaW4g
+PGJlbmphbWluLnJvYmluQGJvb3RsaW4uY29tPgoKcGh5OiBjYWRlbmNlLXRvcnJlbnQ6IHJld3Jp
+dGUgVG9ycmVudCBQSFkgZHJpdmVyCgpUaGlzIGNvbW1pdCByZXdyaXRlcyB0aGUgQ2FkZW5jZSBU
+b3JyZW50IFBIWSBkcml2ZXIgdG8gY29tcHV0ZSByZWZlcmVuY2UKY2xvY2sgYW5kIFBMTCByZWdp
+c3RlciB2YWx1ZXMgYXQgcnVuIHRpbWUgYW5kIHNlbGVjdCBwcm90b2NvbCwgcmV2aXNpb24sCmFu
+ZCBwcm9jZXNzLW5vZGUgc2V0dGluZ3MgZnJvbSBjb21wYWN0IGNvbmZpZ3VyYXRpb24gdGFibGVz
+IGluc3RlYWQgb2YKaGFyZC1jb2RlZCByZWdpc3RlciBhcnJheXMuCgo+IGRpZmYgLS1naXQgYS9k
+cml2ZXJzL3BoeS9jYWRlbmNlL3BoeS1jYWRlbmNlLXRvcnJlbnQuYyBiL2RyaXZlcnMvcGh5L2Nh
+ZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jCj4gaW5kZXggN2M0YzIwYjAwNWE5NS4uMjFhZDZj
+MzBhM2YyMCAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BoeS9jYWRlbmNlL3BoeS1jYWRlbmNlLXRv
+cnJlbnQuYwo+ICsrKyBiL2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5j
+CgpbIC4uLiBdCgo+ICtzdGF0aWMgdm9pZCB0cF9jYWxjX3BsbF9mYl9kaXZfbW9kZXMoc3RydWN0
+IHRwX2RhdGEgKnRwX2RhdGEpCj4gK3sKPiArCWVudW0gdHBfcGxsX2ZiX2Rpdl9tb2RlIGRpdl9t
+b2RlOwo+ICsJY29uc3Qgc3RydWN0IHRwX3N0YW5kYXJkICpzdGQwID0gJnRwX2RhdGEtPnN0YW5k
+YXJkc1swXTsKPiArCWNvbnN0IHN0cnVjdCB0cF9zdGFuZGFyZCAqc3RkMSA9ICZ0cF9kYXRhLT5z
+dGFuZGFyZHNbMF07Cj4gIAo+IC0JLyogQXNzdW1lcyAxOS4yIE1IeiByZWZjbG9jayAqLwo+IC0J
+c3dpdGNoIChyYXRlKSB7Cj4gLQkvKiBTZXR0aW5nIFZDTyBmb3IgMTAuOEdIeiAqLwo+IC0JY2Fz
+ZSAyNzAwOgo+IC0JY2FzZSA1NDAwOgo+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BM
+TDBfSU5URElWX00wLCAweDAxMTkpOwo+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BM
+TDBfRlJBQ0RJVkxfTTAsIDB4NDAwMCk7Cj4gLQkJdHBfcmVnX3dyaXRlKHJlZ19iYXNlLCBDTU5f
+UExMMF9GUkFDRElWSF9NMCwgMHgwMDAyKTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENN
+Tl9QTEwwX0hJR0hfVEhSX00wLCAweDAwQkMpOwo+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwg
+Q01OX1BESUFHX1BMTDBfQ1RSTF9NMCwgMHgwMDEyKTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jh
+c2UsIENNTl9QTEwxX0lOVERJVl9NMCwgMHgwMTE5KTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jh
+c2UsIENNTl9QTEwxX0ZSQUNESVZMX00wLCAweDQwMDApOwo+IC0JCXRwX3JlZ193cml0ZShyZWdf
+YmFzZSwgQ01OX1BMTDFfRlJBQ0RJVkhfTTAsIDB4MDAwMik7Cj4gLQkJdHBfcmVnX3dyaXRlKHJl
+Z19iYXNlLCBDTU5fUExMMV9ISUdIX1RIUl9NMCwgMHgwMEJDKTsKPiAtCQl0cF9yZWdfd3JpdGUo
+cmVnX2Jhc2UsIENNTl9QRElBR19QTEwxX0NUUkxfTTAsIDB4MDAxMik7Cj4gLQkJaWYgKHNzYykK
+PiAtCQkJY2Ruc190b3JyZW50X2RwX2VuYWJsZV9zc2NfMTlfMm1oeih0cF9kYXRhLCAweDAzM0Es
+IDB4MDA2QSk7Cj4gLQkJYnJlYWs7Cj4gLQkvKiBTZXR0aW5nIFZDTyBmb3IgOS43MkdIeiAqLwo+
+IC0JY2FzZSAxNjIwOgo+IC0JY2FzZSAyNDMwOgo+IC0JY2FzZSAzMjQwOgo+IC0JCXRwX3JlZ193
+cml0ZShyZWdfYmFzZSwgQ01OX1BMTDBfSU5URElWX00wLCAweDAxRkEpOwo+IC0JCXRwX3JlZ193
+cml0ZShyZWdfYmFzZSwgQ01OX1BMTDBfRlJBQ0RJVkxfTTAsIDB4NDAwMCk7Cj4gLQkJdHBfcmVn
+X3dyaXRlKHJlZ19iYXNlLCBDTU5fUExMMF9GUkFDRElWSF9NMCwgMHgwMDAyKTsKPiAtCQl0cF9y
+ZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwwX0hJR0hfVEhSX00wLCAweDAxNTIpOwo+IC0JCXRw
+X3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BESUFHX1BMTDBfQ1RSTF9NMCwgMHgwMDAyKTsKPiAt
+CQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwxX0lOVERJVl9NMCwgMHgwMUZBKTsKPiAt
+CQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwxX0ZSQUNESVZMX00wLCAweDQwMDApOwo+
+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BMTDFfRlJBQ0RJVkhfTTAsIDB4MDAwMik7
+Cj4gLQkJdHBfcmVnX3dyaXRlKHJlZ19iYXNlLCBDTU5fUExMMV9ISUdIX1RIUl9NMCwgMHgwMTUy
+KTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QRElBR19QTEwxX0NUUkxfTTAsIDB4
+MDAwMik7Cj4gLQkJaWYgKHNzYykKPiAtCQkJY2Ruc190b3JyZW50X2RwX2VuYWJsZV9zc2NfMTlf
+Mm1oeih0cF9kYXRhLCAweDA1REQsIDB4MDA2OSk7Cj4gLQkJYnJlYWs7Cj4gLQkvKiBTZXR0aW5n
+IFZDTyBmb3IgOC42NEdIeiAqLwo+IC0JY2FzZSAyMTYwOgo+IC0JY2FzZSA0MzIwOgo+IC0JCXRw
+X3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BMTDBfSU5URElWX00wLCAweDAxQzIpOwo+IC0JCXRw
+X3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BMTDBfRlJBQ0RJVkxfTTAsIDB4MDAwMCk7Cj4gLQkJ
+dHBfcmVnX3dyaXRlKHJlZ19iYXNlLCBDTU5fUExMMF9GUkFDRElWSF9NMCwgMHgwMDAyKTsKPiAt
+CQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwwX0hJR0hfVEhSX00wLCAweDAxMkMpOwo+
+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BESUFHX1BMTDBfQ1RSTF9NMCwgMHgwMDAy
+KTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwxX0lOVERJVl9NMCwgMHgwMUMy
+KTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwxX0ZSQUNESVZMX00wLCAweDAw
+MDApOwo+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BMTDFfRlJBQ0RJVkhfTTAsIDB4
+MDAwMik7Cj4gLQkJdHBfcmVnX3dyaXRlKHJlZ19iYXNlLCBDTU5fUExMMV9ISUdIX1RIUl9NMCwg
+MHgwMTJDKTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QRElBR19QTEwxX0NUUkxf
+TTAsIDB4MDAwMik7Cj4gLQkJaWYgKHNzYykKPiAtCQkJY2Ruc190b3JyZW50X2RwX2VuYWJsZV9z
+c2NfMTlfMm1oeih0cF9kYXRhLCAweDA1MzYsIDB4MDA2OSk7Cj4gLQkJYnJlYWs7Cj4gLQkvKiBT
+ZXR0aW5nIFZDTyBmb3IgOC4xR0h6ICovCj4gLQljYXNlIDgxMDA6Cj4gLQkJdHBfcmVnX3dyaXRl
+KHJlZ19iYXNlLCBDTU5fUExMMF9JTlRESVZfTTAsIDB4MDFBNSk7Cj4gLQkJdHBfcmVnX3dyaXRl
+KHJlZ19iYXNlLCBDTU5fUExMMF9GUkFDRElWTF9NMCwgMHhFMDAwKTsKPiAtCQl0cF9yZWdfd3Jp
+dGUocmVnX2Jhc2UsIENNTl9QTEwwX0ZSQUNESVZIX00wLCAweDAwMDIpOwo+IC0JCXRwX3JlZ193
+cml0ZShyZWdfYmFzZSwgQ01OX1BMTDBfSElHSF9USFJfTTAsIDB4MDExQSk7Cj4gLQkJdHBfcmVn
+X3dyaXRlKHJlZ19iYXNlLCBDTU5fUERJQUdfUExMMF9DVFJMX00wLCAweDAwMDIpOwo+IC0JCXRw
+X3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BMTDFfSU5URElWX00wLCAweDAxQTUpOwo+IC0JCXRw
+X3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BMTDFfRlJBQ0RJVkxfTTAsIDB4RTAwMCk7Cj4gLQkJ
+dHBfcmVnX3dyaXRlKHJlZ19iYXNlLCBDTU5fUExMMV9GUkFDRElWSF9NMCwgMHgwMDAyKTsKPiAt
+CQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwxX0hJR0hfVEhSX00wLCAweDAxMUEpOwo+
+IC0JCXRwX3JlZ193cml0ZShyZWdfYmFzZSwgQ01OX1BESUFHX1BMTDFfQ1RSTF9NMCwgMHgwMDAy
+KTsKPiAtCQlpZiAoc3NjKQo+IC0JCQljZG5zX3RvcnJlbnRfZHBfZW5hYmxlX3NzY18xOV8ybWh6
+KHRwX2RhdGEsIDB4MDRENywgMHgwMDZBKTsKPiAtCQlicmVhazsKPiAtCX0KPiArCWlmIChzdGQw
+LT50eXBlID09IFNURF9UWVBFX1BDSUUpIHsKPiArCQlkaXZfbW9kZSA9IHRwX2NhbGNfcGNpZV9w
+bGxfZmJfZGl2X21vZGUodHBfZGF0YSk7Cj4gKwo+ICsJCXRwX2RhdGEtPnBsbHNbUExMMF9NT0RF
+MF0uZmJfZGl2X21vZGUgPSBkaXZfbW9kZTsKPiArCQl0cF9kYXRhLT5wbGxzW1BMTDBfTU9ERTFd
+LmZiX2Rpdl9tb2RlID0gZGl2X21vZGU7Cj4gIAo+IC0JaWYgKHNzYykgewo+IC0JCXRwX3JlZ193
+cml0ZShyZWdfYmFzZSwgQ01OX1BMTDBfVkNPQ0FMX1BMTENOVF9TVEFSVCwgMHgwMjVFKTsKPiAt
+CQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwwX0xPQ0tfUExMQ05UX1RIUiwgMHgwMDA1
+KTsKPiAtCQl0cF9yZWdfd3JpdGUocmVnX2Jhc2UsIENNTl9QTEwxX1ZDT0NBTF9QTExDTlRfU1RB
+UlQsIDB4MDI1RSk7Cj4gLQkJdHBfcmVnX3dyaXRlKHJlZ19iYXNlLCBDTU5fUExMMV9MT0NLX1BM
+TENOVF9USFIsIDB4MDAwNSk7Cj4gKwkJaWYgKChzdGQwLT5mbGFncyAmIFNURF9GTEFHX1BDSUVf
+TUwpIHx8IHN0ZDEtPnR5cGUgPT0gU1REX1RZUEVfTk9ORSkKPiArCQkJdHBfZGF0YS0+cGxsc1tQ
+TEwxX01PREUwXS5mYl9kaXZfbW9kZSA9IGRpdl9tb2RlOwo+ICsJCWVsc2UKPiArCQkJdHBfZGF0
+YS0+cGxsc1tQTEwxX01PREUwXS5mYl9kaXZfbW9kZSA9IFBMTF9GQl9ESVZfTU9ERV9GQlI7Cgpb
+U2V2ZXJpdHk6IE1lZGl1bV0KU2hvdWxkIHN0ZDEgYmUgaW5pdGlhbGl6ZWQgdG8gJnRwX2RhdGEt
+PnN0YW5kYXJkc1sxXSBpbnN0ZWFkIG9mCiZ0cF9kYXRhLT5zdGFuZGFyZHNbMF0/CgpCZWNhdXNl
+IHN0ZDEgcG9pbnRzIHRvIHN0YW5kYXJkc1swXSwgc3RkMS0+dHlwZSA9PSBTVERfVFlQRV9OT05F
+IGlzIGFsd2F5cwpmYWxzZSBpbnNpZGUgdGhlIHN0ZDAtPnR5cGUgPT0gU1REX1RZUEVfUENJRSBi
+cmFuY2gsIHNvIHNpbmdsZS1saW5rIFBDSWUKY29uZmlndXJhdGlvbnMgc2V0IHBsbHNbUExMMV9N
+T0RFMF0uZmJfZGl2X21vZGUgdG8gUExMX0ZCX0RJVl9NT0RFX0ZCUgppbnN0ZWFkIG9mIGRpdl9t
+b2RlLgoKWyAuLi4gXQoKPiArc3RhdGljIGludCB0cF9kcF91cGRhdGVfcGxsX2ZyZXEoc3RydWN0
+IHRwX2RhdGEgKnRwX2RhdGEsIGNvbnN0IHN0cnVjdCB0cF9saW5rICpsaW5rLAo+ICsJCQkJIGVu
+dW0gdHBfcGxsX2lkIHBsbF9pZCwgdTMyIGJpdF9yYXRlLCBib29sIHNzYykKPiAgewo+IC0Jc3Ry
+dWN0IHRwX3JlZmNsa19kcml2ZXIgKnJlZmNsayA9IHRwX3JlZmNsa19kcml2ZXJfdG9fY2xrX2Rh
+dGEoaHcpOwo+IC0KPiAtCXRwX3JlZ19maWVsZF93cml0ZSgmcmVmY2xrLT5maWVsZHNbQ01OX0NE
+SUFHX1JFRkNMS19EUlYwX0NUUkxfNl0sIDApOwo+IC0JdHBfcmVnX2ZpZWxkX3dyaXRlKCZyZWZj
+bGstPmZpZWxkc1tDTU5fQ0RJQUdfUkVGQ0xLX0RSVjBfQ1RSTF81XSwgMSk7Cj4gLQl0cF9yZWdf
+ZmllbGRfd3JpdGUoJnJlZmNsay0+ZmllbGRzW0NNTl9DRElBR19SRUZDTEtfRFJWMF9DVFJMXzFd
+LCAwKTsKPiArCWNvbnN0IHN0cnVjdCB0cF9saW5rX2NmZyAqbGlua19jZmcgPSB0cF9kYXRhLT5s
+aW5rX2NmZzsKPiArCXN0cnVjdCB0cF9wbGxfZGF0YSAqcGxsID0gJnRwX2RhdGEtPnBsbHNbcGxs
+X2lkXTsKPiArCXUzMiBwbGxfZnJlcV9raHogPSAwOwo+ICsJdTE2IHZhbDsKPiAgCj4gLQlyZXR1
+cm4gMDsKPiAtfQo+ICsJaWYgKGxpbmtfY2ZnLT5wbGxfZnJlcVtwbGxfaWRdICE9IFBMTF9EUCkK
+PiArCQlyZXR1cm4gLUVJTlZBTDsKPiAgCj4gLXN0YXRpYyB2b2lkIHRwX3JlZmNsa19kcml2ZXJf
+ZGlzYWJsZShzdHJ1Y3QgY2xrX2h3ICpodykKPiAtewo+IC0Jc3RydWN0IHRwX3JlZmNsa19kcml2
+ZXIgKnJlZmNsayA9IHRwX3JlZmNsa19kcml2ZXJfdG9fY2xrX2RhdGEoaHcpOwo+ICsJcGxsX2Zy
+ZXFfa2h6ID0gdHBfZHBfcGxsX2ZyZXFfZnJvbV9iaXRfcmF0ZShiaXRfcmF0ZSk7Cj4gKwlpZiAo
+cGxsX2ZyZXFfa2h6ID09IDApCj4gKwkJcmV0dXJuIC1FSU5WQUw7Cj4gIAo+IC0JdHBfcmVnX2Zp
+ZWxkX3dyaXRlKCZyZWZjbGstPmZpZWxkc1tDTU5fQ0RJQUdfUkVGQ0xLX0RSVjBfQ1RSTF8xXSwg
+MSk7Cj4gLX0KPiArCXBsbC0+ZnJlcV9raHogPSBwbGxfZnJlcV9raHo7Cj4gKwlwbGwtPnNzYyA9
+IHNzYzsKPiArCXBsbC0+ZnJhY3Rpb25hbF9tb2RlID0gdHBfaXNfcGxsX2ZyYWN0aW9uYWxfbW9k
+ZV9yZXF1aXJlZChwbGwpOwo+ICAKPiAtc3RhdGljIGludCB0cF9yZWZjbGtfZHJpdmVyX2lzX2Vu
+YWJsZWQoc3RydWN0IGNsa19odyAqaHcpCj4gLXsKPiAtCXN0cnVjdCB0cF9yZWZjbGtfZHJpdmVy
+ICpyZWZjbGsgPSB0cF9yZWZjbGtfZHJpdmVyX3RvX2Nsa19kYXRhKGh3KTsKPiAtCXUxNiB2YWw7
+Cj4gKwl2YWwgPSB0cF9kcF9wbGxfY2xrX3NlbF9mcm9tX2JpdF9yYXRlKGJpdF9yYXRlKTsKPiAr
+CXRwX3JlZ193cml0ZSgmdHBfZGF0YS0+cmVnX2NvbW1vbl9jZGIsIENNTl9QRElBR19QTEx4X0NM
+S19TRUxfTXgocGxsX2lkKSwgdmFsKTsKPiAgCj4gLQl2YWwgPSB0cF9yZWdfZmllbGRfcmVhZCgm
+cmVmY2xrLT5maWVsZHNbQ01OX0NESUFHX1JFRkNMS19EUlYwX0NUUkxfMV0pOwo+IC0JcmV0dXJu
+ICF2YWw7Cj4gLX0KPiArCXZhbCA9IHRwX2RwX3hjdnJfZGlhZ19oc2Nsa19kaXZfZnJvbV9iaXRf
+cmF0ZShiaXRfcmF0ZSk7Cj4gKwl0cF93cml0ZV9sYW5lc19yZWcodHBfZGF0YS0+cmVnX3R4X2xh
+bmVfY2RiLCBsaW5rLT5tbGFuZSwgbGluay0+bWF4X2xhbmVzLAo+ICsJCQkgICBYQ1ZSX0RJQUdf
+SFNDTEtfRElWLCB2YWwpOwo+ICAKPiAtc3RhdGljIHU4IHRwX3JlZmNsa19kcml2ZXJfZ2V0X3Bh
+cmVudChzdHJ1Y3QgY2xrX2h3ICpodykKPiAtewo+IC0Jc3RydWN0IHRwX3JlZmNsa19kcml2ZXIg
+KnJlZmNsayA9IHRwX3JlZmNsa19kcml2ZXJfdG9fY2xrX2RhdGEoaHcpOwo+IC0JdTE2IHZhbDsK
+PiArCXRwX3dyaXRlX3BsbF9sb2NrX3Rtcih0cF9kYXRhLCBwbGxfaWQpOwo+ICsJdHBfd3JpdGVf
+cGxsX3JlZ3ModHBfZGF0YSwgcGxsX2lkKTsKCltTZXZlcml0eTogSGlnaF0KQ2FuIHRwX2RwX3Vw
+ZGF0ZV9wbGxfZnJlcSgpIGRpdmlkZSBieSB6ZXJvIHdoZW4gdHBfZGF0YS0+YWxyZWFkeV9jb25m
+aWd1cmVkCndhcyB0cnVlIGF0IHByb2JlIHRpbWU/CgpXaGVuIHRwX2RhdGEtPmFscmVhZHlfY29u
+ZmlndXJlZCBpcyB0cnVlLCBjZG5zX3RvcnJlbnRfcGh5X3Byb2JlKCkgc2tpcHMKYm90aCB0cF9y
+ZWZfY2xrc19pbml0KCkgYW5kIHRwX2NvbmZpZ3VyZV9saW5rcygpIChhbmQgdHBfcmVzdW1lX25v
+aXJxKCkKYWxzbyBza2lwcyB0cF9jb25maWd1cmVfbGlua3MoKSAtPiB0cF9pbml0X3BsbHNfZGF0
+YSgpIGlmIG5iX3BoeV9vbiA+IDAgYW5kCnRoZSBQSFkgcmVtYWluZWQgY29uZmlndXJlZCksIGxl
+YXZpbmcgdHBfZGF0YS0+cmVmX2Nsa19raHogYW5kCnBsbC0+cmVmX2Nsa19raHogYXQgMC4gIENh
+bGxpbmcgcGh5X2NvbmZpZ3VyZSgpIHdpdGggb3B0cy0+ZHAuc2V0X3JhdGUgc2V0CnRoZW4gcmVh
+Y2hlcyB0cF9kcF91cGRhdGVfcGxsX2ZyZXEoKSwgd2hlcmUKdHBfaXNfcGxsX2ZyYWN0aW9uYWxf
+bW9kZV9yZXF1aXJlZCgpIGFuZCB0cF93cml0ZV9wbGxfcmVncygpIGRpdmlkZSBieQpwbGwtPnJl
+Zl9jbGtfa2h6LgoKWyAuLi4gXQoKPiArLyogQ29uZmlndXJlIGxpbmsgcmF0ZSBhcyByZXF1aXJl
+ZC4gKi8KPiArc3RhdGljIGludCB0cF9kcF9zZXRfcmF0ZShzdHJ1Y3QgdHBfZGF0YSAqdHBfZGF0
+YSwgc3RydWN0IHRwX2xpbmsgKmxpbmssCj4gKwkJCSAgY29uc3Qgc3RydWN0IHBoeV9jb25maWd1
+cmVfb3B0c19kcCAqZHApCj4gK3sKPiArCWludCByZXQ7Cj4gIAo+IC1zdGF0aWMgY29uc3Qgc3Ry
+dWN0IGNkbnNfdG9ycmVudF92YWxzIHVzYl9zZ21paV94Y3ZyX2RpYWdfbG5fdmFscyA9IHsKPiAt
+CS5yZWdfcGFpcnMgPSB1c2Jfc2dtaWlfeGN2cl9kaWFnX2xuX3JlZ3MsCj4gLQkubnVtX3JlZ3Mg
+PSBBUlJBWV9TSVpFKHVzYl9zZ21paV94Y3ZyX2RpYWdfbG5fcmVncyksCj4gLX07Cj4gKwlyZXQg
+PSB0cF9kcHR4X3NldF9wb3dlcl9zdGF0ZSh0cF9kYXRhLCBsaW5rLT5tbGFuZSwgbGluay0+bWF4
+X2xhbmVzLCBQT1dFUlNUQVRFX0EzKTsKPiArCWlmIChyZXQpCj4gKwkJcmV0dXJuIHJldDsKCltT
+ZXZlcml0eTogSGlnaF0KRG9lcyB0cF9kcHR4X3NldF9wb3dlcl9zdGF0ZSgpIHRpbWUgb3V0IGhl
+cmUgd2hlbiByZWNvbmZpZ3VyaW5nIHRoZSBsaW5rCnJhdGUgd2hpbGUgbGluay0+bnVtX2xhbmVz
+IDwgbGluay0+bWF4X2xhbmVzPwoKV2hlbiBmZXdlciB0aGFuIGxpbmstPm1heF9sYW5lcyBsYW5l
+cyBhcmUgYWN0aXZlIChmb3IgZXhhbXBsZSAxIG9yIDIgbGFuZXMKb24gYSA0LWxhbmUgRFAgbGlu
+aykgYW5kIHBoeV9jb25maWd1cmUoKSB1cGRhdGVzIHRoZSBsaW5rIHJhdGUgd2l0aG91dApjaGFu
+Z2luZyB0aGUgbGFuZSBjb3VudCwgdGhlIGFjdGl2ZSBsYW5lcyBhcmUgaW4gUE9XRVJTVEFURV9B
+MCB3aGlsZSB1bnVzZWQKbGFuZXMgYXJlIGhlbGQgaW4gcmVzZXQgd2l0aCBQSFlfUE1BX1hDVlJf
+UExMQ0xLX0VOIGNsZWFyZWQuICBQYXNzaW5nCmxpbmstPm1heF9sYW5lcyB0byB0cF9kcHR4X3Nl
+dF9wb3dlcl9zdGF0ZSgpIGNhdXNlcyAocmVhZF92YWwgJiBtYXNrKSB0byBiZQpub24temVybywg
+YW5kIHJlYWRsX3BvbGxfdGltZW91dCgpIHRoZW4gd2FpdHMgZm9yIHRoZSByZXNldCBsYW5lcyB0
+bwphY2tub3dsZWRnZSBQT1dFUlNUQVRFX0EzIGluIFBIWV9QTUFfWENWUl9QT1dFUl9TVEFURV9B
+Q0sgYW5kIGZhaWxzIHdpdGgKLUVUSU1FRE9VVC4KCkluIGFkZGl0aW9uLCB0cF9jb25maWd1cmVf
+bGlua3MoKSBwcm9ncmFtcyBwZXItbGFuZSBDREIgcmVnaXN0ZXJzIG9ubHkgdXAKdG8gbGluay0+
+bnVtX2xhbmVzIGluc3RlYWQgb2YgbGluay0+bWF4X2xhbmVzLCB3aGljaCBsZWF2ZXMgdXBwZXIg
+bGFuZXMKdW5jb25maWd1cmVkIGFmdGVyIGEgc3VzcGVuZC9yZXN1bWUgY3ljbGUgaWYgdGhlIGxh
+bmUgY291bnQgaXMgbGF0ZXIKaW5jcmVhc2VkLgoKWyAuLi4gXQoKPiArc3RhdGljIGludCB0cF9w
+aHlfb24oc3RydWN0IHBoeSAqcGh5KQo+ICt7Cj4gKwlzdHJ1Y3QgdHBfbGluayAqbGluayA9IHBo
+eV9nZXRfZHJ2ZGF0YShwaHkpOwo+ICsJc3RydWN0IHRwX2RhdGEgKnRwX2RhdGEgPSBkZXZfZ2V0
+X2RydmRhdGEocGh5LT5kZXYucGFyZW50KTsKPiArCXUxNiB2YWw7Cj4gKwlpbnQgcmV0Owo+ICAK
+PiAtc3RhdGljIGNvbnN0IHN0cnVjdCBjZG5zX3RvcnJlbnRfdmFscyBwY2llX3NnbWlpX3hjdnJf
+ZGlhZ19sbl92YWxzID0gewo+IC0JLnJlZ19wYWlycyA9IHBjaWVfc2dtaWlfeGN2cl9kaWFnX2xu
+X3JlZ3MsCj4gLQkubnVtX3JlZ3MgPSBBUlJBWV9TSVpFKHBjaWVfc2dtaWlfeGN2cl9kaWFnX2xu
+X3JlZ3MpLAo+IC19Owo+ICsJZ3VhcmQobXV0ZXgpKCZ0cF9kYXRhLT5sb2NrKTsKPiAgCj4gLXN0
+YXRpYyBjb25zdCBzdHJ1Y3QgY2Ruc190b3JyZW50X3ZhbHMgc2dtaWlfcGNpZV94Y3ZyX2RpYWdf
+bG5fdmFscyA9IHsKPiAtCS5yZWdfcGFpcnMgPSBzZ21paV9wY2llX3hjdnJfZGlhZ19sbl9yZWdz
+LAo+IC0JLm51bV9yZWdzID0gQVJSQVlfU0laRShzZ21paV9wY2llX3hjdnJfZGlhZ19sbl9yZWdz
+KSwKPiAtfTsKPiArCWlmICh0cF9kYXRhLT5hbHJlYWR5X2NvbmZpZ3VyZWQpIHsKPiArCQkvKiBH
+aXZlIDVtcyB0byAxMG1zIGRlbGF5IGZvciB0aGUgUElQRSBjbG9jayB0byBiZSBzdGFibGUgKi8K
+PiArCQl1c2xlZXBfcmFuZ2UoNTAwMCwgMTAwMDApOwo+ICsJCXRwX2RhdGEtPm5iX3BoeV9vbisr
+Owo+ICsJCXJldHVybiAwOwo+ICsJfQoKWyAuLi4gXQoKPiArc3RhdGljIGludCB0cF9waHlfb2Zm
+KHN0cnVjdCBwaHkgKnBoeSkKPiArewo+ICsJc3RydWN0IHRwX2xpbmsgKmxpbmsgPSBwaHlfZ2V0
+X2RydmRhdGEocGh5KTsKPiArCXN0cnVjdCB0cF9kYXRhICp0cF9kYXRhID0gZGV2X2dldF9kcnZk
+YXRhKHBoeS0+ZGV2LnBhcmVudCk7Cj4gKwlpbnQgcmV0Owo+ICAKPiAtc3RhdGljIGNvbnN0IHN0
+cnVjdCBjZG5zX3RvcnJlbnRfdmFscyBxc2dtaWlfMTAwX25vX3NzY19jbW5fdmFscyA9IHsKPiAt
+CS5yZWdfcGFpcnMgPSBxc2dtaWlfMTAwX25vX3NzY19jbW5fcmVncywKPiAtCS5udW1fcmVncyA9
+IEFSUkFZX1NJWkUocXNnbWlpXzEwMF9ub19zc2NfY21uX3JlZ3MpLAo+IC19Owo+ICsJZ3VhcmQo
+bXV0ZXgpKCZ0cF9kYXRhLT5sb2NrKTsKPiAgCj4gLXN0YXRpYyBjb25zdCBzdHJ1Y3QgY2Ruc190
+b3JyZW50X3ZhbHMgcXNnbWlpXzEwMF9ub19zc2NfdHhfbG5fdmFscyA9IHsKPiAtCS5yZWdfcGFp
+cnMgPSBxc2dtaWlfMTAwX25vX3NzY190eF9sbl9yZWdzLAo+IC0JLm51bV9yZWdzID0gQVJSQVlf
+U0laRShxc2dtaWlfMTAwX25vX3NzY190eF9sbl9yZWdzKSwKPiAtfTsKPiArCXJldCA9IHRwX2Nv
+bnRyb2xfbGlua19yZXNldChsaW5rLCB0cnVlKTsKPiArCWlmIChyZXQpCj4gKwkJcmV0dXJuIHJl
+dDsKPiAgCj4gLXN0YXRpYyBjb25zdCBzdHJ1Y3QgY2Ruc190b3JyZW50X3ZhbHMgdGlfcXNnbWlp
+XzEwMF9ub19zc2NfdHhfbG5fdmFscyA9IHsKPiAtCS5yZWdfcGFpcnMgPSB0aV9xc2dtaWlfMTAw
+X25vX3NzY190eF9sbl9yZWdzLAo+IC0JLm51bV9yZWdzID0gQVJSQVlfU0laRSh0aV9xc2dtaWlf
+MTAwX25vX3NzY190eF9sbl9yZWdzKSwKPiAtfTsKPiArCWlmICh0cF9kYXRhLT5uYl9waHlfb24g
+PT0gMSkgewo+ICsJCXJldCA9IHJlc2V0X2NvbnRyb2xfYXNzZXJ0KHRwX2RhdGEtPnBoeV9yc3Qp
+Owo+ICsJCWlmIChyZXQpCj4gKwkJCXJldHVybiByZXQ7Cj4gKwl9Cj4gIAo+IC1zdGF0aWMgY29u
+c3Qgc3RydWN0IGNkbnNfdG9ycmVudF92YWxzIHFzZ21paV8xMDBfbm9fc3NjX3J4X2xuX3ZhbHMg
+PSB7Cj4gLQkucmVnX3BhaXJzID0gcXNnbWlpXzEwMF9ub19zc2NfcnhfbG5fcmVncywKPiAtCS5u
+dW1fcmVncyA9IEFSUkFZX1NJWkUocXNnbWlpXzEwMF9ub19zc2NfcnhfbG5fcmVncyksCj4gLX07
+Cj4gKwl0cF9kYXRhLT5uYl9waHlfb24tLTsKPiArCXJldHVybiAwOwo+ICt9CgpbU2V2ZXJpdHk6
+IEhpZ2hdCldoYXQgaGFwcGVucyBpZiBhIHByZS1jb25maWd1cmVkIFBIWSAodHBfZGF0YS0+YWxy
+ZWFkeV9jb25maWd1cmVkID09IHRydWUpCmlzIHBvd2VyZWQgb2ZmIGFuZCB0aGVuIHBvd2VyZWQg
+YmFjayBvbj8KCnRwX3BoeV9vZmYoKSBhc3NlcnRzIGxpbmstPmxua19yc3QgYW5kIHRwX2RhdGEt
+PnBoeV9yc3Qgd2l0aG91dCBjbGVhcmluZwp0cF9kYXRhLT5hbHJlYWR5X2NvbmZpZ3VyZWQsIHNv
+IGEgc3Vic2VxdWVudCB0cF9waHlfb24oKSB0YWtlcyB0aGUgZWFybHkKYWxyZWFkeV9jb25maWd1
+cmVkIHJldHVybiBhbmQgbGVhdmVzIGJvdGggcmVzZXRzIGFzc2VydGVkIGFuZCB0aGUgUEhZCnVu
+Y29uZmlndXJlZC4gIEluIGFkZGl0aW9uLCB3aGVuIHRwX2RhdGEtPmFscmVhZHlfY29uZmlndXJl
+ZCBpcyB0cnVlIGF0CnByb2JlIHRpbWUsIHRwX2RwX2ZpbmRfdXNlZF9sYW5lcygpIGRlcmVmZXJl
+bmNlcyB0cF9kYXRhLT5iYXNlIHdoaWxlIGl0IGlzCnN0aWxsIE5VTEwgYW5kIHRwX2RwX3VwZGF0
+ZV9wbGxfZnJlcSgpIGRpdmlkZXMgYnkgemVybyBiZWNhdXNlCnJlZl9jbGtfa2h6IGlzIG5ldmVy
+IGluaXRpYWxpemVkLgoKWyAuLi4gXQoKPiArc3RhdGljIGludCB0cF9yZWZfY2xrX2luaXQoY29u
+c3Qgc3RydWN0IHRwX2RhdGEgKnRwX2RhdGEsIHN0cnVjdCBjbGsgKmNsaywgY29uc3QgY2hhciAq
+bmFtZSwKPiArCQkJICAgdTMyICpwX3JlZl9jbGtfa2h6KQo+ICt7Cj4gKwlzdHJ1Y3QgZGV2aWNl
+ICpkZXYgPSB0cF9kYXRhLT5kZXY7Cj4gKwl1MzIgcmVmX2Nsa19yYXRlOwo+ICsJaW50IHJldDsK
+PiAgCj4gLQl7Q0ROU19UT1JSRU5UX0tFWShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVf
+UVNHTUlJLCBUWVBFX1NHTUlJLCBOT19TU0MpLCAmcXNnbWlpXzEwMF9ub19zc2NfcnhfbG5fdmFs
+c30sCj4gKwlyZXQgPSBjbGtfcHJlcGFyZV9lbmFibGUoY2xrKTsKPiArCWlmIChyZXQpIHsKPiAr
+CQlkZXZfZXJyKGRldiwgIkZhaWxlZCB0byBwcmVwYXJlICVzIHJlZiBjbG9jazogJWRcbiIsIG5h
+bWUsIHJldCk7Cj4gKwkJcmV0dXJuIHJldDsKPiArCX0KPiAgCj4gLQl7Q0ROU19UT1JSRU5UX0tF
+WShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfUVNHTUlJLCBUWVBFX1VTQiwgTk9fU1ND
+KSwgJnFzZ21paV8xMDBfbm9fc3NjX3J4X2xuX3ZhbHN9LAo+IC0Je0NETlNfVE9SUkVOVF9LRVko
+Q0xLXzEwMF9NSFosIENMS18xMDBfTUhaLCBUWVBFX1FTR01JSSwgVFlQRV9VU0IsIEVYVEVSTkFM
+X1NTQyksICZxc2dtaWlfMTAwX25vX3NzY19yeF9sbl92YWxzfSwKPiAtCXtDRE5TX1RPUlJFTlRf
+S0VZKENMS18xMDBfTUhaLCBDTEtfMTAwX01IWiwgVFlQRV9RU0dNSUksIFRZUEVfVVNCLCBJTlRF
+Uk5BTF9TU0MpLCAmcXNnbWlpXzEwMF9ub19zc2NfcnhfbG5fdmFsc30sCj4gKwlyZWZfY2xrX3Jh
+dGUgPSBjbGtfZ2V0X3JhdGUoY2xrKTsKPiArCWlmICghcmVmX2Nsa19yYXRlKSB7Cj4gKwkJZGV2
+X2VycihkZXYsICJGYWlsZWQgdG8gZ2V0ICVzIHJlZiBjbG9jayByYXRlXG4iLCBuYW1lKTsKPiAr
+CQlyZXQgPSAtRUlOVkFMOwo+ICsJCWdvdG8gZGlzYWJsZV9jbGs7Cj4gKwl9Cj4gIAo+IC0Je0NE
+TlNfVE9SUkVOVF9LRVkoQ0xLXzEwMF9NSFosIENMS18xMDBfTUhaLCBUWVBFX1VTQiwgVFlQRV9O
+T05FLCBOT19TU0MpLCAmdXNiXzEwMF9ub19zc2NfcnhfbG5fdmFsc30sCj4gLQl7Q0ROU19UT1JS
+RU5UX0tFWShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfVVNCLCBUWVBFX05PTkUsIEVY
+VEVSTkFMX1NTQyksICZ1c2JfMTAwX25vX3NzY19yeF9sbl92YWxzfSwKPiAtCXtDRE5TX1RPUlJF
+TlRfS0VZKENMS18xMDBfTUhaLCBDTEtfMTAwX01IWiwgVFlQRV9VU0IsIFRZUEVfTk9ORSwgSU5U
+RVJOQUxfU1NDKSwgJnVzYl8xMDBfbm9fc3NjX3J4X2xuX3ZhbHN9LAo+ICsJZm9yICh1OCBpID0g
+MDsgaSA8IHRwX2RhdGEtPm5iX2xpbmtzOyArK2kpIHsKPiArCQlpZiAoIXRwX2lzX3JlZl9mcmVx
+X3N1cHBvcnRlZCh0cF9kYXRhLT5saW5rc1tpXS50eXBlLCByZWZfY2xrX3JhdGUpKSB7Cj4gKwkJ
+CWRldl9lcnIoZGV2LCAiSW52YWxpZCByZWYgY2xvY2sgcmF0ZTogJXUgSHpcbiIsIHJlZl9jbGtf
+cmF0ZSk7Cj4gKwkJCXJldCA9IC1FSU5WQUw7Cj4gKwkJCWdvdG8gZGlzYWJsZV9jbGs7Cj4gKwkJ
+fQo+ICsJfQoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgdmFsaWRhdGluZyByZWZfY2xrX3JhdGUg
+YWdhaW5zdCBhbGwgbGlua3MgaW4gdHBfZGF0YS0+bGlua3NbXSByZWplY3QKdmFsaWQgZHVhbC1y
+ZWZlcmVuY2UtY2xvY2sgY29uZmlndXJhdGlvbnM/CgpXaGVuIGJvdGggcmVmY2xrIChQTEwwKSBh
+bmQgcGxsMV9yZWZjbGsgKFBMTDEpIGFyZSBwcm92aWRlZCwKdHBfcmVmX2Nsa3NfaW5pdCgpIGNh
+bGxzIHRwX3JlZl9jbGtfaW5pdCgpIGZvciBlYWNoIGNsb2NrLCBhbmQgdGhpcyBsb29wCnJlcXVp
+cmVzIGJvdGggZnJlcXVlbmNpZXMgdG8gYmUgc3VwcG9ydGVkIGJ5IGV2ZXJ5IGxpbmsncyBzdGFu
+ZGFyZC4gIEEKc2V0dXAgc3VjaCBhcyBTQVRBIGF0IDEwMCBNSHogb24gUExMMCB3aXRoIFVTWEdN
+SUkgYXQgMTU2LjI1IE1IeiBvbiBQTEwxCmZhaWxzIHByb2JlIHdpdGggLUVJTlZBTCBiZWNhdXNl
+IDE1Ni4yNSBNSHogaXMgbm90IGluIFNBVEEncyBzdXBwb3J0ZWQKZnJlcXVlbmN5IGxpc3QgKGZy
+ZXFfc2V0NCkuCgpbIC4uLiBdCgo+ICsJc3dpdGNoIChwaHlfdHlwZSkgewo+ICsJY2FzZSBQSFlf
+VFlQRV9QQ0lFOgo+ICsJCXN0ZF90eXBlID0gU1REX1RZUEVfUENJRTsKPiArCQlicmVhazsKPiAr
+CWNhc2UgUEhZX1RZUEVfVVNCMzoKPiArCQlzdGRfdHlwZSA9IFNURF9UWVBFX1VTQl9UWFJYOwo+
+ICsJCXN1cHBvcnRlZF9mbGFncyA9IENETlNfVE9SUkVOVF9NT0RFX1VTQl9HMSB8IENETlNfVE9S
+UkVOVF9NT0RFX1VTQl9JT18xMVY7Cj4gKwkJYnJlYWs7Cj4gKwljYXNlIFBIWV9UWVBFX0RQOgo+
+ICsJCXN0ZF90eXBlID0gU1REX1RZUEVfRFA7Cj4gKwkJYnJlYWs7Cj4gKwljYXNlIFBIWV9UWVBF
+X1hBVUk6Cj4gKwkJc3RkX3R5cGUgPSBTVERfVFlQRV9YQVVJOwo+ICsJCXN1cHBvcnRlZF9mbGFn
+cyA9IENETlNfVE9SUkVOVF9NT0RFX1hBVUlfTFA7Cj4gKwkJYnJlYWs7Cj4gKwljYXNlIFBIWV9U
+WVBFX1NHTUlJOgo+ICsJCXN0ZF90eXBlID0gU1REX1RZUEVfU0dNSUk7Cj4gKwkJc3VwcG9ydGVk
+X2ZsYWdzID0gQ0ROU19UT1JSRU5UX01PREVfMjUwMF9CQVNFWDsKPiArCQlicmVhazsKPiArCWNh
+c2UgUEhZX1RZUEVfUVNHTUlJOgo+ICsJCXN0ZF90eXBlID0gU1REX1RZUEVfU0dNSUk7Cj4gKwkJ
+bGlua19mbGFncyB8PSBTVERfRkxBR19RU0dNSUk7Cj4gKwkJYnJlYWs7Cj4gKwljYXNlIFBIWV9U
+WVBFX1NBVEE6Cj4gKwkJc3RkX3R5cGUgPSBTVERfVFlQRV9TQVRBOwo+ICsJCXN1cHBvcnRlZF9m
+bGFncyA9IENETlNfVE9SUkVOVF9NT0RFX1NBVEFfTFA7Cj4gKwkJYnJlYWs7Cj4gKwljYXNlIFBI
+WV9UWVBFX1VTWEdNSUk6Cj4gKwkJc3RkX3R5cGUgPSBTVERfVFlQRV9VU1hHTUlJOwo+ICsJCWJy
+ZWFrOwo+ICsJZGVmYXVsdDoKPiArCQlkZXZfZXJyKGRldiwgIlVuc3VwcG9ydGVkIHByb3RvY29s
+OiAldVxuIiwgcGh5X3R5cGUpOwo+ICsJCXJldHVybiAtRUlOVkFMOwo+ICsJfQo+ICAKPiAtCXtD
+RE5TX1RPUlJFTlRfS0VZKENMS18xMDBfTUhaLCBDTEtfMTAwX01IWiwgVFlQRV9VU0IsIFRZUEVf
+UENJRSwgTk9fU1NDKSwgJnVzYl8xMDBfbm9fc3NjX3R4X2xuX3ZhbHN9LAo+IC0Je0NETlNfVE9S
+UkVOVF9LRVkoQ0xLXzEwMF9NSFosIENMS18xMDBfTUhaLCBUWVBFX1VTQiwgVFlQRV9QQ0lFLCBF
+WFRFUk5BTF9TU0MpLCAmdXNiXzEwMF9ub19zc2NfdHhfbG5fdmFsc30sCj4gLQl7Q0ROU19UT1JS
+RU5UX0tFWShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfVVNCLCBUWVBFX1BDSUUsIElO
+VEVSTkFMX1NTQyksICZ1c2JfMTAwX25vX3NzY190eF9sbl92YWxzfSwKPiArCWlmIChsaW5rX2Zs
+YWdzICYgfnN1cHBvcnRlZF9mbGFncykgewo+ICsJCWRldl9lcnIoZGV2LCAiVW5zdXBwb3J0ZWQg
+bW9kZXMgMHglWCBmb3IgdGhpcyBQSFkgdHlwZSAldVxuIiwKPiArCQkJbGlua19mbGFncywgc3Rk
+X3R5cGUpOwo+ICsJCXJldHVybiAtRUlOVkFMOwo+ICsJfQoKW1NldmVyaXR5OiBIaWdoXQpEb2Vz
+IFBIWV9UWVBFX1FTR01JSSBhbHdheXMgZmFpbCB0aGlzIGNoZWNrIHdpdGggLUVJTlZBTD8KClRo
+ZSBQSFlfVFlQRV9RU0dNSUkgY2FzZSBzZXRzIFNURF9GTEFHX1FTR01JSSBpbiBsaW5rX2ZsYWdz
+IHdoaWxlIGxlYXZpbmcKc3VwcG9ydGVkX2ZsYWdzIGF0IDAsIHNvIChsaW5rX2ZsYWdzICYgfnN1
+cHBvcnRlZF9mbGFncykgaXMgYWx3YXlzCm5vbi16ZXJvLgoKWyAuLi4gXQoKPiArCWxpbmtfY2Zn
+ID0gdHBfZmluZF9saW5rX2NmZ19mcm9tX3N0YW5kYXJkcyhzdGQwLCBzdGQxKTsKPiAgCj4gLQl7
+Q0ROU19UT1JSRU5UX0tFWShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfVVNCLCBUWVBF
+X1BDSUVfTUwsIE5PX1NTQyksICZ1c2JfMTAwX25vX3NzY19jbW5fdmFsc30sCj4gLQl7Q0ROU19U
+T1JSRU5UX0tFWShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfVVNCLCBUWVBFX1BDSUVf
+TUwsIEVYVEVSTkFMX1NTQyksICZ1c2JfMTAwX25vX3NzY19jbW5fdmFsc30sCj4gLQl7Q0ROU19U
+T1JSRU5UX0tFWShDTEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfVVNCLCBUWVBFX1BDSUVf
+TUwsIElOVEVSTkFMX1NTQyksICZ1c2JfMTAwX25vX3NzY19jbW5fdmFsc30sCj4gKwkvKiBPbmx5
+IHN3YXAgdGhlIHR3byBzdGFuZGFyZHMgaWYgUExMMSBoYXMgbm8gZGVkaWNhdGVkIHJlZmVyZW5j
+ZSBjbG9jay4gSWYKPiArCSAqIHRoZXJlIGFyZSB0d28gRFRTIFBIWSBub2RlcyBhbmQgdGhlIGBw
+bGwxX3JlZmNsa2AgcmVmZXJlbmNlIGNsb2NrIGlzCj4gKwkgKiBzcGVjaWZpZWQsIHRoZSB1c2Vy
+IGFzc3VtZXMgdGhlIFBMTDEgcmVmZXJlbmNlIGNsb2NrIHdpbGwgYmUgdXNlZCBmb3IgdGhlCj4g
+KwkgKiBzZWNvbmQgRFRTIFBIWSBub2RlLiBJZiB0aGUgc3RhbmRhcmRzIGFyZSBzd2FwcGVkLCB0
+aGlzIGNsb2NrIHdvdWxkIGJlIHVzZWQKPiArCSAqIGZvciB0aGUgZmlyc3QgRFRTIFBIWSBub2Rl
+IGluc3RlYWQsIHdoaWNoIGNvdWxkIGJlIGEgcHJvYmxlbSwgZm9yIGV4YW1wbGUKPiArCSAqIHdp
+dGggVVNYR01JSSwgd2hpY2ggcHJlZmVycyBhIDE1Ni4yNSBNSHogcmVmZXJlbmNlIGNsb2NrLgo+
+ICsJICovCj4gKwlpZiAoIWxpbmtfY2ZnICYmICF0cF9kYXRhLT5jbGsxKSB7Cj4gKwkJbGlua19j
+ZmcgPSB0cF9maW5kX2xpbmtfY2ZnX2Zyb21fc3RhbmRhcmRzKHN0ZDEsIHN0ZDApOwo+ICsJCWlm
+IChsaW5rX2NmZykgewo+ICsJCQkvKiBTd2FwIHRoZSAyIHN0YW5kYXJkcyAqLwo+ICsJCQlzd2Fw
+KHRwX2RhdGEtPnN0YW5kYXJkc1swXSwgdHBfZGF0YS0+c3RhbmRhcmRzWzFdKTsKPiArCj4gKwkJ
+CWZvciAodTggaSA9IDA7IGkgPCB0cF9kYXRhLT5uYl9saW5rczsgKytpKQo+ICsJCQkJdHBfZGF0
+YS0+bGlua3NbaV0uc3RkX2lkeCBePSAxOwo+ICsJCX0KPiArCX0KCltTZXZlcml0eTogTWVkaXVt
+XQpEb2VzIGdhdGluZyB0aGUgKHN0ZDEsIHN0ZDApIGZhbGxiYWNrIGxvb2t1cCBvbiAhdHBfZGF0
+YS0+Y2xrMSBicmVhayBkdWFsCnJlZmVyZW5jZSBjbG9jayBzZXR1cHMgd2hlcmUgdGhlIGZpcnN0
+IERUIHN1Ym5vZGUgdXNlcyB0aGUgcHJvdG9jb2wgcm91dGVkCnRvIFBMTDE/Cgp0cF9hZGRfcGh5
+X2Zyb21fb2Zfc3Vibm9kZSgpIHBvcHVsYXRlcyBzdGFuZGFyZHNbMF0gYW5kIHN0YW5kYXJkc1sx
+XSBpbiBEVApzdWJub2RlIG9yZGVyICh0eXBpY2FsbHkgYXNjZW5kaW5nIGxhbmUgYWRkcmVzcywg
+c3VjaCBhcyBwaHlAMCB0aGVuIHBoeUAyKSwKd2hlcmVhcyBpbiB0cF9saW5rX2NmZ3NbXSBzdGQw
+IGlzIGFsd2F5cyBjbG9ja2VkIGJ5IFBMTDAgKHJlZmNsaykgYW5kIHN0ZDEKYnkgUExMMSAocGxs
+MV9yZWZjbGspLCBhbmQgbW9zdCBwcm90b2NvbCBwYWlycyBvbmx5IGV4aXN0IGluIG9uZSBQTEwK
+YXNzaWdubWVudCBvcmRlciAoZm9yIGV4YW1wbGUsIFBDSWUgbXVzdCBiZSBzdGQwIG9uIFBMTDAp
+LiAgSWYgcGh5QDAgaXMKVVNYR01JSSAoY2xvY2tlZCBieSBwbGwxX3JlZmNsayBvbiBQTEwxKSBh
+bmQgcGh5QDIgaXMgUENJZSAoY2xvY2tlZCBieQpyZWZjbGsgb24gUExMMCksIHRwX2ZpbmRfbGlu
+a19jZmdfZnJvbV9zdGFuZGFyZHMoc3RkMCwgc3RkMSkgcmV0dXJucyBOVUxMCmFuZCAhdHBfZGF0
+YS0+Y2xrMSBwcmV2ZW50cyBzd2FwcGluZyB0aGVtIHRvIG1hdGNoIHRoZWlyIHJlcXVpcmVkIFBM
+TDAgYW5kClBMTDEgYXNzaWdubWVudCwgZmFpbGluZyBwcm9iZSB3aXRoIC1FSU5WQUwuCgpbIC4u
+LiBdCgo+ICsJdHBfZGF0YS0+YWxyZWFkeV9jb25maWd1cmVkID0gdHBfaXNfYWxyZWFkeV9jb25m
+aWd1cmVkKHRwX2RhdGEpOwo+ICsJaWYgKCF0cF9kYXRhLT5hbHJlYWR5X2NvbmZpZ3VyZWQpIHsK
+PiArCQlyZXQgPSB0cF9yZWZfY2xrc19pbml0KHRwX2RhdGEpOwo+ICsJCWlmIChyZXQpCj4gKwkJ
+CWdvdG8gY2xlYW51cDsKPiArCX0gZWxzZSB7Cj4gKwkJdHBfaW5pdF9hbHJlYWR5X2NvbmZpZ3Vy
+ZWRfbGlua3Nfb3B0cyh0cF9kYXRhKTsKPiArCX0KPiAgCj4gLQl7Q0ROU19UT1JSRU5UX0tFWShD
+TEtfMTAwX01IWiwgQ0xLXzEwMF9NSFosIFRZUEVfVVNCLCBUWVBFX1FTR01JSSwgTk9fU1NDKSwg
+JnVzYl8xMDBfbm9fc3NjX3R4X2xuX3ZhbHN9LAo+IC0Je0NETlNfVE9SUkVOVF9LRVkoQ0xLXzEw
+MF9NSFosIENMS18xMDBfTUhaLCBUWVBFX1VTQiwgVFlQRV9RU0dNSUksIEVYVEVSTkFMX1NTQyks
+ICZ1c2JfMTAwX25vX3NzY190eF9sbl92YWxzfSwKPiAtCXtDRE5TX1RPUlJFTlRfS0VZKENMS18x
+MDBfTUhaLCBDTEtfMTAwX01IWiwgVFlQRV9VU0IsIFRZUEVfUVNHTUlJLCBJTlRFUk5BTF9TU0Mp
+LCAmdXNiXzEwMF9ub19zc2NfdHhfbG5fdmFsc30sCj4gKwlyZXQgPSB0cF9yZWFkX3RlY2hub19y
+ZXZpc2lvbih0cF9kYXRhKTsKPiArCWlmIChyZXQpCj4gKwkJZ290byBjbGVhbnVwOwo+ICAKPiAt
+CXtDRE5TX1RPUlJFTlRfS0VZKENMS18xMDBfTUhaLCBDTEtfMTAwX01IWiwgVFlQRV9VU0IsIFRZ
+UEVfRFAsIE5PX1NTQyksICZ1c2JfMTAwX25vX3NzY190eF9sbl92YWxzfSwKPiArCXRwX2NoZWNr
+X211bHRpcGxlX3BjaWVfbGlua3ModHBfZGF0YSk7Cj4gIAo+IC0Je0NETlNfVE9SUkVOVF9LRVko
+Q0xLXzEwMF9NSFosIENMS18xMDBfTUhaLCBUWVBFX1hBVUksIFRZUEVfUENJRSwgTk9fU1NDKSwg
+JnRpX3hhdWlfMTAwX25vX3NzY190eF9sbl92YWxzfSwKPiArCXJldCA9IHRwX2ZpbmRfbGlua19j
+ZmcodHBfZGF0YSk7Cj4gKwlpZiAocmV0KQo+ICsJCWdvdG8gY2xlYW51cDsKPiAgCj4gLQl7Q0RO
+U19UT1JSRU5UX0tFWShDTEtfMTU2XzI1X01IWiwgQ0xLXzE1Nl8yNV9NSFosIFRZUEVfVVNYR01J
+SSwgVFlQRV9OT05FLCBOT19TU0MpLCAmdXN4Z21paV8xNTZfMjVfbm9fc3NjX3R4X2xuX3ZhbHN9
+LAo+ICsJcmV0ID0gdHBfZHBfcmVnX2Jhc2VfaW5pdChwZGV2LCB0cF9kYXRhKTsKPiArCWlmIChy
+ZXQpCj4gKwkJZ290byBjbGVhbnVwOwoKW1NldmVyaXR5OiBIaWdoXQpEb2VzIHRwX2luaXRfYWxy
+ZWFkeV9jb25maWd1cmVkX2xpbmtzX29wdHMoKSBkZXJlZmVyZW5jZSBhIE5VTEwKdHBfZGF0YS0+
+YmFzZSB3aGVuIGEgRGlzcGxheVBvcnQgbGluayBpcyBwcmVzZW50PwoKRm9yIERpc3BsYXlQb3J0
+IGxpbmtzLCB0cF9pbml0X2FscmVhZHlfY29uZmlndXJlZF9saW5rc19vcHRzKCkgY2FsbHMKdHBf
+ZHBfZmluZF91c2VkX2xhbmVzKCkgLT4gdHBfcmVnX2RwdHhfcmVhZCh0cF9kYXRhLCBQSFlfUkVT
+RVQpLCB3aGljaApyZWFkcyBmcm9tIHRwX2RhdGEtPmJhc2UgYmVmb3JlIHRwX2RwX3JlZ19iYXNl
+X2luaXQoKSBtYXBzIHRoZSBEUFRYCnJlZ2lzdGVycy4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDC
+tyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDItcGh5LWNhZGVuY2UtdG9y
+cmVudC1uZy12Mi0wLTBiNDkzMzg3MzQ3YkBib290bGluLmNvbT9wYXJ0PTIxCgotLSAKbGludXgt
+cGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwczovL2xp
+c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
