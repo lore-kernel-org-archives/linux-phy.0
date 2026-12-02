@@ -2,77 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A543606A333
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 01:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52616606A32E
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 01:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=taNMCbvZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pbb3ppmi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GOniqphK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3023yz3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v1g9HIupeLxO0n0vocCGsQ8ncdN4WH7c3O3qCKk8b94=; b=taNMCbvZDpQCOEmMy5jrX01fOH
-	cq8vseAXYwqwMhVWIThUgixJKTRigk/YNOLvgWKe9RoZtX8+9lXEq0RP8BESFCI5BDEhpzqKHPPBE
-	iWiFmBoG08/VT5hMOI3nJY0lxdQYzSs6Rs1rd8/ZbjpNyfiD3c4j3JvzCHt4yyiLetXOA/VqugnGB
-	lwsJ7pNd4Emvw66w6HYAu7NQv0cQ0V52uVJndvwVzvt6rBLPfzN6s1NGi6fhCdOnROUDtyaHrphOQ
-	Vlmikdv9yax2BuY8ePRGpzMzfcuRoHI3G+1DoM9Nx9EhmSEfGSiPcGYuskX+/fthuogGVPTcfy5dz
-	tFze5b1g==;
+	bh=1hBYSNsd56flziT+Al8UeQejPa44HDVYkfMsrXFRcKQ=; b=GOniqphKOylcmL5PNFLssCNeKS
+	pIDTjVytbGzgYRqizsq2o6NTNDjBPOBbAkhUaJfvGflZBIz8va55G6X8Xu9GK1tlGR5F1R12ZPyrs
+	GpWdLkbpGIQ2VfjWuGXAaZR6pcGkKg3pvxUWvwpku6CxTLRRKoG98oCigSs4CrG/4GjVPFzIq/Reb
+	fUD75gl30DcuGr+dJM+1EpY9OMWMIsgbxoHov7Gl7TPlAKrcrXTtA4ZGtdENoEkr94itFsYgib07Z
+	WtcSHtf2KQXIZ12H4Ot4C8zcDIfuwl1Y4slzMuPOKR7v04siXnjB+iTpL8fszRGCgjFJiMqTmwCVc
+	LwBE0XPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYZKW-00000009tNy-1Us1;
-	Wed, 02 Dec 2026 01:40:20 +0000
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+	id 1xYZKc-00000009tTP-4AzN;
+	Wed, 02 Dec 2026 01:40:27 +0000
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYZKU-00000009tMV-26n6
+	id 1xYZKX-00000009tPL-3wQV
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 01:40:19 +0000
-Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-cd6acc50b8dso6327628a12.3
-        for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 17:40:18 -0800 (PST)
+	Wed, 02 Dec 2026 01:40:23 +0000
+Received: by mail-pg1-x535.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so6218206a12.0
+        for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 17:40:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796175617; x=1796780417; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DaU/NznuwV3p9KcQvzLDdC6vne/+WtNmkfjF4Sxf3sk=;
-        b=Pbb3ppmiyYyVNfn4TTiZvyzxD2MmXchF24yGK4s531RUmGj8TRfyaoOwHufVF0MnQy
-         9QVdcRv6S25gX/+4swuzZcFaVQr/3ppqiXRBPwHyVNPQ/eEgjdBpsSwjBFuly0WXqVt2
-         t6Ft9eBQuJj4lBWY1U8UlF43FngsFI3LA5m0W4mkhzaAK3pyK6oItiomI6CRKB/BTnwL
-         OFV1x10w1RxfWQ2ePWrMWaEKqXFe8ixWhS0nxKq0vBWYBIYeHtrplQ1gmPw69TGiUoDx
-         yc3qyGbSoJ2ONGGnxO93wi4dq3jdJkaZbVm6VxYsPNXdzJiuoSzXkNP3cOamDtxonjXq
-         S8Bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796175617; x=1796780417;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796175621; x=1796780421; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DaU/NznuwV3p9KcQvzLDdC6vne/+WtNmkfjF4Sxf3sk=;
-        b=U894lrjdNkf7LUEZKUpp8ATBGObANw+DpfnmkRjrLBwweYJfvoegOKniWr7gqigT8E
-         BlNdcYULNnjBBDj7HjMhq2Ac1vaekr1D3XN1CQobjmjS7STWW+AWsXwnGQrJdD7usZaE
-         RazSAz+gmiObORaGh1x7Yq0w/FixERqLXL0hbEFIKivqlj8uc5cxLvCyjxmAMpG8Un+b
-         +QbZZ0QgLos1b1IQ7YqELFSsZnkhf1rbUN5CASynjE/x7RjdhCZ8imo1QpKQuTGD+BAG
-         BwMeup0kmD1254oYIZxQRLzrs0yxvf5qIMF/jsXwrJsAv8xd3wCcWrPOV5Ue2r4RyQ+W
-         FNwg==
-X-Forwarded-Encrypted: i=1; AL+hErEg2APLmQY8xHLTBlIW07d1IcOsTIXqgEty3ag01APz8o2ci+XvDB7i99XL+t7+RUnphnPTAkCKJw0=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/u1Yc++fkIE+PQNadFC7eRTRJfZyQT5o7ChqTxMJI5I6jUeFUR
-	M86puyMnCJeDJ8/ZmiUeuko8/1TLK7J1zo79K767W0QrISIJIW0jcFmU
-X-Gm-Gg: AZFdTZd05H3MxaHAhDTXhp15vjbyCH420sUYZp/3fnE6CEYz/gKaXR/+B5u+Rpcdt0k
-	wSMI7/faUoKjLsBFuYKXEw6l1OkQ5MnSrd/fF7WCNLiQkOAKfGwzqbVxjqTAh0mJ3pG5ffdn6KA
-	w5bWhaHhIyT1ZsoSEVlFQdRTgV7c78Mh8rML0ZbLWYV8J1Naz6jdYAkfP7AuDKOWebbYffild7f
-	ejxkq9bf5Fi+bLntjr/hHMPADvVGX6f4+4kFDtCwdtkIEqT6DL9dxcHAIA/aXpkN4be/Teg2+5X
-	Qukut8Nd1SpsB0aZnYh9y3E6MJeZkgy3VNBjjaKmS3muH7MnrDWQFEsHapqVPP1qgie5rOoGFfe
-	fik8y6N8KW0XhpXxkSLwYVPw6h09NRxAcz+SuxH+rO5rY0RLUT9hH5dxnEBhmY7IjunEWaCAc+j
-	Pglw4wzN4Us0pdh3nmzko/D6/wAoszCzlZEmaARSQJe3Pf5vU5vSA8ECyuPeDl3aylIRzbeds19
-	nwo1komlj+C/fY6W4gSNdukCHAQ2zt55NmJkONEgQkbq/DipHVglzRbzxedvZS1zGbxsKkGrceY
-	I20XH6YXmK9zIuAQogjjFj5jZ5fhYYCybEGxa/no7GrPp1SfRhEyIeLqIBJ7FaWFtDe7krb/Pmd
-	BYXQAPDlcAN1edCZDAlyKIbYk8/seH6nxJR/vWCk=
-X-Received: by 2002:a17:90b:3f0f:b0:3b0:934c:5e41 with SMTP id 98e67ed59e1d1-3b41c9080e7mr46740391a91.29.1796175617327;
-        Tue, 01 Dec 2026 17:40:17 -0800 (PST)
+        bh=hYS2l/f+TYiuEKSOsWdzeEWDtLM+NeFWTBBo4xpnf08=;
+        b=m3023yz3Y26COgCtNFVHbx5zMeelo8QcTuWqnzOlypKYoqx7OqkVxcESLZIfwIUQ0e
+         VAf3I2+Rbo0QZFKmgI2rD/sLhokFrPEhLu+44Nfpx8zEGyOHDl0LDMb7p+OpHq5fAKYf
+         Cm64mKOF1HAQxNyzqPgM2bXyehp8s5KwlS34Pr+V8UFQfSwxKcL3mPwMMSMX9e+QQxHo
+         Ycvw1dAp6hJ6y+aZJDxR+neMFWokAYqLP5lqxG1B7FErovyHLNUKGJMtH8Noz7uYMGIw
+         0zZ3lIKIn1la+VrVsuHmqsh7WWvZ71A+wiCQXS5eGAlKbhVt5niOQQT8eOClmlxKF3Z/
+         S3Gw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796175621; x=1796780421;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hYS2l/f+TYiuEKSOsWdzeEWDtLM+NeFWTBBo4xpnf08=;
+        b=LRRRsqCdkfjkEeT6HbMRXiVKhEyTwAZ+zCmlVR4f0xCwrtMwx3uqnNSmmMKFBYVCRy
+         hu/R3gb+Mq7cBNAmaFc+TcLyaspvcsLSdg1rMfTRQUefs7QR/oSq+cPXccBVe39wH+BJ
+         HlOJPbeFzzK45bBGCknMzpPWN8sUGK9claiXXLZ5aLga8LugarZOkthctFy3Mab/PUnK
+         qxMU9NVY2GjLUAUFMww3zC6AQFZK/+fYh1gWtRaxV+7eAWmROmHnINppX5iIzZlQ9BTy
+         nZt278q4EzVzumE98IAi3ZI3Jkm03OtLUN2qt7XtWigyY4ZVUFmk+pp+PFxXKvIuR3E/
+         x0Fw==
+X-Forwarded-Encrypted: i=1; AL+hErGv2vsEZK6J/tjAJBqk9pyL0m457vDW8ZVfyMRZEnyuE8Y5VOSwEezk/fQphE+VRIhFBnLeqwEsMzM=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9mDEubB25G14+/yfXM8jjPZEWb4KP7bWW3GoQpW988gao0ZEto
+	ne2g2/hR24WLZZkVxlA/tMg6AUOmpTcPJZyf34d0jP6pyR8UAGo8WYLN
+X-Gm-Gg: AZFdTZcr+5oF9OJTNOm1s0yur7HTw0vR8WTmKle/i93wDfqLNNEfv+kVCXldZDslqiB
+	wXc5oJvAQ6XZBU49KyC96nbW2VcKPspJwMPd6bMAtblLrc11cDt6StjBP/FPcxOgfoB8IzPNwtX
+	d1WmSo9TezhJ5RQp6kodCu6y3cAALbfgcdZ9smo40nGn/r0QdKWEm6JZSgboz9WuWY+P+sPWy0m
+	5OUOHDa1fRHiPh6o8kRRxYH9EG2Xe9s10PQQnq/RG0/r87Nw9tShwgOeQmDrdvaEH5j0tj8ZrY+
+	Phk4SMVaYUvS+tuJBhm/64xzN5iERWODbHqJx492NeruopUdwrpfNtUC//yXkife2yomvqj9NRZ
+	HK7WJfChYfpBkWC+mCfQYVp75C6dKLKkb2bOJuOW1teJXt6Dvig1jborUUsPI/r63kQJOjMGZEY
+	UB0/4gdOLDOe7dXME4/kxrK/sbuZGvQhFHPrktJZJq4hp08HYI0dTfe8cYxFOfQ2Vqr+xKvDMlD
+	m5SSYF40FnBZQvzBEMv/sMl0zTQxV8u1gOdbfB1XN4fRlT319YGnXnXbpmv6ZEChwUVCGCjC5fQ
+	k9pBFHxjeAW9RpNyC/9dUQrwrVODfDvHMzQw+Z3wojx7lzVlDpldz4sVaHApcE1igEujoL/vU1S
+	xhs73rDdKC/qCpeEDLQ==
+X-Received: by 2002:a17:90b:240f:b0:3b4:a923:a4e1 with SMTP id 98e67ed59e1d1-3b4a923a59bmr18677084a91.54.1796175620987;
+        Tue, 01 Dec 2026 17:40:20 -0800 (PST)
 Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm44652325a91.14.2026.12.01.17.40.13
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm44652325a91.14.2026.12.01.17.40.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:40:16 -0800 (PST)
+        Tue, 01 Dec 2026 17:40:20 -0800 (PST)
 From: Joey Lu <a0987203069@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -90,16 +91,19 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Joey Lu <a0987203069@gmail.com>
-Subject: [PATCH v10 0/4] phy: nuvoton: extend MA35D1 USB2 PHY driver for dual-port OTG support
-Date: Wed,  2 Dec 2026 09:39:57 +0800
-Message-ID: <20261202014001.424366-1-a0987203069@gmail.com>
+	Joey Lu <a0987203069@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v10 1/4] dt-bindings: phy: nuvoton,ma35d1-usb2-phy: extend for dual-port and OTG
+Date: Wed,  2 Dec 2026 09:39:58 +0800
+Message-ID: <20261202014001.424366-2-a0987203069@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202014001.424366-1-a0987203069@gmail.com>
+References: <20261202014001.424366-1-a0987203069@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_174018_550293_BDD6D9C9 
-X-CRM114-Status: GOOD (  19.35  )
+X-CRM114-CacheID: sfid-20261201_174022_503173_58518AC1 
+X-CRM114-Status: GOOD (  15.36  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,115 +117,113 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MA35D1 SoC has two USB PHY ports managed by a shared hardware block:
+The MA35D1 exposes two USB PHY ports (PHY0 and PHY1) managed by the
+same hardware block (USBPMISCR register in the system-management syscon).
+PHY0 is shared between the DWC2 gadget controller and EHCI0/OHCI0
+through an automatic hardware mux that follows the USB ID pin; PHY1 is
+dedicated to EHCI1/OHCI1.  Because both ports share the same register
+topology a single binding and driver should cover both.
 
-  - PHY0 (USB0): OTG port shared between the DWC2 gadget controller and
-    the EHCI0/OHCI0 host controllers.  A hardware mux automatically routes
-    USB0 signals to the correct controller based on the USB ID pin state.
+Changing '#phy-cells' from const: 0 to enum: [0, 1] lets consumers name
+the port they need while preserving backward compatibility: boards already
+using '#phy-cells = <0>' continue to validate and function unchanged.
 
-  - PHY1 (USB1): dedicated host-only port for EHCI1/OHCI1.
+The two new optional properties:
+  - nuvoton,rcalcode: the resistor calibration trim code is determined at
+    board design time to match the PCB trace impedance.  Both PHY0 and
+    PHY1 values must be supplied together when the property is present.
+  - nuvoton,oc-active-high: the over-current detect polarity depends on
+    the choice of VBUS power switch.
 
-This series extends the existing phy-ma35d1-usb2.c driver and its binding
-to cover both ports and add OTG role-switch support, while keeping full
-backward compatibility with existing device trees.
+Signed-off-by: Joey Lu <a0987203069@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ .../bindings/phy/nuvoton,ma35d1-usb2-phy.yaml | 44 ++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 2 deletions(-)
 
-Changes since v9:
-
-  - phy: restore the original "Copyright (C) 2024 Nuvoton Technology
-    Corp." line; the copyright notice is not changed by this series.
-
-  - phy: use u32 instead of unsigned int for the port index, the
-    helper/local variables and the xlate index.
-
-  - phy: use dev_err() instead of dev_err_probe() in the init callback,
-    as it is not called from probe().
-
-  - phy: drop the unrelated formatting changes in the of_device_id and
-    platform_driver tables, and use a single space before "=" in
-    phy_ops and platform_driver.
-
-  - Patches 1-3 are unchanged.
-
-Changes since v8:
-
-  - dts: set the DWC2 (USB0) register window to 0x40000
-    (0x4020_0000-0x4024_0000, per the MA35D1 spec) instead of 0x1000, so
-    that it covers the per-endpoint FIFO region at 0x1000 + n * 0x1000.
-    The EHCI/OHCI windows were checked against the spec and are
-    unchanged.
-
-  - phy: select MFD_SYSCON in PHY_MA35_USB, as the driver depends on
-    syscon_regmap_lookup_by_phandle().
-
-  - Patches 1 and 3 are unchanged.
-
-Changes since v7:
-
-  - phy: add "depends on USB_ROLE_SWITCH || !USB_ROLE_SWITCH" to
-    PHY_MA35_USB, so a built-in PHY driver cannot be combined with a
-    modular role switch core (link failure on usb_role_switch_register()).
-
-  - phy: restore the PHY reset fallback.  If the PHY is already in
-    operation mode but its clocks do not become stable, reset it and poll
-    again instead of failing immediately.  The reset is still skipped when
-    the already-running PHY reports stable clocks.
-
-  - phy: gate the HUSBH0_GATE clock dynamically again.  The clock is no
-    longer enabled for the whole lifetime of the driver (devm_clk_get()
-    instead of devm_clk_get_enabled()); .power_on/.power_off enable and
-    disable it, and .init enables it around its register accesses.  The
-    gate can therefore close when neither port is powered.
-
-  - phy: nuvoton,oc-active-high: keep writing the polarity bit
-    unconditionally, so that an absent property means active-low as
-    documented in the binding, regardless of what the bootloader left in
-    MISCFCR0.  The bit only affects the EHCI/OHCI host ports' VBUS
-    switch and is irrelevant to the gadget use of PHY0.  This is a new
-    property in this series, and no mainline DT depends on a
-    bootloader-programmed polarity.
-
-  - Patches 1-3 are unchanged.
-
-Changes since v6:
-
-  - phy: update the copyright notice in the rewritten driver header to
-    "2024-2026" instead of "2026", preserving the original 2024 date
-    rather than dropping it.
-
-  - phy: split the unused linux/io.h removal out of patch 4 into its
-    own patch (3/4), since it's unrelated cleanup that predates this
-    series (the driver has never done direct MMIO access; all register
-    access goes through regmap via syscon_regmap_lookup_by_phandle()).
-    Placed immediately before patch 4 since that is the first patch in
-    the series to touch this file.
-
-
-Joey Lu (4):
-  dt-bindings: phy: nuvoton,ma35d1-usb2-phy: extend for dual-port and
-    OTG
-  arm64: dts: nuvoton: ma35d1: add USB controllers and dual-port PHY
-    node
-  phy: nuvoton: phy-ma35d1-usb2: remove unused linux/io.h include
-  phy: nuvoton: phy-ma35d1-usb2: extend to dual-port with OTG support
-
- .../bindings/phy/nuvoton,ma35d1-usb2-phy.yaml |  44 ++-
- .../boot/dts/nuvoton/ma35d1-iot-512m.dts      |  36 +++
- .../boot/dts/nuvoton/ma35d1-som-256m.dts      |  36 +++
- arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       |  65 ++++
- drivers/phy/nuvoton/Kconfig                   |   2 +
- drivers/phy/nuvoton/phy-ma35d1-usb2.c         | 301 ++++++++++++++----
- 6 files changed, 415 insertions(+), 69 deletions(-)
-
-
-base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+diff --git a/Documentation/devicetree/bindings/phy/nuvoton,ma35d1-usb2-phy.yaml b/Documentation/devicetree/bindings/phy/nuvoton,ma35d1-usb2-phy.yaml
+index fff858c909a06..1bd22dd0e5fc5 100644
+--- a/Documentation/devicetree/bindings/phy/nuvoton,ma35d1-usb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/nuvoton,ma35d1-usb2-phy.yaml
+@@ -8,6 +8,18 @@ title: Nuvoton MA35D1 USB2 phy
+ 
+ maintainers:
+   - Hui-Ping Chen <hpchen0nvt@gmail.com>
++  - Joey Lu <yclu4@nuvoton.com>
++
++description:
++  USB 2.0 PHY for the Nuvoton MA35D1 SoC. The PHY node is a standalone
++  platform device that accesses the USB PHY control registers inside the
++  system-management syscon block via the nuvoton,sys phandle.
++
++  PHY0 is the OTG port whose signals are routed to either the DWC2 gadget
++  controller or the EHCI0/OHCI0 host controller by a hardware mux that
++  follows the USB ID pin automatically.
++
++  PHY1 is a dedicated host-only port used by EHCI1/OHCI1.
+ 
+ properties:
+   compatible:
+@@ -15,7 +27,12 @@ properties:
+       - nuvoton,ma35d1-usb2-phy
+ 
+   "#phy-cells":
+-    const: 0
++    enum: [0, 1]
++    description:
++      When 0, the node exposes PHY0 only and consumers reference it
++      with no cell argument. When 1, the single cell selects the port,
++      with 0 for the OTG port (USB0, shared with DWC2 gadget controller)
++      and 1 for the host-only port (USB1).
+ 
+   clocks:
+     maxItems: 1
+@@ -23,7 +40,29 @@ properties:
+   nuvoton,sys:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description:
+-      phandle to syscon for checking the PHY clock status.
++      Phandle to the system-management syscon node providing access to the
++      USB PHY control registers.
++
++  nuvoton,rcalcode:
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 2
++    maxItems: 2
++    items:
++      minimum: 0
++      maximum: 15
++    description:
++      Resistor calibration trim codes for PHY0 and PHY1 respectively.
++      Each 4-bit value is written to the RCALCODE field in USBPMISCR and
++      adjusts the PHY's internal termination resistance. Both entries must
++      be supplied when this property is present; when absent the hardware
++      reset default is used for each port.
++
++  nuvoton,oc-active-high:
++    type: boolean
++    description:
++      When present, the over-current detect input from the VBUS power switch
++      is treated as active-high. The default (property absent) is active-low.
++      This setting is shared by both USB host ports.
+ 
+ required:
+   - compatible
+@@ -42,4 +81,5 @@ examples:
+         clocks = <&clk USBD_GATE>;
+         nuvoton,sys = <&sys>;
+         #phy-cells = <0>;
++        nuvoton,rcalcode = <7 7>;
+     };
 -- 
 2.43.0
 
