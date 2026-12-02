@@ -2,60 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE44606A325
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95A6606A31A
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 16:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QjYSKFAq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0HcMqiCR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l/KBNwJj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Mqfo/oDH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R97Mi4Tne4/jL16rejjKuW/HysmQaWYUeV6Rwq1ljMo=; b=QjYSKFAqFLt+ajK2bS5JucsHhW
-	uNMFtz3a4nWehpsJYdqWRBLMGllaq/4qBNc4n2tAwIjgBOEQnBJO8f4hUfQVDL75uSzjva56I3qok
-	Tf4Sz5h4DkQ5ies1w6jgnvxtYm4wQVXKyy2BllxSD+kVUZDt7kNUkD4zrIPUbbcqFdskv1Cu/oANc
-	NB6Bkoy0M2XHjve6hWnYoIFrGC8j+4iqLK8AOgUyo7Oz0eBNCb+T/WD05o1vFGDLlOanXad8P9G+I
-	WU6ZcTGS+OGh4UYq6jPS16h30QF/idHDzBh2RKOlSS4cF8ZLYFRvWLZDOtcyWU3TF5Iix9R2wSdr1
-	d5sEQT3Q==;
+	bh=Yr7ay0iL3Nv0dyygW9Io++6frbP8H7/HXDgCyVu13oc=; b=l/KBNwJjDG/1qKbTTH1jDCJpBJ
+	B3PMxbN/Ao1sZlBqfmYdCwz/FAOJl6GC7R50lQQIQR9FW3xgoezV1HrE63ALXQY5FrTEFms1N3WvK
+	vmOrLSw0J5Z1NAsAbZt196aRi66ApD48VG2BZnwU645yalLYf0svlmkY5/ORR+9wAsIYfL6aRZHCh
+	Za4SNJ3Y8JxzI/pH9aquwtA64ZE18Ghx6H1olEA/h6gXnRen3ndCbhJKVlrzy+Sb2TDokls5YIZtS
+	qKNuTa/1lZBJ4mxBlP8Wp4ZFzFwVf0Ai+KMB0hVb9dMxcY6PFHAUMrVfQLx+AOUonbELwy2F7oRyc
+	G4epyEYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxT-0000000Bqvi-17As;
-	Wed, 02 Dec 2026 15:09:23 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xYlyT-0000000Brne-0u91;
+	Wed, 02 Dec 2026 15:10:25 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxO-0000000Bqtg-45Xk
-	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 15:09:22 +0000
+	id 1xYlyL-0000000Brgb-3Vp3;
+	Wed, 02 Dec 2026 15:10:22 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D5D60C003C2;
-	Wed,  2 Dec 2026 15:09:25 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 1751F1A18DE;
+	Wed,  2 Dec 2026 15:10:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C42FD6075F;
-	Wed,  2 Dec 2026 15:09:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9AD8D11EA1BEC;
-	Wed, 02 Dec 2026 16:08:57 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D83ED6075F;
+	Wed,  2 Dec 2026 15:10:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C214611EA1BF4;
+	Wed, 02 Dec 2026 16:10:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224148; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=9vm55VvP4o8omsbfoIDbf5Y8VjSLg92VSzv9phOTcKY=;
-	b=0HcMqiCR2rGLRlbOG9A+rcw6ABZO/9hxX7UTRjyACFFaPMNwSzQbqGQe3OlTyRHICgSIuF
-	ekZXsrPBZzbklGLjewR9x/dSMY25mABCYEeV/W5GIwzWSkiHoi6YQIn2AwqtjG4V45wtR9
-	ccwoBef6Bmh9agQqEKdx+1EeWxSBl+AStWm1/TmHzcpIxs59DgPyD2cRPrru7VZQxzbhkQ
-	y5J6jqRXMF46H3hl3aN1nkW62fduSxvSu2OHSDtloOKDfcmPLIahHz/5bbzDV7absOiJQa
-	Fjg5eLM8cfkXnF58LAm0or7Utw0xusvuX6XwW1t7DIH76sQrmPaLjhT7YnwoPg==
+	t=1796224212; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=S2It21LPPlrzuxxBKzVVEww+6gUwohJye568YQ/uzXk=;
+	b=Mqfo/oDHBEQ0aI9Zdg42hS2519R2PUUz4AtiTX9vimHQ35z1uh19wf2cXjonINGFBfNvag
+	NjfV/HhlAqCPlMDrUPN+SQp1xizsTK5p/6V69TH5ar7PocsuQ9Jqag0t5oD+1MjRnPeQZ6
+	ZLV5ny4/2xty07AKIfPXla3Ts638KZhDpY1fC9TOwe9HnequcE5PYnLr6OWK6f55KAZanc
+	pe7M40uFs0M53YJHfpFXz1LOjWXdOVXlM1JtQ0tID8lQRuaPQtH/NN55jlL+q4ci7R6OY+
+	hygITsTxnX90CdwhUK58Azfzm29twiMl/DzzrMia/LPgGXZDVOMypEuT5fNMvA==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Subject: [PATCH v2 00/22] phy: cadence-torrent: rewrite Torrent PHY driver
-Date: Wed, 02 Dec 2026 16:08:45 +0100
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:54 +0100
+Subject: [PATCH v2 09/22] phy: cadence-torrent: move refclk clk_init_data
+ to the stack
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3WNwQ6CMBAFf4X07Jq2giAn/8NwoO0Ca7QlbSUSw
- r9b0KvHSd6bWVhATxhYnS3M40SBnE0gDxnTQ2t7BDKJmeTyLAQ/wTjMoFuDViNE5z3aCLaHyuS
- XUhledHnF0nn02NF7F9+aL4eXuqOOm21bDBTSf97Lk9h2v4jk/yKTAA6mlUaVQhbalFflXHyQP
- Wr3ZM26rh+Deorn0AAAAA==
-X-Change-ID: 20261103-phy-cadence-torrent-ng-8d497bd05f48
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-9-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -81,14 +79,12 @@ Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
  Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, stable@vger.kernel.org, 
- Dmitry Guzman <Dmitry.Guzman@mobileye.com>
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070919_162896_0C884B61 
-X-CRM114-Status: GOOD (  23.38  )
+X-CRM114-CacheID: sfid-20261202_071018_064358_45B2DB45 
+X-CRM114-Status: GOOD (  17.38  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,178 +98,323 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series rewrites the driver for the Cadence Torrent multi-protocol
-PHY (sd0801).
+Simplify registration of the three refclk-related clocks by building
+their struct clk_init_data on the stack instead of keeping a
+clk_init_data member in each clock structure. parent_names becomes a
+fixed-size stack array, dropping a devm_kzalloc().
 
-Motivation
-----------
-The existing phy-cadence-torrent driver hard-codes, for each supported
-configuration, the register values to program. The configuration space
-is large: protocol and associated PLL frequency, DisplayPort bit rate,
-reference clock frequency, spread-spectrum clocking (SSC), number of
-lanes, PHY revision and technology. As a result, every new board or
-standard combination requires a full extra table of opaque register
-values, which is inflexible and hard to maintain.
+struct cdns_torrent_derived_refclk and struct cdns_torrent_received_refclk
+are removed; each clock now embeds a plain struct clk_hw in struct tp_data.
+The container_of helpers are replaced so the clock ops reach struct
+tp_data directly and use the phy_pipe_cmn_ctrl1_0/cmn_cdiag_refclk_ovrd_4
+fields already stored there, instead of going through a per-clock wrapper.
 
-The rewrite aims to:
-
-  - simplify the addition of support for a new board;
-  - support every reference clock frequencies supported by the Cadence
-    Torrent PHY;
-  - support multiple links per standard without restriction (the previous
-    driver, for instance, was limited to two PCIe links);
-  - allow, in the future, the dynamic reconfiguration of the SerDes link
-    rate (for example, to switch between SGMII and 2500BASE-X).
-
-Because this is a complete rewrite, the diff is large and not well suited
-to a line-by-line review. The rewritten driver can be fetched from the
-`phy-cadence-torrent` branch at https://github.com/benjarobin/linux
-
-Design
-------
-The new driver computes the register values instead of hard-coding them:
-
-  - registers that depend on the reference clock frequency or on a PLL
-    frequency are computed at run time, from the reference clock
-    obtained through the clock framework and from the PLL frequency
-    derived from the selected standard;
-  - the remaining registers, which only depend on the standard type, the
-    PHY revision and the technology, are written through one function per
-    register, with an internal table selected by a
-    standard/revision/technology key.
-
-The PHY revision and technology are detected from the PHY identification
-registers, and the DisplayPort link initialization and rate-change
-sequence were rewritten.
-
-Validation
-----------
-Because the rewritten driver computes register values instead of
-hard-coding them, its output was validated against two independent
-references:
-
-  - The Cadence "Torrent Programmers Guide" spreadsheet, for the
-    registers that depend on the reference clock and on the PLL
-    frequencies. The spreadsheet generates (as a CSV) the expected value
-    of every register to write; the values computed by the driver were
-    compared with these expected values over a large number of
-    combinations of reference clock, PLL frequency.
-    To make this comparison feasible, the reference-clock and PLL
-    computation code was extracted into small userspace harnesses,
-    so that many combinations can be swept without booting the hardware,
-    and the results are fed to a comparison tool that checks them against
-    the spreadsheet CSV.
-
-  - The existing driver, for the complete set of programmed registers.
-    Every supported configuration of the old driver was extracted as a
-    test case. Two userspace harnesses were generated:
-     - tp-full-old, mirroring the old cdns_torrent_phy_init() /
-       cdns_torrent_phy_configure_multilink() path;
-     - tp-full-new, mirroring the new tp_configure_links() path.
-    These 2 userspace harnesses run the same test cases (single
-    standards, standard pairs, PCIe-Multilink and internal-SSC variants)
-    and then compare, register by register, the writes performed by each
-    driver for the same configuration. The registers written by both
-    drivers match, with a small number of remaining differences that are
-    all explained (for example, values that were fixed in a later
-    revision of the spreadsheet, or obsolete/unused registers);
-
-The last patch of the series adds a debug trace on every register read
-or write, so the same comparison can also be performed on real hardware
-by capturing the driver logs.
-
-The tooling used for the validation described above is available at:
-https://github.com/benjarobin/cadence-torrent-phy-tooling
-
-Status / testing
-----------------
-The driver has so far been validated on two TI boards:
-
-  - J784S4XEVM: two PCIe links (x2, x4), one DisplayPort link (display
-    output working) and one USB-C port (configured as host);
-  - J721EXCPXEVM: two PCIe links (x2, x1) and a J721EXENETXPANEVM
-    daughter card exposing four Ethernet ports over a single QSGMII
-    link (~1 Gbps per port).
-
-Comments on the overall approach are welcome, as is testing on additional
-hardware, for which Tested-by tags would be appreciated.
-
-Dependency
-----------
-This series should be applied on top of v7.4-rc3. This was done this way
-since the commit "treewide: Convert devm_kmalloc() family to the
-devm_kmalloc_obj() family" introduced conflicts.
-
-To be able to test this driver, it depends on the following series:
-
-  - [1]: needed since the driver requires the consumers to call
-    phy_power_on() and phy_power_off();
-  - [2]: needed otherwise the QSGMII SerDes link is never powered ON.
-
-Both series [1] and [2] are included in this one.
-
-[1] https://lore.kernel.org/all/20261124101747.2432344-1-a-kumar2@ti.com/
-[2] https://lore.kernel.org/all/20260326134929.1696750-1-c-vankar@ti.com/
+No functional change intended.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
-Changes in v2:
-- Split the series into a series of "smaller" patches
-- Addressed the sashiko comments
-- Link to v1: https://patch.msgid.link/20261120-phy-cadence-torrent-ng-v1-0-da2db7125cd7@bootlin.com
+ drivers/phy/cadence/phy-cadence-torrent.c | 144 +++++++++++-------------------
+ 1 file changed, 51 insertions(+), 93 deletions(-)
 
----
-Abhash Kumar Jha (1):
-      drm/bridge: cdns-mhdp8546: Power on/off the PHY in probe/remove
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 2bdc63caec1e..d626e3780cf6 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -276,32 +276,17 @@ static const u32 tp_refclk_driver_mux_table[] = { 1, 0 };
+ struct tp_refclk_driver {
+ 	struct clk_hw hw;
+ 	struct tp_reg_field fields[TP_REFCLK_OUT_NUM_CMN_CONFIG];
+-	struct clk_init_data clk_data;
+ 	u8 parent_index;
+ };
+ 
+ #define tp_refclk_driver_to_clk_data(_hw) \
+ 	container_of(_hw, struct tp_refclk_driver, hw)
+ 
+-struct cdns_torrent_derived_refclk {
+-	struct clk_hw		hw;
+-	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
+-	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
+-	struct clk_init_data	clk_data;
+-};
++#define tp_derived_refclk_to_tp_data(_hw) \
++	container_of(_hw, struct tp_data, derived_refclk)
+ 
+-#define to_cdns_torrent_derived_refclk(_hw) \
+-	container_of(_hw, struct cdns_torrent_derived_refclk, hw)
+-
+-struct cdns_torrent_received_refclk {
+-	struct clk_hw		hw;
+-	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
+-	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
+-	struct clk_init_data	clk_data;
+-};
+-
+-#define to_cdns_torrent_received_refclk(_hw)	\
+-	container_of(_hw, struct cdns_torrent_received_refclk, hw)
++#define tp_received_refclk_to_tp_data(_hw) \
++	container_of(_hw, struct tp_data, received_refclk)
+ 
+ enum cdns_torrent_phy_type {
+ 	TYPE_NONE,
+@@ -394,8 +379,8 @@ struct tp_data {
+ 
+ 	struct clk_hw_onecell_data *clk_hw_data;
+ 	struct tp_refclk_driver refclk_driver;
+-	struct cdns_torrent_derived_refclk derived_refclk;
+-	struct cdns_torrent_received_refclk received_refclk;
++	struct clk_hw derived_refclk;
++	struct clk_hw received_refclk;
+ };
+ 
+ enum phy_powerstate {
+@@ -1665,28 +1650,28 @@ static int cdns_torrent_dp_multilink_init(struct tp_data *tp_data,
+ 
+ static int tp_derived_refclk_enable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
++	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 1);
+-	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 1);
++	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 1);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
+ 
+ 	return 0;
+ }
+ 
+ static void tp_derived_refclk_disable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
++	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 0);
+-	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 0);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
++	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 0);
+ }
+ 
+ static int tp_derived_refclk_is_enabled(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
++	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
+ 	u16 val;
+ 
+-	val = tp_reg_field_read(derived_refclk->cmn_cdiag_refclk_ovrd_4);
++	val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
+ 	return !!val;
+ }
+ 
+@@ -1698,17 +1683,14 @@ static const struct clk_ops tp_derived_refclk_ops = {
+ 
+ static int tp_derived_refclk_register(struct tp_data *tp_data)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk;
++	struct clk_init_data init_data = { .flags = 0 };
+ 	struct device *dev = tp_data->dev;
+-	struct clk_init_data *init;
+ 	const char *parent_name;
+ 	char clk_name[100];
+ 	struct clk_hw *hw;
+ 	struct clk *clk;
+ 	int ret;
+ 
+-	derived_refclk = &tp_data->derived_refclk;
+-
+ 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
+ 		 tp_clk_names[CDNS_TORRENT_DERIVED_REFCLK]);
+ 
+@@ -1718,23 +1700,16 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
+ 		return PTR_ERR(clk);
+ 	}
+ 
+-	init = &derived_refclk->clk_data;
+-
+ 	if (clk) {
+ 		parent_name = __clk_get_name(clk);
+-		init->parent_names = &parent_name;
+-		init->num_parents = 1;
++		init_data.parent_names = &parent_name;
++		init_data.num_parents = 1;
+ 	}
+-	init->ops = &tp_derived_refclk_ops;
+-	init->flags = 0;
+-	init->name = clk_name;
++	init_data.ops = &tp_derived_refclk_ops;
++	init_data.name = clk_name;
+ 
+-	derived_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
+-	derived_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
+-
+-	derived_refclk->hw.init = init;
+-
+-	hw = &derived_refclk->hw;
++	hw = &tp_data->derived_refclk;
++	hw->init = &init_data;
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
+@@ -1746,26 +1721,26 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
+ 
+ static int tp_received_refclk_enable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
++	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 1);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
+ 	return 0;
+ }
+ 
+ static void tp_received_refclk_disable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
++	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 0);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
+ }
+ 
+ static int tp_received_refclk_is_enabled(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
++	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
+ 	u16 val, cmn_val;
+ 
+-	val = tp_reg_field_read(received_refclk->phy_pipe_cmn_ctrl1_0);
+-	cmn_val = tp_reg_field_read(received_refclk->cmn_cdiag_refclk_ovrd_4);
++	val = tp_reg_field_read(&tp_data->phy_pipe_cmn_ctrl1_0);
++	cmn_val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
+ 
+ 	return val && !cmn_val;
+ }
+@@ -1778,17 +1753,14 @@ static const struct clk_ops tp_received_refclk_ops = {
+ 
+ static int tp_received_refclk_register(struct tp_data *tp_data)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk;
++	struct clk_init_data init_data = { .flags = 0 };
+ 	struct device *dev = tp_data->dev;
+-	struct clk_init_data *init;
+ 	const char *parent_name;
+ 	char clk_name[100];
+ 	struct clk_hw *hw;
+ 	struct clk *clk;
+ 	int ret;
+ 
+-	received_refclk = &tp_data->received_refclk;
+-
+ 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
+ 		 tp_clk_names[CDNS_TORRENT_RECEIVED_REFCLK]);
+ 
+@@ -1798,23 +1770,16 @@ static int tp_received_refclk_register(struct tp_data *tp_data)
+ 		return PTR_ERR(clk);
+ 	}
+ 
+-	init = &received_refclk->clk_data;
+-
+ 	if (clk) {
+ 		parent_name = __clk_get_name(clk);
+-		init->parent_names = &parent_name;
+-		init->num_parents = 1;
++		init_data.parent_names = &parent_name;
++		init_data.num_parents = 1;
+ 	}
+-	init->ops = &tp_received_refclk_ops;
+-	init->flags = 0;
+-	init->name = clk_name;
++	init_data.ops = &tp_received_refclk_ops;
++	init_data.name = clk_name;
+ 
+-	received_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
+-	received_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
+-
+-	received_refclk->hw.init = init;
+-
+-	hw = &received_refclk->hw;
++	hw = &tp_data->received_refclk;
++	hw->init = &init_data;
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
+@@ -1865,6 +1830,9 @@ static int tp_refclk_driver_set_parent(struct clk_hw *hw, u8 index)
+ 	struct tp_refclk_driver *refclk = tp_refclk_driver_to_clk_data(hw);
+ 	u16 val;
+ 
++	if (index >= ARRAY_SIZE(tp_refclk_driver_mux_table))
++		return -EINVAL;
++
+ 	val = tp_refclk_driver_mux_table[index];
+ 	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], val);
+ 	return 0;
+@@ -1881,23 +1849,16 @@ static const struct clk_ops tp_refclk_driver_ops = {
+ 
+ static int tp_refclk_driver_register(struct tp_data *tp_data)
+ {
+-	struct tp_refclk_driver *refclk_driver;
++	struct clk_init_data init_data = { .flags = 0 };
+ 	struct device *dev = tp_data->dev;
+-	struct clk_init_data *init;
+-	const char **parent_names;
+-	unsigned int num_parents;
++	const char *parent_names[ARRAY_SIZE(tp_refclk_driver_parent_idx)];
++	u32 num_parents;
+ 	char clk_name[100];
+ 	struct clk_hw *hw;
+-	int i, ret;
+-
+-	refclk_driver = &tp_data->refclk_driver;
++	int ret;
+ 
+ 	num_parents = ARRAY_SIZE(tp_refclk_driver_parent_idx);
+-	parent_names = devm_kzalloc(dev, (sizeof(char *) * num_parents), GFP_KERNEL);
+-	if (!parent_names)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < num_parents; i++) {
++	for (u32 i = 0; i < num_parents; ++i) {
+ 		hw = tp_data->clk_hw_data->hws[tp_refclk_driver_parent_idx[i]];
+ 		if (IS_ERR_OR_NULL(hw)) {
+ 			dev_err(dev, "No parent clock for refclk driver clock\n");
+@@ -1909,20 +1870,17 @@ static int tp_refclk_driver_register(struct tp_data *tp_data)
+ 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
+ 		 tp_clk_names[CDNS_TORRENT_REFCLK_DRIVER]);
+ 
+-	init = &refclk_driver->clk_data;
+-
+-	init->ops = &tp_refclk_driver_ops;
+-	init->flags = CLK_SET_RATE_NO_REPARENT;
+-	init->parent_names = parent_names;
+-	init->num_parents = num_parents;
+-	init->name = clk_name;
++	init_data.ops = &tp_refclk_driver_ops;
++	init_data.flags = CLK_SET_RATE_NO_REPARENT;
++	init_data.parent_names = parent_names;
++	init_data.num_parents = num_parents;
++	init_data.name = clk_name;
+ 
+ 	/* Enable Derived reference clock as default */
+-	tp_reg_field_write(&refclk_driver->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
++	tp_reg_field_write(&tp_data->refclk_driver.fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
+ 
+-	refclk_driver->hw.init = init;
+-
+-	hw = &refclk_driver->hw;
++	hw = &tp_data->refclk_driver.hw;
++	hw->init = &init_data;
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
 
-Benjamin Robin (19):
-      dt-bindings: phy: cadence-torrent: make cdns,num-lanes optional again
-      dt-bindings: phy: cadence-torrent: add phy-mode constants
-      phy: cadence-torrent: make cdns,num-lanes optional again
-      phy: cadence-torrent: rename symbols to prepare for rewrite
-      phy: cadence-torrent: replace regmap with readw/writew
-      phy: cadence-torrent: move refclk clk_init_data to the stack
-      phy: cadence-torrent: drop diag_tx_drv from DP voltage coeff
-      phy: cadence-torrent: use link lane count and mlane for DP config
-      phy: cadence-torrent: use devm_of_clk_add_hw_provider()
-      phy: cadence-torrent: rework subnode parsing and lane validation
-      phy: cadence-torrent: rework ref clock init and probe cleanup
-      phy: cadence-torrent: factor out DP PLL frequency update
-      phy: cadence-torrent: store clock and reset handles only on success
-      phy: cadence-torrent: unify link configuration in the probe
-      phy: cadence-torrent: allow config on an already-configured DP link
-      phy: cadence-torrent: track current DP link bit rate
-      phy: cadence-torrent: rework suspend/resume to restore link config
-      phy: cadence-torrent: rewrite Torrent PHY driver
-      phy: cadence-torrent: support 8 lanes on the sd0801 PHY
-
-Chintan Vankar (1):
-      arm64: dts: ti: k3-j7200: Fix QSGMII overlay by adding SERDES PHY
-
-Dmitry Guzman (1):
-      phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
-
- .../bindings/phy/phy-cadence-torrent.yaml          |    9 +-
- .../dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso     |    3 +-
- .../gpu/drm/bridge/cadence/cdns-mhdp8546-core.c    |   11 +-
- drivers/phy/cadence/phy-cadence-torrent.c          | 9411 +++++++++-----------
- include/dt-bindings/phy/phy-cadence.h              |    7 +
- 5 files changed, 4438 insertions(+), 5003 deletions(-)
----
-base-commit: 6515d69692fb374d01e3dc95eef53047ca8f947c
-change-id: 20261103-phy-cadence-torrent-ng-8d497bd05f48
-
-Best regards,
---  
-Benjamin Robin <benjamin.robin@bootlin.com>
+-- 
+2.56.1
 
 
 -- 
