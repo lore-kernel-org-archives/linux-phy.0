@@ -2,138 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4067606A329
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 04:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E59C606A334
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 04:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CCm/B9Ow;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AwyKZ9qr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c1QXiaUS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WMVw83Vt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NR1F0bU8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MWw/MLiXzsa/USCKAXbLmi6QQI0ZNtDZSYPDXvg0+tw=; b=CCm/B9OwAPtuPf0LCeGuc+ex4u
-	c1kZZV4EyTGOPmrZqWdwjGQLab6ZyWERPJegELlNOsaBGrPAaGLCd7uRueYuVYLsNtOF0KlVYidsF
-	GmMxegf6t+P1l+pr3d62Knu1EHsQeR2Gqo1zLN9lLfAqt5uCZl0yQU5Gj9oz8UkjHIIVABzPsK7X8
-	iVId9TrOaaETJtcnyv6xXXBTqu7Aw3HVRrmx/Xkc/V1cyxJSqf5O2FjSIA4zxphuDn/k91CbWPEPN
-	/V12EhMMn1MJtSisdzSAVQxK+HOnulI4Sz2+bOEVf8aUieA6/xrKTSprKpuejsOG9BeK2i7+Uj9as
-	vDoc1g9w==;
+	bh=UwEB8jWEJ6DtTXwyvsOoIzeFY5xCtLrVxgWOBpPe8Y8=; b=WMVw83VtTCVrzTIPZ7YG3Ac62K
+	C7AjFYhabOmhFZnBPUz4gld9MoMd3Sm04oMxBurt7brafaASHWoIJFX8NDrDyL55WZ2I1Tf98q7tS
+	9qBw56Cv56D85w1WiYLt2UVDaFYRHdfXRe6Q2K/hOVYQp5ObWIPEKFQfcze1i+RfIc4QuiAklBgGS
+	8+sJ+UTR3UkPGl89Nt59jiZs04/pq8EOPdYaYHzjcK0b3G+M3ADGSmqwR6upnEyEpxvLFGp7LIleX
+	l+wM9uUxB+pNAQ8OfIHfFtsJbRG5fLgTX7IucO+3q8uyyH/xoEtYHu87KtQXYhKWRQfH2ELpIPMnA
+	juXoL+/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcGk-0000000AD5y-1ihb;
-	Wed, 02 Dec 2026 04:48:38 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xYcI4-0000000ADBs-2IJ3;
+	Wed, 02 Dec 2026 04:50:00 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcGh-0000000AD4s-2o9K
+	id 1xYcI2-0000000ADBm-3ai6
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 04:48:37 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22u8UB1858200
-	for <linux-phy@lists.infradead.org>; Wed, 2 Dec 2026 04:48:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=Rl5eRP3/gRvH8RCBy97f6M7gBdgqlqLO1nI
-	TyMjzD/E=; b=AwyKZ9qr6QOClqbHoeDvI8T4tLmpSCamTLx8g22TKqHXM8RIaFS
-	2pbpnqBBKRNoQsaNHaSh1b7x8ADM3VgIYjvbP5MNjNuj0ZEp51Gk+u1PegtScVxF
-	93hLpI25foRt2pP8PCm7StEuImkcB3xEg+xEpYdKISCOjpt5T9kSbk60tnMkKf+n
-	ZeFBOJNcFdgerLxajkkrgYRHfDGesL5HuY1BwXUsiPyMrTV/iQVUFLwOjHElauLb
-	Kkqmz/v9tELucdfAuxcqQ4RUpFbGtoMIyxLd+o9MRW9DUeFoQQ6A+yvDW7BqjTxk
-	uTZUvFzApAVsocagwxGxbuEDC4WoDBVfbbg==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja5p9hg8u-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Wed, 02 Dec 2026 04:48:34 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso12502116eec.0
-        for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 20:48:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796186914; x=1796791714; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rl5eRP3/gRvH8RCBy97f6M7gBdgqlqLO1nITyMjzD/E=;
-        b=c1QXiaUS3uXrMlYf+YkPxxlhxZOnoETan4PSyF6Xa5oOAmtLRn8L/BGEtM/TtvPMmV
-         FXv0RBz1H7uG0t5x2Csj3LaY3kokV3grd/rvtg/V3CGjUoOtT1mI4n2stfuBG4F2aHul
-         2LBs2wRFtBtTqRBQhRzbThpc/QKmbqot9yWu4kWYWkfHmuK9ci513Ihl80HEg8zsJvmT
-         p8Byw+L5pJcW77Sz9CNQC3po0XCQg1UpbDFtyb6hbh3M7qYuxKz/PfBMKrW1VFxEwYI5
-         4fCrogD8bTIqOmXl2Nz1ihSDRlHYW3Q2QVz12wTUfjgMviv93Isyysw8Nq72ytBoZXuu
-         3+TQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796186914; x=1796791714;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rl5eRP3/gRvH8RCBy97f6M7gBdgqlqLO1nITyMjzD/E=;
-        b=arn5N3mKg1szHi4eDuWb+AYLalnmIsMrHa1WoJDopSG3hXcj+6lsSJAmSr+S60idMj
-         bd7XbqylolNOJdVYKeCFjIPv7Fr6SKOTW8l42dU2ngeaDfbKZdgapYzdLA5ccpIxpgjC
-         8hdC4Db3Sgb2WDYHKX3VTyCHljRvfyw2ZvU8sWxHrXHUlliDfcj51aWFjIckY2MndkP/
-         3sAuLnb1omEc/t990qix6zgH02VJ72QnTxY4xlRji+JcaSSVT89jW7owq4ABO+bV4cn7
-         Z7VV+sO4HPrg2P0rqWgTiQyI33ip0JjDipfDHj9jbo9TAQ23SCcSSmDj5cc4HyfHpEyu
-         tLzA==
-X-Forwarded-Encrypted: i=1; AL+hErEfJxeDJeUBcSy7F/TcJHzP1v2S3kF2+wDEToYG1TTR5NLxpJdAXL1H2WzFcpSzm4c4CntS2oO//kg=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/23VePZ/T8Vcrzaqw2c/KiRk2IKKRMSfYALLa1ahjKgjUVCYFo
-	hnsJSPk1J2bLlR7bgfDXQAiELLmONpxA8N6d0HYT4YgTCr46w3203t/P/Xyczp8evhATngF7HBF
-	iTb4tzBxuTG3EADHUYg0RXAcD3rxKfAWFkOS6Orchr6EzmWR1IR7pBRVY9pvQYHGgvZ4a5VNBcC
-	Op
-X-Gm-Gg: AZFdTZd3wConB4ur90Tot0kMfbsv/b5dduLvkvkWYbw6CTnw8bol2jaXvuVg+gG6vuh
-	mrPSiVsyn3JQ9DJPCDgnwriMhnDTBPy1fWfCd3RpY8leDJsgXD4wqcCWqQMuet4ZQB122aXWKix
-	W0gah3TY3x3NbdzB7NccHvOXHY+khSnpF7ZA4ngQgamCyQvPbrgK01LHjnuajhfpyP7YvvrH7po
-	1tE0fn2Sn6aNrQgTmRUM3pdagZf7Q0OF9iY7SoBAEQDzCRzvbT1bva/f3/ZsraO7WIy0gWZKZDN
-	tseFjYM6U5N8HNAkdgx76ZqKhCWP2RIjBYNPveYF0jqZ98o2BNdVqE4T2P5LWSHXUaPSpYUqucw
-	2T8dCb/GSHdaf+aa4Rq/7G3twTuL1mb0gzP6SdE/nio4u7DafwdxVqcZ2xLKGQUOqN3ziz2t9YT
-	ImzHnbFkKPZ+M0uoUBkGGJm8JqsqQ=
-X-Received: by 2002:a05:7301:182d:b0:386:b801:cd06 with SMTP id 5a478bee46e88-386b801cd3bmr26770062eec.40.1796186913527;
-        Tue, 01 Dec 2026 20:48:33 -0800 (PST)
-X-Received: by 2002:a05:7301:182d:b0:386:b801:cd06 with SMTP id 5a478bee46e88-386b801cd3bmr26770037eec.40.1796186913021;
-        Tue, 01 Dec 2026 20:48:33 -0800 (PST)
-Received: from hu-eserrao-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm140598726eec.10.2026.12.01.20.48.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:48:32 -0800 (PST)
-From: Elson Serrao <elson.serrao@oss.qualcomm.com>
-To: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
-        abelvesa@kernel.org, konrad.dybcio@oss.qualcomm.com,
-        dmitry.baryshkov@oss.qualcomm.com
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] phy: qcom: qmp-combo: Fix AON toggle register presence check
-Date: Tue,  1 Dec 2026 20:48:31 -0800
-Message-Id: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	Wed, 02 Dec 2026 04:49:58 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3F7DE43D1D;
+	Wed,  2 Dec 2026 04:49:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439161F00896;
+	Wed,  2 Dec 2026 04:49:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796186998;
+	bh=gnKTMMZt+gGM0w+JCJaziPIY+QLY64J0OvJPAScqT5U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NR1F0bU80JFWYrua2VHRveqhKfIDZoGWc3F8BCKOo+BVfbt2wWv7KZYzM2+sHwpEM
+	 TN8nwLLiWYV9qaCGE+mkpY3dymvEPbkV19GbtkO4JBA30wcHF4tIf1NbCyKScJ3M85
+	 S8hp/+fPiV9XjhdcVUZi+dR22H934YzVTiO8G8YCS/iX9ZglGag4Pk3mBC+e/0ef/D
+	 10PCr89WxGyW7FrVhf6wW16GHwwQccToWYvlftGALkYiuw4kZSkQdfNNvtlRmdiEJJ
+	 nYqbQPt9ChWYx9TfS1H73wws//hq+BPykPX1/CMkNNQ/q2XbEG9LNCOE2nxI9Std1A
+	 iTzW6yaAYgarQ==
+Message-ID: <ae08e8df-29dd-44e7-8add-ce8684c7cd55@kernel.org>
+Date: Wed, 2 Dec 2026 04:49:53 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Authority-Analysis: v=2.4 cv=Ft6QbGrq c=1 sm=1 tr=0 ts=6b0fa322 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=en5Wsr_ZPYP0Fusxmy4A:9 a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX49l110aeuOHe
- z5yaEkB4ish9E8GvOz2YdjGgZrSmwtD9HlfyGoVP2ANje8WgFL6XizvHa5HRgvvKHcHBwDKejNo
- nx3W3V3Ktz5oytv43mEVD8Vx4S3Ne2c=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX+CjUL3O5MFIW
- FMNsxAkMPJRk/D4Rn9edaYiUUPROLMMJpczo03KGjr8zgn4MHGlg63FE7QzpsUrpBnibx7lpKek
- bD22kvADp1J/rxDHkJRDRNxKBwTUGLSuROos6zOm9RsQEo3HtSFPLOOX8dRrLzGeqeiHlz2m7Id
- dZBNpIpUsWpDr9hyU3XrLj1OsA+sNWYhPozi6lTVldJFfagx99eZM9+SwwnaF6BkpytCFtrFK1e
- ept4U4wg1sSdKqfta3vHvdG483XzxBJ5mi1mMmQyp6MOLo4D0HA964ljYukZk45tobEJZdw7vFh
- AzjmDob+hzbt3ZZarb1CjxqVfe5tQBwLo1Z02i5o4EtSYzzG4vpmL6dWbxGC5seNI2d4fUep/Ws
- W4sG+AynFxiAr+Z3L5zhW91uB8UJtQMR8Q5HbQM8Ib7KimPwg2W41JJsLfCbWr+mhDDCVz5VLvO
- VvYTHRY2K1kV9vGXUfw==
-X-Proofpoint-ORIG-GUID: 32z3SzgeJxNpuWDhC-QL9F_XSPuLL90I
-X-Proofpoint-GUID: 32z3SzgeJxNpuWDhC-QL9F_XSPuLL90I
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 malwarescore=0 adultscore=0 suspectscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 clxscore=1011
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020018
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_204835_726159_C29F7237 
-X-CRM114-Status: GOOD (  16.49  )
-X-Spam-Score: -2.8 (--)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] dt-bindings: phy: qcom: Add common qcom,csi2-phy
+To: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ gjorgji.rosikopulos@oss.qualcomm.com,
+ hariram.purushothaman@oss.qualcomm.com, akapatra@quicinc.com,
+ jigarkumar.zala@oss.qualcomm.com, linux-phy@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
+ <reD4z74DxiR_o1xMByCWdneFnBFr-N29k9ZG84ngbmFWrh7ZrfWEARjQm2iEDkiKkQ60l52LHATMvO1EU0D1rw==@protonmail.internalid>
+ <20261201210207.1049452-2-anusha.nandi@oss.qualcomm.com>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261201210207.1049452-2-anusha.nandi@oss.qualcomm.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,137 +116,295 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver decides whether to clear the AON toggle enable bits by using
-the USB AON toggle enable register offset as a presence indicator. On V10
-PHYs, that register resides at offset 0x00 in the COM AON register space,
-causing the check to evaluate false. As a result, the AON toggle bits are
-never cleared.
+On 01/12/2026 21:02, Anusha Arun Nandi wrote:
+> SA8775P, QCS8300 and SC7280 CSI2 PHYs are bit-for-bit identical in
+> devicetree shape (ports, bus-type, data-lanes, operating-points-v2,
+> clocks, single "top" power-domain, vdda-hs/vdda-lp supplies).
+> 
+> Describe all three with a single qcom,csi2-phy.yaml and a compatible
+> oneOf, rather than one standalone schema per SoC. QCS8300 is further
+> required to be paired with a qcom,sa8775p-csi2-phy fallback
+> compatible. This lets the driver bind QCS8300 nodes via its
+> qcom,sa8775p-csi2-phy match entry rather than carrying a duplicate.
+> 
+> qcom,x1e80100-csi2-phy.yaml is a separate PHY with a different shape
+> (3 clocks, 3 power-domains, different supply names, DPHY split-mode
+> support) and is left untouched, but port@0's DPHY split-mode
+> definition (two endpoints, lane-count constraint) is cloned into this
+> schema rather than dropped, since this PHY supports the same split
+> mode.
 
-Add a dedicated flag to indicate the presence of AON toggle registers and
-use it to guard the corresponding register accesses. Also rename the
-aon_toggle mapping and offsets to com_aon, as they represent the COM AON
-register space rather than a single toggle register.
+Which is alot of cloning.
 
-Fixes: eca0e717aab1 ("phy: qualcomm: qmp-combo: Add support for Hawi SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
----
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 27 +++++++++++++----------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+> The supply names are vdda-hs/vdda-lp rather than the hardware's own
+> power-rail names, since those names aren't guaranteed to stay
+> consistent across future platforms using this binding.
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-index 3acf28c7d7b2..35fcf8681c62 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-@@ -2513,7 +2513,7 @@ struct qmp_combo_offsets {
- 	u16 dp_txa;
- 	u16 dp_txb;
- 	u16 dp_dp_phy;
--	u16 aon_toggle;
-+	u16 com_aon;
- 	u16 usb4_serdes;
- 	u16 usb4_pcs;
- };
-@@ -2592,6 +2592,7 @@ struct qmp_phy_cfg {
- 	unsigned int pcs_usb_offset;
- 
- 	bool invert_cc_polarity;
-+	bool has_aon_toggle;
- };
- 
- struct qmp_combo {
-@@ -2600,7 +2601,7 @@ struct qmp_combo {
- 	const struct qmp_phy_cfg *cfg;
- 
- 	void __iomem *com;
--	void __iomem *aon_toggle;
-+	void __iomem *com_aon;
- 
- 	void __iomem *serdes;
- 	void __iomem *tx;
-@@ -2749,7 +2750,7 @@ static const struct qmp_combo_offsets qmp_combo_offsets_v8 = {
- 
- static const struct qmp_combo_offsets qmp_combo_offsets_v10 = {
- 	.com		= 0x0000,
--	.aon_toggle	= 0x0400,
-+	.com_aon	= 0x0400,
- 	.txa		= 0x1400,
- 	.rxa		= 0x1600,
- 	.txb		= 0x1800,
-@@ -3065,6 +3066,7 @@ static const struct qmp_phy_cfg hawi_usb3dpphy_cfg = {
- 	.pcs_usb_tbl_num	= ARRAY_SIZE(hawi_usb3_pcs_usb_tbl),
- 
- 	.regs			= qmp_v10_usb3phy_regs_layout,
-+	.has_aon_toggle		= true,
- 	.reset_list		= msm8996_usb3phy_reset_l,
- 	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
- 	.vreg_list		= qmp_phy_vreg_l,
-@@ -3428,6 +3430,7 @@ static const struct qmp_phy_cfg glymur_usb3dpphy_cfg = {
- 	.configure_dp_phy	= qmp_v8_configure_dp_phy,
- 
- 	.regs			= qmp_v8_n3_usb43dpphy_regs_layout,
-+	.has_aon_toggle		= true,
- 	.reset_list		= msm8996_usb3phy_reset_l,
- 	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
- 	.vreg_list		= qmp_phy_vreg_refgen,
-@@ -4095,17 +4098,17 @@ static int qmp_combo_com_init(struct qmp_combo *qmp, bool force)
- 	void __iomem *pcs_aon = qmp->pcs_aon;
- 	void __iomem *pcs = qmp->pcs;
- 	void __iomem *com = qmp->com;
--	void __iomem *aon_toggle;
-+	void __iomem *aon_base;
- 	int ret;
- 	u32 val;
- 
- 	if (!force && qmp->init_count++)
- 		return 0;
- 
--	if (qmp->aon_toggle)
--		aon_toggle = qmp->aon_toggle;
-+	if (qmp->com_aon)
-+		aon_base = qmp->com_aon;
- 	else
--		aon_toggle = qmp->pcs_aon;
-+		aon_base = qmp->pcs_aon;
- 
- 	if (qmp->qmpphy_mode == QMPPHY_MODE_USB4) {
- 		pcs = qmp->usb4_pcs;
-@@ -4155,9 +4158,9 @@ static int qmp_combo_com_init(struct qmp_combo *qmp, bool force)
- 			SW_USB4PHY_RESET_MUX | SW_USB4PHY_RESET);
- 
- 	/* override hardware control for reset of qmp phy */
--	if (aon_toggle && cfg->regs[QPHY_AON_TOGGLE_ENABLE]) {
--		qphy_clrbits(aon_toggle, cfg->regs[QPHY_AON_TOGGLE_ENABLE], 0x1);
--		qphy_clrbits(aon_toggle, cfg->regs[QPHY_DP_AON_TOGGLE_ENABLE], 0x1);
-+	if (aon_base && cfg->has_aon_toggle) {
-+		qphy_clrbits(aon_base, cfg->regs[QPHY_AON_TOGGLE_ENABLE], 0x1);
-+		qphy_clrbits(aon_base, cfg->regs[QPHY_DP_AON_TOGGLE_ENABLE], 0x1);
- 	}
- 
- 	/* Use software based port select and switch on typec orientation */
-@@ -5386,8 +5389,8 @@ static int qmp_combo_parse_dt(struct qmp_combo *qmp)
- 	}
- 	qmp->dp_dp_phy = base + offs->dp_dp_phy;
- 
--	if (offs->aon_toggle)
--		qmp->aon_toggle = base + offs->aon_toggle;
-+	if (offs->com_aon)
-+		qmp->com_aon = base + offs->com_aon;
- 
- 	qmp->usb4_serdes = base + offs->usb4_serdes;
- 	qmp->usb4_pcs = base + offs->usb4_pcs;
--- 
-2.34.1
+Shape appears twice here, I suspect a bit of LLMese needs tidying up.
+
+Leaving that aside you _could_ represent all of the different changes 
+you want in the existing PHY description.
+
+> Co-developed-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+> Signed-off-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+> Signed-off-by: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+> ---
+>   .../bindings/phy/qcom,csi2-phy.yaml           | 201 ++++++++++++++++++
+>   1 file changed, 201 insertions(+)
+>   create mode 100644 Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+
+Leading me to my second point why is this file now the core file with 
+the x1e/x2e file being the odd one out. You end up with _alot_ of copy/paste
+
+By my count you're one clock, two power-domains and two different rail 
+names.
+
+> diff --git a/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+> new file mode 100644
+> index 000000000000..44791802a3ed
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+> @@ -0,0 +1,201 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +# Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/qcom,csi2-phy.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm CSI2 PHY
+> +
+> +maintainers:
+> +  - Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+> +
+> +description:
+> +  Qualcomm MIPI CSI2 D-PHY. Connects MIPI CSI2 sensors to Qualcomm's Camera
+> +  CSI Decoder.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - enum:
+> +          - qcom,sa8775p-csi2-phy
+> +          - qcom,sc7280-csi2-phy
+> +      - items:
+> +          - enum:
+> +              - qcom,qcs8300-csi2-phy
+> +          - const: qcom,sa8775p-csi2-phy
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 2
+> +
+> +  clock-names:
+> +    items:
+> +      - const: core
+> +      - const: timer
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  operating-points-v2: true
+> +
+> +  opp-table:
+> +    type: object
+> +
+> +  power-domains:
+> +    items:
+> +      - description: Titan Top GDSC - Titan ISP Block, Global Distributed Switch Controller.
+> +
+> +  power-domain-names:
+> +    items:
+> +      - const: top
+
+I'm finding this a bit suspect. Up to v3 my submission was one power 
+domain, then we added MX/MMCX because the camcc lists those rails, 
+you're saying here your PHYs don't have those rails ?
+
+Odd, to be honest, doesn't sound right.
+
+> +
+> +  vdda-hs-supply:
+> +    description: Phandle to PHY supply.
+> +
+> +  vdda-lp-supply:
+> +    description: Phandle to PLL supply.
+
+But what is the justification for giving these names instead of voltages 
+? If you name them by voltage what are those voltages.
+
+Ok, checked the inline CAMSS for this - sa8755p and qcs8300 are 
+vreg_l4a_0p88 and vreg_l1c_1p2, sc7280 is vreg_l10c_0p88 and 
+vreg_l6b_1p2 so these are two new names.
+
+Documentation/devicetree/bindings/media/qcom,qcs8300-camss.yaml: 
+    vdda-phy-supply = <&vreg_l4a_0p88>;
+Documentation/devicetree/bindings/media/qcom,sa8775p-camss.yaml: 
+    vdda-phy-supply = <&vreg_l4a_0p88>;
+
+Documentation/devicetree/bindings/media/qcom,sc7280-camss.yaml: 
+   vdda-pll-supply = <&vreg_l6b_1p2>;
+
+So these are two new names, why ? We've established the PHY binding 
+names by voltage.
+
+> +
+> +  ports:
+> +    $ref: /schemas/graph.yaml#/properties/ports
+> +
+> +    properties:
+> +      port@0:
+> +        $ref: /schemas/graph.yaml#/$defs/port-base
+> +        description:
+> +          Sensor input. Always present. A single sensor is described by a
+> +          single endpoint with one to four data lanes, numbered 1-4. The
+> +          clock lane is position 0.
+> +
+> +          DPHY split mode, where two independent sensors share the PHY, is
+> +          described by two endpoints. endpoint@0 uses data lanes 1 or 1-2,
+> +          clock lane position 0; endpoint@1 uses data lane 3, clock lane
+> +          position 4.
+> +
+> +        unevaluatedProperties: false
+> +
+> +        patternProperties:
+> +          "^endpoint(@[01])?$":
+> +            $ref: /schemas/media/video-interfaces.yaml#
+> +            unevaluatedProperties: false
+> +            properties:
+> +              bus-type:
+> +                enum:
+> +                  - 1 # MEDIA_BUS_TYPE_CSI2_CPHY
+> +                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
+> +                default: 4
+> +
+> +              data-lanes:
+> +                minItems: 1
+> +                maxItems: 4
+> +                items:
+> +                  minimum: 1
+> +                  maximum: 4
+> +                description:
+> +                  Data lane positions following this endpoint's clock
+> +                  lane. Positions are a per-port logical numbering, not
+> +                  package pad or ball positions.
+> +
+> +            required:
+> +              - data-lanes
+> +              - remote-endpoint
+> +
+> +        allOf:
+> +          - if:
+> +              required:
+> +                - endpoint@1
+> +            then:
+> +              properties:
+> +                endpoint@0:
+> +                  properties:
+> +                    data-lanes:
+> +                      maxItems: 2
+> +                      items:
+> +                        maximum: 2
+> +                endpoint@1:
+> +                  properties:
+> +                    data-lanes:
+> +                      items:
+> +                        - const: 3
+> +              required:
+> +                - endpoint@0
+> +
+> +      port@1:
+> +        $ref: /schemas/graph.yaml#/properties/port
+> +        description: Output to the CAMSS CSID controller.
+> +
+> +    required:
+> +      - port@0
+> +      - port@1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - interrupts
+> +  - operating-points-v2
+> +  - power-domains
+> +  - power-domain-names
+> +  - vdda-hs-supply
+> +  - vdda-lp-supply
+> +  - ports
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/qcom,sa8775p-camcc.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/media/video-interfaces.h>
+> +
+> +    phy@ac9c000 {
+> +        compatible = "qcom,sa8775p-csi2-phy";
+> +        reg = <0x0ac9c000 0x2000>;
+> +
+> +        clocks = <&camcc CAM_CC_CSIPHY0_CLK>,
+> +                 <&camcc CAM_CC_CSI0PHYTIMER_CLK>;
+> +        clock-names = "core",
+> +                      "timer";
+> +
+> +        interrupts = <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>;
+> +
+> +        operating-points-v2 = <&csiphy_opp_table>;
+> +
+> +        power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+> +        power-domain-names = "top";
+> +
+> +        vdda-hs-supply = <&vreg_l4a>;
+> +        vdda-lp-supply = <&vreg_l1c>;
+> +
+> +        ports {
+> +            #address-cells = <1>;
+> +            #size-cells = <0>;
+> +
+> +            port@0 {
+> +                reg = <0>;
+> +                csiphy0_in: endpoint {
+> +                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+> +                    data-lanes = <1 2 3 4>;
+> +                    remote-endpoint = <&sensor_out>;
+> +                };
+> +            };
+> +
+> +            port@1 {
+> +                reg = <1>;
+> +                csiphy0_out: endpoint {
+> +                    remote-endpoint = <&csid_in>;
+> +                };
+> +            };
+> +        };
+> +
+> +        csiphy_opp_table: opp-table {
+> +            compatible = "operating-points-v2";
+> +
+> +            opp-300000000 {
+> +                opp-hz = /bits/ 64 <300000000>;
+> +            };
+> +        };
+> +    };
+> --
+> 2.34.1
 
 
 -- 
