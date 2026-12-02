@@ -2,57 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A29606A322
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 11:49:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFAE606A322
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 12:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dafp93ux;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWgFKWK7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SakSJHE/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AX10TzNF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xCpI2h0iN77aUjzyuT1cFX3/d7UNGBC+cjIZH9/ieSE=; b=dafp93uxXGpj84nlh0ZRXEtYoP
-	oogdO6m4RnEzLNAM005OV7xTe/TpX7iwkZ1sL+kOUl6yGIRPRHi78H4+mYEUnBZFUbBVJJZS5Xiz1
-	TtR0Xb8HUppGXRmCGhoxAwS8H4hbh5wun2+QzCcVmR3S49FCHMvrrgN3QWUPiL/HH2DXeDnojTIos
-	u4WGZHbuc0n6AwK5g+tOoQhjaXLCHrNcEszvsNM6K+JLE2S9mbaO0ocPevQrCCCrHm+lQY58Sy4NU
-	uqjb9suqheg8ZK4j8N6EMP/onomV/epUqHWEojOgSwDGtBy1YuXzlLYKYk+JOSvDS6z6pQRe1J3Pu
-	4+rpkq9A==;
+	bh=raNf0EhZaF1jootTov7NLWrotYKJL3g9bbNyAeLHEKA=; b=SakSJHE/J5fEZadyt7aNIMUpAD
+	VwBJOWQwRRwg4e5ZwnVXtwy0haWa5bdg7Dk6wxG0Dx77x5bBcPyETMvWfSvv5+kyFWMYfr8JnC1Ln
+	frrWEvJLsrP1syUPQQQL2lFBl+NdNx91IGjcBdbXVQHKfTdlTEV31UGLmIt6uBbVIEMx4Un0lUSzp
+	/qCwHx9Tr96V3WjqVhUkhblQ3HgQcOjoJukfOKpUN4j3zKeajHX251vfaT/6bRgBem87MFiUcExQa
+	9BezMqql0rFRWFoiTTGXvxx0/Vi5J26SeVzcelYXNLXglFdO82AJQYTUkHZHbF3JJNPqIv/hL/ERG
+	e3dl2z7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYiqO-0000000BMKN-1wCQ;
-	Wed, 02 Dec 2026 11:49:52 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYjcy-0000000BVUu-22zL;
+	Wed, 02 Dec 2026 12:40:04 +0000
+Received: from mail-pj2-x06.google.com ([2607:f8b0:4864:39::6])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYiqN-0000000BMJF-0Ym1
+	id 1xYjcw-0000000BVUW-0LFr
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 11:49:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 639ED60D2B;
-	Wed,  2 Dec 2026 11:49:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B34B11F00897;
-	Wed,  2 Dec 2026 11:49:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796212190;
-	bh=d/muDYVsl4fwzmZGzjSDlzgtRAbaaxxxv/wQJ3srTxk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GWgFKWK7clTj9I5QOVsfVia5p4/xpu9v5bkO7ebxja5vRTZs6CkxQh9+MOldRbDn+
-	 YdJFocVOlgtXiaijqDoY+oc4YBGvIytkI3ASxLEUEA2jzVDYdt9VcmpvSdThOoJUzY
-	 jXmtesWDiqDwh+n10GtFcOt8R1ao/AYnYtM6jyP+bz0ygch1xQu/AS0WORyy+F9oFN
-	 iCPyaRoDaajpbmAZ/5qx7YdkbCohdqGr1FPL5e2sasW+czZ/z6SXdqi3a5Nid2cmJe
-	 Qk7HTPrTUIL6Y+ilFhTq2syq2S2IOCywUHvrknoSVNoQSxJPOy86qtvnE0uM/0EXF8
-	 9W3mhV0mmVitA==
-Message-ID: <sashiko-outbox-245639@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
-To: "Gary Yang" <gary.yang@cixtech.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261202112955.4189591-3-gary.yang@cixtech.com>
-References: <20261202112955.4189591-1-gary.yang@cixtech.com>
- <20261202112955.4189591-3-gary.yang@cixtech.com>
-Date: Wed, 02 Dec 2026 11:49:49 +0000
+	Wed, 02 Dec 2026 12:40:03 +0000
+Received: by mail-pj2-x06.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso4862891a91.1
+        for <linux-phy@lists.infradead.org>; Wed, 02 Dec 2026 04:40:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796215201; x=1796820001; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pirtp2n4oCZtP2NLZmz8AVk33Ab4TMLwHiVBU0sYrrA=;
+        b=AX10TzNFyqaMXmN+ZGiCWu201gTDOevwzTbZSA6Nypp0cpt5Ox80Qzk6cHRjqZdvv/
+         OzeXuYt5I27ySYnDLv/2xFYQfToRT14i58L0JOCwraBKMGQ1KZBHd7thE4MMBnL4XYh2
+         qZunwlv3x34GLK+X57GFzPe+ATtQzjIrlwU6iBpl0ibtUVos2AwVyqCdbS7cbADEGdlt
+         gX2NDbyQDKNFOdycoSKac9ialPNdk8FZk4VpZl7ogzpnd4/MpnyThKahda01dRo4Vixr
+         tKDaAJm0iE2Ssgsfi9DSO6o2Pi5SuvVXbpg3Jeg4CiFmgefhkxp8QLKLVPyycSKCe09Q
+         DOJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796215201; x=1796820001;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pirtp2n4oCZtP2NLZmz8AVk33Ab4TMLwHiVBU0sYrrA=;
+        b=ZOmnWT6nV9tdtNFViCjog+eFhuDsu2B+8kXFQgOtl8LB5NKV6/9B8H0dqeEy91YsAo
+         AiiUQ+9BBpsnVkIM/8qkx+nsX/aWM6gJU4E0e575whOEkbnJNtc/2VlckLQSDzQLqdwr
+         ljdQrK9jCGjCR1L7Qi1+7o1ZBvV7QBS0i423W0f4Dtx/9hK6jWRLIsSTIBg41WNPC8jD
+         TpnHWewWbowXB2CkDchXLa1S7iJ7fume7wkC9pEQXfCS9ckXTyRtltBwKCZoxC8hKAZw
+         g9JR8Yx/UpB0QrYsDqTqLNsl5JKOWHeK3mj3/6ZwyghOUfaD2NkoGxU0mkEi8MlNw3ce
+         hXbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzXL9HuC6G4MQLqWE/C/ezvntbWhW0dxO+K1b9YSts4xd41reV3ax7kR/wSmjkRKd8XzqLZKWpo5o=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8bKFpqPM6yO5ociQlcIK2HAqn3jaaW/7Sh8HXZ4bpExHaD4dWx
+	LuS48SLAgvkYnVBrJeE3aTyxUYj1nwG9ZMq7fJ/22KMg3s7Em3WqEMB5
+X-Gm-Gg: AZFdTZersf+sUi7PZEXUbp5SJPD9Rcu0JrHM7E96ePXOkIZq6yeLnLv7aiNEFA6Z9ec
+	IBVqLfmm0OTMbH9dlhdyQLv/+NBM9RGNjTl92Z+bB5jUTpxaHcVX2q6xDDGdz7QnU0kpxQQc4Lx
+	4NVv9Q2jRgF8iIbGjUPbWlGpOTctC/JXnBxY8Djd8WA7rkv9Tz7ZGe6GQujE98JeQXMH15uyFSS
+	CQOgsao44bXs9ePU23fpC2knMVYUVHaV1neEZEDCTjZ43oLqf8ZDg93K7piz/z9fXC/TsyohAAY
+	Ys8sXa1l/4aciPXnakrNKpI1/9XlrPxntOL5bD+lGFf2z/qhOGQ8YMPckxf001DVOTLw8eGdeSt
+	XFV6mLaHY56P144srsQQQvHNkweg8ZJTMtpwqocYMrWJK351oOdVKlHXGNnCF2jDMoT9V/GnTFn
+	FV3gh1THE8uiT+dnz3HCsuopTNKkGDRC3+dtY0vSKhhhMiBjQ1EpGi43kDpnkhOeCrAiJA5Ymvj
+	vxTqBawmAxPeOTfco7Ba0pDzf1UeTJCckSSQdR+LlYPIBFL+tIHI93KVhwxHfNsoyqT4panM0NE
+	uKBHM9JqdhENeSj+FCX5xSBtvRKqqdzfJsA=
+X-Received: by 2002:a17:90b:4c0b:b0:3b0:a38a:6715 with SMTP id 98e67ed59e1d1-3b41c95dd5emr43192692a91.59.1796215201165;
+        Wed, 02 Dec 2026 04:40:01 -0800 (PST)
+Received: from localhost ([2403:2c80:6::1032])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ecbd0bsm65548156a91.15.2026.12.02.04.40.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:40:00 -0800 (PST)
+Date: Wed, 02 Dec 2026 20:39:56 +0800
+From: Cody Kang <codykang.hk@gmail.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, sashiko-reviews@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org,
+ olteanv@gmail.com
+Subject: Re: [PATCH v4 09/16] drm/spacemit: add Saturn DPU KMS pipeline
+Message-ID: <e2c0b2c3-ee2a-44d6-ae2d-7e41beaee6d4@gmail.com>
+In-Reply-To: <sashiko-outbox-239612@kernel.org>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+ <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
+ <sashiko-outbox-239612@kernel.org>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_044002_142764_8BD839E0 
+X-CRM114-Status: GOOD (  10.38  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,84 +105,52 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gcGh5OiBjaXg6IHVkcGh5
-X2RwX3BoeV9jb25maWd1cmUoKSB1cGRhdGVzIGRwX2xhbmVzIGJlZm9yZQogIGRlZmVycmVkIHJl
-aW5pdAotLQoKY29tbWl0IDZlNGI5YTY3MDM4ZTcyZTE2YmU3M2E2MDU0MTEwZTBmZThjY2RlNTkK
-QXV0aG9yOiBHYXJ5IFlhbmcgPGdhcnkueWFuZ0BjaXh0ZWNoLmNvbT4KCnBoeTogY2l4OiBhZGQg
-U2t5MSBVU0IvRFAgY29tYm8gUEhZIGRyaXZlcgoKVGhpcyBjb21taXQgYWRkcyBhIGRyaXZlciBm
-b3IgdGhlIENJWCBTa3kxIFVTQi9EUCBjb21ibyBQSFksIGV4cG9zaW5nClVTQjMgYW5kIERpc3Bs
-YXlQb3J0IFBIWXMgYW5kIHJlZ2lzdGVyaW5nIGEgVHlwZS1DIG9yaWVudGF0aW9uIHN3aXRjaAph
-bmQgbW9kZSBtdXguCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9jaXgvcGh5LWNpeC11c2Jk
-cC5jIGIvZHJpdmVycy9waHkvY2l4L3BoeS1jaXgtdXNiZHAuYwo+IG5ldyBmaWxlIG1vZGUgMTAw
-NjQ0Cj4gaW5kZXggMDAwMDAwMDAwMDAwMC4uZTVkYTM5Zjc1ZDU2ZQo+IC0tLSAvZGV2L251bGwK
-PiArKysgYi9kcml2ZXJzL3BoeS9jaXgvcGh5LWNpeC11c2JkcC5jCj4gQEAgLTAsMCArMSwxNzIy
-IEBACgpbIC4uLiBdCgo+ICtzdGF0aWMgaW50IHVkcGh5X2RwX3BoeV9jb25maWd1cmUoc3RydWN0
-IHBoeSAqcGh5LAo+ICsJCQkJICB1bmlvbiBwaHlfY29uZmlndXJlX29wdHMgKm9wdHMpCj4gK3sK
-PiArCXN0cnVjdCBjaXhfdWRwaHkgKnVkcGh5ID0gcGh5X2dldF9kcnZkYXRhKHBoeSk7Cj4gKwlz
-dHJ1Y3QgcGh5X2NvbmZpZ3VyZV9vcHRzX2RwICpkcCA9ICZvcHRzLT5kcDsKPiArCWludCByZXQ7
-Cj4gKwo+ICsJZ3VhcmQobXV0ZXgpKCZ1ZHBoeS0+bXV0ZXgpOwoKWyAuLi4gXQoKPiArCWlmIChk
-cC0+c2V0X3JhdGUpIHsKPiArCQlyZXQgPSB1ZHBoeV9kcF9waHlfdmVyaWZ5X2xpbmtfcmF0ZShk
-cCk7Cj4gKwkJaWYgKHJldCkKPiArCQkJcmV0dXJuIHJldDsKPiArCX0KPiArCj4gKwlpZiAoZHAt
-PnNldF9sYW5lcykgewo+ICsJCXJldCA9IHVkcGh5X2RwX3BoeV92ZXJpZnlfbGFuZXModWRwaHks
-IGRwKTsKPiArCQlpZiAocmV0KQo+ICsJCQlyZXR1cm4gcmV0Owo+ICsJfQo+ICsKPiArCWlmIChk
-cC0+c2V0X3ZvbHRhZ2VzKSB7Cj4gKwkJcmV0ID0gdWRwaHlfZHBfcGh5X3ZlcmlmeV92b2x0YWdl
-cyh1ZHBoeSwgZHApOwo+ICsJCWlmIChyZXQpCj4gKwkJCXJldHVybiByZXQ7Cj4gKwl9Cj4gKwo+
-ICsJLyoKPiArCSAqIFRoZSBtb2RlIG9yIHRoZSBwbHVnIG9yaWVudGF0aW9uIG1heSBoYXZlIGNo
-YW5nZWQgd2hpbGUgdGhlIERQIFBIWQo+ICsJICogd2FzIGFscmVhZHkgcG93ZXJlZCB3aXRoIHRo
-ZSBwcmV2aW91cyBjb25maWd1cmF0aW9uLCBpbiB3aGljaCBjYXNlCj4gKwkgKiB0aGUgcmVwcm9n
-cmFtbWluZyB3YXMgZGVmZXJyZWQgdW50aWwgdGhlIGxhbmVzIGFyZSBmcmVlLiBSZXByb2dyYW0K
-PiArCSAqIHRoZSBQSFkgZnJvbSB0aGUgcmF0ZS1zZXR0aW5nIGNhbGwsIHdoaWNoIHN0YXJ0cyBl
-dmVyeSBsaW5rCj4gKwkgKiB0cmFpbmluZyBydW4sIGFuZCBub3QgZnJvbSB0aGUgdm9sdGFnZSB1
-cGRhdGVzIHRoYXQgZm9sbG93IGl0Ogo+ICsJICogcmVzZXR0aW5nIHRoZSBibG9jayB0aGVyZSB3
-b3VsZCB3aXBlIHRoZSB0cmFpbmluZyBwcm9ncmVzcy4KPiArCSAqIE90aGVyd2lzZSB0aGUgbGlu
-ayB3b3VsZCBiZSB0cmFpbmVkIGFnYWluc3QgdGhlIHByZXZpb3VzIGxhbmUKPiArCSAqIG1hcHBp
-bmcuCj4gKwkgKi8KPiArCWlmIChkcC0+c2V0X3JhdGUgJiYgdWRwaHktPm5lZWRzX3JlaW5pdCkg
-ewo+ICsJCXJldCA9IHVkcGh5LT5jZmctPnVkcGh5X3JlaW5pdCh1ZHBoeSk7Cj4gKwkJaWYgKHJl
-dCkgewo+ICsJCQlkZXZfZXJyKHVkcGh5LT5kZXYsICJmYWlsZWQgdG8gcmVjb25maWd1cmUgdWRw
-aHlcbiIpOwo+ICsJCQlyZXR1cm4gcmV0Owo+ICsJCX0KPiArCj4gKwkJdWRwaHktPm5lZWRzX3Jl
-aW5pdCA9IGZhbHNlOwo+ICsKPiArCQkvKgo+ICsJCSAqIFRoZSBsYW5lIGNvdW50IGNvbmZpZ3Vy
-ZWQgaW4gdGhlIHByZXZpb3VzIG1vZGUgb25seSBhcHBsaWVzCj4gKwkJICogdG8gdGhhdCBtb2Rl
-LCBzbyBsZXQgdGhlIG5ldyBtb2RlJ3MgbGFuZSBjb3VudCBhcHBseSB1bmxlc3MKPiArCQkgKiB0
-aGUgY2FsbGVyIGNvbmZpZ3VyZWQgb25lIGZvciB0aGlzIG1vZGUgYWxyZWFkeS4gS2VlcCB0aGUK
-PiArCQkgKiBidXMgd2lkdGggaW4gc3luYyBhcyB1ZHBoeV9kcF9waHlfcG93ZXJfb24oKSBkb2Vz
-Lgo+ICsJCSAqLwo+ICsJCXVkcGh5LT5kcF9sYW5lcyA9IHVkcGh5X2RwX2xhbmVzX2FmdGVyX3Jl
-aW5pdCh1ZHBoeSk7Cj4gKwo+ICsJCXBoeV9zZXRfYnVzX3dpZHRoKHBoeSwgdWRwaHlfZHBsYW5l
-X2dldCh1ZHBoeSkpOwo+ICsKPiArCQlpZiAodWRwaHktPm5leHRfbW9kZSA9PSBVRFBIWV9NT0RF
-X0RQKQo+ICsJCQl1ZHBoeS0+Y3VyX21vZGUgJj0gflVEUEhZX01PREVfVVNCOwo+ICsJCWVsc2Ug
-aWYgKHVkcGh5LT51M19pbml0aWFsaXplZCkKPiArCQkJdWRwaHktPmN1cl9tb2RlIHw9IFVEUEhZ
-X01PREVfVVNCOwo+ICsJfQo+ICsKPiArCS8qIEFsbCBvZiB0aGUgb3B0aW9ucyBhcmUgdmFsaWQs
-IHNvIHRoZXkgY2FuIGJlIGFwcGxpZWQgbm93LiAqLwo+ICsJaWYgKGRwLT5zZXRfbGFuZXMpIHsK
-PiArCQl1ZHBoeS0+ZHBfbGFuZXMgPSBkcC0+bGFuZXM7Cj4gKwkJdWRwaHktPmxhbmVzX2NvbmZp
-Z3VyZWQgPSB0cnVlOwo+ICsJfQoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiBzZXR0aW5nIHVkcGh5
-LT5kcF9sYW5lcyA9IGRwLT5sYW5lcyB3aGVuIGRwLT5zZXRfcmF0ZSBpcyBmYWxzZSByYWlzZQp1
-ZHBoeS0+ZHBfbGFuZXMgdG8gNCB3aGlsZSB1ZHBoeS0+bmVlZHNfcmVpbml0IGlzIHN0aWxsIHBl
-bmRpbmc/CgpBZnRlciBhIG11eCBzd2l0Y2ggZnJvbSAyLWxhbmUgVVNCK0RQIHRvIDQtbGFuZSBE
-UCB3aGlsZSB0aGUgRFAgUEhZIGlzCnBvd2VyZWQgb24sIHVkcGh5X2RwX3BoeV92ZXJpZnlfbGFu
-ZXMoKSB2YWxpZGF0ZXMgZHAtPmxhbmVzIGFnYWluc3QKdWRwaHlfZHBsYW5lX2dldCgpICh3aGlj
-aCB1c2VzIHVkcGh5LT5uZXh0X21vZGUgYW5kIGFsbG93cyA0IGxhbmVzKSwKd2hpbGUgdGhlIGRl
-ZmVycmVkIHVkcGh5X3JlaW5pdCgpIG9ubHkgcnVucyB3aGVuIGRwLT5zZXRfcmF0ZSBpcyB0cnVl
-LgpBIHBoeV9jb25maWd1cmUoKSBjYWxsIHdpdGggc2V0X2xhbmVzID0gMSBhbmQgc2V0X3JhdGUg
-PSAwIChleHBsaWNpdGx5CmFudGljaXBhdGVkIGJ5IHRoZSBjb21tZW50IGFib3ZlIGNhbGxpbmcg
-dWRwaHlfZHBfbGFuZXNfYWZ0ZXJfcmVpbml0KCkpCmNvbW1pdHMgdWRwaHktPmRwX2xhbmVzID0g
-NCBiZWZvcmUgdGhlIHJlZ2lzdGVyIHRhYmxlIGlzIHN3aXRjaGVkLCBzbwphbnkgdm9sdGFnZSB1
-cGRhdGUgaW4gdGhlIHNhbWUgY2FsbCBvciBiZWZvcmUgc2V0X3JhdGUgcnVucyB3cml0ZXMKRGlz
-cGxheVBvcnQgVFggc3dpbmcgYW5kIHByZS1lbXBoYXNpcyBsZXZlbHMgb250byB0aGUgdHdvIG91
-dGVyIFBNQQpsYW5lcyB0aGF0IHN0aWxsIGNhcnJ5IFVTQjMgc2lnbmFscy4KCi0tIApTYXNoaWtv
-IEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDIxMTI5
-NTUuNDE4OTU5MS0xLWdhcnkueWFuZ0BjaXh0ZWNoLmNvbT9wYXJ0PTIKCi0tIApsaW51eC1waHkg
-bWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8vbGlzdHMu
-aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXBoeQo=
+Hi Thomas,
+
+On Sun, 29 Nov 2026 12:54:45 +0000, sashiko-bot@kernel.org wrote:
+[...]
+> > +	ret = drm_mode_config_create_initial_state(drm);
+[...]
+> > +	ret = drm_vblank_init(drm, drm->mode_config.num_crtc);
+
+[...]
+> [Severity: High]
+> Does calling drm_mode_config_create_initial_state() before
+> drm_vblank_init() leave vblank enabled on the initially disabled CRTC and
+> allow spacemit_crtc_enable_vblank() to race with runtime PM?
+
+[...]
+
+In v2 you suggested calling drm_vblank_init() after the mode config
+reset [1], and v4 still has that order.
+
+Although the race Sashiko describes won't happen, I checked the code
+and this order does skip drm_crtc_vblank_reset(): the reset runs only
+if drm_dev_has_vblank(), which is false until drm_vblank_init() is
+called.
+
+So before the first modeset, a vblank wait reaches the driver's
+enable_vblank(), and only a check in the driver rejects it. With
+drm_vblank_init() first, the core rejects it.
+
+I tend to agree with Sashiko and swap the two calls in v5. What do you
+think?
+
+[1] https://lore.kernel.org/dri-devel/f0b2beb9-d0ad-4870-812a-fef530a964c3@suse.de/
+
+Cody
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
