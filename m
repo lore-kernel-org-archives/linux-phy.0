@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A16EF606A330
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 14:18:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1C1606A327
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 14:24:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FnG3A5yG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bs++NRxw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fk0tndMZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1fHDlvf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,53 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FBHNnNfq4qzyHNWSG9AdPW3cLaAw8d+jZ8v55hvJoW0=; b=FnG3A5yGXHUx2Db/WEW72M5d2T
-	e9hmH0W6dCPzhyUtdQrzLhzLjN2HmFOqlFOWYiAGaQXJI9KhLBVR9jndzsvuLdy3vWuBHVTFtepB3
-	hGk/2SxCtoDruxq4/HG1SQHht5vI1XirtWm2Bge5S7rzkdOGW0iWpoIljykggYKM0o6YzI7rxkBBF
-	ROfX8L0e/v9Ok28F/293e/ul3tuu7Yx9ldICap0PA1Fvk65aV3toA7BRU506PF0ZERjb6lwVcF075
-	ZkKOLl+Lz/wON2i+nhMyJb7GMyMxseWS7K11rlbhEuAsS717C2HFlCmaf+/j9FBM0+ZfOlVklxELA
-	DxMy+CVA==;
+	bh=zsAMvaqg+hlv429JHr1LO8losJHbA1qwhznJCriYm9M=; b=fk0tndMZvqMdl1Cj9a7eH91+VQ
+	YN7UnIaxktTznCgquArC128XfEWG5f9m62OxLdIiFpoI026sDOY2J81Pou4Zf87+r55Q4/uVHna/u
+	JpXWz0zRBBPHnuGMNHjdJ1Mn9IrxKS3SjFZxRhGn3OUrYKNfutaYOD0fhy/s1GcL8UWrJAwDtNtIa
+	nS7WyA9TvTk+BujOYTjTc3V40SEnPBOvliFLNdTqkLhA2HBQEh7AXV24ZgYRzRcz2T34N10MfmvuV
+	tzFFQTnJsKro0sqaQNQXhFHtBkkcwWpJ/WyjcwOs1jlYXe43EUL3ajSssZaG8yxFvWvjIEnUh50FG
+	gmR7uBGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlAQ-0000000BiiN-0LCj;
-	Wed, 02 Dec 2026 14:18:42 +0000
+	id 1xYlGL-0000000BkFU-29rw;
+	Wed, 02 Dec 2026 14:24:49 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlAO-0000000Bigy-0OVX;
-	Wed, 02 Dec 2026 14:18:40 +0000
+	id 1xYlGJ-0000000BkEv-2Ylb;
+	Wed, 02 Dec 2026 14:24:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7F05943BD0;
-	Wed,  2 Dec 2026 14:18:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2451F00897;
-	Wed,  2 Dec 2026 14:18:37 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1F9AF42A0D;
+	Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393661F00896;
+	Wed,  2 Dec 2026 14:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221118;
-	bh=A1iJvnHwMx1nN6jJmPjOM6T44zy0rrdonBbTaYOHCVI=;
+	s=k20260515; t=1796221487;
+	bh=woDEB5e7ZZBXdqrcJKG7rMxe+42+fDFYlFYWxx2QNgw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bs++NRxwehZEVZ3/AncFY1kVqrWVj40k9VcQdFilgwyBqHtPgZINOvtX5oYnHfmnI
-	 ohczwWhYI5cUU3qyP5MCOnOb2eCbembezcj45/YBPYVMcvD5wYWwgXe1DcQQ6cKYB/
-	 id4I7EXOgIrt6XSGetjE4x4TKJ0zXbOy67Vxrl4g9/+Zn8ahss4bAJIr+AzJ6Y4jRv
-	 0uXsX5LU+KVp+uZId7gUIMOZg9Mvnl5t3+DFuhlmt0K3iMICagVYTLqM53BHbSo+8v
-	 J17mLMpSU+vm2UL1/T3m3sngOtEidOY3G9nBj4hiRsigzLyDZHW9nPkAIvDdleNd3P
-	 c9N0TXixzQaxw==
-Date: Wed, 2 Dec 2026 15:18:35 +0100
+	b=l1fHDlvf0nVwuDjmwdo0WevNIFUb1y3RHWjPaDeU9o3L0S1UwKgwmIsgzEOIWOrAC
+	 QNNAj3twfweML8qrfcptohR3zKNDE6IXr07wZS1YWUwd3kOr45j+dTzU7m3RHoDwGT
+	 n6i3GrTaUUdteyy+32new20J3O/cjBgWl8NbK0+7wACxUqThWCMpb9qkPMBEOY+OpN
+	 FoAe55QBv0+Dpt3zgtf4W4PO7EbCyUTlw4jpeNrnxE5Phahqfe321EYlMn0XUXm8Zl
+	 tn3oUoZ6hUoGF1EhGQUVskaR5BSip/G0sHYKAtPnJxdBDMZFgCbBnb3niTaxxdqnjh
+	 s8/7Nr9zVNZig==
+Date: Wed, 2 Dec 2026 15:24:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Gary Yang <gary.yang@cixtech.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Fugang Duan <fugang.duan@cixtech.com>, 
-	Luo Liu <Luo.Liu@cixtech.com>, cix-kernel-upstream@cixtech.com, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-Message-ID: <20261202-vehement-mellow-caribou-0df12b@quoll>
-References: <20261202112955.4189591-1-gary.yang@cixtech.com>
- <20261202112955.4189591-2-gary.yang@cixtech.com>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v6 01/13] dt-bindings: soc: amlogic:
+ meson-gx-hhi-sysctrl: Fix compatible matching in conditionals
+Message-ID: <20261202-miraculous-exotic-whippet-23c18e@quoll>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261202112955.4189591-2-gary.yang@cixtech.com>
+In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,55 +77,46 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 07:29:54PM +0800, Gary Yang wrote:
-> +  resets:
-> +    items:
-> +      - description: PHY core reset
-> +      - description: PHY APB preset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: core
-> +      - const: apb
-> +
-> +  orientation-switch:
-> +    description:
-> +      The PHY handles Type-C plug orientation switching.
-> +    type: boolean
+On Tue, Dec 01, 2026 at 09:12:49PM +0100, Ronald Claveau wrote:
+> The conditional schemas select on "compatible" with a bare enum. On a
+> list such as:
+> 
+>   compatible = "amlogic,meson-gx-hhi-sysctrl", "syscon", "simple-mfd";
+> 
+> an enum applied to the whole array only matches single-entry lists, so
+> the if: blocks never match as intended and the per-variant constraints
+> are not applied reliably.
+> 
+> Wrap the enums in "contains" so that the conditions match on any entry
+> of the compatible list.
+> 
+> Doing so exposes the "phy" child node of "amlogic,meson-gx-hhi-sysctrl":
+> it was forbidden (phy: false), but some DT legitimately describe an
+> "amlogic,g12a-mipi-dphy-analog" PHY node under this system controller,
+> which resulted in dtbs_check warnings such as:
+> 
+>   system-controller@0 (amlogic,meson-gx-hhi-sysctrl): False schema does
+>   not allow {'compatible': ['amlogic,g12a-mipi-dphy-analog'],
+>   '#phy-cells': 0, ...}
+> 
+> Allow the phy child node for amlogic,meson-gx-hhi-sysctrl by referencing
+> the amlogic,g12a-mipi-dphy-analog binding instead of rejecting it.
+> 
+> Fixes: 4d023beb3998 ("dt-bindings: soc: amlogic: document System Control registers")
+> Fixes: 960a4140ade8 ("dt-bindings: soc: amlogic,meson-gx-hhi-sysctrl: Document the System Control registers found on early Meson SoC")
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 32 +++++++++++++---------
+>  1 file changed, 19 insertions(+), 13 deletions(-)
 
-Drop type, already defined by usb-switch
-
-> +
-> +  mode-switch:
-> +    description:
-> +      The PHY handles multiplexing of the USB and DisplayPort lanes.
-> +    type: boolean
-
-Same here
-
-> +
-> +  cix,usbphy-syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: phandle to the S5 system controller
-> +          - description: PHY instance index within the system controller
-> +    description:
-> +      Phandle to the system controller used for Type-C plug orientation
-> +      control, followed by the PHY instance index.
-
-usbphy-syscon feels like handle to itself. This is USB phy, no?
-
-> +
-> +  ports:
-> +    $ref: /schemas/graph.yaml#/properties/ports
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
