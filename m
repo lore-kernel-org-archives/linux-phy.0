@@ -2,58 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A093606A32A
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32425606A31A
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 15:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RTBeijCj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiNqiyU4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MOpXc8w+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tTizn8MC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=COi+nB7Y3UZR4Eo7OM7YISZhTQNtR7zI1hWiCjMzOVQ=; b=RTBeijCj7M+oZnM6gVndwHVO4M
-	lYgxRx57zivdPKPITiJtHe/QCT+opzAqiEbJezhPmeRFV8cLGoR2ZBrInXYEpA3JZNIp4Uw9H0EoF
-	IdgmoKI++8/9chAgIDdJGgBJhjcjG5A5eUKYTz7whxQxvsrAW92Hmi6RS3IUHqnwUxOFikJ5z115I
-	gh04tqL9ODq5zKYpBoKPwcRfl9GjsjaroFtGaP4rlcBJKmqBkBlaW9c3+msBY15eNhMQF/N6GSX0i
-	qIx8dE3BJYKYiny61hC/OI7gxfEq1bPTS1NLLPGmDCe6C4OVBh26sgpjq1Oeb19as22VctQOLFZmj
-	QlNJOyYA==;
+	bh=U30xPa7qVq6QeZgg3+l5Ho2D9vWB7xLCeGNRieFT0YI=; b=MOpXc8w+BTvxr3O9HBpmjjbvH1
+	CkM2ltWKAv9mvu8IlzQndeSj9wqluIQ6yUbV+2jk2Stf/yX9tAcvwaM6zXpPi0/WcqiXG54rLfilO
+	H9Yk9lIJkcxWozHbOLGF5puDY/GnW+nW5JDqZqNHbUNA/gC0dvVXi9qJMSdbsYg0EzCeS/IegCbmj
+	Tow9XdsWg3QIFh5BNLLYrGiRDfs1QX737MfyfYa2E3PAvfGp5QPT0m2b/y2slP1JMadB7/bmePl9R
+	HazDZqXg20z1LO1EMlnJQnYeiPJtGHNfcvxlHmVWZaCjWTEGPmIfGZzRUdmwKW9vbytBAExBNErjv
+	ps3iWaZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmCS-0000000BxHK-3pLc;
-	Wed, 02 Dec 2026 15:24:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYlxn-0000000BrGm-1eW7;
+	Wed, 02 Dec 2026 15:09:43 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmCQ-0000000BxGH-3A86
+	id 1xYlxk-0000000BrCj-3qYg
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 15:24:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 823CE40E55;
-	Wed,  2 Dec 2026 15:24:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7E41F00897;
-	Wed,  2 Dec 2026 15:24:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225090;
-	bh=MtLusZq4SQHOp+iN0ZO4L8VdzqA+7PH7/uk59T7prU0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kiNqiyU4sFiaUoFEsV6jVtRu1Rln2KlPNY0d7UhRnSmRzZH9DeHtjvklvLEbSv/G/
-	 5ewYDuwHFsT5fl78P3Ij27MwE/Uj1z3K3N84B+QJDMtFq5TnQX9N19BMcfYfp9VBWy
-	 ofXZyBhVxNFKJsCcIW4k0+LfRxlN4M4iFAzXGkQ8XU2PKZl8YVdn+SXO1Li8DmfSYX
-	 Kh2qrwiVTnKbHeyTmuQfzzkUBq2oExfmJPLIz7ixZpQ//Fs972Js/lKtpLMvuDQMbu
-	 AkrcGMwQaJzraAhLpnVOa7DWHznSKFi94qOxrn+KEyfyJW65qAHpI96aaELkRe6cBp
-	 3Ycr6v+T4yQGA==
-Message-ID: <sashiko-outbox-246089@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/22] phy: cadence-torrent: rework ref clock init
- and probe cleanup
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-14-0b493387347b@bootlin.com>
+	Wed, 02 Dec 2026 15:09:42 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5164E4E4184C;
+	Wed,  2 Dec 2026 15:09:39 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1B21F6075F;
+	Wed,  2 Dec 2026 15:09:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 39EFA11EA1BA3;
+	Wed, 02 Dec 2026 16:09:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=UjTi2WgBuY4K6mA4vz1cuzMKJc9RdTqMDx3SXQKS82c=;
+	b=tTizn8MCndwJv9GBjJXI04MkrrSswQEs3xNBYPwyrsjaTutvzPVO6+2OdLIXbCermkw9Zy
+	QGxjlOfUyf8idRsx9aUZ3KK32XRFa6wRMPg/j1tR3w47hPyE6rHtIcP2ekyt9Qtv2BKnDv
+	MESWOWhL5dI3xNHYhCK74JspHBkHFdOuQWyK9+JvEmfJ0cJ7vjBHnqWx/hTCCFr/2zGaGk
+	Pjpr8XiV9pS9EyLj51O2prWhr94rOn0JZMjk5W1gQP6Tk708/5MgfSR6PfBiIUHRh2Dp49
+	mjnoDlLHBFdADTYNcORJq9SyYLig6kQiiF/ziysaWpryrk5YMoJshcOCqie4VA==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:49 +0100
+Subject: [PATCH v2 04/22] dt-bindings: phy: cadence-torrent: add phy-mode
+ constants
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-14-0b493387347b@bootlin.com>
-Date: Wed, 02 Dec 2026 15:24:49 +0000
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_070941_102259_475D2E25 
+X-CRM114-Status: GOOD (  10.98  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,109 +96,95 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gcGh5OiBjYWRlbmNlLXRv
-cnJlbnQ6IGludmFsaWQgcmVzZXRfY29udHJvbF9hc3NlcnQoKSBjYWxscyBvbgogIHByb2JlIGVy
-cm9yCi0tCgpjb21taXQgZDhjYTgzNTUzOTM4ZTdiODEzYjQ3MDFkOGQxYTBiZTMzMmQyNTEzMwpB
-dXRob3I6IEJlbmphbWluIFJvYmluIDxiZW5qYW1pbi5yb2JpbkBib290bGluLmNvbT4KCnBoeTog
-Y2FkZW5jZS10b3JyZW50OiByZXdvcmsgcmVmIGNsb2NrIGluaXQgYW5kIHByb2JlIGNsZWFudXAK
-ClRoaXMgY29tbWl0IHJlZmFjdG9ycyByZWZlcmVuY2UgY2xvY2sgaW5pdGlhbGl6YXRpb24gaW50
-byBoZWxwZXIgZnVuY3Rpb25zCmFuZCBjb25zb2xpZGF0ZXMgcHJvYmUgZXJyb3IgaGFuZGxpbmcg
-YW5kIGRyaXZlciByZW1vdmFsIGludG8gYSBzaGFyZWQKdHBfY2xlYW51cF9yZW1vdmUoKSBoZWxw
-ZXIuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9jYWRlbmNlL3BoeS1jYWRlbmNlLXRvcnJl
-bnQuYyBiL2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jCj4gaW5kZXgg
-NjllNTMyM2IxZDY4OS4uZGU0ZmYzYTEzM2ZmYSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BoeS9j
-YWRlbmNlL3BoeS1jYWRlbmNlLXRvcnJlbnQuYwo+ICsrKyBiL2RyaXZlcnMvcGh5L2NhZGVuY2Uv
-cGh5LWNhZGVuY2UtdG9ycmVudC5jClsgLi4uIF0KPiBAQCAtMjY3Miw2ICsyNjcxLDE4IEBAIHN0
-YXRpYyBpbnQgdHBfZHBfcmVnX2Jhc2VfaW5pdChzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2
-LCBzdHJ1Y3QgdHBfZGF0YSAqdHBfCj4gIAlyZXR1cm4gMDsKPiAgfQo+ICAKPiArc3RhdGljIHZv
-aWQgdHBfY2xlYW51cF9yZW1vdmUoc3RydWN0IHRwX2RhdGEgKnRwX2RhdGEpCj4gK3sKPiArCWZv
-ciAodTggaSA9IDA7IGkgPCB0cF9kYXRhLT5uYl9saW5rczsgKytpKSB7Cj4gKwkJcmVzZXRfY29u
-dHJvbF9hc3NlcnQodHBfZGF0YS0+bGlua3NbaV0ubG5rX3JzdCk7Cj4gKwkJcmVzZXRfY29udHJv
-bF9wdXQodHBfZGF0YS0+bGlua3NbaV0ubG5rX3JzdCk7Cj4gKwl9Cj4gKwo+ICsJcmVzZXRfY29u
-dHJvbF9hc3NlcnQodHBfZGF0YS0+cGh5X3JzdCk7Cj4gKwlyZXNldF9jb250cm9sX2Fzc2VydCh0
-cF9kYXRhLT5hcGJfcnN0KTsKPiArCXRwX3JlZl9jbGtzX3VuaW5pdCh0cF9kYXRhKTsKPiArfQo+
-ICsKPiAgc3RhdGljIGJvb2wgdHBfaXNfYWxyZWFkeV9jb25maWd1cmVkKGNvbnN0IHN0cnVjdCB0
-cF9kYXRhICp0cF9kYXRhKQo+ICB7Cj4gIAl1MTYgdmFsID0gdHBfcmVnX3JlYWQoJnRwX2RhdGEt
-PnJlZ19waHlfcG1hX2NvbW1vbl9jZGIsIFBIWV9QTUFfQ01OX0NUUkwxKTsKPiBAQCAtMjcyMSwy
-MSArMjczMiwxMSBAQCBzdGF0aWMgaW50IGNkbnNfdG9ycmVudF9waHlfcHJvYmUoc3RydWN0IHBs
-YXRmb3JtX2RldmljZSAqcGRldikKPiAgCj4gIAlyZXQgPSB0cF9vZl9nZXRfcmVzZXQodHBfZGF0
-YSk7Cj4gIAlpZiAocmV0KQo+IC0JCXJldHVybiByZXQ7Cj4gKwkJZ290byBjbGVhbnVwOwo+ICAK
-PiAgCXJldCA9IHRwX29mX2dldF9jbGsodHBfZGF0YSk7Cj4gIAlpZiAocmV0KQo+IC0JCXJldHVy
-biByZXQ7Cj4gLQo+IC0JdHBfZGF0YS0+YWxyZWFkeV9jb25maWd1cmVkID0gdHBfaXNfYWxyZWFk
-eV9jb25maWd1cmVkKHRwX2RhdGEpOwo+IC0JaWYgKCF0cF9kYXRhLT5hbHJlYWR5X2NvbmZpZ3Vy
-ZWQpIHsKPiAtCQlyZXQgPSBjZG5zX3RvcnJlbnRfY2xrKHRwX2RhdGEpOwo+IC0JCWlmIChyZXQp
-Cj4gLQkJCXJldHVybiByZXQ7Cj4gLQo+IC0JCS8qIEVuYWJsZSBBUEIgKi8KPiAtCQlyZXNldF9j
-b250cm9sX2RlYXNzZXJ0KHRwX2RhdGEtPmFwYl9yc3QpOwo+IC0JfQo+ICsJCWdvdG8gY2xlYW51
-cDsKPiAgCj4gIAlmb3JfZWFjaF9hdmFpbGFibGVfY2hpbGRfb2Zfbm9kZShkZXYtPm9mX25vZGUs
-IGNoaWxkKSB7Cj4gIAkJLyogUEhZIHN1Ym5vZGUgbmFtZSBtdXN0IGJlICdwaHknLiAqLwo+IEBA
-IC0yNzQ0LDI5ICsyNzQ1LDM5IEBAIHN0YXRpYyBpbnQgY2Ruc190b3JyZW50X3BoeV9wcm9iZShz
-dHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQo+ICAKPiAgCQlyZXQgPSB0cF9hZGRfcGh5X2Zy
-b21fb2Zfc3Vibm9kZSh0cF9kYXRhLCBjaGlsZCk7Cj4gIAkJaWYgKHJldCkKPiAtCQkJZ290byBw
-dXRfbG5rX3JzdDsKPiArCQkJZ290byBjbGVhbnVwOwo+ICAJfQo+ICAJY2hpbGQgPSBOVUxMOwo+
-ICAKPiAgCWlmICh0cF9kYXRhLT5uYl9saW5rcyA9PSAwKSB7Cj4gIAkJcmV0ID0gLUVOT0RFVjsK
-PiAtCQlnb3RvIHB1dF9sbmtfcnN0Owo+ICsJCWdvdG8gY2xlYW51cDsKPiArCX0KPiArCj4gKwkv
-KiBFbmFibGUgQVBCICovCj4gKwlyZXNldF9jb250cm9sX2RlYXNzZXJ0KHRwX2RhdGEtPmFwYl9y
-c3QpOwo+ICsKPiArCXRwX2RhdGEtPmFscmVhZHlfY29uZmlndXJlZCA9IHRwX2lzX2FscmVhZHlf
-Y29uZmlndXJlZCh0cF9kYXRhKTsKPiArCWlmICghdHBfZGF0YS0+YWxyZWFkeV9jb25maWd1cmVk
-KSB7Cj4gKwkJcmV0ID0gdHBfcmVmX2Nsa3NfaW5pdCh0cF9kYXRhKTsKPiArCQlpZiAocmV0KQo+
-ICsJCQlnb3RvIGNsZWFudXA7Cj4gIAl9Cj4gIAo+ICAJcmV0ID0gdHBfZHBfcmVnX2Jhc2VfaW5p
-dChwZGV2LCB0cF9kYXRhKTsKPiAgCWlmIChyZXQpCj4gLQkJZ290byBwdXRfbG5rX3JzdDsKPiAr
-CQlnb3RvIGNsZWFudXA7Cj4gIAo+ICAJaWYgKHRwX2RhdGEtPm5iX2xpbmtzID4gMSAmJiAhdHBf
-ZGF0YS0+YWxyZWFkeV9jb25maWd1cmVkKSB7Cj4gIAkJcmV0ID0gY2Ruc190b3JyZW50X3BoeV9j
-b25maWd1cmVfbXVsdGlsaW5rKHRwX2RhdGEpOwo+ICAJCWlmIChyZXQpCj4gLQkJCWdvdG8gcHV0
-X2xua19yc3Q7Cj4gKwkJCWdvdG8gY2xlYW51cDsKPiAgCX0KPiAgCj4gIAlwaHlfcHJvdmlkZXIg
-PSBkZXZtX29mX3BoeV9wcm92aWRlcl9yZWdpc3RlcihkZXYsIG9mX3BoeV9zaW1wbGVfeGxhdGUp
-Owo+ICAJaWYgKElTX0VSUihwaHlfcHJvdmlkZXIpKSB7Cj4gIAkJcmV0ID0gUFRSX0VSUihwaHlf
-cHJvdmlkZXIpOwo+IC0JCWdvdG8gcHV0X2xua19yc3Q7Cj4gKwkJZ290byBjbGVhbnVwOwo+ICAJ
-fQo+ICAKPiAgCWlmICh0cF9kYXRhLT5uYl9saW5rcyA+IDEpCj4gQEAgLTI3ODEsMzMgKzI3OTIs
-MTkgQEAgc3RhdGljIGludCBjZG5zX3RvcnJlbnRfcGh5X3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9k
-ZXZpY2UgKnBkZXYpCj4gIAo+ICAJcmV0dXJuIDA7Cj4gIAo+IC1wdXRfbG5rX3JzdDoKPiArY2xl
-YW51cDoKPiAgCWlmIChjaGlsZCkKPiAgCQlvZl9ub2RlX3B1dChjaGlsZCk7Cj4gIAo+IC0JZm9y
-ICh1OCBpID0gMDsgaSA8IHRwX2RhdGEtPm5iX2xpbmtzOyBpKyspCj4gLQkJcmVzZXRfY29udHJv
-bF9wdXQodHBfZGF0YS0+bGlua3NbaV0ubG5rX3JzdCk7Cj4gLQo+IC0JcmVzZXRfY29udHJvbF9h
-c3NlcnQodHBfZGF0YS0+YXBiX3JzdCk7Cj4gLQljbGtfZGlzYWJsZV91bnByZXBhcmUodHBfZGF0
-YS0+Y2xrMSk7Cj4gLQljbGtfZGlzYWJsZV91bnByZXBhcmUodHBfZGF0YS0+Y2xrKTsKPiArCXRw
-X2NsZWFudXBfcmVtb3ZlKHRwX2RhdGEpOwo+ICAJcmV0dXJuIHJldDsKPiAgfQoKW1NldmVyaXR5
-OiBNZWRpdW1dCkNhbiBqdW1waW5nIHRvIGNsZWFudXAgZnJvbSBjZG5zX3RvcnJlbnRfcGh5X3By
-b2JlKCkgdHJpZ2dlciBhIFdBUk5fT04oKQppbiByZXNldF9jb250cm9sX2Fzc2VydCgpIG9yIHJl
-c2V0IGEgU0VSREVTIHRoYXQgd2FzIGFscmVhZHkgY29uZmlndXJlZCBieQp0aGUgYm9vdGxvYWRl
-cj8KCklmIHRwX29mX2dldF9yZXNldCgpIGZhaWxzIChmb3IgZXhhbXBsZSB3aXRoIC1FUFJPQkVf
-REVGRVIpLAp0cF9kYXRhLT5waHlfcnN0IG9yIHRwX2RhdGEtPmFwYl9yc3QgaG9sZHMgYW4gRVJS
-X1BUUiwgd2hpY2gKdHBfY2xlYW51cF9yZW1vdmUoKSBwYXNzZXMgdG8gcmVzZXRfY29udHJvbF9h
-c3NlcnQoKSwgaGl0dGluZwpXQVJOX09OKElTX0VSUihyc3RjKSk6Cgpkcml2ZXJzL3BoeS9jYWRl
-bmNlL3BoeS1jYWRlbmNlLXRvcnJlbnQuYzp0cF9vZl9nZXRfcmVzZXQoKSB7Cgl0cF9kYXRhLT5w
-aHlfcnN0ID0gZGV2bV9yZXNldF9jb250cm9sX2dldF9leGNsdXNpdmVfYnlfaW5kZXgoZGV2LCAw
-KTsKCWlmIChJU19FUlIodHBfZGF0YS0+cGh5X3JzdCkpIHsKCQlkZXZfZXJyKGRldiwgIiVzOiBm
-YWlsZWQgdG8gZ2V0IHJlc2V0XG4iLAoJCQlkZXYtPm9mX25vZGUtPmZ1bGxfbmFtZSk7CgkJcmV0
-dXJuIFBUUl9FUlIodHBfZGF0YS0+cGh5X3JzdCk7Cgl9CiAgICAuLi4KfQoKQWx0aG91Z2ggY29t
-bWl0ICJwaHk6IGNhZGVuY2UtdG9ycmVudDogc3RvcmUgY2xvY2sgYW5kIHJlc2V0IGhhbmRsZXMg
-b25seQpvbiBzdWNjZXNzIiBsYXRlciBpbiB0aGlzIHNlcmllcyBhdm9pZHMgc3RvcmluZyB0aGUg
-RVJSX1BUUiwgb3JkZXJpbmcgdGhhdApjaGFuZ2UgYmVmb3JlIHRoaXMgb25lIHdvdWxkIGF2b2lk
-IGJyZWFraW5nIGJpc2VjdGlvbi4KCkluIGFkZGl0aW9uLCBjYWxsaW5nIHRwX2NsZWFudXBfcmVt
-b3ZlKCkgb24gcHJvYmUgZmFpbHVyZSBhZnRlcgp0cF9vZl9nZXRfcmVzZXQoKSAoc3VjaCBhcyAt
-RVBST0JFX0RFRkVSIGluIHRwX29mX2dldF9jbGsoKSBvcgp0cF9hZGRfcGh5X2Zyb21fb2Zfc3Vi
-bm9kZSgpLCBvciBhbnkgZmFpbHVyZSB3aGVuCnRwX2RhdGEtPmFscmVhZHlfY29uZmlndXJlZCBp
-cyB0cnVlKSB1bmNvbmRpdGlvbmFsbHkgYXNzZXJ0cwpsaW5rc1tpXS5sbmtfcnN0LCBwaHlfcnN0
-LCBhbmQgYXBiX3JzdC4gIFByZXZpb3VzbHksIHByb2JlIGZhaWx1cmUgbmV2ZXIKYXNzZXJ0ZWQg
-cGh5X3JzdCBvciBsaW5rc1tpXS5sbmtfcnN0LCBhbmQgYXNzZXJ0aW5nIHRoZXNlIHJlc2V0cyBv
-biBwcm9iZQpkZWZlcnJhbCByZXNldHMgYW4gYWxyZWFkeS1jb25maWd1cmVkIFNFUkRFUyBhbmQg
-Y2xlYXJzIFBIWV9QTUFfQ01OX0NUUkwxLApzbyBzdWJzZXF1ZW50IHByb2JlIHJldHJpZXMgbm8g
-bG9uZ2VyIGRldGVjdCBhbHJlYWR5X2NvbmZpZ3VyZWQuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcg
-wrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjAyLXBoeS1jYWRlbmNlLXRv
-cnJlbnQtbmctdjItMC0wYjQ5MzM4NzM0N2JAYm9vdGxpbi5jb20/cGFydD0xNAoKLS0gCmxpbnV4
-LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9s
-aXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcGh5Cg==
+Add the CDNS_TORRENT_MODE_* constants to
+`include/dt-bindings/phy/phy-cadence.h`. They are used by the Cadence
+Torrent PHY driver and referenced by the "cdns,phy-mode" property to
+select an optional configuration for a given PHY standard.
+
+The Torrent PHY supports multiple standards (PCIe, USB, SATA, XAUI,
+SGMII, ...). Some of them expose additional configuration options,
+each encoded as a bit in "cdns,phy-mode":
+
+- USB:
+  CDNS_TORRENT_MODE_USB_IO_11V selects the 1.1 V I/O supply voltage
+  (instead of 1.2 V), which affects the TX full-swing magnitude
+  multiplier configuration for the USB TX/RX pad supply.
+
+  CDNS_TORRENT_MODE_USB_G1 limits the link to SuperSpeed Gen 1 (5 Gb/s)
+  instead of Gen 2 (10 Gb/s, SuperSpeed+) to reduce power.
+
+- SATA:
+  CDNS_TORRENT_MODE_SATA_LP limits the link to SATA Gen 2 (3 Gb/s)
+  instead of allowing Gen 3 (6 Gb/s), to reduce power.
+
+- XAUI:
+  CDNS_TORRENT_MODE_XAUI_LP restricts the link to 1X operation
+  (3.125 Gb/s lane rate), dropping the 2X rate (6.25 Gb/s), again to
+  reduce power.
+
+- SGMII:
+  CDNS_TORRENT_MODE_2500_BASEX overclocks the link to 2500BASE-X
+  (called "SGMII+" in the user guide) instead of 1 Gb/s.
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 8 ++++++++
+ include/dt-bindings/phy/phy-cadence.h                          | 7 +++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+index 827f76e5edba..b91a957ef422 100644
+--- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+@@ -101,6 +101,14 @@ patternProperties:
+         $ref: /schemas/types.yaml#/definitions/uint32
+         enum: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12]
+ 
++      cdns,phy-mode:
++        description:
++          Specifies an optional mode of PHY for which the group of PHY lanes is used.
++          Refer include/dt-bindings/phy/phy-cadence.h for the constants to be used.
++        $ref: /schemas/types.yaml#/definitions/uint32
++        enum: [0, 1, 2, 3, 4, 8, 16]
++        default: 0
++
+       cdns,num-lanes:
+         description:
+           Number of lanes.
+diff --git a/include/dt-bindings/phy/phy-cadence.h b/include/dt-bindings/phy/phy-cadence.h
+index 0671991208fc..ed2c11b3150d 100644
+--- a/include/dt-bindings/phy/phy-cadence.h
++++ b/include/dt-bindings/phy/phy-cadence.h
+@@ -15,6 +15,13 @@
+ #define CDNS_TORRENT_DERIVED_REFCLK	1
+ #define CDNS_TORRENT_RECEIVED_REFCLK	2
+ 
++#define CDNS_TORRENT_MODE_NONE		0x00
++#define CDNS_TORRENT_MODE_USB_G1	0x01
++#define CDNS_TORRENT_MODE_USB_IO_11V	0x02
++#define CDNS_TORRENT_MODE_XAUI_LP	0x04
++#define CDNS_TORRENT_MODE_SATA_LP	0x08
++#define CDNS_TORRENT_MODE_2500_BASEX	0x10
++
+ /* Sierra */
+ #define CDNS_SIERRA_PLL_CMNLC		0
+ #define CDNS_SIERRA_PLL_CMNLC1		1
+
+-- 
+2.56.1
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
