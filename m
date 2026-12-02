@@ -2,114 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69952606A31A
-	for <linux-phy@archiver.kernel.org>; Tue,  1 Dec 2026 23:34:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A543606A333
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 01:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fJjVXYg1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jv4NMO5n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=taNMCbvZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pbb3ppmi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cVHM6gDQrbhSM8o0DhnBK/BnNPhAyJWGDVqP7DwDplI=; b=fJjVXYg1D7wLvyo5VTLdjeT0Ls
-	G5s08/z60J8pya+7homUm0Qw8je53RvWEh9cCLWUyvPizAUlDow/ibVcyYGUkCtaOavJJHx6dvfd0
-	qDNgN6lV7kklSGSoRlUi3HVIptZa00qeVbIP8cwTOb73CXsEhlKXHN0Y0itlgVH7Be02936ma7lzk
-	Q9eW1np91+nGz8yZ7s5OCmK8/oTwbj94C7bObwHw4tjKW6c+Iww7rwp9J3JebG7Oa0aOX1tID8+2/
-	UbRB4UgaxY2LsHReh1eyxLy4c2OEQejg5vUFpTPU1tnQe44he+iAx6Qyxor6CP0iG9JLg/9cvsYyY
-	kB+ENxwQ==;
+	bh=v1g9HIupeLxO0n0vocCGsQ8ncdN4WH7c3O3qCKk8b94=; b=taNMCbvZDpQCOEmMy5jrX01fOH
+	cq8vseAXYwqwMhVWIThUgixJKTRigk/YNOLvgWKe9RoZtX8+9lXEq0RP8BESFCI5BDEhpzqKHPPBE
+	iWiFmBoG08/VT5hMOI3nJY0lxdQYzSs6Rs1rd8/ZbjpNyfiD3c4j3JvzCHt4yyiLetXOA/VqugnGB
+	lwsJ7pNd4Emvw66w6HYAu7NQv0cQ0V52uVJndvwVzvt6rBLPfzN6s1NGi6fhCdOnROUDtyaHrphOQ
+	Vlmikdv9yax2BuY8ePRGpzMzfcuRoHI3G+1DoM9Nx9EhmSEfGSiPcGYuskX+/fthuogGVPTcfy5dz
+	tFze5b1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXMO-00000009fo9-0W0Z;
-	Tue, 01 Dec 2026 23:34:08 +0000
-Received: from mail-oi1-x234.google.com ([2607:f8b0:4864:20::234])
+	id 1xYZKW-00000009tNy-1Us1;
+	Wed, 02 Dec 2026 01:40:20 +0000
+Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXMJ-00000009fn4-0OHV
+	id 1xYZKU-00000009tMV-26n6
 	for linux-phy@lists.infradead.org;
-	Tue, 01 Dec 2026 23:34:06 +0000
-Received: by mail-oi1-x234.google.com with SMTP id 5614622812f47-4b28d7c729fso9452006b6e.0
-        for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 15:34:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796168041; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DQIGi6MxwbIlEL3d8keUVThS4PdWfSPIg0OsMr/NFbygPu3SfOCYVhQrYYjYowSw9r
-         X419hy6MNFinsfVqZk71UMKFFeS+543svOqq8BORDUJuGQCfnJBcZWwydgRgEcMZ3N5f
-         hRZTRg9iW5kO5XvTBbAQYtw3fNG4exGucBSRjA9VDnAbdzmvnqdvXTKFtnr1K8df5+vJ
-         b4QLWdyxIsTCnuQYT5rtgtlxP7zbcL5tmC+V/fr4Zh5dHmca9oEHPYfxJu6PBNGQGzaZ
-         cisXP78u9nPHKp2BMc9G9Mp8f0ijzmaZOwQRhgl/RszDd/4IFYGiYFf6SI5kvhipfapw
-         ucDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=;
-        fh=66pb9/oRXNABxhw/W4xSlPsu16890a1nQIfrCv0V8Io=;
-        b=dE0Znz3wPU0qcX9oIYY/p49FnpUc1q8mn3nIgUJUG/SfweKRNn3RVfvYDPGDKluWNa
-         tCkzkAx5u/slLbrIhAjbigHGfB9TcCrHXl+EqqDew/3qEx2npzCJX1WkH8lHsZw48S/m
-         EXqf3YSwAI4RRKSV5jBPh81E8Jy3JAFbQKI3Jfpmi1sETdNQFYJVvrNseAh2emOTVoMW
-         sbqM/O4cyFxUig/VV2RtZkXO0xVhTANEhNjlEm6EhnawdRhV3HDFYV15d5Yx7jyhhSUn
-         35oYSFDdxhoDIlAOwxFZ2mitgRc37JwORS1dTkFJYHdbvI7mexC2H8tpcQK4AUOX34Oy
-         0RBQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Wed, 02 Dec 2026 01:40:19 +0000
+Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-cd6acc50b8dso6327628a12.3
+        for <linux-phy@lists.infradead.org>; Tue, 01 Dec 2026 17:40:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796168041; x=1796772841; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=;
-        b=Jv4NMO5njJRx4nepSG0j1v0IVfTZhctEjygfC+llbKdHVLCMKIFTgCE2A6IRPN8Pbm
-         RhBr9GZ78AGobBdL456vDsrtogfBvXTXIpmnavZSPYWMvPyfTxzXBgQ3LeJfBn/vicxf
-         Bc/awJ61mQI6g3Zjji5ooYRYfg+GUoGWCNwXxA8cYb1fpS3LE5yMNA0Enp6fEPk791VJ
-         eVqh8Kyfpj0zTujgzHhC6jYLSinqFRKOOH9dZ57lDo0UVlUiYyfl5awG2zYGDM474T7e
-         dAmzg1kUD9IatiKV97yf9Vf1bBsMgUI+s6cBgIE64XW11QXkUqnlWj1B6uuR1SmFG18N
-         ZlIQ==
+        d=gmail.com; s=20260707; t=1796175617; x=1796780417; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DaU/NznuwV3p9KcQvzLDdC6vne/+WtNmkfjF4Sxf3sk=;
+        b=Pbb3ppmiyYyVNfn4TTiZvyzxD2MmXchF24yGK4s531RUmGj8TRfyaoOwHufVF0MnQy
+         9QVdcRv6S25gX/+4swuzZcFaVQr/3ppqiXRBPwHyVNPQ/eEgjdBpsSwjBFuly0WXqVt2
+         t6Ft9eBQuJj4lBWY1U8UlF43FngsFI3LA5m0W4mkhzaAK3pyK6oItiomI6CRKB/BTnwL
+         OFV1x10w1RxfWQ2ePWrMWaEKqXFe8ixWhS0nxKq0vBWYBIYeHtrplQ1gmPw69TGiUoDx
+         yc3qyGbSoJ2ONGGnxO93wi4dq3jdJkaZbVm6VxYsPNXdzJiuoSzXkNP3cOamDtxonjXq
+         S8Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796168041; x=1796772841;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=;
-        b=JDs52J7mQnAwEDE0ATXvvxNf/tDMv0qhpFC+o4tkhcvqmInQYGO1jcyKrSgcUv5CAB
-         BgDTx9IcTHGgqcf/pIBR/NbsGHC7uxT4sj20uHNdJ4zqXfMzvRupCR9xKumhTWL/dm/Y
-         Le3YTtirNrUVVMzPx0er0yscNr5rf6QRCsLsJGK7LLg9htT+NArSf01kEKt1So+8ODkS
-         HCYhYIECRyB1ks28ICoRtnvDeMJkd5L315O+oQOZd6WxxTumYIKCj0vSSEnFvbmPbLdK
-         QiRsJGg4fWH0EukjFtOiN/rvGVIxfeiBI1JRSw8pouU1LJkS+TQDLMeFeOEbKjQlzwpW
-         LzFg==
-X-Forwarded-Encrypted: i=1; AL+hErGMGxOuAHFxVQgHXN5WLKMA7WkcBIIkWZe9Icz77ftcyV8S8PLs8xS3UjHKzlxlyXglYMuv5g4FIko=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9dKsZvud4AsQp5682D9sMWwj9BPW0D72HVQvC1FfLdW4wonJae
-	r41IAeMmswJNoF7A2IY7Cm9TVS4K7EV2gEuybic3zvAa9njHYQHhq/IeCNKxa9iRknTKijlNAZN
-	ekK/ZfVCK2UILHdEXcWbrOd56KoxuOpI9kGiD+twO
-X-Gm-Gg: AZFdTZc3qkjfbDpyo+l3ArFymej8vCcCgearf3Db4GQFJ4YRMbOkR8VeI9OT+Zym/DT
-	XXezELoILnKxpGU7oVJBrVkWCXGJILEdo6X+3Vg0g0yxWuvK9oJOwfs8xWhjcQ/xZhDbZMqNBcJ
-	zs0elpA3TglVmMinkxYSLVQSL/aaJBYVmrtYbHEpRMjtMYU7D3LXRVqeQM64Qr79juVvdWK8bWm
-	c0DrUy49yNoHpTkOaQVzfr+whZwk4oHGX2Y+RfcTH4a6tjtGhAlYp1xz9O5QAUYP4i+suXeYp7Y
-	IVyADYD/KTGTrKWLAEp4TBOC/PfywSHf1NqhlMcYEuXtF1vHugaKjqD0/EZp55YQMZKP+wQgP1c
-	H/ea2UV6N+0xnVyoG/t/FLeBKOCJ4QQ0nZJQ/0sxGzeri7lWPLWtSWkezorE4wsf1sCg=
-X-Received: by 2002:a05:6808:23ca:b0:4b5:5bfd:518f with SMTP id
- 5614622812f47-57a08917887mr46974403b6e.21.1796168040508; Tue, 01 Dec 2026
- 15:34:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796175617; x=1796780417;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DaU/NznuwV3p9KcQvzLDdC6vne/+WtNmkfjF4Sxf3sk=;
+        b=U894lrjdNkf7LUEZKUpp8ATBGObANw+DpfnmkRjrLBwweYJfvoegOKniWr7gqigT8E
+         BlNdcYULNnjBBDj7HjMhq2Ac1vaekr1D3XN1CQobjmjS7STWW+AWsXwnGQrJdD7usZaE
+         RazSAz+gmiObORaGh1x7Yq0w/FixERqLXL0hbEFIKivqlj8uc5cxLvCyjxmAMpG8Un+b
+         +QbZZ0QgLos1b1IQ7YqELFSsZnkhf1rbUN5CASynjE/x7RjdhCZ8imo1QpKQuTGD+BAG
+         BwMeup0kmD1254oYIZxQRLzrs0yxvf5qIMF/jsXwrJsAv8xd3wCcWrPOV5Ue2r4RyQ+W
+         FNwg==
+X-Forwarded-Encrypted: i=1; AL+hErEg2APLmQY8xHLTBlIW07d1IcOsTIXqgEty3ag01APz8o2ci+XvDB7i99XL+t7+RUnphnPTAkCKJw0=@lists.infradead.org
+X-Gm-Message-State: APuU4Z/u1Yc++fkIE+PQNadFC7eRTRJfZyQT5o7ChqTxMJI5I6jUeFUR
+	M86puyMnCJeDJ8/ZmiUeuko8/1TLK7J1zo79K767W0QrISIJIW0jcFmU
+X-Gm-Gg: AZFdTZd05H3MxaHAhDTXhp15vjbyCH420sUYZp/3fnE6CEYz/gKaXR/+B5u+Rpcdt0k
+	wSMI7/faUoKjLsBFuYKXEw6l1OkQ5MnSrd/fF7WCNLiQkOAKfGwzqbVxjqTAh0mJ3pG5ffdn6KA
+	w5bWhaHhIyT1ZsoSEVlFQdRTgV7c78Mh8rML0ZbLWYV8J1Naz6jdYAkfP7AuDKOWebbYffild7f
+	ejxkq9bf5Fi+bLntjr/hHMPADvVGX6f4+4kFDtCwdtkIEqT6DL9dxcHAIA/aXpkN4be/Teg2+5X
+	Qukut8Nd1SpsB0aZnYh9y3E6MJeZkgy3VNBjjaKmS3muH7MnrDWQFEsHapqVPP1qgie5rOoGFfe
+	fik8y6N8KW0XhpXxkSLwYVPw6h09NRxAcz+SuxH+rO5rY0RLUT9hH5dxnEBhmY7IjunEWaCAc+j
+	Pglw4wzN4Us0pdh3nmzko/D6/wAoszCzlZEmaARSQJe3Pf5vU5vSA8ECyuPeDl3aylIRzbeds19
+	nwo1komlj+C/fY6W4gSNdukCHAQ2zt55NmJkONEgQkbq/DipHVglzRbzxedvZS1zGbxsKkGrceY
+	I20XH6YXmK9zIuAQogjjFj5jZ5fhYYCybEGxa/no7GrPp1SfRhEyIeLqIBJ7FaWFtDe7krb/Pmd
+	BYXQAPDlcAN1edCZDAlyKIbYk8/seH6nxJR/vWCk=
+X-Received: by 2002:a17:90b:3f0f:b0:3b0:934c:5e41 with SMTP id 98e67ed59e1d1-3b41c9080e7mr46740391a91.29.1796175617327;
+        Tue, 01 Dec 2026 17:40:17 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm44652325a91.14.2026.12.01.17.40.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 17:40:16 -0800 (PST)
+From: Joey Lu <a0987203069@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Hui-Ping Chen <hpchen0nvt@gmail.com>,
+	Joey Lu <yclu4@nuvoton.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Lu <a0987203069@gmail.com>
+Subject: [PATCH v10 0/4] phy: nuvoton: extend MA35D1 USB2 PHY driver for dual-port OTG support
+Date: Wed,  2 Dec 2026 09:39:57 +0800
+Message-ID: <20261202014001.424366-1-a0987203069@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-In-Reply-To: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-From: RD Babiera <rdbabiera@google.com>
-Date: Tue, 1 Dec 2026 15:33:49 -0800
-X-Gm-Features: Aa3M54phvAhw7Hz9EPNNPnAG8f_2vQUdjbx-tIDsNoMUu7biJ3JOVsh2pA-OSvY
-Message-ID: <CALzBnUFxSotjhZSFc2y===DuvAusxiq_Ft6dSNW6rzmbbD5pQg@mail.gmail.com>
-Subject: Re: [PATCH] phy: phy-google-usb: reset USB3 PHY before init
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Neill Kapron <nkapron@google.com>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-phy@lists.infradead.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_153403_154429_4C645CD2 
-X-CRM114-Status: GOOD (  25.25  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261201_174018_550293_BDD6D9C9 
+X-CRM114-Status: GOOD (  19.35  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,83 +110,123 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQW5kcsOpLAoKVGhhbmtzIGZvciB0YWtpbmcgdGhlIHRpbWUgdG8gdHJhY2sgYW5kIHRlc3Qg
-dGhpcyBpc3N1ZS4KCkFkZGluZyBteSBvYnNlcnZhdGlvbnMgYmVsb3c6CgpPbiBUaHUsIE5vdiAx
-OSwgMjAyNiBhdCAyOjQ34oCvQU0gQW5kcsOpIERyYXN6aWsgPGFuZHJlLmRyYXN6aWtAbGluYXJv
-Lm9yZz4gd3JvdGU6Cj4KPiBnb29nbGVfdXNiM19waHlfaW5pdCgpIGFzc3VtZXMgdGhhdCB0aGUg
-UEhZIGlzIGluIHJlc2V0IGFuZCB0aGF0IHRoZQo+IFR5cGUtQyBBc3Npc3QgKFRDQSkgYmxvY2sg
-aXMgaW4gaXRzIHBvd2VyLW9uIHN0YXRlLiBOZWl0aGVyIGlzIHRoZQo+IGNhc2Ugd2hlbiB0aGUg
-ZHJpdmVyIHByb2JlcyBmb3IgdGhlIGZpcnN0IHRpbWUgb24gUGl4ZWwgMTAsIHdoZXJlIHRoZQo+
-IGJvb3QgbG9hZGVyIGhhcyB1c2VkIFVTQiBiZWZvcmU6IHRoZSBQSFkgaXMgb3V0IG9mIHJlc2V0
-IGFuZAo+IG9wZXJhdGlvbmFsIChsYW5lMCBwaHlzdGF0dXMgaXMgbG93IHJpZ2h0IGF3YXksIHdo
-ZXJlYXMgaXQgdGFrZXMgYWJvdXQKPiAxMm1zIGZvciBhIFBIWSB0aGF0IHJlYWxseSB3YXMgaW4g
-cmVzZXQpLCBhbmQgdGhlIFRDQSBoYXMgYmVlbgo+IHN3aXRjaGVkIHRvIFVTQiBhbHJlYWR5IChU
-Q0FfVENQQyByZWFkcyAweDEpLgo+Cj4gV2hlbiB0aGUgUEhZIGlzIGluaXRpYWxpc2VkIGluIHRo
-YXQgc3RhdGUsIHRoZSBzb2Z0IHJlc2V0IG9mIHRoZSBEV0MzCj4gY29udHJvbGxlciBoYW5ncyBp
-biBhYm91dCBvbmUgb3V0IG9mIGZvdXIgYm9vdHMgb24gYmxhemVyIChQaXhlbCAxMAo+IFBybywg
-MTIgb2YgNTAgYm9vdHMpLCB3aXRoIERDVEwuQ1NGVFJTVCBzdGlsbCBzZXQgc2Vjb25kcyBsYXRl
-cjoKPgo+ICAgICBkd2MzLWdvb2dsZSBjNDAwMDAwLnVzYjogRFdDMyBjb250cm9sbGVyIHNvZnQg
-cmVzZXQgZmFpbGVkLgo+ICAgICBkd2MzLWdvb2dsZSBjNDAwMDAwLnVzYjogZXJyb3IgLUVUSU1F
-RE9VVDogZmFpbGVkIHRvIGluaXRpYWxpemUgY29yZQo+Cj4gSW4gYWRkaXRpb24sIGdvb2dsZV91
-c2IzX3BoeV9wb3dlcl9vbigpIHdhaXRzIGZvciB0aGUgVENBIHRvIHJlcG9ydAo+IHRoYXQgdGhl
-IHRyYW5zaXRpb24gdG8gJ25vIGNvbm5lY3Rpb24nIGhhcyBjb21wbGV0ZWQuIFRoZSBUQ0Egc3Rh
-cnRzCj4gdGhhdCB0cmFuc2l0aW9uIGJ5IGl0c2VsZiBhZnRlciBhIHBvd2VyLW9uIHJlc2V0IChU
-Q0FfVENQQyByZXNldHMgdG8gYQo+IHJlcXVlc3QgZm9yIGl0KS4gV2l0aG91dCBhIHBvd2VyLW9u
-IHJlc2V0IHRoZXJlIGlzIG5vIHN1Y2ggdHJhbnNpdGlvbiwKPiBhbmQgdGhlIHdhaXQgb25seSBz
-dWNjZWVkcyBhcyBsb25nIGFzIHRoZSBldmVudCBpcyBzdGlsbCBwZW5kaW5nIGZyb20KPiBlYXJs
-aWVyLiBKdXN0IGFzc2VydGluZyB0aGUgUEhZIHJlc2V0cyBiZWZvcmUgaW5pdGlhbGlzaW5nIHRo
-ZSBQSFkgaXMKPiB0aGVyZWZvcmUgbm90IGVub3VnaDogdGhlIGV2ZW50IHdhcyBnb25lIGluIDgg
-b2YgMzIgYm9vdHMgdGhlbiwgYW5kCj4gcG93ZXJpbmcgb24gdGhlIFBIWSBmYWlsZWQgd2l0aCAi
-UG9SLT5OQyB0cmFuc2l0aW9uIHRpbWVvdXQiLgo+Cj4gU28sIGJlZm9yZSBpbml0aWFsaXNpbmcg
-dGhlIFBIWToKPiAqIGFzc2VydCBpdHMgcmVzZXRzIGFuZCBkcm9wIHRoZSByZWZlcmVuY2UgY2xv
-Y2sgcmVxdWVzdCwgd2hpY2ggaXMgdGhlCj4gICBzdGF0ZSBnb29nbGVfdXNiM19waHlfZXhpdCgp
-IGxlYXZlcyB0aGUgUEhZIGluCj4gKiBjbGVhciB0aGUgVENBJ3MgZXZlbnRzIGFuZCByZXF1ZXN0
-IHRoZSB0cmFuc2l0aW9uIHRvICdubwo+ICAgY29ubmVjdGlvbicsIHNvIHRoYXQgZ29vZ2xlX3Vz
-YjNfcGh5X3Bvd2VyX29uKCkgd2FpdHMgZm9yIGEKPiAgIHRyYW5zaXRpb24gdGhhdCB0aGlzIGlu
-aXRpYWxpc2F0aW9uIGhhcyBjYXVzZWQKPgo+IFRoZSByZXNldHMgYXJlIGtlcHQgYXNzZXJ0ZWQg
-Zm9yIDFtcy4gVGhhdCBpcyB0aGUgZHVyYXRpb24gdGhhdCBoYXMKPiBiZWVuIHRlc3RlZCwgbm90
-IGEgZG9jdW1lbnRlZCByZXF1aXJlbWVudC4KPgo+IFdpdGggdGhpcywgVVNCIGNhbWUgdXAgaW4g
-MjAgb2YgMjAgYm9vdHMgb24gYmxhemVyLCBhbmQgaW4gMjUgb2YgMjUKPiByZS1wcm9iZXMgb2Yg
-dGhlIGNvbnRyb2xsZXIgKHVuYmluZCBhbmQgYmluZCBvZiBkd2MzLWdvb2dsZSkuCj4KPiBGaXhl
-czogOGMyYjMzMWU2MzI3ICgicGh5OiBBZGQgVVNCMyBQSFkgc3VwcG9ydCB0byBHb29nbGUgVGVu
-c29yIFNvQyBVU0IgUEhZIGRyaXZlciIpCj4gU2lnbmVkLW9mZi1ieTogQW5kcsOpIERyYXN6aWsg
-PGFuZHJlLmRyYXN6aWtAbGluYXJvLm9yZz4KClJldmlld2VkLWJ5OiBSRCBCYWJpZXJhIDxyZGJh
-YmllcmFAZ29vZ2xlLmNvbT4KVGVzdGVkLWJ5OiBSRCBCYWJpZXJhIDxyZGJhYmllcmFAZ29vZ2xl
-LmNvbT4KCj4gKwo+ICsgICAgICAgLyoKPiArICAgICAgICAqIFJlcXVlc3QgdGhlIHRyYW5zaXRp
-b24gdG8gJ25vIGNvbm5lY3Rpb24nIHRoZSBUQ0EgZG9lcyBieSBpdHNlbGYKPiArICAgICAgICAq
-IGFmdGVyIGEgcG93ZXItb24gcmVzZXQsIGFuZCBjbGVhciB0aGUgZXZlbnRzIG9mIHdoYXQgaGFw
-cGVuZWQKPiArICAgICAgICAqIGJlZm9yZTogZ29vZ2xlX3VzYjNfcGh5X3Bvd2VyX29uKCkgd2Fp
-dHMgZm9yIGl0IHRvIGNvbXBsZXRlLgo+ICsgICAgICAgICovCj4gKyAgICAgICByZWcgPSByZWFk
-bChncGh5LT51c2IzX3RjYV9iYXNlICsgVENBX0lOVFJfU1RTX09GRlNFVCk7Cj4gKyAgICAgICB3
-cml0ZWwocmVnLCBncGh5LT51c2IzX3RjYV9iYXNlICsgVENBX0lOVFJfU1RTX09GRlNFVCk7Cj4g
-KyAgICAgICB3cml0ZWwoVENBX1RDUENfVkFMSUQsIGdwaHktPnVzYjNfdGNhX2Jhc2UgKyBUQ0Ff
-VENQQ19PRkZTRVQpOwoKVGhlcmUgaXMgYSB3b3JrYXJvdW5kIGZvciB3YXJtIGJvb3Qgd2hlcmUg
-aWYgVENBX1RDUEMgaXMgbm90Cml0cyByZXNldCB2YWx1ZSAoVENBX1RDUENfVkFMSUQpLCB0aGVu
-IGl0IHdvdWxkIGJlIGZpbmUgdG8gc2tpcAp0aGUgZmlyc3Qgd2FpdF90Y2FfeGFfYWNrIGluIGdv
-b2dsZV91c2IzX3BoeV9wb3dlcl9vbi4KCkJ1dCwgc2luY2UgdGhlIHJlZ2lzdGVyIHZhbHVlIGlz
-bid0IHByb3BhZ2F0ZWQgdW50aWwgcmVzZXQgaXMgbGlmdGVkLAp0aGUgREJHXyByZWdpc3RlcnMg
-aW4gdXNiM190Y2FfYmFzZSBhcmUgaWRlbnRpY2FsIHRvIGNvbGQgYm9vdApkdXJpbmcgcGh5X2lu
-aXQoKSBhbmQgcGh5X3Bvd2VyX29uKCkgd2l0aCB0aGlzIGNoYW5nZS4KCkkgdGVzdGVkIHRoaXMg
-b24geW91ciBzYW1lIHRlc3QgY2FzZXPigJR2YWxpZGF0aW5nIGJvb3Rsb2FkZXIgaW50bwpmYXN0
-Ym9vdCBhcyB3ZWxsIGFzIHVuYmluZGluZyBhbmQgcmViaW5kaW5nIGR3YzMtZ29vZ2xlIHdpdGgg
-dGhlCnBvd2VyIGRvbWFpbiBoZWxkIG9uLCBhbmQgc3VwZXJzcGVlZCBlbnVtZXJhdGlvbiByZWNv
-dmVyZWQgaW4KYWxsIGNhc2VzLgoKPiAgICAgICAgIHJlZyA9IHJlYWRsKGdwaHktPnVzYjNfdGNh
-X2Jhc2UgKyBUQ0FfQ1RSTFNZTkNNT0RFX0NGRzFfT0ZGU0VUKTsKPiAgICAgICAgIHJlZyAmPSB+
-VENBX0NUUkxTWU5DTU9ERV9DRkcxX1hBX1RJTUVPVVRfVkFMOwo+ICAgICAgICAgcmVnIHw9IEZJ
-RUxEX1BSRVAoVENBX0NUUkxTWU5DTU9ERV9DRkcxX1hBX1RJTUVPVVRfVkFMLAo+Cj4gLS0tCj4g
-YmFzZS1jb21taXQ6IDc0OWE0ZGUzNzA0MDk0NjRjZjg1MDFlYzViMjQ1MWRmNDVjODRlYjQKPiBj
-aGFuZ2UtaWQ6IDIwMjYxMTE5LWxnYS11c2JwaHktaW5pdC1hNjI0ODM2ZWZmMjYKPgo+IEJlc3Qg
-cmVnYXJkcywKPiAtLQo+IEFuZHLDqSBEcmFzemlrIDxhbmRyZS5kcmFzemlrQGxpbmFyby5vcmc+
-Cj4KCkJlc3QsClJECgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMu
-aW5mcmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9saW51eC1waHkK
+The MA35D1 SoC has two USB PHY ports managed by a shared hardware block:
+
+  - PHY0 (USB0): OTG port shared between the DWC2 gadget controller and
+    the EHCI0/OHCI0 host controllers.  A hardware mux automatically routes
+    USB0 signals to the correct controller based on the USB ID pin state.
+
+  - PHY1 (USB1): dedicated host-only port for EHCI1/OHCI1.
+
+This series extends the existing phy-ma35d1-usb2.c driver and its binding
+to cover both ports and add OTG role-switch support, while keeping full
+backward compatibility with existing device trees.
+
+Changes since v9:
+
+  - phy: restore the original "Copyright (C) 2024 Nuvoton Technology
+    Corp." line; the copyright notice is not changed by this series.
+
+  - phy: use u32 instead of unsigned int for the port index, the
+    helper/local variables and the xlate index.
+
+  - phy: use dev_err() instead of dev_err_probe() in the init callback,
+    as it is not called from probe().
+
+  - phy: drop the unrelated formatting changes in the of_device_id and
+    platform_driver tables, and use a single space before "=" in
+    phy_ops and platform_driver.
+
+  - Patches 1-3 are unchanged.
+
+Changes since v8:
+
+  - dts: set the DWC2 (USB0) register window to 0x40000
+    (0x4020_0000-0x4024_0000, per the MA35D1 spec) instead of 0x1000, so
+    that it covers the per-endpoint FIFO region at 0x1000 + n * 0x1000.
+    The EHCI/OHCI windows were checked against the spec and are
+    unchanged.
+
+  - phy: select MFD_SYSCON in PHY_MA35_USB, as the driver depends on
+    syscon_regmap_lookup_by_phandle().
+
+  - Patches 1 and 3 are unchanged.
+
+Changes since v7:
+
+  - phy: add "depends on USB_ROLE_SWITCH || !USB_ROLE_SWITCH" to
+    PHY_MA35_USB, so a built-in PHY driver cannot be combined with a
+    modular role switch core (link failure on usb_role_switch_register()).
+
+  - phy: restore the PHY reset fallback.  If the PHY is already in
+    operation mode but its clocks do not become stable, reset it and poll
+    again instead of failing immediately.  The reset is still skipped when
+    the already-running PHY reports stable clocks.
+
+  - phy: gate the HUSBH0_GATE clock dynamically again.  The clock is no
+    longer enabled for the whole lifetime of the driver (devm_clk_get()
+    instead of devm_clk_get_enabled()); .power_on/.power_off enable and
+    disable it, and .init enables it around its register accesses.  The
+    gate can therefore close when neither port is powered.
+
+  - phy: nuvoton,oc-active-high: keep writing the polarity bit
+    unconditionally, so that an absent property means active-low as
+    documented in the binding, regardless of what the bootloader left in
+    MISCFCR0.  The bit only affects the EHCI/OHCI host ports' VBUS
+    switch and is irrelevant to the gadget use of PHY0.  This is a new
+    property in this series, and no mainline DT depends on a
+    bootloader-programmed polarity.
+
+  - Patches 1-3 are unchanged.
+
+Changes since v6:
+
+  - phy: update the copyright notice in the rewritten driver header to
+    "2024-2026" instead of "2026", preserving the original 2024 date
+    rather than dropping it.
+
+  - phy: split the unused linux/io.h removal out of patch 4 into its
+    own patch (3/4), since it's unrelated cleanup that predates this
+    series (the driver has never done direct MMIO access; all register
+    access goes through regmap via syscon_regmap_lookup_by_phandle()).
+    Placed immediately before patch 4 since that is the first patch in
+    the series to touch this file.
+
+
+Joey Lu (4):
+  dt-bindings: phy: nuvoton,ma35d1-usb2-phy: extend for dual-port and
+    OTG
+  arm64: dts: nuvoton: ma35d1: add USB controllers and dual-port PHY
+    node
+  phy: nuvoton: phy-ma35d1-usb2: remove unused linux/io.h include
+  phy: nuvoton: phy-ma35d1-usb2: extend to dual-port with OTG support
+
+ .../bindings/phy/nuvoton,ma35d1-usb2-phy.yaml |  44 ++-
+ .../boot/dts/nuvoton/ma35d1-iot-512m.dts      |  36 +++
+ .../boot/dts/nuvoton/ma35d1-som-256m.dts      |  36 +++
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       |  65 ++++
+ drivers/phy/nuvoton/Kconfig                   |   2 +
+ drivers/phy/nuvoton/phy-ma35d1-usb2.c         | 301 ++++++++++++++----
+ 6 files changed, 415 insertions(+), 69 deletions(-)
+
+
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+-- 
+2.43.0
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
