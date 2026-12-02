@@ -2,58 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36E5606A322
-	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 15:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA56606A31A
+	for <linux-phy@archiver.kernel.org>; Wed,  2 Dec 2026 15:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zHVo4z1q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fo0ucN4o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OQGyt9uF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ygjgaIMI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=G8HRWYf237q0b9tjv5YbEs0cTA4MZRxkBnlgbaBt338=; b=zHVo4z1q/LG/jFj5smkZavj6K8
-	r/VDbrMgv/OcV/lMDlehGzIr1EuA+KmkXRe9/pi/SPaRGW3q1gSDpc25aORA9hdehKdD6mbkGryk2
-	j7nWPwSWBnDUuLxl3/vaPxOQupbvI6Oy9o1CZ3Jf2t9hVnn2YqA4E/bFePY3pbcBMQ29Rcb+Jdy9Q
-	ZlYrGlzn4T2sQjArJNyYgHFmEN/AkwR3AIy6OhgKLFMej6ow1NnmzqsIc12nz2GlLVka5OTLpV5Kg
-	Ug1BA+6dWdIzQ4xNmQqbbzOU6Dm1ZiTjJeom4xmYjofnbWcNJgiYiRvQik4G9EACR2Ywc/QPYQXKa
-	p1xnL+HQ==;
+	bh=fCN/XzSfy05QyV9J1IlsCx5gv6frjxTy8y/yk8oHfoY=; b=OQGyt9uF0Sl+RoHbpfgVjfJLEF
+	ymohU0FLEtz31ezMymcvUxW4/BAVMODpV1OZMQDiXW720dGz5jz+fB+j9VnX0dsjNKAwLlbkMXBjN
+	9DC8KuO9rxAR7JovToBKwod79qEcwSr26MOTmNj+QflWk0esUaUrNp1D5l5KwPDnXXZderVuujm2V
+	FJEh+C9PVeaqrnheBbwBxpSmnk+frpCUErR2+zxt/giEhfCWPYXLGUvXVe5/blYhiZIJCaSBXlQdV
+	C6zIlovMnfZo1x8TwfeF531mna1oKuWwNecMZlM7JkyqJBxmLqnrCKO1IRnxmjaM6GuKHIG4cQ6yc
+	8AMGD/SA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmFy-0000000Bxzx-1fK6;
-	Wed, 02 Dec 2026 15:28:30 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYlz1-0000000BsPj-4BWm;
+	Wed, 02 Dec 2026 15:11:00 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmFx-0000000BxzW-1RBD
+	id 1xYlyv-0000000BsEY-1h4w
 	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 15:28:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C74BE628D3;
-	Wed,  2 Dec 2026 15:28:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5F41F00919;
-	Wed,  2 Dec 2026 15:28:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225308;
-	bh=JwUTaGTIr2iq5GmPytM6PY7wLsNax0xml90Ga9okk5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fo0ucN4oeAmo7EbI7D3mVyMP2xH0uzErLpKUblqDSiamdwdL9x4vwXOMOrQDWIBeK
-	 gsfCXgNeQzOu8yHRPU32XcPasNwNhkcgFyMsHWPlyODGZL+W/6+mpEwc9hmowuhDUz
-	 xPjTbzG7aadgjAgiKOmWPFEkI2MTQWkt08T5DHmpy0R9Wf6Mr34K9bhWJzca7w7bpL
-	 wSKxeDMqI9N1jJerAQ3/K8W5JZFhA+s/2lGcYb+V6bFQZ9uMBlbp5cRi0ESpGIgRY/
-	 kdQNrIdvZ7UMuw9E0tE1YC7ktJ/VHPcgmpe2V5wFxgidk/Kvq1Xf87WnyFv1zC32z3
-	 Uq0UimnFiV9LQ==
-Message-ID: <sashiko-outbox-246100@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/22] phy: cadence-torrent: use link lane count and
- mlane for DP config
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-11-0b493387347b@bootlin.com>
+	Wed, 02 Dec 2026 15:10:59 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D955D4E4184A;
+	Wed,  2 Dec 2026 15:10:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AB7EF6075F;
+	Wed,  2 Dec 2026 15:10:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0424611EA1C01;
+	Wed, 02 Dec 2026 16:10:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=hfo40IAOd7hxE3UAsQesksCjolB7PCxlehBqo3r+Gqo=;
+	b=ygjgaIMIS40UCbwxt//UynV04nTlk2eskxs+Z2E2Dk56DnoUlhlOjgVP6RBx8FDjx+OwQH
+	YhP1ztBLNoThOqQuhc6juahk/6LvVg53i7qEGnbtM/DCpYfXcspPVRgvRcZ0tK1fnY3a/s
+	0sx/d1kHkHbgnH6BY77nDI/8YPrFLW+in5BaU90jrN/5G/A+oOtrftjMq2BfCDZtgSCXa2
+	9T28lz7cpm7KpArkKyJqCxq1UEG4D1GA/AW5ohFA8ssJdSbp56VQo/R9qkZ9MLGCafT5p9
+	igHRZy7y9CnukmuAVxrJCz2GfsEIuUhsM4o/cUpgiATIWAkPei+NTkd9zIRNqw==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:59 +0100
+Subject: [PATCH v2 14/22] phy: cadence-torrent: rework ref clock init and
+ probe cleanup
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-14-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-11-0b493387347b@bootlin.com>
-Date: Wed, 02 Dec 2026 15:28:27 +0000
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_071054_918861_A98C41A6 
+X-CRM114-Status: GOOD (  23.66  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,83 +96,365 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gcGh5OiBjYWRlbmNlLXRv
-cnJlbnQ6IHBlci1sYW5lIENEQiBpbml0IHVzZXMgbnVtX2xhbmVzCiAgaW5zdGVhZCBvZiBtYXhf
-bGFuZXMKLS0KCmNvbW1pdCBhN2JiNmQ4MWI4MDVmMDc2YmFmMmU5MTI3MjRmN2Y1OWI1ODBmOGQ4
-CkF1dGhvcjogQmVuamFtaW4gUm9iaW4gPGJlbmphbWluLnJvYmluQGJvb3RsaW4uY29tPgoKcGh5
-OiBjYWRlbmNlLXRvcnJlbnQ6IHVzZSBsaW5rIGxhbmUgY291bnQgYW5kIG1sYW5lIGZvciBEUCBj
-b25maWcKClRoaXMgY29tbWl0IHNwbGl0cyB0aGUgbGluayBsYW5lIGNvdW50IGludG8gbWF4X2xh
-bmVzIGFuZCBudW1fbGFuZXMgaW4Kc3RydWN0IHRwX2xpbmsgc28gRGlzcGxheVBvcnQgcmVjb25m
-aWd1cmF0aW9uIHVzZXMgdGhlIGFjdGl2ZSBsYW5lIGNvdW50CndoZW4gc2V0X2xhbmVzIGlzIG5v
-dCBzZXQsIGFuZCBzaGlmdHMgcGVyLWxhbmUgcmVnaXN0ZXIgbWFza3MgYnkKbGluay0+bWxhbmUu
-Cgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9jYWRlbmNlL3BoeS1jYWRlbmNlLXRvcnJlbnQu
-YyBiL2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jCj4gaW5kZXggMjg2
-MjdiZDIzNDQ1OC4uNmU0OGMzMTVlNmIxYSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BoeS9jYWRl
-bmNlL3BoeS1jYWRlbmNlLXRvcnJlbnQuYwo+ICsrKyBiL2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5
-LWNhZGVuY2UtdG9ycmVudC5jClsgLi4uIF0KPiBAQCAtMTE5MCw3ICsxMjA5LDcgQEAgc3RhdGlj
-IGludCB0cF9kcF9jb25maWd1cmVfcmF0ZShzdHJ1Y3QgdHBfZGF0YSAqdHBfZGF0YSwgc3RydWN0
-IHRwX2xpbmsgKmxpbmssCj4gIAkJLyogUE1BIGNvbW1vbiBjb25maWd1cmF0aW9uIDEwME1IeiAq
-Lwo+ICAJCWNkbnNfdG9ycmVudF9kcF9wbWFfY21uX3Zjb19jZmdfMTAwbWh6KHRwX2RhdGEsIGRw
-LT5saW5rX3JhdGUsIGRwLT5zc2MpOwo+ICAKPiAtCWNkbnNfdG9ycmVudF9kcF9wbWFfY21uX3Jh
-dGUodHBfZGF0YSwgbGluaywgZHAtPmxpbmtfcmF0ZSwgZHAtPmxhbmVzKTsKPiArCWNkbnNfdG9y
-cmVudF9kcF9wbWFfY21uX3JhdGUodHBfZGF0YSwgbGluaywgZHAtPmxpbmtfcmF0ZSwgbGluay0+
-bnVtX2xhbmVzKTsKPiAgCj4gIAkvKiBFbmFibGUgdGhlIGFzc29jaWF0ZWQgUExMIChjbW5fcGxs
-MF9lbiBvciBjbW5fcGxsMV9lbikgKi8KPiAgCXRwX3JlZ19zZXRfYml0cyhyZWdfYmFzZSwgUEhZ
-X1BNQV9QTExfUkFXX0NUUkwsIHBsbF9tYXNrKTsKWyAuLi4gXQo+IEBAIC0xMjg2LDU4ICsxMjk1
-LDUzIEBAIHN0YXRpYyB2b2lkIGNkbnNfdG9ycmVudF9kcF9zZXRfYTBfcGxsKHN0cnVjdCB0cF9k
-YXRhICp0cF9kYXRhLApbIC4uLiBdCj4gKwkvKiByZWxlYXNlIG1hc3RlciBsYW5lIHJlc2V0ICov
-Cj4gKwl2YWx1ZSB8PSAxIDw8IG1sYW5lOwo+ICAJdHBfcmVnX2RwdHhfd3JpdGUodHBfZGF0YSwg
-UEhZX1JFU0VULCB2YWx1ZSk7Cj4gIAo+ICsJLyogdXBkYXRlIHRoZSBudW1iZXIgb2YgdXNlZCBs
-YW5lcyAqLwo+ICsJbGluay0+bnVtX2xhbmVzID0gbnVtX2xhbmVzOwo+ICsKPiAgCS8qIFdhaXQs
-IHVudGlsIFBIWSBnZXRzIHJlYWR5IGFmdGVyIHJlbGVhc2luZyBQSFkgcmVzZXQgc2lnbmFsLiAq
-Lwo+ICAJcmV0ID0gdHBfZHB0eF93YWl0X3BtYV9jbW5fcmVhZHkodHBfZGF0YSk7CgpbU2V2ZXJp
-dHk6IE1lZGl1bV0KRG9lcyB1cGRhdGluZyBsaW5rLT5udW1fbGFuZXMgdG8gdGhlIGFjdGl2ZSBE
-aXNwbGF5UG9ydCBsYW5lIGNvdW50IGxlYXZlCnVwcGVyIHBoeXNpY2FsIGxhbmVzIHVuY29uZmln
-dXJlZCB3aGVuIHRoZSBsYW5lIGNvdW50IGlzIGxhdGVyIGluY3JlYXNlZD8KCkFmdGVyIHRwX2Rw
-X3NldF9sYW5lcygpIHJlZHVjZXMgbGluay0+bnVtX2xhbmVzIGJlbG93IGxpbmstPm1heF9sYW5l
-cyAoZm9yCmV4YW1wbGUgZnJvbSA0IGxhbmVzIHRvIDEgb3IgMiksIGNkbnNfdG9ycmVudF9waHlf
-Y29uZmlndXJlX211bHRpbGluaygpCihjYWxsZWQgb24gc3lzdGVtIHJlc3VtZSBieSB0cF9yZXN1
-bWVfbm9pcnEoKSBhZnRlciByZXNldCBhc3NlcnRpb24pIGFuZAp0cF9waHlfaW5pdCgpIHN0aWxs
-IGxvb3AgdXAgdG8gbGluay0+bnVtX2xhbmVzIGluc3RlYWQgb2YgbGluay0+bWF4X2xhbmVzCndo
-ZW4gcHJvZ3JhbW1pbmcgcGVyLWxhbmUgQ0RCIHRhYmxlcyAoeGN2cl9kaWFnX3ZhbHMsIHR4X2xu
-X3ZhbHMsCnJ4X2xuX3ZhbHMpOgoKZHJpdmVycy9waHkvY2FkZW5jZS9waHktY2FkZW5jZS10b3Jy
-ZW50LmM6Y2Ruc190b3JyZW50X3BoeV9jb25maWd1cmVfbXVsdGlsaW5rKCkgewogICAgLi4uCgkJ
-CW1sYW5lID0gdHBfZGF0YS0+bGlua3Nbbm9kZV0ubWxhbmU7CgkJCXNzYyA9IHRwX2RhdGEtPmxp
-bmtzW25vZGVdLnNzY19tb2RlOwoJCQludW1fbGFuZXMgPSB0cF9kYXRhLT5saW5rc1tub2RlXS5u
-dW1fbGFuZXM7CiAgICAuLi4KCQkJaWYgKHhjdnJfZGlhZ192YWxzKSB7CgkJCQlyZWdfcGFpcnMg
-PSB4Y3ZyX2RpYWdfdmFscy0+cmVnX3BhaXJzOwoJCQkJbnVtX3JlZ3MgPSB4Y3ZyX2RpYWdfdmFs
-cy0+bnVtX3JlZ3M7CgkJCQlmb3IgKGkgPSAwOyBpIDwgbnVtX2xhbmVzOyBpKyspIHsKICAgIC4u
-Lgp9CgpJZiB0aGUgc3lzdGVtIHN1c3BlbmRzIGFuZCByZXN1bWVzIHdoaWxlIGZld2VyIHRoYW4g
-bWF4X2xhbmVzIGFyZSBhY3RpdmUKYW5kIGEgbGF0ZXIgcGh5X2NvbmZpZ3VyZSgpIGluY3JlYXNl
-cyBkcC0+bGFuZXMgYmFjayB0byA0LAp0cF9kcF9zZXRfbGFuZXMoKSByZWxlYXNlcyB0aGUgdXBw
-ZXIgbGFuZXMgZnJvbSByZXNldCB3aXRob3V0IHRoZWlyCnBlci1sYW5lIENEQiByZWdpc3RlcnMg
-aW5pdGlhbGl6ZWQgKHdoaWNoIGFsc28gcmVtYWlucyB0aGUgY2FzZSBpbgp0cF9jb25maWd1cmVf
-bGlua3MoKSBhZnRlciBjb21taXQgInBoeTogY2FkZW5jZS10b3JyZW50OiByZXdyaXRlIFRvcnJl
-bnQKUEhZIGRyaXZlciIpLgoKU2ltaWxhcmx5LCB0cF9kcF9jb25maWd1cmVfcmF0ZSgpIHBhc3Nl
-cyBsaW5rLT5udW1fbGFuZXMgdG8KY2Ruc190b3JyZW50X2RwX3BtYV9jbW5fcmF0ZSgpLCB3aGlj
-aCBvbmx5IHdyaXRlcyBYQ1ZSX0RJQUdfSFNDTEtfRElWIGZvcgowIC4uIGxpbmstPm51bV9sYW5l
-cyAtIDE7IGlmIGEgcmF0ZSBjaGFuZ2UgaGFwcGVucyBhdCAxIG9yIDIgbGFuZXMgYW5kIGEKc3Vi
-c2VxdWVudCBwaHlfY29uZmlndXJlKCkgaW5jcmVhc2VzIHRoZSBsYW5lIGNvdW50IHZpYSBzZXRf
-bGFuZXMgd2l0aG91dApzZXRfcmF0ZSwgdGhlIG5ld2x5IGVuYWJsZWQgbGFuZXMga2VlcCBzdGFs
-ZSBYQ1ZSX0RJQUdfSFNDTEtfRElWIHZhbHVlcwoodGhvdWdoIGNvbW1pdCAicGh5OiBjYWRlbmNl
-LXRvcnJlbnQ6IHJld3JpdGUgVG9ycmVudCBQSFkgZHJpdmVyIiBsYXRlcgp1cGRhdGVzIHRoZSBY
-Q1ZSX0RJQUdfSFNDTEtfRElWIHdyaXRlIHRvIHVzZSBsaW5rLT5tYXhfbGFuZXMpLgoKLS0gClNh
-c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIw
-Mi1waHktY2FkZW5jZS10b3JyZW50LW5nLXYyLTAtMGI0OTMzODczNDdiQGJvb3RsaW4uY29tP3Bh
-cnQ9MTEKCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5pbmZyYWRl
-YWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4
-LXBoeQo=
+Rework the reference clock setup and simplify the probe error handling.
+
+Reference clock initialization is factored into tp_ref_clk_init(),
+which enables a single ref clock and validates its rate, called twice
+from tp_ref_clks_init(). The helper takes the clock name ("main" or
+"PLL1") so it can be reported in error messages. A ref_clks_initialized
+flag tracks whether the clocks are currently enabled, letting
+tp_ref_clks_uninit() disable them only when they were previously set up.
+
+The ref clocks are now initialized only after the phy subnodes have been
+parsed successfully, since they are not needed when no subnode is
+present. This also sets up a later step, since the set of allowed
+reference clock frequencies will depend on the selected standards.
+
+All the probe error paths are folded into a single cleanup label that
+calls tp_cleanup_remove(), which asserts the APB reset and uninitializes
+the ref clocks. cdns_torrent_phy_remove() reuses the same helper.
+
+Finally, the APB reset is now deasserted before tp_is_already_configured()
+reads the registers, so the check runs on a block that is not held in
+reset.
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/phy/cadence/phy-cadence-torrent.c | 182 ++++++++++++++----------------
+ 1 file changed, 87 insertions(+), 95 deletions(-)
+
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 69e5323b1d68..de4ff3a133ff 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -363,11 +363,13 @@ struct tp_data {
+ 	struct clk *clk1;
+ 	enum cdns_torrent_ref_clk ref_clk_rate;
+ 	enum cdns_torrent_ref_clk ref_clk1_rate;
++
++	bool already_configured;
++	bool ref_clks_initialized;
+ 	u8 mask_used_lanes;
+ 
+ 	struct tp_link links[MAX_NUM_LANES];
+ 	int nb_links;
+-	int already_configured;
+ 	const struct cdns_torrent_data *init_data;
+ 
+ 	struct tp_reg_base reg_common_cdb;
+@@ -2422,89 +2424,86 @@ static int tp_of_get_clk(struct tp_data *tp_data)
+ 	return 0;
+ }
+ 
+-static int cdns_torrent_clk(struct tp_data *tp_data)
++static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const char *name,
++			   enum cdns_torrent_ref_clk *p_ref_clk_rate)
+ {
+-	unsigned long ref_clk1_rate;
+-	unsigned long ref_clk_rate;
++	struct device *dev = tp_data->dev;
++	u32 ref_clk_rate;
+ 	int ret;
+ 
+-	ret = clk_prepare_enable(tp_data->clk);
++	ret = clk_prepare_enable(clk);
+ 	if (ret) {
+-		dev_err(tp_data->dev, "Failed to prepare ref clock: %d\n", ret);
++		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
+ 		return ret;
+ 	}
+ 
+-	ref_clk_rate = clk_get_rate(tp_data->clk);
++	ref_clk_rate = clk_get_rate(clk);
+ 	if (!ref_clk_rate) {
+-		dev_err(tp_data->dev, "Failed to get ref clock rate\n");
++		dev_err(dev, "Failed to get %s ref clock rate\n", name);
+ 		ret = -EINVAL;
+ 		goto disable_clk;
+ 	}
+ 
+ 	switch (ref_clk_rate) {
+ 	case REF_CLK_19_2MHZ:
+-		tp_data->ref_clk_rate = CLK_19_2_MHZ;
++		*p_ref_clk_rate = CLK_19_2_MHZ;
+ 		break;
+ 	case REF_CLK_25MHZ:
+-		tp_data->ref_clk_rate = CLK_25_MHZ;
++		*p_ref_clk_rate = CLK_25_MHZ;
+ 		break;
+ 	case REF_CLK_100MHZ:
+-		tp_data->ref_clk_rate = CLK_100_MHZ;
++		*p_ref_clk_rate = CLK_100_MHZ;
+ 		break;
+ 	case REF_CLK_156_25MHZ:
+-		tp_data->ref_clk_rate = CLK_156_25_MHZ;
++		*p_ref_clk_rate = CLK_156_25_MHZ;
+ 		break;
+ 	default:
+-		dev_err(tp_data->dev, "Invalid ref clock rate\n");
++		dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
+ 		ret = -EINVAL;
+ 		goto disable_clk;
+ 	}
+ 
+-	if (tp_data->clk1) {
+-		ret = clk_prepare_enable(tp_data->clk1);
+-		if (ret) {
+-			dev_err(tp_data->dev, "Failed to prepare PLL1 ref clock: %d\n", ret);
+-			goto disable_clk;
+-		}
+-
+-		ref_clk1_rate = clk_get_rate(tp_data->clk1);
+-		if (!ref_clk1_rate) {
+-			dev_err(tp_data->dev, "Failed to get PLL1 ref clock rate\n");
+-			ret = -EINVAL;
+-			goto disable_clk1;
+-		}
+-
+-		switch (ref_clk1_rate) {
+-		case REF_CLK_19_2MHZ:
+-			tp_data->ref_clk1_rate = CLK_19_2_MHZ;
+-			break;
+-		case REF_CLK_25MHZ:
+-			tp_data->ref_clk1_rate = CLK_25_MHZ;
+-			break;
+-		case REF_CLK_100MHZ:
+-			tp_data->ref_clk1_rate = CLK_100_MHZ;
+-			break;
+-		case REF_CLK_156_25MHZ:
+-			tp_data->ref_clk1_rate = CLK_156_25_MHZ;
+-			break;
+-		default:
+-			dev_err(tp_data->dev, "Invalid PLL1 ref clock rate\n");
+-			ret = -EINVAL;
+-			goto disable_clk1;
+-		}
+-	} else {
+-		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
+-	}
+-
+ 	return 0;
+ 
+-disable_clk1:
+-	clk_disable_unprepare(tp_data->clk1);
+ disable_clk:
+-	clk_disable_unprepare(tp_data->clk);
++	clk_disable_unprepare(clk);
+ 	return ret;
+ }
+ 
++static int tp_ref_clks_init(struct tp_data *tp_data)
++{
++	int ret;
++
++	if (tp_data->ref_clks_initialized)
++		return 0;
++
++	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_rate);
++	if (ret)
++		return ret;
++
++	if (!tp_data->clk1) {
++		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
++	} else {
++		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_rate);
++		if (ret) {
++			clk_disable_unprepare(tp_data->clk);
++			return ret;
++		}
++	}
++
++	tp_data->ref_clks_initialized = true;
++	return 0;
++}
++
++static void tp_ref_clks_uninit(struct tp_data *tp_data)
++{
++	if (tp_data->ref_clks_initialized) {
++		clk_disable_unprepare(tp_data->clk1);
++		clk_disable_unprepare(tp_data->clk);
++		tp_data->ref_clks_initialized = false;
++	}
++}
++
+ static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
+ {
+ 	u8 mask_available_lanes;
+@@ -2672,6 +2671,18 @@ static int tp_dp_reg_base_init(struct platform_device *pdev, struct tp_data *tp_
+ 	return 0;
+ }
+ 
++static void tp_cleanup_remove(struct tp_data *tp_data)
++{
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		reset_control_assert(tp_data->links[i].lnk_rst);
++		reset_control_put(tp_data->links[i].lnk_rst);
++	}
++
++	reset_control_assert(tp_data->phy_rst);
++	reset_control_assert(tp_data->apb_rst);
++	tp_ref_clks_uninit(tp_data);
++}
++
+ static bool tp_is_already_configured(const struct tp_data *tp_data)
+ {
+ 	u16 val = tp_reg_read(&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+@@ -2721,21 +2732,11 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	ret = tp_of_get_reset(tp_data);
+ 	if (ret)
+-		return ret;
++		goto cleanup;
+ 
+ 	ret = tp_of_get_clk(tp_data);
+ 	if (ret)
+-		return ret;
+-
+-	tp_data->already_configured = tp_is_already_configured(tp_data);
+-	if (!tp_data->already_configured) {
+-		ret = cdns_torrent_clk(tp_data);
+-		if (ret)
+-			return ret;
+-
+-		/* Enable APB */
+-		reset_control_deassert(tp_data->apb_rst);
+-	}
++		goto cleanup;
+ 
+ 	for_each_available_child_of_node(dev->of_node, child) {
+ 		/* PHY subnode name must be 'phy'. */
+@@ -2744,29 +2745,39 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 		ret = tp_add_phy_from_of_subnode(tp_data, child);
+ 		if (ret)
+-			goto put_lnk_rst;
++			goto cleanup;
+ 	}
+ 	child = NULL;
+ 
+ 	if (tp_data->nb_links == 0) {
+ 		ret = -ENODEV;
+-		goto put_lnk_rst;
++		goto cleanup;
++	}
++
++	/* Enable APB */
++	reset_control_deassert(tp_data->apb_rst);
++
++	tp_data->already_configured = tp_is_already_configured(tp_data);
++	if (!tp_data->already_configured) {
++		ret = tp_ref_clks_init(tp_data);
++		if (ret)
++			goto cleanup;
+ 	}
+ 
+ 	ret = tp_dp_reg_base_init(pdev, tp_data);
+ 	if (ret)
+-		goto put_lnk_rst;
++		goto cleanup;
+ 
+ 	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
+ 		ret = cdns_torrent_phy_configure_multilink(tp_data);
+ 		if (ret)
+-			goto put_lnk_rst;
++			goto cleanup;
+ 	}
+ 
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+ 	if (IS_ERR(phy_provider)) {
+ 		ret = PTR_ERR(phy_provider);
+-		goto put_lnk_rst;
++		goto cleanup;
+ 	}
+ 
+ 	if (tp_data->nb_links > 1)
+@@ -2781,33 +2792,19 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ 
+-put_lnk_rst:
++cleanup:
+ 	if (child)
+ 		of_node_put(child);
+ 
+-	for (u8 i = 0; i < tp_data->nb_links; i++)
+-		reset_control_put(tp_data->links[i].lnk_rst);
+-
+-	reset_control_assert(tp_data->apb_rst);
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_cleanup_remove(tp_data);
+ 	return ret;
+ }
+ 
+ static void cdns_torrent_phy_remove(struct platform_device *pdev)
+ {
+ 	struct tp_data *tp_data = platform_get_drvdata(pdev);
+-	int i;
+ 
+-	reset_control_assert(tp_data->phy_rst);
+-	reset_control_assert(tp_data->apb_rst);
+-	for (i = 0; i < tp_data->nb_links; i++) {
+-		reset_control_assert(tp_data->links[i].lnk_rst);
+-		reset_control_put(tp_data->links[i].lnk_rst);
+-	}
+-
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_cleanup_remove(tp_data);
+ }
+ 
+ /* Multilink PCIe and USB Same SSC link configuration */
+@@ -2984,12 +2981,8 @@ static int tp_suspend_noirq(struct device *dev)
+ 	for (i = 0; i < tp_data->nb_links; i++)
+ 		reset_control_assert(tp_data->links[i].lnk_rst);
+ 
+-	if (tp_data->already_configured)
+-		tp_data->already_configured = 0;
+-	else {
+-		clk_disable_unprepare(tp_data->clk1);
+-		clk_disable_unprepare(tp_data->clk);
+-	}
++	tp_data->already_configured = false;
++	tp_ref_clks_uninit(tp_data);
+ 
+ 	return 0;
+ }
+@@ -3004,7 +2997,7 @@ static int tp_resume_noirq(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = cdns_torrent_clk(tp_data);
++	ret = tp_ref_clks_init(tp_data);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -3024,8 +3017,7 @@ static int tp_resume_noirq(struct device *dev)
+ 		reset_control_assert(tp_data->links[i].lnk_rst);
+ 	reset_control_assert(tp_data->apb_rst);
+ 
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_ref_clks_uninit(tp_data);
+ 
+ 	return ret;
+ }
+
+-- 
+2.56.1
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
