@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE9860A2618
-	for <linux-phy@archiver.kernel.org>; Thu,  3 Dec 2026 18:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1069A606A687
+	for <linux-phy@archiver.kernel.org>; Thu,  3 Dec 2026 18:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cs2SZkKP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=G7fwAMOy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=trlFvum/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ft7s/o96
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
@@ -14,80 +14,80 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=vc/bdx69N1V7maRbYsICWoBmTRofKqLk2G9Y1sFX0E4=; b=Cs2SZkKPFi6yATPleRd1x99lLR
-	FAoLopqiG/ujRC1UP81g7iehqFUj1Bzmw5tWADStSQPtfrT0JvHIj0Gf9AeW4ruFagNNlzNBeztwJ
-	6szAbUWcMFIwJKPapeOEe3NxYi8cCcuKFlWbqieXc/YYAM7jTevzIGy381Ey0FGPRij+i2SBKW97E
-	v7OX5P+wVIPZD0ik6wbqy+IP+dfbazi8dEIObgU/5N1oc9gzNLpW48f0KhMGK8RDycKAy7csOlUEP
-	1S5GB2jI0TusEAwBuPY3DLZgsv10azi26AhyG3I8w7heZMnJejYdYV50FL7jhh3oNg1pmKiinSMkt
-	IgvIyysw==;
+	bh=gZCEeFrAjtNQ2VD5Frz1GKE4vX3wMFDRbvYYVSFe+QA=; b=trlFvum/87E6w1V3/YaO7K1L4J
+	ZfsVZaOp1QdwuCyRSYuWdVs+ccRapoMnSpRylxzU4L+2R+uGwnPmPQ3W1vWKIJ8gB282R8PwJE8xU
+	XtH5SMtUBI569qK9P2HE8d+gaSqrqz082BQsZvZrwzcidw8uFdEHa0Cr0/JdIfr4blCdf9KzNiTfH
+	kwmlPQsgkIG+2wbICIh9CCUBaFI5SbGKpLrHTjnhqqpcEvUKtBPw5up4iE+k5d9kTTB9K4xs7ysGK
+	a5j6JnhSUWLR6Ff35ckPmI9hZM5V+3gSReKoLjLcfPaSR5Vhb7cvdu5eGrdcOJzRYbRUwglZhgd2r
+	eAnp0DNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZBpl-0000000Fcfw-18e9;
-	Thu, 03 Dec 2026 18:47:09 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xZBry-0000000FdSv-2xtp;
+	Thu, 03 Dec 2026 18:49:26 +0000
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZBpf-0000000Fcbz-03ve
+	id 1xZBrw-0000000FdQj-0tcM
 	for linux-phy@lists.infradead.org;
-	Thu, 03 Dec 2026 18:47:07 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so688305e9.2
-        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 10:47:02 -0800 (PST)
+	Thu, 03 Dec 2026 18:49:25 +0000
+Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-48dee593f18so164747f8f.3
+        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 10:49:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796323621; x=1796928421; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796323762; x=1796928562; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5BLXVCYwTd33WJbs/9zqq0gexpMGDviI6X8++Z36bjc=;
-        b=G7fwAMOyWfWMeWA1DHtQgcDskhmkAfcMAB3frEBRltxHIc7RAkGX9jLUmr1vZoPfJM
-         ikO5/Xm9Q3MaBpUrRY1DmXsWoO1jMitsbloJ9QP8yRM0D4r/d8npmVAeu0gt68ySAgdV
-         6LjBDm/v5EZsCrKeqMK1Uh/n4R84BGh7gfg0AwpE5Nzd96xvdy36pN7ZiwI5ZNkKav5o
-         V7FXfXC1k1D2YZLmzmtE3S/Z9yBlKuAzgJK6L9X6KbDsJGYRGqo0iWmOd3xkZ6sBoG/T
-         j6hl7gWQ4/BEdNeh2B2NBGW3EXGkDMjUQiq3D5aKHiyumA39UHPi7kCQgkttiNFsuGuO
-         oBoA==
+        bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
+        b=Ft7s/o96oXBhTqAmRByDqwHXz+1Wl57iTQm37kt3GhoXJeFG5MmyUjuaFsGztoiROo
+         URWJEVH98ts5fIFdC8FXnm6cqna/+91Pwb/o6kLXlkAeM3eFp0IpzG4t7vty7zvK8OZ1
+         vAX0Jzkm4mwdWjVZXxacJcLusLitgfR9Ba7LkB+l6/ustz/fRLqVqFpVx6i3hW6jC9Id
+         2a6H6t5IcjvHES6zMu/0r37Vl4q9wzxjJiJEe2lJ8UTn7QZ98QlqxihTAoab81DwETsh
+         LzfXnCfFoKYWX8f9K7GECXsj3KV8Tkj0v6YiPYbA2Wgpr6Xf2XzUEmAqYHR3xhTCNvwB
+         OEQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323621; x=1796928421;
+        d=1e100.net; s=20260707; t=1796323762; x=1796928562;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5BLXVCYwTd33WJbs/9zqq0gexpMGDviI6X8++Z36bjc=;
-        b=nwcqYZkxgShvB804gXlXMwI4fu9Dus9IPUl2y3bV87A/2AnVOChSKUezPin1pDpjm5
-         qKVi4HyqSeW7wW+xt5xGsohYKxDxTsMv5BDWj5kx9UGBggZxK1I8EpwqxC5KP/YXigGa
-         s7W8WHm96/88Mx88qC3lN1R7m4ik4h+whQelutdbYf3mqB2x5/vwvxgwUBWT80cDNvud
-         V3PpeiChQ3nRqVCyWCIVDNtQoAU82aU4lQCZ8ADdzhTPvKUsMvdWZUFVEeu9AmWikAlT
-         ac45ADdTr8l739Tm3F052ahT9HgWyN6fqXtvpUFbwVS16XPKnjuP9S4F8pfwA1gViK9H
-         LpmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWU6rs8xS92Ea5/Gxu3NfTxRuPnLeJ7lLVEucST0Uh6QYr2lUNhx/z+kJjJBCjf0af1Vqd2HIkWRU=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9YjTXPj2s2/71UxWpWg0QY25kkJiVAwl2HzVe97j93MBbNqT92
-	9CZosp3bXaxUxXodaJiHmthxTf9GN3puqd1jNoQTb9okmNgk6oAZIrJIwUJh/lUa22s=
-X-Gm-Gg: AZFdTZdRugZdB4IytwgOpK9dgMTGDj7BtEeKtek389/aady/2wUtekZc8c1mYqxORbf
-	4QzzUOcHpD3a8eQ2mQVJ5ScmzV6lVLwHUZJxca7rtKOHr6OCGqI/sJJYqgDzHmEa8JIqvApAM0W
-	+/EFY0RlV5m7t2GEyL5JHz0FkZ+Yk/BggGI2UpCodYHk1jwiXX90GLjRuRig/BiSq20P7IJubOB
-	ZRapkCkE1d6IpBlA/SInv9okZYhdB43UcEvECaxemgXs5gjl3eetjjrHl8xfoTZhFX7qoVvSk4L
-	/kfMf10NmRZDvxyJ8+apObzNT+WC/2cYbEFsoU9kbNHuRaIrfbLa069tUy28KXRCd5zVXN6t8yT
-	dmBJopQr1WvNliCgijY0/kZUX3yeeVapggY4VZkIwL84ZM8ZiHuk6vj/BAwT13HMwcSdJ8xasFr
-	VbiVRctOl0+aBeb8V+/ye+fspBnr/MvnnqijouwXwkBniFGQtIM3M2Qx0IlRJrwHlEa/AeqOYTC
-	Cxvz7vYL539GBv6yEKgoyowfPK4u/L5r0nRc8Eb3NhmTrXK0D8GCY/EaEcQiSi2W6MjXpvxPM1m
-	eJvkXS2LM+CtG819klNuNn8qg2VXMw9qS88vbkQMv+4y5+HzDScCkSCiC/5sXTo5mSbt/Ky1i39
-	0M8FWPRkk
-X-Received: by 2002:a05:600c:8b11:b0:4a1:df52:3e36 with SMTP id 5b1f17b1804b1-4bb8881d194mr915343365e9.27.1796323620697;
-        Thu, 03 Dec 2026 10:47:00 -0800 (PST)
+        bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
+        b=016GLCsMdD3tVQAXyjUdr4Npa0SFc02ZWJY4QOLnJRpqJ/7Yj9CpnEo9+DGDJUv9qX
+         YYnfK6HVghNcvT/CP9EAqK0gmWj0+cynDIy+4aroIObB6i4eh1SsI1DkiQGmMSniVaRV
+         HkyMhmp9juGj6mzHE9bimXEiH4uXoaALgRXbajKKXgRTAiX29j2xLiH8qlKnoM35K7iL
+         8VMFj68PN1pG+LvNQfujp4VLp7Wx+OLNExehm/Guy6gFscYA4DXoDQp51a/x7VRn93fG
+         Dx4DpFDugxjuGezzudzjiel9szB6dx7XvnVNp999KrAOWNOfLyWMeQLNV2Tc5k9h/8RA
+         VYew==
+X-Forwarded-Encrypted: i=1; AL+hErF2vB2quJKeNZiCP8X0YxzNDTQ9yFPaVePPKQPBVfU4AgNh7UtMq53JIIt2k4+ipj4HTKrXQyrB89s=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+VLyA21mu8a/3ynVNw968qAAVfK01yRT4ghTGNzP4uorPyMOLD
+	+uz86BCXgkDadxd0Gd5NfUMijupMSt5gnVMyFv6Yc2esfUskbkDZigSex2PetLcC5vk=
+X-Gm-Gg: AZFdTZfiXQihj815vdTAT8ptZo/DKVUb0RVJg0IKDPcBhpsF5avxKxzzTiMitSFrmaC
+	V0/JMXqa4xeGtDystBuuE8VwdBj6pmmzzODOijkXv6pzroxpi97IvZWzK4fdXKtdamu6oFbn/BM
+	kBawRENhqjdPVKVy9hoimRwbxzRmbMluQSTkVLGnzChLZ1xPLc5Tmovy/33fTltJU/47rHFJKJu
+	VXq7iE0USZ/0xaKE4KKrvn6yZ19XNky83ldkijwce1DxfVXiuVese9u9i8Ge/Dxnr2dQ49d+UMP
+	KtufqClnadq2ygIIWnSeCEr8s+/aeBft6AYSo7mQdJki/qMamMchMyHhGlarU4kPAJPgnOGPZ38
+	0mbSs3My9dVWnjh9+i7XExbDqIxZ7gPLQ9pjOd/FkZWIz25enH5FeMJqIBmKWZhfAj/1Sm6LhVo
+	5siO6uGrxaJ70Y5/Qt4eocCNafUqN2iAFAMtT44aDDKQhsJN4QK2xbeD1v/S+OBcsvLz3PJ58kI
+	3dsFBuISqgqEXdVfzIh5jflKjz+WSxYF0p4k7lANWibPEd6co1aNmEWmg/KtnnY2tjCEnUtnztQ
+	NtcO4DLSLs/dT05pPBIRBR0Sz9jsoC9QryGHikb0GoZtYAHso2021+bi8Wyn5Zd5jBa+nDpJxD/
+	dFKiV00aV
+X-Received: by 2002:a05:6000:45c7:b0:49d:7da6:7d4a with SMTP id ffacd0b85a97d-4abb3956500mr56552185f8f.34.1796323761998;
+        Thu, 03 Dec 2026 10:49:21 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm870082355e9.1.2026.12.03.10.46.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm800452f8f.56.2026.12.03.10.49.19
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 10:47:00 -0800 (PST)
-Message-ID: <16a5430d-592f-48f7-9625-12ae53d75450@linaro.org>
-Date: Thu, 3 Dec 2026 19:46:58 +0100
+        Thu, 03 Dec 2026 10:49:21 -0800 (PST)
+Message-ID: <6ffb6ebb-dd57-4ff1-bb02-f4ac2ea08878@linaro.org>
+Date: Thu, 3 Dec 2026 19:49:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Subject: Re: [PATCH v6 02/13] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
  Add #phy-cells
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel-dev@aliel.fr, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
  Jerome Brunet <jbrunet@baylibre.com>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
  Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
@@ -100,8 +100,7 @@ Cc: linux-kernel-dev@aliel.fr, Rob Herring <robh@kernel.org>,
  dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
 References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
  <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
- <07f3e282-f83b-4c89-9ec0-6887f63c1882@linaro.org>
- <20261202-rough-furry-bird-6bae58@quoll>
+ <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -128,10 +127,10 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261202-rough-furry-bird-6bae58@quoll>
+In-Reply-To: <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_104706_306426_E1FF06AC 
-X-CRM114-Status: GOOD (  20.61  )
+X-CRM114-CacheID: sfid-20261203_104924_299920_7FB1E3D2 
+X-CRM114-Status: GOOD (  14.57  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -146,97 +145,47 @@ Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Content-Transfer-Encoding: 7bit
 Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 15:30, Krzysztof Kozlowski wrote:
-> On Wed, Dec 02, 2026 at 08:57:33AM +0100, Neil Armstrong wrote:
->> Hi,
+On 12/2/26 15:25, Krzysztof Kozlowski wrote:
+> On Tue, Dec 01, 2026 at 09:12:50PM +0100, Ronald Claveau wrote:
+>> The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
+>> through registers of the HHI system controller and has no resources of
+>> its own. Instead of describing it as a child node, let the HHI system
+>> controller act as the PHY provider, so that the HDMI TX controller can
+>> reference it with "phys = <&sysctrl>". The PHY itself is instantiated
+>> by the meson-gx-hhi-sysctrl driver as an auxiliary device.
 >>
->> On 12/1/26 21:12, Ronald Claveau via B4 Relay wrote:
->>> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
->>>
->>> The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
->>> through registers of the HHI system controller and has no resources of
->>> its own. Instead of describing it as a child node, let the HHI system
->>> controller act as the PHY provider, so that the HDMI TX controller can
->>> reference it with "phys = <&sysctrl>". The PHY itself is instantiated
->>> by the meson-gx-hhi-sysctrl driver as an auxiliary device.
->>>
->>> Add the "#phy-cells" property (const 0) and forbid it for the other
->>> system controller variants. Add it to the example.
->>>
->>> The HDMI TX PHY registers differ between SoC families, so the driver
->>> needs to know which family it is running on. Add SoC-specific
->>> compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
->>> amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+>> Add the "#phy-cells" property (const 0) and forbid it for the other
+>> system controller variants. Add it to the example.
 >>
->> There's multiple PHYs in the HHI register zone, you can't consider the HHI zone
->> exposes an HDMI PHY and keep the dsi phy subnodes.
+>> The HDMI TX PHY registers differ between SoC families, so the driver
+>> needs to know which family it is running on. Add SoC-specific
+>> compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
+>> amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+>>
+>> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>> ---
+>>   .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml       | 17 +++++++++++++++++
+>>   1 file changed, 17 insertions(+)
 > 
-> Heh, bindings should be rather complete so we see entire picture... but
-> there is a phy already, so what is that for? DSI phys you speak of?
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-HDMI, DSI and CSI phy
+I disagree, this is messed-up, you can have the top HHI exposing the HDMI
+phy and have a subnode for the DSI PHY, and there's a CSI PHY which is also
+present in this pile of registers.
 
-> 
-> 
->>
->> I disagree with Rob, the HDMI phy subnode is a continuity of the
->> actual bindings design, the current solution is wrong.
-> 
-> The existing phy subnode is wrong, because it has no resources.
+So either we move to `#phy-cells = <1>` and a single driver can register all the
+PHYs and we also register the DSI phy to the subnode and mark it as deprecated,
+or we add the HDMI phy as subnode like the DSI phy.
 
-Well, it's here already
-
-> 
->>
->> In subtance, HHI is a "system configuration register zone" which is
->> mix of registers for core system functions like clocks, power domains,
-> 
-> And mix of registers means it is not a separate, dedicated and re-usable
-> device. If it was a device re-usable among different blocks/SoCs, then
-> it would have a fixed/constrained reosurces like reg. There is plenty of
-> such examples in case of PMICs (which are also modelled as MFD): they
-> consist of main regulator function and RTC/32khz clocks often on their
-> own I2C address.
-> 
-> If your addressing is mixed up with parent and you have no single other
-> resource, then IT IS the parent device.
-> 
-> 
->> DSI analog PHY, HDMI phy (and plenty of other core registers).
->>
->> As of today, the bindings is:
->>
->> hhi: system-controller@0 {
->> 	compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
->> 	reg = <0 0 0 0x400>;
->>
->> 	clkc: clock-controller {
->> 		compatible = "amlogic,g12a-clkc";
->> 		#clock-cells = <1>;
->> 		...
->> 	};
->>
->> 	pwrc: power-controller {
->> 		compatible = "amlogic,meson-g12a-pwrc";
->> 		#power-domain-cells = <1>;
->> 		...
->> 	};
->>
->> 	mipi_analog_dphy: phy {
->> 		compatible = "amlogic,g12a-mipi-dphy-analog";
->> 		#phy-cells = <0>;
->> 		...
-> 
-> Nothing more for the phy, at least according to DTS example.
-
-Can you elaborate ?
+Neil
 
 > 
 > Best regards,
