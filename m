@@ -2,112 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CA7606A32C
-	for <linux-phy@archiver.kernel.org>; Thu,  3 Dec 2026 01:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7947C606A322
+	for <linux-phy@archiver.kernel.org>; Thu,  3 Dec 2026 02:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n6l0A4bD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+kwjKDh;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Message-ID:Date:
+	Mime-Version:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w1cSvuzo4CNSajsYRAnZ9E+x0rEG0p5uNAmdNwBbsGc=; b=n6l0A4bD1BMLUA7frn7pohsu88
-	9g/XwA4QBWxX77F3vs9whoFSm/OxE6A2Ji0dkVtiNv2pIzkWSbmA/zXRkiosN5RVmAsvLUL3/d5RV
-	tSgbFjSGb7CeAZNPLALnEzZdyX/eBFgIUyeiggLkY8/m0eWw1cGRqBTjcoWTf4Ucd/Mrrw2RhEljj
-	tWspUzSwDXHIZwT29CsD5yJUiL6qEtSezyk9N/Vumeu3oqtcpXv5hkd4eSUPQzP3fJwZoq9al0mZq
-	5eI9nheWA/otUIIsirjXr0Keh80AlJiDShZG4BO+SfDvjnD4RxCcJJ6Q49E9nwgWnPHupwAEh6wvn
-	UQzRej6w==;
+	bh=o+55FL8saewVtZIYjPImqjRPqUFDkMdq3vQiQE7u/TE=; b=I+kwjKDhRPUXkcGGMQoPyCXC6W
+	V5gVVGYmdioegG5XwG33PfdlUu9Kc4iNKgGm0tn60NryKHVWXMP/5HiSdlWBXW1oLe2eT1TsEXjcU
+	5R6zLJHxyH++pMkuqOiA+nijS8kZxTxUqInw735TFCK9aoNN5zDYs5dIy6EjqaZlW9Qaag+Srafix
+	oGY0fmzP4yVzArgSMUVOKue755TwqYflY8BHrG9TBqzp8ATwBT99IAxJ4qXw2oEFLm58YWB2rygNq
+	b3+IqnGSyvjuGT8tmd22hiSE+5fra0IXrdn31AFxkbRA9CqnHQ/zTmX1TJUtftziaVhKHnd96ed5s
+	BIST7a1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYvsF-0000000D9fe-2fH8;
-	Thu, 03 Dec 2026 01:44:39 +0000
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xYwFT-0000000DC8j-0ytX;
+	Thu, 03 Dec 2026 02:08:39 +0000
+Received: from out162-62-58-211.mail.qq.com ([162.62.58.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYvsC-0000000D9ec-19gZ;
-	Thu, 03 Dec 2026 01:44:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AYEPSQbF5Jub0bN5XbDoEwMr6bm5Oog6I5Yv5L29fOtibJK2jnqWEkjVhU1IZbZxBRg0wX6OfPQfj094xjMhv6kWuwl9jmYZrKjLZNBrpTwgbzsfqlHZ9NJ37s7tcTpLze+tr9pyHlC83N/xibMpjxez9rpohtqtty0tsc5VdUtABMztFKzYa8mIVgsV+oGPWt9PDqgElh6jp6sxbPMOjy+yKxGniFuO+XnU8kD3jOu8JeK3kPu2fH+5C2B0iinAjlvntjUwBO3gKYgwjRX5mvT5NE00gMneXbnNqNlepBmuwIjDB/IihgTxfx0jeQomo1cTxbgByhIPwPucT/vp5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oTclkP4JEhjpIWrx7xQHRTzWXlJHPJMBetE/ZEOXYqk=;
- b=o9saXQFZbWiQWEEqswxbU+e4ZAQkhTitBFDRvcvae0eFEcEpUlINVfJmtvLP+s0p77qK56E2Ye/LruYIUh+9tj0QHocrZWBqfSKCbIG3vl6VgTBC8SWIFYdvm+xQI6fHaCO73Rfxd4iNi2/VH+VoCD7Olvg7PjUobE7aC2s/4y1WolRhu7/IwCXtJKSzhlFx8xjnnAk4WxjfhIpLIPYmN0ddeYdPSX9x111XMT768djjtfbJV33B6jBqrBSOwoCTHep96mmGtiVKriNRlKheHYB1BN8G+Rwecg3ldT+UaFS83dqrl9UQGdD1iq5ticWdcapbO8dPwokfVlu26b1S4Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SG2PR01CA0190.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::11) by SEZPR06MB6459.apcprd06.prod.outlook.com
- (2603:1096:101:186::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 01:44:27 +0000
-Received: from SG2PEPF000B66CF.apcprd03.prod.outlook.com
- (2603:1096:4:189:cafe::3f) by SG2PR01CA0190.outlook.office365.com
- (2603:1096:4:189::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Thu, 3
- Dec 2026 01:44:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG2PEPF000B66CF.mail.protection.outlook.com (10.167.240.23) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 01:44:26 +0000
-Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 1D71D427EFD3;
-	Thu,  3 Dec 2026 09:44:25 +0800 (CST)
-Date: Thu, 3 Dec 2026 09:44:23 +0800
-From: Gary Yang <gary.yang@cixtech.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	Luo Liu <Luo.Liu@cixtech.com>, cix-kernel-upstream@cixtech.com,
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-Message-ID: <axDJd8pNtK1Uup8o@gary-System-Product-Name>
-References: <20261202112955.4189591-1-gary.yang@cixtech.com>
- <20261202112955.4189591-2-gary.yang@cixtech.com>
- <20261202-vehement-mellow-caribou-0df12b@quoll>
+	id 1xYwFL-0000000DC66-1yxW
+	for linux-phy@lists.infradead.org;
+	Thu, 03 Dec 2026 02:08:36 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796263700; bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jKdNF+wxmsrUF/9CSA3hB61WO2/4dgO3seEAgdN1KeyYnZiHn4XU1wFQ0Z0USu8ZJ
+	 h9QN+zuhDI7VrC2jtpyIJu48/eUCyBQUM06MW0whOFTTEFpVhlO5AASbsFYt7BW/1o
+	 PflzwaDY0iYrr1A6gHF8cXN3mkQyown4DDfUhOYI=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-XMAILINFO: Mu+Hfrw4jSMCskG3LciT+tEvOqKSFt3hMD/53FsOydrYS1mobHmaQB82SedfTZ
+	 xeDI65aODkvZcRHa/enT1Zhin2gSuH5h+7siTsIUyS5NdINkp9XaaBpYkXbNjIxxiFmJ5MPPrHJqI
+	 RE6OhkeedvDH5lMIr/0ZG9ojCm/IksqKshZYtjFmuN/E1j6BhAbeM+SdBn7ATWdBr7DG/MskaFQLA
+	 THOBeAuVu59JFpH/V4hrI41E3SybTL2iG8SD3VSodmRTE7XJCiyirrg6V3rwWs++TFFQhTMm8vcOM
+	 gkEm3Ir2P11M8xN1I+SegM8Swa2EKbFuKysv6MnSSi7a1kmCLP7+PJKobiWZ0zjqGjES6QWIOZ1LF
+	 nS1NldTi4Tq1QtDkjZYNrelIQgFz9cC8VZ6fMsgdRL9mhx8xxy0K+V8tyfuNPBWhmc/QW29/778Z/
+	 dlUYHQDyM0EHmQS6Em7rIO6/qFjv7xatwgTD+hMX/JDxa2UgQR9i20mncJhQ19Ghn9CENsOpZbgVs
+	 lnmuGqPcRYnItxCK6fya+/LameZv6gQ36qdyZkjUabUxb/nHRuGpmhvIW0zYjyPR/WM1MgDJQNB5v
+	 5XcKtEC5s7zmPFhDFqLAWhzcoPtRVqjBdcf1kB7mKMoXRtrd5B6kXPUAY8iofju5pOK/3E+/Qa2wF
+	 DtKEFJuVLp9lZe9OPcg1ky29hGrhUu+/rGjPfCOoSa5SYoWIQpLd+KqUeLNWLDAmDPE0QU/xpPFZ6
+	 cGcITghJWbREesctz+81hMBSjZEBfh+YJtLFoSEh0ypC0JLHIF7IRyXHiyPmX9idKuZILzy2KxtjW
+	 weZXKDZrPABLwWwYsxD3IBcTbJzPjM45Tbje60Eshzy21J5CtvdB/Dylp8J9yRmEosBnVVZfHMdBT
+	 OSTeElpRcAENTVOoqnexQoAFOud54zPcO4er1ytqyhrmGyETj1Mfp5rLpBcJ/68nG9N3+Bf8o8O23
+	 /hjJCZWu/1gSBalbtNPkzt0igWrl/p/TBGU/tDHlUgSbKuePvCgbbDODgDNdunSDF0nIsG7HyGrO2
+	 p7fUluWsUGlMXeGk1ixYuR+oxzXQAokcCfY5EnudJ4wydzXEVd9NQyzF7pFL2nxo8c+fER3mQJlPG
+	 Eyo=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?Um9iIEhlcnJpbmc=?=" <robh@kernel.org>, "=?utf-8?B?TGludXMgV2FsbGVpag==?=" <linusw@kernel.org>
+Cc: "=?utf-8?B?U3RlcGhlbiBCb3lk?=" <sboyd@kernel.org>, "=?utf-8?B?QnJpYW4gTWFzbmV5?=" <bmasney+clk@redhat.com>, "=?utf-8?B?SmVyb21lIEJydW5ldA==?=" <jbrunet+clk@baylibre.com>, "=?utf-8?B?S3J6eXN6dG9mIEtvemxvd3NraQ==?=" <krzk+dt@kernel.org>, "=?utf-8?B?Q29ub3IgRG9vbGV5?=" <conor+dt@kernel.org>, "=?utf-8?B?SGVpa28gU3R1ZWJuZXI=?=" <heiko@sntech.de>, "=?utf-8?B?UGhpbGlwcCBaYWJlbA==?=" <p.zabel@pengutronix.de>, "=?utf-8?B?RWxhaW5lIFpoYW5n?=" <zhangqing@rock-chips.com>, "=?utf-8?B?TGVlIEpvbmVz?=" <lee@kernel.org>, "=?utf-8?B?QmFydG9zeiBHb2xhc3pld3NraQ==?=" <brgl@kernel.org>, "=?utf-8?B?UmljaGFyZCBDb2NocmFu?=" <richardcochran@gmail.com>, "=?utf-8?B?VWxmIEhhbnNzb24=?=" <ulfh@kernel.org>, "=?utf-8?B?QW5kaSBTaHl0aQ==?=" <andi.shyti@kernel.org>, 
+	"=?utf-8?B?R3JlZyBLcm9haC1IYXJ0bWFu?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>, "=?utf-8?B?SmlzaGVuZyBaaGFuZw==?=" <jszhang@kernel.org>, "=?utf-8?B?QW5kcmV3IEx1bm4=?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?RGF2aWQgUy4gTWlsbGVy?=" <davem@davemloft.net>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?RGF2aWQgV3U=?=" <david.wu@rock-chips.com>, "=?utf-8?B?UmFmYWVsIEouIFd5c29ja2k=?=" <rafael@kernel.org>, "=?utf-8?B?RGFuaWVsIExlemNhbm8=?=" <daniel.lezcano@kernel.org>, "=?utf-8?B?WmhhbmcgUnVp?=" <rui.zhang@intel.com>, "=?utf-8?B?THVrYXN6IEx1YmE=?=" <lukasz.luba@arm.com>, 
+	"=?utf-8?B?TWF4aW1lIENoZXZhbGxpZXI=?=" <maxime.chevallier@bootlin.com>, "=?utf-8?B?TWF4aW1lIENvcXVlbGlu?=" <mcoquelin.stm32@gmail.com>, "=?utf-8?B?QWxleGFuZHJlIFRvcmd1ZQ==?=" <alexandre.torgue@foss.st.com>, "=?utf-8?B?Vmlub2QgS291bA==?=" <vkoul@kernel.org>, "=?utf-8?B?TmVpbCBBcm1zdHJvbmc=?=" <neil.armstrong@linaro.org>, "=?utf-8?B?TWFuaXZhbm5hbiBTYWRoYXNpdmFt?=" <mani@kernel.org>, "=?utf-8?B?VGhpbmggTmd1eWVu?=" <Thinh.Nguyen@synopsys.com>, "=?utf-8?B?SmFlaG9vbiBDaHVuZw==?=" <jh80.chung@samsung.com>, "=?utf-8?B?U2hhd24gTGlu?=" <shawn.lin@rock-chips.com>, "=?utf-8?B?bGludXgtY2xr?=" <linux-clk@vger.kernel.org>, "=?utf-8?B?ZGV2aWNldHJlZQ==?=" <devicetree@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bWZk?=" <mfd@lists.linux.dev>, "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?bGludXgtcG0=?=" <linux-pm@vger.kernel.org>, "=?utf-8?B?bGludXgtaTJj?=" <linux-i2c@vger.kernel.org>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgtbW1j?=" <linux-mmc@vger.kernel.org>, "=?utf-8?B?bGludXgtc3RtMzI=?=" <linux-stm32@st-md-mailman.stormreply.com>, "=?utf-8?B?bGludXgtcGh5?=" <linux-phy@lists.infradead.org>, "=?utf-8?B?bGludXgtdXNi?=" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261202-vehement-mellow-caribou-0df12b@quoll>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CF:EE_|SEZPR06MB6459:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02576b0d-4f07-4ef1-2ad3-08df50def6d4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|36860700016|82310400026|10067099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261009223027099003|22082099003|18002099003|20046099003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: NlEUGy3/maDVwD/K1HNWfCi58AQ5tzb7q03YOafIYY0MSzh/cFYeR9/Ls44t1NPuPp/bYhtoWEPZcCFxcV3TQ3iBx8r9gBy+pwFcW+PscGTpmhIDeLa75o5TnE4sYg2K6Lb1i0E1Y9TMLHHruI+XBrnZrRgvXwhwlsDBkk8c6Lb8AqwtGPSmX4kUMkPbhcDuJ8xrh+JcJ4GlzMgEha+cjS08pffT8MlK+B3mw+nP1e6U6WHEcNmsEYw3Ktq8TtwQJcUiPdkcIT3NL6agGDpdGBsKBxOKczq2DM/phCSsyiE6V6q96dgD8hdg8WoV0BgIHNsJYFnH21IidCkSMRIn5LftA/lQN1JxgG1sZhDFbMvk33oMSF08vLWHXTUZ6IJH99N6q57pYjl9praeNB3oYEU4l9BH+9OdMxrwn7Qt32V+4aWoaz+54h6h+oaQLEc9MzKMb4TAzeYLClkHWy9lzI7EI3E+5WM+nasxt4rACxXkiWPhuZhIyHOeliIINIaxVudMCt5ZREl0XXEYA7ibVxKXO7XEcNdBcb+PpszJ6zmbhYHQpm4kieiLVF4szv6bMCWvwD+6qyYrDylHi6iM9g+vZwxHViZhyFGYh5M8twXtJk5o7UR5A7plawxGuzRUyX7+bSoCbMEHToRrBaE+HRQgwKCBjb1Fx3paSnH6IZtCIINs5m9Bp/xm8XoHy48w/0/3Z1er17feIh/0PROLeA==
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(36860700016)(82310400026)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261009223027099003)(22082099003)(18002099003)(20046099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 0QYfGNU9vdc5F9dbPHPvJ4WJRPYdfoo7R6ChEtidLEsywmzSPCYvI0+50g6qM3flQtfT27RbXD+h+RtzKag1plJ/FEoFGzpes09ATa8+s4OhHP3LMAEq9V2wEMsPCsANmEkGC2jx5tDwkzO8WRdb1vsyY7nXCCHJItiyhg0Ul7u/Ryzzju2Coi7spibvZqAo3E7fDAt3ha9VW40Re7xZO4e4B0zcrpbJWlF5TwjnR3YHZ4GICQEoBR6nkbGrtPtb6HXV6wrJ9+Squ5rsID9ADHXz2tNYBZJV6izQ2OhB/+GC02mm4Lhg6b6LjcHXQD4WfhMXrqOSzrtX4wGYuXONOs9Pq9Q6T4Yw+G23ALoYxALbRwR7FgIeaF8EWIoF79rbJRuZPyDXCIt1WrQopwCja4MI5wshrRPhbNCzE89YJb8oJgv7Rxw43MOiToZZmadn
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 01:44:26.0239
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02576b0d-4f07-4ef1-2ad3-08df50def6d4
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66CF.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6459
+Mime-Version: 1.0
+Date: Thu, 3 Dec 2026 10:08:16 +0800
+X-Priority: 3
+Message-ID: <tencent_CFD1DAAFB52980E65FA63981748425801305@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	<20261202164130.GA3326332-robh@kernel.org>
+In-Reply-To: <20261202164130.GA3326332-robh@kernel.org>
+X-QQ-mid: xmsezb41-0t1796263696tlqvvevjc
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_174436_318307_EEB5247A 
-X-CRM114-Status: GOOD (  14.39  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_180832_037660_0A4E9281 
+X-CRM114-Status: GOOD (  14.91  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,85 +85,35 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hi krzysztof:
-
-Thanks for your review and kindly comments!
-
-On 2026-12-02 15:18, Krzysztof Kozlowski wrote:
-
-> EXTERNAL EMAIL
-> 
-> On Wed, Dec 02, 2026 at 07:29:54PM +0800, Gary Yang wrote:
-> > +  resets:
-> > +    items:
-> > +      - description: PHY core reset
-> > +      - description: PHY APB preset
-> > +
-> > +  reset-names:
-> > +    items:
-> > +      - const: core
-> > +      - const: apb
-> > +
-> > +  orientation-switch:
-> > +    description:
-> > +      The PHY handles Type-C plug orientation switching.
-> > +    type: boolean
-> 
-> Drop type, already defined by usb-switch
-
-OK, drop it in next version
-
-> 
-> > +
-> > +  mode-switch:
-> > +    description:
-> > +      The PHY handles multiplexing of the USB and DisplayPort lanes.
-> > +    type: boolean
-> 
-> Same here
-
-the same drop
-
-> 
-> > +
-> > +  cix,usbphy-syscon:
-> > +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> > +    items:
-> > +      - items:
-> > +          - description: phandle to the S5 system controller
-> > +          - description: PHY instance index within the system controller
-> > +    description:
-> > +      Phandle to the system controller used for Type-C plug orientation
-> > +      control, followed by the PHY instance index.
-> 
-> usbphy-syscon feels like handle to itself. This is USB phy, no?
-
-To be precise, it is a USB/DP combo PHY: it uses the Type-C PD controller 
-to detect whether a USB device or a DP monitor is attached, and dynamically 
-reconfigures the PHY as either a USB PHY or a DP PHY.
-
-Best Regards
-Gary
-> 
-> > +
-> > +  ports:
-> > +    $ref: /schemas/graph.yaml#/properties/ports
-> 
-> Best regards,
-> Krzysztof
-> 
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+SGksCgo+IE9uwqBUaHUswqBPY3TCoDIyLMKgMjAyNsKgYXTCoDEyOjExOjA1QU3CoCswODAwLMKg
+Q3VuaGFvwqBMdcKgdmlhwqBCNMKgUmVsYXnCoHdyb3RlOgo+ID7CoEZyb206wqBDdW5oYW/CoEx1
+wqA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gPsKgCj4gPsKgU3VwcG9ydMKgUkszNTcywqBwaW5tdXgs
+wqBiaWFzLMKgZHJpdmUtc3RyZW5ndGgswqBhbmTCoFNjaG1pdHTCoGNvbnRyb2xzLgo+ID7CoEVu
+YWJsZcKgaW5wdXTCoGJ1ZmZlcnPCoGR1cmluZ8KgbXV4wqBjaGFuZ2VzwqBmb3LCoHRoZcKgUkdN
+SUnCoHJlY2VpdmXCoGNsb2Nrcy4KPiA+wqAKPiA+wqBTaWduZWQtb2ZmLWJ5OsKgQ3VuaGFvwqBM
+dcKgPDE1Nzk1Njc1NDBAcXEuY29tPgo+ID7CoC0tLQo+ID7CoMKgZHJpdmVycy9waW5jdHJsL3Bp
+bmN0cmwtcm9ja2NoaXAuY8KgfMKgMjMwwqArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKystCj4gPsKgwqBkcml2ZXJzL3BpbmN0cmwvcGluY3RybC1yb2NrY2hpcC5owqB8wqDCoMKg
+McKgKwo+ID7CoMKgMsKgZmlsZXPCoGNoYW5nZWQswqAyMzDCoGluc2VydGlvbnMoKykswqAxwqBk
+ZWxldGlvbigtKQo+IAo+IAo+ID7CoEBAwqAtNDI5Niw2wqArNDUwMyw3wqBAQMKgc3RhdGljwqBj
+b25zdMKgc3RydWN0wqBwaW5jb25mX29wc8Kgcm9ja2NoaXBfcGluY29uZl9vcHPCoD3CoHsKPiA+
+wqDCoAo+ID7CoMKgc3RhdGljwqBjb25zdMKgc3RydWN0wqBvZl9kZXZpY2VfaWTCoHJvY2tjaGlw
+X2JhbmtfbWF0Y2hbXcKgPcKgewo+ID7CoMKgIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAs
+Z3Bpby1iYW5rIsKgfSwKPiA+wqArIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAscmszNTcy
+LWdwaW8tYmFuayLCoH0sCj4KPiBUaGlzIG5vdyB3YXJucyBhcyB1bmRvY3VtZW50ZWQgaW4gbGlu
+dXgtbmV4dCBiZWNhdXNlIHRoZSBHUElPIGJpbmRpbmcKPiBjaGFuZ2UgaGFzIG5vdCBiZWVuIHBp
+Y2tlZCB1cC4KClNvcnJ5IGFib3V0IHRoYXQuIEknbGwgcmVzZW5kIHRoZSBSSzM1NzIgR1BJTyBi
+aW5kaW5nIHBhdGNoIHJpZ2h0IGF3YXkuCgpCZXN0IHJlZ2FyZHMsCkN1bmhhbyBMdQotLSAKbGlu
+dXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwczov
+L2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
