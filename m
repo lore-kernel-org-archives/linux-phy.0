@@ -2,130 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954AD606A322
-	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 03:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C603C606A322
+	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 03:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MZ48mQkW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=IZY3pwo4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RdgbZA9T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B5WOPA8G;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LWgU2C13
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eujCDn5GmxN1bH9dCyeeUGQJ36HXFT7sUQL0UEsG7hc=; b=MZ48mQkWKey2now/Avo2dOarMl
-	wWFSGkZvsBZTiYyRWnoE2eKhIuBgxLhuFti0z86PknHSU6aFOL9wcE/s/iJiPPUMcw7yRtQe0cIED
-	MUvn8ibGI2focE+FdlEFz3uOf5aidsUCHaYeyG+ollHtJR94Qabd+eFTBa3kWXvzHiGis23m3qiMJ
-	oWPwioi9aY4vXY+ZBnkz9eFmh/UAGV4SAXV8U/gE1u+0tjMjnovYNFedrhct4b5ercoyi3hRzvksD
-	JJT87TGxnCSDVXiSQ5hmfB4wpFHX8o1GC/BdBcTStzsjcS+V4/MEvKQumDaP1Q+e0ONTbxfb8fm10
-	MueeTM5A==;
+	bh=HErWzxJA/L+tKb6RLIibNZa1b7PNGy8uqWK7wZ75gMA=; b=B5WOPA8G39zJnb1G3K9SvSedhi
+	fIv3gyBUm39FlSY9IAtQY0fTaOVFK0N8S9U6Ly/qShk9FhDdss7CCXuWaFTaLHOWhJtnHS3Oy7MW+
+	kfUUwmyeu+WMFn7iD8g+Xj04gqBZZLxG6jZw2FiQKkJTF0BLJ9wmpnS6jeWRYzc0HvlkA/BDuEtAz
+	HhyCibezQyGOwGjXW6eq3i7m5TMOi3hwvf+AAiWZvTwzipnXG85M4lTeH3o8WLw3mHoUCtjyZ2P4a
+	fh6C8uoYxo0+klyvfI1D+l32iWW/3/EAvpaHJUmfRxlEEW1oAe51f0OBcoHuhStyobE3AUtkKqlXq
+	fYo+J39w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJqo-0000000GVVI-09gF;
-	Fri, 04 Dec 2026 03:20:46 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZJsI-0000000GWDU-1xlb;
+	Fri, 04 Dec 2026 03:22:18 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJpz-0000000GUlm-2Jtx
-	for linux-phy@bombadil.infradead.org;
-	Fri, 04 Dec 2026 03:19:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=wQwtBGptsppIiSD2EEtPZn/sWs62aWDTih2dvDjWrWg=; b=IZY3pwo4K4RI6mgHXtOSzJninO
-	Dv+s0Jq0h9QtIdk5+KSzg6mMk7jqsQlZtYFqb+pxvzD9S6a/rbzN5MvzWrhwq9Ers/RMsUyz0L0MR
-	9TW73bYCZK2efhhhwJr9FZxrMdX6zYe9iy35is152XVhmpOf4YOpZpijU1UFt8Rx3QzdmlaUgqUsT
-	6g545rS5yxbUeyxYQ5UEWBTcqmPTBwDRRifBwvwlqd3qx70KrStnYH4eTezd1S0c33sqLbi9p3uA4
-	lixikz8HBOphqeFojOGqYULdH1OYG3T2GS1G9ODlkjfBbPQ0fzCIWO7A9Ux8E2h+k9dWUq/IHI2xs
-	OPV1rxrA==;
-Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJpw-0000000Dtep-0ryC
-	for linux-phy@lists.infradead.org;
-	Fri, 04 Dec 2026 03:19:53 +0000
-Received: by mail-pl1-x62e.google.com with SMTP id d9443c01a7336-2f07de402dfso170585ad.3
-        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 19:19:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796354387; x=1796959187; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wQwtBGptsppIiSD2EEtPZn/sWs62aWDTih2dvDjWrWg=;
-        b=RdgbZA9TB7Br5hkVH9cRQ5FcOxmyvIgAPbDtwagv7aCRjnX8fTWAJmxdp3ZNm06apH
-         10xzIj4ObVukNOxUec8k0e4NeofrHXWfQB6henIcLChYdO8LCasIA4SdhaQeCM4E81GK
-         p0uER3EbdBo3v/yEk+fGHFg7WCppW9qeIo0GuGjQO6VSKoRSLInF3LkHGaCV7XUVPnD8
-         wOHV+sKLl+oLJXzHR72iDlfQQh5gIw86vJuVHew54zsvFPyrx/MVEZWwfi0KW22dPtwv
-         amy6XCnL+0qQLP77EjGQke2awYL+ZFmVNGAH2DLlgooqjF2iQ0HGQVPa8X3OE8b77r6Y
-         /NzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354387; x=1796959187;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wQwtBGptsppIiSD2EEtPZn/sWs62aWDTih2dvDjWrWg=;
-        b=xsx9FBnBRRfYXJGixuByyzMYJ0GoxJdUP3ar1pvUIKVLS00v7wypT31Y6msGX1/U4v
-         ZT9NW1/BrM5rxpik1ASxmq6Qaa2O4x8Da2ybqqucxBFVe1Azt5JuBdUI8y3i9I/cgQeG
-         Fh2+UyUmPCiIwNOU6cvneX7BT6A3Gxgek/zrAp+faIC0lSEL4dj0T+S/bSUZ5iLv2W+3
-         9K+yD85YfedZrFW+WgdWxvf/Gp54t/6SIuS5z7yWIMAj7oK7yXL3giAiLHM7HWrZ+9Yu
-         6ua4sN/cKZEONGSXSFOmBqW+5pIEXX3trIcECcnBosm5Zzyc0G+rI48zmsI1pPbtEeB4
-         xw9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFHmglZKrowP93nqhYJb4iMgxizNUhvLeCBm/8Lh/+5lv/FZygCgPHRSVVN+iB5dxVV4jhNNHov5mI=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9xUunQRixt7T4cNvF0tUyiyUyfrC1x58Vsw0wWISmYB7nOz5gi
-	2ebR74rIBsVntFMwFui/fsrMqN7rsWDeLcslEqnHDm+q1gFPEgYqMf6cnaX+z+QEU3s=
-X-Gm-Gg: AZFdTZfziMP5ZfyMy81KhW/H6TIYw24D5EEhz2Oejxq8EslYBbfDb4bCPWyXbgOxnhm
-	oMyeUXOHBs/NY72Uj6EViPwBQDoW7VlV6cXaGwFYnlQtDZQ9Kmxzp7z4PQ5vtkTvGifjtlt6Hde
-	FRTBaXqVzZfky3iO45U2sB4f68aTonDARVFriDpRmzT2yxrw0+LnnOdYlRwlLLVSCtIAJg72I2Z
-	x/yjUuFt7JOJpetruQZnmm7Lwwh/UhgWG2J4+7+Lz1kWw7hA/SIG5TC4Hg6uyinfo32WyoCRxIt
-	MnqI0gmcpZ30ffQUczB/mj7DyTxJB535MOEI9TLSlpaAvUdc6TLh+IhawYcFT9HmSn1V0jn3hmr
-	r2o60FsScCzLFX1gOvBeeu0H3Pi4Q4cQFKZa0FbRuC7XnNXlPrwYw2FeKnNtXoB5WDRLZrSSGTe
-	fgpZCmVXd2P5JjsITCFwtLy8APawjzCJzZH4iPdjlcDvxYuojVV/VTkwxvSa4fcX+EDA5SEJXDG
-	KvRdzH+TmneJTkc/KRqbpS890VNM/3tGWvvTSr7bfhkr/PIS8nKPdsiGDHdY+i7ZL59oxf+lvwS
-	tKCIwWNXTRIhte7mFkHxuSKlnDEzif5dSAtvIGbOxQyr8g6JKY1s3Rm/TQVYQXJ+GVRTmPpEm4t
-	Eugs7b8CaZVbDAjzdoQsJmO8uD2hvtBI0aj4HKdAmUA==
-X-Received: by 2002:a17:902:d2c7:b0:2dd:b95a:e1db with SMTP id d9443c01a7336-2f1ba126e89mr9668855ad.3.1796354382715;
-        Thu, 03 Dec 2026 19:19:42 -0800 (PST)
-Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:19:42 -0800 (PST)
-From: Jason Yang <jason98166@gmail.com>
-Date: Fri, 04 Dec 2026 11:19:00 +0800
-Subject: [PATCH v9 10/10] arm64: dts: rockchip: add the dcphy mipi csi-2
- receiver nodes to rk3588
+	id 1xZJsC-0000000GWCH-41sM;
+	Fri, 04 Dec 2026 03:22:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7FF614414D;
+	Fri,  4 Dec 2026 03:22:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B9B1F000CE;
+	Fri,  4 Dec 2026 03:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796354532;
+	bh=8h5x4XydBmC4yWPcqRdUciuWmuriYXJLN2lRcdVByyo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LWgU2C13DnSRlSTwRPsMrnIJ8RAhjjrv7vz6p8MoGZFBS+QrbRwL4NuqGAvGZBswP
+	 jNIzf5qdXXe8CRIbvFtF33h2t7nEqEIx13lJ/XEyqjL6mP8YvRqLQ0P0ynH8yTVBGe
+	 +4fNl0sGryM4MO9F48nO6yMQFeufZnp0cGxUKSVs=
+Date: Thu, 3 Dec 2026 17:48:53 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-phy@lists.infradead.org,
+	kernel@collabora.com
+Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
+ lock
+Message-ID: <2026120340-designing-playroom-0d07@gregkh>
+References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
+ <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-dcphy-rx-v1-v9-10-fad1cfe7f536@gmail.com>
-References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
-In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Guochun Huang <hero.huang@rock-chips.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Michael Riesch <michael.riesch@collabora.com>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Jason Yang <jason98166@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=3591;
- i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
- bh=wHYitdr9DGtZWdI+e6LvB71Er0urXzEmjuek2OzfqCA=;
- b=H1Nc9BWVqc3nupsSqdNku5AbJHfUNU0VOmTnPP+xTURMt9ZPhsrjjexXnbNoGjiD9C4OQoMO/
- ejBZ2O1+uw1BM/3mNDWjTlZqyb6MtrOS75wh9po6HLJWyFPVnYLAMwb
-X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
- pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_031952_264507_865293C5 
-X-CRM114-Status: GOOD (  11.77  )
-X-Spam-Score: 0.1 (/)
+Content-Disposition: inline
+In-Reply-To: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,132 +76,47 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MIPI0 and MIPI1 receiver units are connected to MIPI DCPHY0 and
-MIPI DCPHY1, whose receiver side is now supported. Add the two nodes and
-wire them to the VICAP ports.
+On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
+> Update dwc3_enable_susphy() to take dwc->lock while updating
+> GUSB3PIPECTL to protect the read-modify-write cycle from other users
+> accessing the same register, which is soon introduced.
+> 
+> Note: technically there is already dwc3_ss_phy_setup() as a second user,
+> but it runs and finishes before any call to dwc3_enable_susphy() should
+> happen.
+> 
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+>  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
+>  drivers/usb/dwc3/glue.h |  2 +-
+>  2 files changed, 16 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index daf5aec07fbf..0cb1b33a7c98 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
+>  	return 0;
+>  }
+>  
+> -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+> +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+>  {
+>  	u32 reg;
+>  	int i;
+>  
+> +	lockdep_assert_held(&dwc->lock);
 
-The csi nodes select the PHY receiver with the new PHY_DIRECTION_RX from
-the dt-bindings header. The phy nodes need no phy-type: the DSI host and
-the CSI-2 host both run the block in D-PHY mode, the default.
+Can't you also use __must_hold()?
 
-PHY_DIRECTION_RX is an ABI change: an older kernel takes any cell value
-as the mode of the block. The csi nodes are disabled, so an older kernel
-is not affected until a board enables csi0 or csi1.
-
-Before v7.0, there is no CSI-2 host driver, so enabling csi0 or csi1
-changes nothing. Since v7.0, a CSI-2 host driver probes the enabled csi
-nodes. An older PHY driver then gives the CSI-2 host the PHY transmitter
-that drives the display. The camera gets no frames, and the display can
-stop working as well.
-
-Signed-off-by: Jason Yang <jason98166@gmail.com>
-Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 2-lane IMX219, CSI0 2-lane OV5675+DSI
----
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 68 +++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-index aa69fd3793fd..c7174c2f15c3 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-@@ -1516,10 +1516,18 @@ vicap_dvp: port@0 {
- 
- 			vicap_mipi0: port@1 {
- 				reg = <0x1>;
-+
-+				vicap_mipi0_input: endpoint {
-+					remote-endpoint = <&csi0_output>;
-+				};
- 			};
- 
- 			vicap_mipi1: port@2 {
- 				reg = <0x2>;
-+
-+				vicap_mipi1_input: endpoint {
-+					remote-endpoint = <&csi1_output>;
-+				};
- 			};
- 
- 			vicap_mipi2: port@3 {
-@@ -1568,6 +1576,66 @@ vicap_mmu: iommu@fdce0800 {
- 		status = "disabled";
- 	};
- 
-+	csi0: csi@fdd10000 {
-+		compatible = "rockchip,rk3588-mipi-csi2", "rockchip,rk3568-mipi-csi2";
-+		reg = <0x0 0xfdd10000 0x0 0x10000>;
-+		interrupts = <GIC_SPI 143 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH 0>;
-+		interrupt-names = "err1", "err2";
-+		clocks = <&cru PCLK_CSI_HOST_0>;
-+		phys = <&mipidcphy0 PHY_DIRECTION_RX>;
-+		power-domains = <&power RK3588_PD_VI>;
-+		resets = <&cru SRST_P_CSI_HOST_0>;
-+		status = "disabled";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			csi0_in: port@0 {
-+				reg = <0>;
-+			};
-+
-+			csi0_out: port@1 {
-+				reg = <1>;
-+
-+				csi0_output: endpoint {
-+					remote-endpoint = <&vicap_mipi0_input>;
-+				};
-+			};
-+		};
-+	};
-+
-+	csi1: csi@fdd20000 {
-+		compatible = "rockchip,rk3588-mipi-csi2", "rockchip,rk3568-mipi-csi2";
-+		reg = <0x0 0xfdd20000 0x0 0x10000>;
-+		interrupts = <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH 0>;
-+		interrupt-names = "err1", "err2";
-+		clocks = <&cru PCLK_CSI_HOST_1>;
-+		phys = <&mipidcphy1 PHY_DIRECTION_RX>;
-+		power-domains = <&power RK3588_PD_VI>;
-+		resets = <&cru SRST_P_CSI_HOST_1>;
-+		status = "disabled";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			csi1_in: port@0 {
-+				reg = <0>;
-+			};
-+
-+			csi1_out: port@1 {
-+				reg = <1>;
-+
-+				csi1_output: endpoint {
-+					remote-endpoint = <&vicap_mipi1_input>;
-+				};
-+			};
-+		};
-+	};
-+
- 	csi2: csi@fdd30000 {
- 		compatible = "rockchip,rk3588-mipi-csi2", "rockchip,rk3568-mipi-csi2";
- 		reg = <0x0 0xfdd30000 0x0 0x10000>;
-
--- 
-2.43.0
 
 
 -- 
