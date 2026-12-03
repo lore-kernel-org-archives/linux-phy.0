@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68A0606A32C
-	for <linux-phy@archiver.kernel.org>; Thu,  3 Dec 2026 10:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1075C606A32C
+	for <linux-phy@archiver.kernel.org>; Thu,  3 Dec 2026 10:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=02OCt0lL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NOXCeW7Z;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kgaBpDJX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EcRyf8V0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BwiKMoHR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VsoxJtih
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,90 +15,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IVtf9Z/aokdVrzvt0Hu/NtAZEnW6hIYs2tgFmj02gr0=; b=02OCt0lLPDpJelAbdzbr1UCbG1
-	YD5vPXpCZcQmR2QQLxUmgs3+b9dHyRruMkP2h9D+WdvsqWqdvDOj3pdfRKSTc+h5suKwP7s7VyGce
-	eh6x2JIAQW1dbBmZUMKTAl4rKhS48EaR47H4pE8vTt766z2lvo6EFNUfVwDdziOsdHEFs8vcSlGFH
-	qWUkOYl3Zx9dJjfITFnPKglW5Bcmf4dbyvhb+LKNECnyRRjbPTCLB1bzXJsbgnDfMaAHLUYWTVqzj
-	JKKyJJ1gRy1zvzOKUSZuQadpEXTnr5rWLYXqjYpNi/CKCUamqyaqpoceDRS/5MghGZt8z0e/M/lXL
-	VA/JDXPQ==;
+	bh=hrUNfuM4Ft/Dp0amrvdIqPngzAiVlVNkUj9xwZ+msXI=; b=EcRyf8V0vI4FGTa7DTUHPaoWhN
+	9BWt1D0S09PP5mBl+cwTD1e58oTQoxmpSfu2FwZhkUXbPFyLcOz7AHLq4T7MMl2BwqxVpUeHTbQRA
+	YxEV63r/if1lUrMQ4V+EkXXtc8zVXmkn8XUKeVZoCzxxOMKzOYhOQ2l4FsKAj6fF3AGcPiOKip89g
+	B9kE9HRTfR/3fhn9DepkzEXFkglDXGKHaglJYSSqDCXJSBLJRNkOSenyzZTIM3h10q/SID0WyugHX
+	K1P+KInhaEZHl25s2nmfKPkZIdH87UQgOHxthtTjEKve5qCCg+f4CmnZ9POg7VcZay5NHF0OgimT1
+	pBIF/UAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4Bz-0000000EBnv-2Z8f;
-	Thu, 03 Dec 2026 10:37:35 +0000
+	id 1xZ4C9-0000000EBpP-37lI;
+	Thu, 03 Dec 2026 10:37:45 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4Bw-0000000EBna-1UU7
+	id 1xZ4C4-0000000EBoi-2JIm
 	for linux-phy@lists.infradead.org;
-	Thu, 03 Dec 2026 10:37:34 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AG7qN1873630
-	for <linux-phy@lists.infradead.org>; Thu, 3 Dec 2026 10:37:32 GMT
+	Thu, 03 Dec 2026 10:37:44 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AG5Tk346267
+	for <linux-phy@lists.infradead.org>; Thu, 3 Dec 2026 10:37:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ESChpcKpcDhVZ2wqmPqzXojpgIdy4V9UxCbQdMV7nGA=; b=NOXCeW7ZzxCUifC0
-	UHP0hB/KZxovbglu7LCESnGBvsbrbKtklSAMi8Y39alhSoWTJmHRCEK3sIT05UW0
-	NjWGL5ivgrW9sy25/x3bf91y2n75icdk9FBohbMwx5hquaFw6ukkJmOR5EiQZi+2
-	fUU+Mmj3WhRcd9LFmrzMq0AD/XQwm/LFQntMTDoD4QvCmFDGs2W4fhGbnyTUk+dw
-	VPT0NUrkReacYuYt6VBzKj+5p8enEcQVBy+fLCTNaJamH7+awSG3mJs2xO+Cqa6m
-	jYbkfyORmDardden8xjZA7GUYRdIci6YCgfGJy8u3R2pM0MyMYoz8IiPGp67BEsR
-	ijTCJw==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3f28ye6-1
+	eiucA+wtjzHIfQz9RvwaXxBQzP8Dhf3ByqiqoY+aurM=; b=BwiKMoHR6Gw09zrw
+	qM60vFB48z2INA9+N4NSIBfoFZiDX+J1VC0WRdfiCkIQray9wHN6Yda1/SuTmaev
+	2YXSfAUs4pbB06FGG+mVAUwVJTHurPIExI+JT53YWFV6bEZKddWBpCSolW1SYkCW
+	Koy1bJP/XH1HgvJacr8Af5kOQaI3ZuQiXXxnkGO948xdRwTyiXr7Da1fDxMeGCvm
+	KEPv1V1kGq6cyUrDirC70TQPHDJ0oGfDbZZv7f0bBFGfK6pNn9ZgdJ4XyDwIDMLq
+	Dj+HRMUCUHW9kizBwv2GQRD9XLMX9eEVbqBnx+9lgoSQsheeYZRQ5XG9yZgv697a
+	gHmazA==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb2sqh5sb-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 10:37:31 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso10811554a12.2
-        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 02:37:31 -0800 (PST)
+	for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 10:37:39 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso8173098a12.0
+        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 02:37:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796294251; x=1796899051; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1796294259; x=1796899059; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ESChpcKpcDhVZ2wqmPqzXojpgIdy4V9UxCbQdMV7nGA=;
-        b=kgaBpDJXCe7aAG2HqqCP6Zcj0wg++TUjGMORBeB/NWR/QpIjRg6ARICo7SZOIU02g4
-         3fMj5gKxasVfwpXeeniZ8MOSko4YtjqI6AGzqkKvWGaNDqopEtsxJyVUMg3kgGMqdA52
-         5QqFQi2eIyjX0HwR0xsvmE3hsYe0YCiEcm72N/o/8dSH7T+AlUEe0pYK4Ut2WJzeeDe7
-         Lha6ig1VEDDEoB7MYQ4D0dWvTQtJRZ3k3PJKMrV7BN33IAAJ/FdFTHxzfFfcDcyvY/Il
-         O9Kgd2jpkMKPqQfGasmg1GrOITvFh47x1gZ3dG+hIKGVIukIR+koxeqnL9MpeV9VSnT8
-         6KFg==
+        bh=eiucA+wtjzHIfQz9RvwaXxBQzP8Dhf3ByqiqoY+aurM=;
+        b=VsoxJtihk3yv8gs4/lB+TiXGzHHkCboIhLJNb9lJG3TYQRoiC04UmjXC+NGA8BDKWH
+         Bd3YZtiFqazUsSa6zzkNkZToePfvtyRHZv7xN0uYvay6bLbwPafCCQqkjmQrJFUnmEIe
+         9pPDfBBt9CmiPEjIYovjRyY10HregPNSgnWunXnUfbXs4J5YbIadsRTTpDw+469JlPbu
+         1uzWhOg38DrMUeCrFx2QHbB4hH8JXtr1fRaGEc+RQyPfKFGXZv+dQncsYqyy7d6ETXh1
+         EQZae7MbUmE9ECDYpRmvPvNF4RLTVbqjYwgwSzctzXOP0V9bGWIVceDs/4igG58bLKog
+         Bmdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294251; x=1796899051;
+        d=1e100.net; s=20260707; t=1796294259; x=1796899059;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ESChpcKpcDhVZ2wqmPqzXojpgIdy4V9UxCbQdMV7nGA=;
-        b=AYwNgtTq+yzt3dXxStkrcC3SJZCVu4ySuDz35u2WTJkR6zbv3bWJqEpZmNxCXLwQKX
-         8vWJTPECB9X5aE9+FT/KBi3CFJrzhk7nc2/KqT/+HObnDs1Dc6GRdSvCQeLa1+mD76Ay
-         N3w7iEyMiXRmde7HspmmLGqZYujl6v7xElWKFM/BFzs/o4AQ7HBs56Gg+fwb0oYDV35h
-         P/9FC+syICdHfga8ntNx6FqBn37IqePt5HerVAkIKWl84u+uOSn74PI5J59HgWRjANvQ
-         CcfSXqtE5eYfyboIC7FyTuBU/KtmNO+JmJUjiSetygQTyZMDL6zJFLLC8kR0ZO1I2y9K
-         42tw==
-X-Forwarded-Encrypted: i=1; AL+hErG1iqaiShRMH01aYqHK6oZTbRzQwc8oJUtvnV/4AMUhrCNjoq6yOaFM0HL8U0JUlGt/clTrJwaHG4I=@lists.infradead.org
-X-Gm-Message-State: APuU4Z8Ru0cLtvOsPawh4NNuLoovTDJbH5m0nKJZRqTVKlK613PurxXA
-	XrdDXlxqjrnB/WAMKKp/MQmeQq0haq6k2U2UcPkI4wNZBGLPULOG1PSgt6jSJBTPF24VP3ID+rG
-	K7J7hfTVLmKQLHdjC85BDgtprcN+5SMQ2GIHzivHCyHWtbfOTBDpmTsVZhQreLVChmojO
-X-Gm-Gg: AZFdTZeV1TxskaO83nzaEUD+u/3WIqbE+OBwL4BaTJTzyEFifTGpXuOkvmaMe8PGmz2
-	5XLqJX7fbcDauGH0f+ELRXNk6GPNxi9SgV+JBnC0G0l1DWHPJgpwyfYqmDvq6AC9OMt1LBKat9y
-	yA9XJn9lNW9dvUzcNTM97+M0VvPmaioXnXwethaxbNY0cDqsZEhRsh/IdHi0iN0D7NabuehP4fp
-	5e2hxHh73XxjO2EGGW/BKzRAus+2fAgwxBZzrBxK3dUN4f39Fsxo5RHpi/yq5NMkIlza4XskLTI
-	zOnrrwfW9dxcZ666rA0ELu9UrDIBe23LLUyYCT7BhoWP2zXkvNShxwYn95+ZFEAOWU4S28cog1m
-	+wbkHSeMAVXlt/3GuBUw0YKll8aMTcssep/N7I2Lv/+ceopg8rJo96GXXzNXhHEkILKyEd/Xpii
-	md
-X-Received: by 2002:a05:6a20:4311:b0:3e2:6e81:27 with SMTP id adf61e73a8af0-4014d36017amr48459881637.70.1796294250777;
-        Thu, 03 Dec 2026 02:37:30 -0800 (PST)
-X-Received: by 2002:a05:6a20:4311:b0:3e2:6e81:27 with SMTP id adf61e73a8af0-4014d36017amr48459846637.70.1796294250195;
-        Thu, 03 Dec 2026 02:37:30 -0800 (PST)
+        bh=eiucA+wtjzHIfQz9RvwaXxBQzP8Dhf3ByqiqoY+aurM=;
+        b=hUEl3zUOYYfDX3rXcBTW0S2mng0ZpVjMF1d2SfZCQmEawKu5USK54o7iImXIMgo6tP
+         huo4KstuWKLivTSw2FAm4hq30pcw5UCmFMtIp92T66IKOqoqrNM149Cdl129HFPUQpof
+         LVsSlYYb+4C/RvqAlo39tzjy7DxfMiuBt7ypwCQobY3rBvvIQcirCexiF5j04Dj6cgrb
+         3JuP84q0JJKno+cvTgRdULs94j1IzndFVuxctnCOsngKkKjh1SMrnSCjGH94mr+3slje
+         uPo6Jp+6C+DII4EEHY305szACDipOiS/jtt5ITbxvb8fVFB9Q6k9s5FBIRQZn+fAr/wh
+         GxFA==
+X-Forwarded-Encrypted: i=1; AL+hErExqqc33BNaN9cQLgz6j1oRhvY5hEM0QSEVfmLwVg7AJajxYDGR+qzXQl1p/Clnwfvqh6w8OBHuDYU=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9BA/fx8PeX6UFJ6A2VDn/wBzaRjMAySqIWPwnJirSGrVM9d1Ro
+	MYHMQ8evZBo0m9dkAMFo5aLKkJxLcBuuHcaz0rZxnPOiMx/mSiGamKbKP4HkLKRD0+cIB52c5V6
+	anvvvmRwitZMJ0yWA2x9wmy6AqXMkZN4m7gMahq8iHSWKf2k5/4KCd/EcC0UDd10yoKi3orvmhf
+	g8
+X-Gm-Gg: AZFdTZfOFg1z0IjwF0AQb3NLgPQbxYI7iuRkyVq9DHSjiZg/TjFf+9a6/P+vBvthHnG
+	90LIJYFuRZ/AqGC0WL7F/9gcBJ1KXII3huJCSN47BqK7mrs3vCI/mHMZLi0BLdal3ybGZx2uo/5
+	SdtT30VgQ4D19GczhI0+7WJkG6rQKlqS2l6tQEfUhkTcoUtEvkOx/kUZGxV+RQ7/TgGFNkhXTTY
+	fAsF6D0ebDGieNdwWdNexMHggFWR/gq3TGMbmndoO5EkZuHp+Yynfgyikm4kDdKfTB+6nVbxe9w
+	rn5FxNVD/ZS4L5POME4JGZRITctuWEvgDsqqqfJMIHdLRAtRRkT/Cy6nV8uBKdeqtTNcIY+r5qp
+	In7vPBzbfYC4kA77+kxgvAYdDPE5J5GwNWeRdL2hvYdWp3Pl2XAcP4cRtS0Fl811LCkzWlINYJX
+	nJ
+X-Received: by 2002:a05:6a20:6a08:b0:3f9:3f64:9b9f with SMTP id adf61e73a8af0-4014d2549c0mr51207317637.25.1796294259267;
+        Thu, 03 Dec 2026 02:37:39 -0800 (PST)
+X-Received: by 2002:a05:6a20:6a08:b0:3f9:3f64:9b9f with SMTP id adf61e73a8af0-4014d2549c0mr51207273637.25.1796294258765;
+        Thu, 03 Dec 2026 02:37:38 -0800 (PST)
 Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872951febsm23361403b3a.14.2026.12.03.02.37.21
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872951febsm23361403b3a.14.2026.12.03.02.37.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:37:29 -0800 (PST)
+        Thu, 03 Dec 2026 02:37:38 -0800 (PST)
 From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 16:06:16 +0530
-Subject: [PATCH v4 06/10] drm/msm/dpu: Add support for DPU 12.1 on Nord
+Date: Thu, 03 Dec 2026 16:06:17 +0530
+Subject: [PATCH v4 07/10] drm/msm: mdss: Add support for MDSS on Nord
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261203-nord-drv-dt-v4-6-a899d23af07a@oss.qualcomm.com>
+Message-Id: <20261203-nord-drv-dt-v4-7-a899d23af07a@oss.qualcomm.com>
 References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
 In-Reply-To: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -124,44 +125,43 @@ Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
 X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796294189; l=18470;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796294189; l=978;
  i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=a8MmbPCLLjQWU7HriPSryFnRWb23VmD7oWZGx/iwJ4M=;
- b=qgiKnBqcHPy8ES+FYYA9T72rl1sOBzegFEfssyiRv8s6lYEnyO+rfNxyOjdUtu/9njcuYCZEh
- EHfex9F946iB8/zBgf4johv3chSsjjaoJPEVtcW3hVpuUufj/LVw6W9
+ bh=cUv9ygkqVGKsKi0AqbVOUesQJiSTwCdwgeTcXPt+zc0=;
+ b=NQHFvP1IG1bFL0Vvtib/Hu8YSzOKENdvRKzrL+EiVtZj18pcHaMi82ycIvTfqbKfkczC6nND/
+ KOiJcNn4qJiAYydK24cxL4zjbOqvpYVPGAXhfSIUz+Zirf79bXXxmg7
 X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
  pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX0Ffm0wOSZm6U
- Ol7xb8sLljVIQpT9CUmJFddu+P6uOHgRhqxbd4qq0mP6z5FPDUobSxf6ysfFkj8hvkv50d3dV8O
- ScbYn7B8X534qG4VgkJBeVdfm05rYRl73LDzSfVTh6Q+LvGkR+TBfnnoAEQDOdS++xHTnxASZ8h
- 2957ak5shrsqSVJ64OUhVEjzA3HdWBkLtIIKMIDczYNLvp4pDIZBIyezOv7A11YordHbf7CwkiO
- lkYmrtl8Ceca57dbehg/uTW41qvWKwf/T+KaIuTAhrYRh41YBM2Kd4D2u8dLuS/ZzS3EEPDRiLr
- GKk+625Ug8JE4N5EX4YOly174qpKRqroDCHxg7U9AQSoVOeStLaZtplhyMxsevF8Bkb3sFGd5Su
- AQEL+C9Avzow+P7KFctj0qgpaiEjDiAG0X7iJjnC3GfvXnOw0T3ltoJN/Es9YlUERdqVEjs/woJ
- zsHnAtc+kv34aWAa4/w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX5aIYked6HhXT
- cjaPDamz8bgUUFXuIyvodde2aMN4kr+wjg+pQ88//Vxvf9HPRzdhiM6XPeTWIRwCJ8e3lWmizfs
- ZfX8pHFKYVFI3h0iPSzZgCMteqkNmcs=
-X-Proofpoint-ORIG-GUID: yJC8mp7gKukB45gOjcuxH7mg6emH3LIv
-X-Proofpoint-GUID: yJC8mp7gKukB45gOjcuxH7mg6emH3LIv
-X-Authority-Analysis: v=2.4 cv=QYPzLcbv c=1 sm=1 tr=0 ts=6b11466b cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX15Vo5sDbnxIv
+ dVQm2AKjsxYjAGQM1k67SQgsjBqJ4My++oZr1h0Z72dQ7eKdf0jTN4DPtp/Sl+SiMKHzsQnrsP9
+ hXcIHo4C9jSI7otHHlNlpJt0gZM/m6dxzts7cFOt4eBAYTGhh9Xki+T4Fa0hoUbv58MdZUtZ0MZ
+ JTw2i/Jd9SbWY0h8m1PMhaz20E1WBFCZsyIhcIK0Z+8k0PJv0SVSEPaGrUyerT0ni7PAilwF+LZ
+ EsvoC9NyPX/E6GqY4VzeIBiVhLF7KxKclzwHa6d3tJSDMoAhZQxXpHJo1+vqJVCR/JFRF8/llDs
+ I5JQRKEI0VKbcjH2AcPEpc7NvwSrO4du8dRVVs3ld70rSRaYhZQ01VhImeS3S1edxjAiM3kTYr+
+ MBSzZ5nj9Y92JwxniwZRXZmZr+fNI6UcWD9yle+vOhIjuRY2YULhYAQ8R+iCb7FRKyoaTCtzqoY
+ s/Iq+2XgGtOb2SuaPow==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX1ivMojcAaX+m
+ koN6VLoLnay2FgHmmR18SZzZsSPktjBF9WbCDDFkLFm3N/0DHmy9BkzN+8kvOMzz8NarulKLxS7
+ HCe7y3a430YmTEcqV4A3PPVlRcs3oYM=
+X-Proofpoint-GUID: 7xm1a8kiMx5Tn7rH5ixccmneeeZjJVVO
+X-Authority-Analysis: v=2.4 cv=B4IsQ+tM c=1 sm=1 tr=0 ts=6b114673 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=Zeg3rTkf4wEOCPwkaXYA:9 a=QEXdDO2ut3YA:10
- a=3WC7DwWrALyhR5TkjVHa:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=ikCT10dxFQO67KJDykEA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-ORIG-GUID: 7xm1a8kiMx5Tn7rH5ixccmneeeZjJVVO
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 malwarescore=0 adultscore=0 bulkscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030042
+ priorityscore=1501 adultscore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030042
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_023732_445887_FC25281D 
-X-CRM114-Status: GOOD (  17.06  )
+X-CRM114-CacheID: sfid-20261203_023740_616610_053664B5 
+X-CRM114-Status: GOOD (  12.48  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -184,605 +184,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-Add the DPU catalog entry for the Qualcomm Nord SoC (MDSS 12.1, DPU
-1499A). Nord is DP-only with no DSI, and provides 8 DSPP blocks, 2
-writeback blocks, 8 interfaces and 2 DP controllers.
+Add Mobile Display Subsystem (MDSS) support for the Nord
+platform.
 
 Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
 ---
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h  | 544 +++++++++++++++++++++
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c     |   1 +
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |   1 +
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c            |   1 +
- 4 files changed, 547 insertions(+)
+ drivers/gpu/drm/msm/msm_mdss.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
-new file mode 100644
-index 000000000000..333eccb5c603
---- /dev/null
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
-@@ -0,0 +1,544 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
-+ */
-+
-+#ifndef _DPU_12_1_NORD_H
-+#define _DPU_12_1_NORD_H
-+
-+
-+static const struct dpu_caps nord_dpu_caps = {
-+	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
-+	.max_mixer_blendstages = 0xb,
-+	.has_src_split = true,
-+	.has_dim_layer = true,
-+	.has_idle_pc = true,
-+	.has_3d_merge = true,
-+	.max_linewidth = 8192,
-+	.pixel_ram_size = DEFAULT_PIXEL_RAM_SIZE,
-+};
-+
-+static const struct dpu_mdp_cfg nord_mdp = {
-+	.name = "top_0",
-+	.base = 0, .len = 0x494,
-+	.clk_ctrls = {
-+		[DPU_CLK_CTRL_REG_DMA] = { .reg_off = 0x2bc, .bit_off = 20 },
-+	},
-+};
-+
-+static const struct dpu_ctl_cfg nord_ctl[] = {
-+	{
-+		.name = "ctl_0", .id = CTL_0,
-+		.base = 0x15000, .len = 0x1000,
-+		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 9),
-+	}, {
-+		.name = "ctl_1", .id = CTL_1,
-+		.base = 0x16000, .len = 0x1000,
-+		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 10),
-+	}, {
-+		.name = "ctl_2", .id = CTL_2,
-+		.base = 0x17000, .len = 0x1000,
-+		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 11),
-+	}, {
-+		.name = "ctl_3", .id = CTL_3,
-+		.base = 0x18000, .len = 0x1000,
-+		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 12),
-+	}, {
-+		.name = "ctl_4", .id = CTL_4,
-+		.base = 0x19000, .len = 0x1000,
-+		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 13),
-+	}, {
-+		.name = "ctl_5", .id = CTL_5,
-+		.base = 0x1a000, .len = 0x1000,
-+		.intr_start = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 23),
-+	},
-+};
-+
-+static const struct dpu_sspp_cfg nord_sspp[] = {
-+	{
-+		.name = "sspp_0", .id = SSPP_VIG0,
-+		.base = 0x4000, .len = 0x344,
-+		.features = VIG_SDM845_MASK_SDMA,
-+		.sblk = &dpu_vig_sblk_qseed3_3_4,
-+		.xin_id = 0,
-+		.type = SSPP_TYPE_VIG,
-+	}, {
-+		.name = "sspp_1", .id = SSPP_VIG1,
-+		.base = 0x6000, .len = 0x344,
-+		.features = VIG_SDM845_MASK_SDMA,
-+		.sblk = &dpu_vig_sblk_qseed3_3_4,
-+		.xin_id = 4,
-+		.type = SSPP_TYPE_VIG,
-+	}, {
-+		.name = "sspp_2", .id = SSPP_VIG2,
-+		.base = 0x8000, .len = 0x344,
-+		.features = VIG_SDM845_MASK_SDMA,
-+		.sblk = &dpu_vig_sblk_qseed3_3_4,
-+		.xin_id = 8,
-+		.type = SSPP_TYPE_VIG,
-+	}, {
-+		.name = "sspp_3", .id = SSPP_VIG3,
-+		.base = 0xa000, .len = 0x344,
-+		.features = VIG_SDM845_MASK_SDMA,
-+		.sblk = &dpu_vig_sblk_qseed3_3_4,
-+		.xin_id = 12,
-+		.type = SSPP_TYPE_VIG,
-+	}, {
-+		.name = "sspp_8", .id = SSPP_DMA0,
-+		.base = 0x24000, .len = 0x344,
-+		.features = DMA_SDM845_MASK_SDMA,
-+		.sblk = &dpu_dma_sblk,
-+		.xin_id = 1,
-+		.type = SSPP_TYPE_DMA,
-+	}, {
-+		.name = "sspp_9", .id = SSPP_DMA1,
-+		.base = 0x26000, .len = 0x344,
-+		.features = DMA_SDM845_MASK_SDMA,
-+		.sblk = &dpu_dma_sblk,
-+		.xin_id = 5,
-+		.type = SSPP_TYPE_DMA,
-+	}, {
-+		.name = "sspp_10", .id = SSPP_DMA2,
-+		.base = 0x28000, .len = 0x344,
-+		.features = DMA_SDM845_MASK_SDMA,
-+		.sblk = &dpu_dma_sblk,
-+		.xin_id = 9,
-+		.type = SSPP_TYPE_DMA,
-+	}, {
-+		.name = "sspp_11", .id = SSPP_DMA3,
-+		.base = 0x2a000, .len = 0x344,
-+		.features = DMA_SDM845_MASK_SDMA,
-+		.sblk = &dpu_dma_sblk,
-+		.xin_id = 13,
-+		.type = SSPP_TYPE_DMA,
-+	}, {
-+		.name = "sspp_12", .id = SSPP_DMA4,
-+		.base = 0x2c000, .len = 0x344,
-+		.features = DMA_CURSOR_SDM845_MASK_SDMA,
-+		.sblk = &dpu_dma_sblk,
-+		.xin_id = 14,
-+		.type = SSPP_TYPE_DMA,
-+	}, {
-+		.name = "sspp_13", .id = SSPP_DMA5,
-+		.base = 0x2e000, .len = 0x344,
-+		.features = DMA_CURSOR_SDM845_MASK_SDMA,
-+		.sblk = &dpu_dma_sblk,
-+		.xin_id = 15,
-+		.type = SSPP_TYPE_DMA,
-+	},
-+};
-+
-+static const struct dpu_lm_cfg nord_lm[] = {
-+	{
-+		.name = "lm_0", .id = LM_0,
-+		.base = 0x44000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_1,
-+		.pingpong = PINGPONG_0,
-+		.dspp = DSPP_0,
-+	}, {
-+		.name = "lm_1", .id = LM_1,
-+		.base = 0x45000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_0,
-+		.pingpong = PINGPONG_1,
-+		.dspp = DSPP_1,
-+	}, {
-+		.name = "lm_2", .id = LM_2,
-+		.base = 0x46000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_3,
-+		.pingpong = PINGPONG_2,
-+		.dspp = DSPP_2,
-+	}, {
-+		.name = "lm_3", .id = LM_3,
-+		.base = 0x47000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_2,
-+		.pingpong = PINGPONG_3,
-+		.dspp = DSPP_3,
-+	}, {
-+		.name = "lm_4", .id = LM_4,
-+		.base = 0x48000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_5,
-+		.pingpong = PINGPONG_4,
-+		.dspp = DSPP_4,
-+	}, {
-+		.name = "lm_5", .id = LM_5,
-+		.base = 0x49000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_4,
-+		.pingpong = PINGPONG_5,
-+		.dspp = DSPP_5,
-+	}, {
-+		.name = "lm_6", .id = LM_6,
-+		.base = 0x4a000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_7,
-+		.pingpong = PINGPONG_6,
-+		.dspp = DSPP_6,
-+	}, {
-+		.name = "lm_7", .id = LM_7,
-+		.base = 0x4b000, .len = 0x400,
-+		.features = MIXER_MSM8998_MASK,
-+		.sblk = &sm8750_lm_sblk,
-+		.lm_pair = LM_6,
-+		.pingpong = PINGPONG_7,
-+		.dspp = DSPP_7,
-+	},
-+};
-+
-+static const struct dpu_dspp_cfg nord_dspp[] = {
-+	{
-+		.name = "dspp_0", .id = DSPP_0,
-+		.base = 0x54000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_1", .id = DSPP_1,
-+		.base = 0x56000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_2", .id = DSPP_2,
-+		.base = 0x58000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_3", .id = DSPP_3,
-+		.base = 0x5a000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_4", .id = DSPP_4,
-+		.base = 0x5c000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_5", .id = DSPP_5,
-+		.base = 0x5e000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_6", .id = DSPP_6,
-+		.base = 0x60000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	}, {
-+		.name = "dspp_7", .id = DSPP_7,
-+		.base = 0x62000, .len = 0x1800,
-+		.sblk = &sm8750_dspp_sblk,
-+	},
-+};
-+
-+static const struct dpu_pingpong_cfg nord_pp[] = {
-+	{
-+		.name = "pingpong_0", .id = PINGPONG_0,
-+		.base = 0x69000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_0,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 8),
-+	}, {
-+		.name = "pingpong_1", .id = PINGPONG_1,
-+		.base = 0x6a000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_0,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 9),
-+	}, {
-+		.name = "pingpong_2", .id = PINGPONG_2,
-+		.base = 0x6b000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_1,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 10),
-+	}, {
-+		.name = "pingpong_3", .id = PINGPONG_3,
-+		.base = 0x6c000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_1,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 11),
-+	}, {
-+		.name = "pingpong_4", .id = PINGPONG_4,
-+		.base = 0x6d000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_2,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 30),
-+	}, {
-+		.name = "pingpong_5", .id = PINGPONG_5,
-+		.base = 0x6e000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_2,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 31),
-+	}, {
-+		.name = "pingpong_6", .id = PINGPONG_6,
-+		.base = 0x6f000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_3,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 20),
-+	}, {
-+		.name = "pingpong_7", .id = PINGPONG_7,
-+		.base = 0x70000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_3,
-+		.intr_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 21),
-+	}, {
-+		.name = "pingpong_cwb_0", .id = PINGPONG_CWB_0,
-+		.base = 0x66000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_4,
-+	}, {
-+		.name = "pingpong_cwb_1", .id = PINGPONG_CWB_1,
-+		.base = 0x66400, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_4,
-+	}, {
-+		.name = "pingpong_cwb_2", .id = PINGPONG_CWB_2,
-+		.base = 0x7e000, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_5,
-+	}, {
-+		.name = "pingpong_cwb_3", .id = PINGPONG_CWB_3,
-+		.base = 0x7e400, .len = 0,
-+		.sblk = &sc7280_pp_sblk,
-+		.merge_3d = MERGE_3D_5,
-+	},
-+};
-+
-+static const struct dpu_merge_3d_cfg nord_merge_3d[] = {
-+	{
-+		.name = "merge_3d_0", .id = MERGE_3D_0,
-+		.base = 0x4e000, .len = 0x1c,
-+	}, {
-+		.name = "merge_3d_1", .id = MERGE_3D_1,
-+		.base = 0x4f000, .len = 0x1c,
-+	}, {
-+		.name = "merge_3d_2", .id = MERGE_3D_2,
-+		.base = 0x50000, .len = 0x1c,
-+	}, {
-+		.name = "merge_3d_3", .id = MERGE_3D_3,
-+		.base = 0x51000, .len = 0x1c,
-+	}, {
-+		.name = "merge_3d_4", .id = MERGE_3D_4,
-+		.base = 0x66700, .len = 0x1c,
-+	}, {
-+		.name = "merge_3d_5", .id = MERGE_3D_5,
-+		.base = 0x7e700, .len = 0x1c,
-+	},
-+};
-+
-+static const struct dpu_dsc_cfg nord_dsc[] = {
-+	{
-+		.name = "dce_0_0", .id = DSC_0,
-+		.base = 0x80000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_0,
-+	}, {
-+		.name = "dce_0_1", .id = DSC_1,
-+		.base = 0x80000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_1,
-+	}, {
-+		.name = "dce_1_0", .id = DSC_2,
-+		.base = 0x81000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_0,
-+	}, {
-+		.name = "dce_1_1", .id = DSC_3,
-+		.base = 0x81000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_1,
-+	}, {
-+		.name = "dce_2_0", .id = DSC_4,
-+		.base = 0x82000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_0,
-+	}, {
-+		.name = "dce_2_1", .id = DSC_5,
-+		.base = 0x82000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_1,
-+	}, {
-+		.name = "dce_3_0", .id = DSC_6,
-+		.base = 0x83000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_0,
-+	}, {
-+		.name = "dce_3_1", .id = DSC_7,
-+		.base = 0x83000, .len = 0x8,
-+		.features = BIT(DPU_DSC_NATIVE_42x_EN),
-+		.sblk = &sm8750_dsc_sblk_1,
-+	},
-+};
-+
-+static const struct dpu_wb_cfg nord_wb[] = {
-+	{
-+		.name = "wb_1", .id = WB_1,
-+		.base = 0x64800, .len = 0x2c8,
-+		.features = WB_SDM845_MASK,
-+		.format_list = wb2_formats_rgb_yuv,
-+		.num_formats = ARRAY_SIZE(wb2_formats_rgb_yuv),
-+		.xin_id = 7,
-+		.maxlinewidth = 4096,
-+		.intr_wb_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 3),
-+	}, {
-+		.name = "wb_2", .id = WB_2,
-+		.base = 0x65000, .len = 0x2c8,
-+		.features = WB_SDM845_MASK,
-+		.format_list = wb2_formats_rgb_yuv,
-+		.num_formats = ARRAY_SIZE(wb2_formats_rgb_yuv),
-+		.xin_id = 6,
-+		.maxlinewidth = 4096,
-+		.intr_wb_done = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 4),
-+	},
-+};
-+
-+static const struct dpu_cwb_cfg nord_cwb[] = {
-+	{
-+		.name = "cwb_0", .id = CWB_0,
-+		.base = 0x66200, .len = 0x20,
-+	},
-+	{
-+		.name = "cwb_1", .id = CWB_1,
-+		.base = 0x66600, .len = 0x20,
-+	},
-+	{
-+		.name = "cwb_2", .id = CWB_2,
-+		.base = 0x7e200, .len = 0x20,
-+	},
-+	{
-+		.name = "cwb_3", .id = CWB_3,
-+		.base = 0x7e600, .len = 0x20,
-+	},
-+};
-+
-+static const struct dpu_intf_cfg nord_intf[] = {
-+	{
-+		.name = "intf_0", .id = INTF_0,
-+		.base = 0x34000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_0,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 24),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 25),
-+	}, {
-+		.name = "intf_3", .id = INTF_3,
-+		.base = 0x37000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_0,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 30),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 31),
-+	}, {
-+		.name = "intf_4", .id = INTF_4,
-+		.base = 0x38000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_1,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 20),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 21),
-+	}, {
-+		.name = "intf_6", .id = INTF_6,
-+		.base = 0x3a000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_0,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 22),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 23),
-+	}, {
-+		.name = "intf_7", .id = INTF_7,
-+		.base = 0x3b000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_0,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 0),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 1),
-+	}, {
-+		.name = "intf_8", .id = INTF_8,
-+		.base = 0x3c000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_1,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 2),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 3),
-+	}, {
-+		.name = "intf_9", .id = INTF_9,
-+		.base = 0x3d000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_1,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 4),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 5),
-+	}, {
-+		.name = "intf_10", .id = INTF_10,
-+		.base = 0x3e000, .len = 0x4bc,
-+		.type = INTF_DP,
-+		.controller_id = MSM_DP_CONTROLLER_1,
-+		.prog_fetch_lines_worst_case = 24,
-+		.intr_underrun = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 6),
-+		.intr_vsync = DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 7),
-+	},
-+};
-+
-+static const struct dpu_perf_cfg nord_perf_data = {
-+	.max_bw_low = 18900000,
-+	.max_bw_high = 28500000,
-+	.min_core_ib = 2500000,
-+	.min_llcc_ib = 0,
-+	.min_dram_ib = 800000,
-+	.min_prefill_lines = 35,
-+	.danger_lut_tbl = {0x3ffff, 0x3ffff, 0x0},
-+	.safe_lut_tbl = {0xfe00, 0xfe00, 0xffff},
-+	.qos_lut_tbl = {
-+		{.nentry = ARRAY_SIZE(sc7180_qos_linear),
-+		.entries = sc7180_qos_linear
-+		},
-+		{.nentry = ARRAY_SIZE(sc7180_qos_macrotile),
-+		.entries = sc7180_qos_macrotile
-+		},
-+		{.nentry = ARRAY_SIZE(sc7180_qos_nrt),
-+		.entries = sc7180_qos_nrt
-+		},
-+	},
-+	.cdp_cfg = {
-+		{.rd_enable = 1, .wr_enable = 1},
-+		{.rd_enable = 1, .wr_enable = 0}
-+	},
-+	.clk_inefficiency_factor = 105,
-+	.bw_inefficiency_factor = 120,
-+};
-+
-+static const struct dpu_mdss_version nord_mdss_ver = {
-+	.core_major_ver = 12,
-+	.core_minor_ver = 1,
-+};
-+
-+const struct dpu_mdss_cfg dpu_nord_cfg = {
-+	.mdss_ver = &nord_mdss_ver,
-+	.caps = &nord_dpu_caps,
-+	.mdp = &nord_mdp,
-+	.cdm = &dpu_cdm_5_x,
-+	.ctl_count = ARRAY_SIZE(nord_ctl),
-+	.ctl = nord_ctl,
-+	.sspp_count = ARRAY_SIZE(nord_sspp),
-+	.sspp = nord_sspp,
-+	.mixer_count = ARRAY_SIZE(nord_lm),
-+	.mixer = nord_lm,
-+	.dspp_count = ARRAY_SIZE(nord_dspp),
-+	.dspp = nord_dspp,
-+	.pingpong_count = ARRAY_SIZE(nord_pp),
-+	.pingpong = nord_pp,
-+	.dsc_count = ARRAY_SIZE(nord_dsc),
-+	.dsc = nord_dsc,
-+	.merge_3d_count = ARRAY_SIZE(nord_merge_3d),
-+	.merge_3d = nord_merge_3d,
-+	.wb_count = ARRAY_SIZE(nord_wb),
-+	.wb = nord_wb,
-+	.cwb_count = ARRAY_SIZE(nord_cwb),
-+	.cwb = nord_cwb,
-+	.intf_count = ARRAY_SIZE(nord_intf),
-+	.intf = nord_intf,
-+	.vbif = &sm8650_vbif,
-+	.perf = &nord_perf_data,
-+};
-+
-+#endif
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-index 9a993cdfab85..63f3029d09fa 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-@@ -796,6 +796,7 @@ static const struct dpu_qos_lut_entry sc7180_qos_nrt[] = {
- #include "catalog/dpu_10_2_milos.h"
- 
- #include "catalog/dpu_12_0_sm8750.h"
-+#include "catalog/dpu_12_1_nord.h"
- #include "catalog/dpu_12_2_glymur.h"
- #include "catalog/dpu_12_4_eliza.h"
- #include "catalog/dpu_13_0_kaanapali.h"
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
-index f45faf87333e..bfbc8207ad9a 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
-@@ -772,6 +772,7 @@ extern const struct dpu_mdss_cfg dpu_msm8937_cfg;
- extern const struct dpu_mdss_cfg dpu_msm8953_cfg;
- extern const struct dpu_mdss_cfg dpu_msm8996_cfg;
- extern const struct dpu_mdss_cfg dpu_msm8998_cfg;
-+extern const struct dpu_mdss_cfg dpu_nord_cfg;
- extern const struct dpu_mdss_cfg dpu_sar2130p_cfg;
- extern const struct dpu_mdss_cfg dpu_sdm630_cfg;
- extern const struct dpu_mdss_cfg dpu_sdm660_cfg;
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-index da3556eb6ecc..a91d4a1af94e 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -1489,6 +1489,7 @@ static const struct of_device_id dpu_dt_match[] = {
- 	{ .compatible = "qcom,msm8953-mdp5", .data = &dpu_msm8953_cfg, },
- 	{ .compatible = "qcom,msm8996-mdp5", .data = &dpu_msm8996_cfg, },
- 	{ .compatible = "qcom,msm8998-dpu", .data = &dpu_msm8998_cfg, },
-+	{ .compatible = "qcom,nord-dpu", .data = &dpu_nord_cfg, },
- 	{ .compatible = "qcom,qcm2290-dpu", .data = &dpu_qcm2290_cfg, },
- 	{ .compatible = "qcom,sa8775p-dpu", .data = &dpu_sa8775p_cfg, },
- 	{ .compatible = "qcom,sar2130p-dpu", .data = &dpu_sar2130p_cfg, },
+diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
+index 9087c4b290db..90bcc8c28dc2 100644
+--- a/drivers/gpu/drm/msm/msm_mdss.c
++++ b/drivers/gpu/drm/msm/msm_mdss.c
+@@ -531,6 +531,7 @@ static const struct of_device_id mdss_dt_match[] = {
+ 	{ .compatible = "qcom,kaanapali-mdss", .data = &data_57k },
+ 	{ .compatible = "qcom,milos-mdss", .data = &data_14k },
+ 	{ .compatible = "qcom,msm8998-mdss", .data = &data_76k8 },
++	{ .compatible = "qcom,nord-mdss", .data = &data_57k },
+ 	{ .compatible = "qcom,qcm2290-mdss", .data = &data_76k8 },
+ 	{ .compatible = "qcom,qcs8300-mdss", .data = &data_74k },
+ 	{ .compatible = "qcom,sa8775p-mdss", .data = &data_74k },
 
 -- 
 2.34.1
