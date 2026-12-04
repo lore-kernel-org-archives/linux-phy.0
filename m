@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66250606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4970606A322
 	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 22:23:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SY4d3qEA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2oM/nEx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y0fylaJD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaSip3aR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+1qpXOv/UXv+ZCE3vHmJA7Kitkbcz1tBiDzeV+mZrQk=; b=SY4d3qEAVz8vnBRiy6IditXdO1
-	8E+TkjILDIL3LMZ71I+RNT2YpOnhLm71Lhqk08FA+1HfZR2aLIFQi7gBB1OGJBLvWkUPKfdd1OdM+
-	CF4vArT5PZl19myzs0XSJvULVxp21Wq9t3pG/KJfNi3NBviuoA7AsLeAr+xsBKvQDrNbOYUDZO6Eu
-	4IEA8jii26FkGu0BNqrQnjG8MngBh3+wxbIL+p44XCH/sfgcibgdaoPaeU/OpemWo52VQEhjGTABa
-	d1Zxjyxz0zV7kj1uuWXAa3PIWs0D7fTlHMkZySSDzFpvYBbiXHgjQ65Q6Nf9wTefbtL0IoxkPSImz
-	upNzYLrQ==;
+	bh=ZRbnmk6+PyjvwpMHScnElMRhTOM4A+22fTyZASvLmds=; b=Y0fylaJDhLzO6/V73qNVIOvklF
+	7JemDJ0Nk3hLo2lkxm37JVJbkqFAcNNAIysWodlcr/fpjT6qkL7/AsTGRVv0E7jcwz8EWHOw7nrRK
+	nrPaGbSBaAfqA8Z5lu43PxNvw5jBPwrhvi2UveMFwSlyfj7rSUmgI1LiOazQ7hwDRy2PHfiw+c000
+	1FsnT/m16lH+4NB3PG0KquDrZMpbEwP8pAAYkZaIm93DC79OJCSW6QnFpU9csC3uMhsAVizFTaApA
+	MzT8t1dSDDaawY0bux2efs3+jQRi7OtX9MuxurrZtI+12CYoAay2tWxSi5j6yPDtGlsBd6UL+UiPL
+	/JwhTLHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbgY-00000001eFS-1ctr;
-	Fri, 04 Dec 2026 22:23:23 +0000
+	id 1xZbga-00000001eIU-1Ag3;
+	Fri, 04 Dec 2026 22:23:24 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbg0-00000001dzD-21Ul;
+	id 1xZbg1-00000001dzE-2jvo;
 	Fri, 04 Dec 2026 22:22:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DB6CC46296;
-	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B2AF463EB;
+	Fri,  4 Dec 2026 22:22:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796422967;
-	b=zr5lZ4QJiU+UzKo8g0o7DV8vbBxueoECHCnryQrAxX1FCDL8lrkgB+uo2z/4opXMzrWb
-	 0tkxkdg9/g0+sHcpzk7FMg6jRrcc+csRIrwdZef0/5wlt1ZupuejBMv+AdRWhotv56awO
-	 o34BxaqbQHMytNHvIEcRQpXgDze6ABMTZTMeW1l5Ozckuccl75t2XUBjOtPjhj6rlpFqf
-	 r/Zg2Gu9rfwFRfc1ncbhF3rLTNVcxjXkesgPyD9EMdE11CxkiyLv0CBvvDcpfFnp4Pu1F
-	 3mQ782vcmNMCXwgR4bzrorD+9+Sp8JnsQd4FRMKpbbQDOJCSqGVhAGX1tAsH8KGy7RA==
+	t=1796422969;
+	b=27aU8p4AnDdZcgrHKncipxcqFtE+AuE1F98FnM8EuzUhkLvSI+fveOrUJf3kpZl5Gl/w
+	 /6E1774tTVN7l6WYQ73uRCQEUxXCNXSBePUbpKaAN68Ed0Cl0A06/6jVUZo4xSwNPXOXb
+	 tp8r5jjdnQXEu6ggZJy364j0CqTJaME6R5LUR/hr6p9J9yN+TivMnmczCh/fMc2HBrgn9
+	 vD9eJfLHiNxLuCHzbZOcUDjojbY35WZdcBm1RbhE8deZyf6wcVWw/oXks/SN14WVLMjI3
+	 GFcf/SshvT9RUpYjB7j/niLGBypDE+Di1QkV/WqhEiYoYYG9SS8k7BwnKaB1xuH4XbA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796422967;
+	c=relaxed/relaxed; t=1796422969;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
-	b=C1g8/vcrGPTWhRwxKztP0+4KzQ22T34KYAWRkfG0WM1ar3EbaiS9rxSevneGcff2Duwf
-	 AX20VyRC4e9lAvrAwg0qlBBR5ewHVyriJeNI1vmHTF4dAhKMUUZL5bHFt7rKFoTIg0mz2
-	 drTd0nbbxjCbbU4sF8E9i+CbQqUf4TEcw7UhxsC/vv/ie80L+c8Y7+qy/A9VWKeUwUTzg
-	 I9qwI9LPyRV9XRMRoXdt2/2bzJDHof5FbzXBZ0/a9HRJORwzO2Q3eTEJxiq9mv1wvgilv
-	 oSSugS3OhTCf1mfs2eDuwxjWS/EBfPycAQePPX0mxLHjYjF9uOHR2/dM81druPzKOXw==
+	bh=l8GnAlvktOShgp0JKma4USee7YZmewnHTv5d5/lRdU0=;
+	b=SWVlVaF1+jE/4qu7Ue+8Y7azbY3jVwKUsT/C/FkUZ8SyTOoTRS3MuDUuuV/68lSvj5lL
+	 UrCpTN8nOEEBwXv4rgoA63+4rJVd9EYFMOSS/T+qpXtqhpOzvRHSv35Iuf1QerlnQpohB
+	 AM7kC57C8eTGnHqfF0a2uvdcZTHfh/kbGJKmvN2ZgutKZ6lWvxHpmEEIGPWO4B/IlRs25
+	 RhJ2Nr+2KvmU6Rz7kHzURgnW1wrVG7OQq44ngyhbiXXMndicHvGtjMzN+XkYIefuxhwoa
+	 xnmK6TwoWBKxLHoZi6BtjCGF/fXqbrKZ1OsDQN+dL2Fzb8Q+raNZ+cTEDH3WsKzo/lw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 283CC1F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 78B9E1F00A07;
 	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422967;
-	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	s=k20260515; t=1796422969;
+	bh=l8GnAlvktOShgp0JKma4USee7YZmewnHTv5d5/lRdU0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l2oM/nExOgb6P7Vj2PZUDyOMb7Bs8X9+QXnLP++k+1IUEQTcgyqNYvNrRo66uSXm1
-	 vcW4T4zXqkI+vdbe3PkSoPfCbiDAJtCvVDMcxsCiDZ7iFUSfnT7nwuSKdqCv40RtZj
-	 IP+Olse8b1O/aoYlTESY4pggmbyDCv+NvCg8aF9b5RPhR5UHoY4hftkJxA5aEG3WkS
-	 PKAHeq6PH3ffPTM5HV3qKTdjsBwl+YBCtb1X+KdAd/H6/vbd+gm1Y8bBA/ti9q//cp
-	 8bZfjj1A1wWKkOKdUkIOnEzMBsPTJVGlT+WiBNY2H7DqMbwlYKEFdOyJ+5oBNVC66F
-	 J8eYHwv9eNjMQ==
+	b=jaSip3aRHFjGK6gfB2do9JRfb2dzSQfl7FWOf0RVMITSv0b5WsKhqXFjSwtCzI1ji
+	 EEniX5dkZu86jrHmfOrwEnUHGpU6rmXGhEKJjwzx9KkJW0q8p+mS/1mZbL6F3yjiEc
+	 lMx6JEGU05GJXDUSNQwJ43RDiSI2GtNz4f5dJmkcGRkp9BUGR5/s4RDaoLUHE7O3sJ
+	 6HVYOPC4HApeWblcmj7rV6lmiFzHtVCiIHaqx25tJ+JcVlrpsyhfrb7PUyIk+yhLj4
+	 n16FEolar+k/2FW8oYhrz835e4yaNi8zGgHvXAw0fGNxqgADgoLVsobJdECEeaZwoX
+	 7o4ytlK6n67Yw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AD46D50093;
-	Fri,  4 Dec 2026 22:22:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 08A355009B;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 01:22:45 +0300
-Subject: [PATCH v4 1/6] PCI: dwc: Export the multiplexed MSI interrupt
- handler
+Date: Sat, 05 Dec 2026 01:22:47 +0300
+Subject: [PATCH v4 3/6] phy: Add CS7542 PCIe SerDes support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261205-b4-cs7542-pcie-v4-1-6d0101b281b4@gmail.com>
+Message-Id: <20261205-b4-cs7542-pcie-v4-3-6d0101b281b4@gmail.com>
 References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
 In-Reply-To: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
@@ -93,11 +92,11 @@ Cc: Jingoo Han <jingoohan1@gmail.com>,
  linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=872;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=9561;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=Mna9V2FvctfGCov2fj28CrWMP+FmQdEcH5a5uq4pt5U=;
- b=dln1TOShnvuhWFkakrVWolPGjRvjo7+LrRntKHs0AjaGw58EGYJb2ulR+ZHigLDECKEJl+56L
- 4tusnkft6EGAVADcDZveBWkZ0lWnYJN6oyVWOqqYwcXroxTWafu5/Jk
+ bh=qmNbeKY+qpP7XHp5uNOEmPPkKPhGO5RFmiAjSODauzU=;
+ b=FQwPOEn7YhL1dp4MGpuHbF18wCqtA//4guKLi041C1hnULn1VmQDcJV/eJLwKwPdn8CjZmx1K
+ YtecET3FUewBz/B0agX2C+zBh7LXBpVYvU8fzxSem7UQrZ1AwcRGc75
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -125,26 +124,293 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Allow modular host glue with a combined application interrupt to dispatch
-the internal MSI receiver without installing a second chained handler.
+Provide per-lane generic PHYs using the vendor 24 MHz programming table
+and revision-dependent value. Sequence power and reset through the shared
+global regmap and fail on CMU lock timeout with balanced power cleanup.
+Use the shared PHY status bank without overlapping PCIe wrapper resources.
+
+Release the reference clock if power-on fails, including when the
+power-down register write used for cleanup also fails.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/pci/controller/dwc/pcie-designware-host.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/phy/Kconfig           |  11 ++
+ drivers/phy/Makefile          |   2 +
+ drivers/phy/phy-cs7542-pcie.c | 236 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 249 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index bbb02458a..1d076bb62 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -85,6 +85,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp)
- 			generic_handle_demux_domain_irq(pp->msi_irq_domain, irq_off + pos);
- 	}
- }
-+EXPORT_SYMBOL_GPL(dw_handle_msi_irq);
+diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
+index 105fbe408..77cff94fe 100644
+--- a/drivers/phy/Kconfig
++++ b/drivers/phy/Kconfig
+@@ -204,4 +204,15 @@ source "drivers/phy/tegra/Kconfig"
+ source "drivers/phy/ti/Kconfig"
+ source "drivers/phy/xilinx/Kconfig"
  
- /* Chained MSI interrupt service routine */
- static void dw_chained_msi_isr(struct irq_desc *desc)
++config PHY_CS7542_PCIE
++	tristate "Cortina Systems CS7542 PCIe SerDes"
++	depends on OF && HAS_IOMEM && COMMON_CLK
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Support the three CS7542 Snow Bush SerDes lanes in PCIe mode
++	  with a 24 MHz reference clock. Lane resets share the global syscon.
++	  SATA mode and other reference frequencies are not supported.
++	  The module is called phy-cs7542-pcie.
++
+ endmenu
+diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
+index c6dd02003..54df29e74 100644
+--- a/drivers/phy/Makefile
++++ b/drivers/phy/Makefile
+@@ -55,3 +55,5 @@ obj-$(CONFIG_GENERIC_PHY)		+= allwinner/	\
+ 					   tegra/	\
+ 					   ti/		\
+ 					   xilinx/
++
++obj-$(CONFIG_PHY_CS7542_PCIE) += phy-cs7542-pcie.o
+diff --git a/drivers/phy/phy-cs7542-pcie.c b/drivers/phy/phy-cs7542-pcie.c
+new file mode 100644
+index 000000000..71490885e
+--- /dev/null
++++ b/drivers/phy/phy-cs7542-pcie.c
+@@ -0,0 +1,236 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* CS7542 Snow Bush SerDes, PCIe mode with a 24 MHz reference clock. */
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++
++#define GLOBAL_JTAG_ID	0x00
++#define GLOBAL_PHY_CONTROL 0x14
++#define PHY_REFCLK_MASK(p) (3U << ((p) * 2))
++#define PHY_REFCLK_24MHZ(p) (2U << ((p) * 2))
++#define PHY_PD(p)	BIT(8 + (p))
++#define PHY_CMU_RESETN(p) BIT(16 + (p) * 4)
++#define PHY_LN0_RESETN(p) BIT(17 + (p) * 4)
++#define PHY_POR_N(p)	BIT(19 + (p) * 4)
++#define PHY_CMU_OK	BIT(18)
++#define PHY_STATUS_STRIDE 0x80
++#define SNOW_COM_REG0	0x00
++#define SNOW_REG0_CFG	0x00090006
++#define SNOW_REG0_AHB_RESETN BIT(0)
++#define SNOW_REV_REG	96
++#define SNOW_REV_REG_A0	0x5e082e00
++#define SNOW_REV_REG_A1	0x5e080600
++#define SNOW_COM_LANE_REG0 0xc8
++#define SNOW_LANE_REG0_CFG 0x400290c0
++#define SNOW_LANE_REG0_MASTER_RESETN BIT(1)
++#define CS7542_PORTS	3
++
++struct cs7542_serdes;
++struct cs7542_lane {
++	struct cs7542_serdes *serdes;
++	void __iomem *base;
++	struct phy *phy;
++	unsigned int id;
++};
++
++struct cs7542_serdes {
++	struct device *dev;
++	struct regmap *global;
++	void __iomem *status;
++	struct clk *ref;
++	struct cs7542_lane lanes[CS7542_PORTS];
++	u32 revision_value;
++};
++
++struct snow_reg {
++	u16 off;
++	u32 val;
++};
++
++static const struct snow_reg snow_phy_24mhz[] = {
++	{ 0,   SNOW_REG0_CFG }, { 4,   0x000e0960 }, { 32,  0x68a00000 },
++	{ 44,  0x50040000 }, { 48,  0x40250270 }, { 52,  0x00004001 },
++	{ 100, 0xf0914200 }, { 104, 0x4c0c9048 }, { 108, 0x00000373 },
++	{ 124, 0x04841000 }, { 128, 0x000000e0 }, { 132, 0x04000023 },
++	{ 136, 0x68001038 }, { 140, 0x0d181ea2 }, { 144, 0x0000000c },
++	{ 196, 0x0f600000 }, { 200, SNOW_LANE_REG0_CFG }, { 204, 0x0000003c },
++	{ 208, 0xc68b8300 }, { 212, 0x98280301 }, { 216, 0xe1782819 },
++	{ 220, 0x00f410f0 }, { 232, 0xa0a0a000 }, { 236, 0xa0a0a0a0 },
++	{ 240, 0x9fc00068 }, { 244, 0x00000001 }, { 248, 0x00000000 },
++	{ 252, 0xd07e4130 }, { 256, 0x935285cc }, { 260, 0xb0dd49e0 },
++	{ 264, 0x0000020b }, { 300, 0xd8000000 }, { 304, 0x0001ff1a },
++	{ 308, 0xf0000000 }, { 312, 0xffffffff }, { 316, 0x3fc3c21c },
++	{ 320, 0x0000000a }, { 324, 0x00f80000 },
++};
++
++static int cs7542_phy_power_off(struct phy *phy)
++{
++	struct cs7542_lane *lane = phy_get_drvdata(phy);
++	unsigned int p = lane->id;
++	u32 mask = PHY_PD(p) | PHY_CMU_RESETN(p) | PHY_LN0_RESETN(p) | PHY_POR_N(p);
++	int ret;
++
++	ret = regmap_update_bits(lane->serdes->global, GLOBAL_PHY_CONTROL, mask, PHY_PD(p));
++	if (ret)
++		return ret;
++	clk_disable_unprepare(lane->serdes->ref);
++	return ret;
++}
++
++static int cs7542_phy_power_on(struct phy *phy)
++{
++	struct cs7542_lane *lane = phy_get_drvdata(phy);
++	struct cs7542_serdes *sd = lane->serdes;
++	unsigned int p = lane->id;
++	u32 mask, value;
++	int ret, i;
++
++	ret = clk_prepare_enable(sd->ref);
++	if (ret)
++		return ret;
++	mask = PHY_PD(p) | PHY_CMU_RESETN(p) | PHY_LN0_RESETN(p) | PHY_POR_N(p) |
++	       PHY_REFCLK_MASK(p);
++	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, mask,
++				 PHY_PD(p) | PHY_REFCLK_24MHZ(p));
++	if (ret)
++		goto power_off;
++	msleep(100);
++	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, PHY_PD(p) | PHY_POR_N(p),
++				 PHY_POR_N(p));
++	if (ret)
++		goto power_off;
++	usleep_range(10, 20);
++	for (i = 0; i < ARRAY_SIZE(snow_phy_24mhz); i++) {
++		if (snow_phy_24mhz[i].off == SNOW_REV_REG + 4)
++			writel(sd->revision_value, lane->base + SNOW_REV_REG);
++		writel(snow_phy_24mhz[i].val, lane->base + snow_phy_24mhz[i].off);
++	}
++	writel(SNOW_REG0_CFG | SNOW_REG0_AHB_RESETN, lane->base + SNOW_COM_REG0);
++	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, PHY_CMU_RESETN(p),
++				 PHY_CMU_RESETN(p));
++	if (ret)
++		goto power_off;
++	ret = readl_poll_timeout(sd->status + p * PHY_STATUS_STRIDE, value,
++				 value & PHY_CMU_OK, 100, 100000);
++	if (ret) {
++		dev_err(sd->dev, "lane %u CMU did not lock\n", p);
++		goto power_off;
++	}
++	writel(SNOW_LANE_REG0_CFG | SNOW_LANE_REG0_MASTER_RESETN,
++	       lane->base + SNOW_COM_LANE_REG0);
++	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, PHY_LN0_RESETN(p),
++				 PHY_LN0_RESETN(p));
++	if (ret)
++		goto power_off;
++	msleep(100);
++	return 0;
++
++power_off:
++	/* Failed power_on has no generic PHY power reference to retain. */
++	if (cs7542_phy_power_off(phy))
++		clk_disable_unprepare(sd->ref);
++	return ret;
++}
++
++static int cs7542_phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
++{
++	return mode == PHY_MODE_PCIE && !submode ? 0 : -EINVAL;
++}
++
++static const struct phy_ops cs7542_phy_ops = {
++	.power_on = cs7542_phy_power_on,
++	.power_off = cs7542_phy_power_off,
++	.set_mode = cs7542_phy_set_mode,
++	.owner = THIS_MODULE,
++};
++
++static struct phy *cs7542_phy_xlate(struct device *dev, const struct of_phandle_args *args)
++{
++	struct cs7542_serdes *sd = dev_get_drvdata(dev);
++
++	if (args->args_count != 1 || args->args[0] >= CS7542_PORTS)
++		return ERR_PTR(-EINVAL);
++	return sd->lanes[args->args[0]].phy;
++}
++
++static int cs7542_phy_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct phy_provider *provider;
++	struct cs7542_serdes *sd;
++	unsigned int id;
++	int ret, i;
++
++	sd = devm_kzalloc(dev, sizeof(*sd), GFP_KERNEL);
++	if (!sd)
++		return -ENOMEM;
++	sd->dev = dev;
++	sd->global = syscon_regmap_lookup_by_phandle(dev->of_node, "cortina,global-syscon");
++	if (IS_ERR(sd->global))
++		return dev_err_probe(dev, PTR_ERR(sd->global), "global register map\n");
++	sd->ref = devm_clk_get(dev, NULL);
++	if (IS_ERR(sd->ref))
++		return dev_err_probe(dev, PTR_ERR(sd->ref), "reference clock\n");
++	if (clk_get_rate(sd->ref) != 24000000)
++		return dev_err_probe(dev, -EINVAL, "only 24 MHz reference supported\n");
++	ret = regmap_read(sd->global, GLOBAL_JTAG_ID, &id);
++	if (ret)
++		return ret;
++	switch (FIELD_GET(GENMASK(15, 12), id)) {
++	case 0:
++	case 1:
++		sd->revision_value = SNOW_REV_REG_A0;
++		break;
++	case 8:
++	case 9:
++		sd->revision_value = SNOW_REV_REG_A1;
++		break;
++	default:
++		return dev_err_probe(dev, -ENODEV, "unsupported silicon revision %#x\n", id);
++	}
++	sd->status = devm_platform_ioremap_resource(pdev, CS7542_PORTS);
++	if (IS_ERR(sd->status))
++		return PTR_ERR(sd->status);
++	for (i = 0; i < CS7542_PORTS; i++) {
++		struct cs7542_lane *lane = &sd->lanes[i];
++
++		lane->id = i;
++		lane->serdes = sd;
++		lane->base = devm_platform_ioremap_resource(pdev, i);
++		if (IS_ERR(lane->base))
++			return PTR_ERR(lane->base);
++		lane->phy = devm_phy_create(dev, NULL, &cs7542_phy_ops);
++		if (IS_ERR(lane->phy))
++			return PTR_ERR(lane->phy);
++		phy_set_drvdata(lane->phy, lane);
++	}
++	platform_set_drvdata(pdev, sd);
++	provider = devm_of_phy_provider_register(dev, cs7542_phy_xlate);
++	return PTR_ERR_OR_ZERO(provider);
++}
++
++static const struct of_device_id cs7542_phy_match[] = {
++	{ .compatible = "cortina,cs7542-pcie-phy" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, cs7542_phy_match);
++
++static struct platform_driver cs7542_phy_driver = {
++	.probe = cs7542_phy_probe,
++	.driver = {
++		.name = "cs7542-pcie-phy",
++		.of_match_table = cs7542_phy_match,
++	},
++};
++module_platform_driver(cs7542_phy_driver);
++
++MODULE_DESCRIPTION("Cortina Systems CS7542 PCIe SerDes");
++MODULE_LICENSE("GPL");
 
 -- 
 2.53.0
