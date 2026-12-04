@@ -2,75 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5833E606A322
-	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 20:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EAC7606A32C
+	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 22:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hmG6zqko;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oAjXA1ac;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmVJJLp1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=29hlnTDgoRhrhOkYJIVCQcSu6RHs7r7sR6sfl7qmGFQ=; b=hmG6zqkoRyUaZAPiOKYVVc6Pdd
-	1nYN/SnB1HM0gpT4+J46CxsCct6SKgjSMZWEtal67k2zKLIrHH0kgqtcRgFdeMKBLh7+k84NFTcdI
-	wVWKrFj5ZcpGN4/mbOR/mAfZU9aVNer5oDCCrllCfypbBMClqKPpsBAtIb+9rAnTbvVHJej01dqTr
-	iKDruOgUS9VCEwGvC2isyIVfbgJH9XkE8qmEUd52XW5pAo8mLngCkxpWxZ7OHi+XMnczhvkQ6p7Yz
-	7yzzue08S232aMsQbpo6XzHvWKsAp3STpn1Y0cCWqUze5CsV1AeD4+9Mzb4gmGAMvN9JgzgqYJE4C
-	HSEn2ZTg==;
+	bh=bDeMrXOj2/QPgYC3KcjR1h5kfumcY+7C7kgp8DdT7v0=; b=oAjXA1acYls1tHMDKPIA1XqqCW
+	xozgsur7YKwP/YAkwxb80agoJxubK34295aN608QmPBDUMOkqrEfgjncq5oMIgvi+wD0KO7UIyVCj
+	woFc0hWXYzfnnz9apsAkuIzforJ9bvHfnGx4FVuKaaUKxWyViPDwc3ziaAsYfyKkZCWqv92szqcqq
+	vEy+DcIE1yJvGy45RphVmHx6GuUBAUoyDX2KqVkF045DQcAxWtxxC7izH8D+hNcZjH4zW3z0Rk2eO
+	iqFmJO1r8wFVC8hkudLLv7R1OIhgIfzxUi5MnoWe5RGBY0FIJJ79PSvmp+9kJSndO2IpdUmOnyQLT
+	8BVtXe5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZse-00000001R8M-3OCJ;
-	Fri, 04 Dec 2026 20:27:44 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZbgI-00000001e64-2iOs;
+	Fri, 04 Dec 2026 22:23:10 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZZsa-00000001R7E-3XJb
-	for linux-phy@lists.infradead.org;
-	Fri, 04 Dec 2026 20:27:43 +0000
+	id 1xZbg2-00000001dzI-2TZz;
+	Fri, 04 Dec 2026 22:22:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F41E76182B;
-	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5401F0093B;
-	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 37EAD61F5B;
+	Fri,  4 Dec 2026 22:22:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796422968;
+	b=y3NhHIxx6L4EEsmq/vTw+6zi5i0pKkdlFcTS312LurMDGQiiUmKs8BNOpWT4aX+nfkDe
+	 YIR/4OYpEjhh/+0U6AwhFoR8uOYEfbir2YX1WJKwgIRIAoo2HVokHZ+JGDdrpT1hWnXHl
+	 TD6zvPc/k/HDecfDN8WWqVk3ofpwYcJFLUWwLNZeBB/P5YKaioGK7udoGSfPt8knygmN/
+	 dG3uj/VOMzlcRXasUtI2nBqBCiuMaFifMM3lYJmre2bjynp2uDKdDD1ZWORzqFSP2pGG+
+	 8w9/hzqJC7/FmXjHA2/ImFS025jvNZcYRt7oBXx4JF4MHvDxg88aPrPrrqE3vwAvGRg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796422968;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GZmOwO8LOTzIKxMFgWQage+7FPq72uEeGFtfgY4Kr5c=;
+	b=Nc3e1iTwBAeM59kvQKKmJAxe83KUPz9iParjVwTQTWI1syC9vv/PmD93AaXeTT3UgCzs
+	 AR16ZzpJrhV8EVZoZ5MOBk6j6X+jjVQAffEc10yQFtyuB4Bwc9be/1PoRIhnO7A0B1ZJC
+	 T87edz4havZ9Wr4D1UMlI8fRTHqcb2d4MEHIYLglSX9YshwO8rrarHzB6SE4fTpmftcIJ
+	 MWiTDaF/TeTJrHgDN3WOcByJAKnPUejWiiAss2QLa3/N3KbRXEiBkG5YbV7+hBw7YqpOF
+	 cN5kWee0Js95TVwjgXeCI9pP4o0G3GpNzKkDsUxP/6jgCmfB/sOxwfCg1v4LfctlT2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A10111F00A17;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416059;
-	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gD8ZoLN6yDtko+PN5aQnvA/ov0wrhX1oEpzrd0+yShv281ARuqatS6MdLEIj0Isuc
-	 Clibq0DFVsPe9CAzMnE5K+ytCixghWcdN7ZM5CQaXItLNo0v+GLTLemHQdC/rKovL9
-	 88CWNmWYTGRtHoDJaIr+ib053VW0tAulfsEMBmU6Em+ACpw/6G2pv9lWnnnv1bs47w
-	 NlxNu9uQPa7JM8NvwZOwYvARYoU+ZiOAH9X8NCn/FTcgUZDn6lgY0sHyCZd68AGjKt
-	 unH9bctEQgwzWe7e7lLIW/YGrUPuE56AVMG96hpWI5AQDpzkt6m3rc6i2SpxCV/uov
-	 wrLLH+y5gTVKQ==
-Date: Fri, 4 Dec 2026 14:27:37 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Frank Li <Frank.Li@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	mhi@lists.linux.dev, Kishon Vijay Abraham I <kishon@kernel.org>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH 07/11] dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
-Message-ID: <179641605715.1173308.9817664490954999393.robh@kernel.org>
-References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
- <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
+	s=k20260515; t=1796422968;
+	bh=GZmOwO8LOTzIKxMFgWQage+7FPq72uEeGFtfgY4Kr5c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WmVJJLp1nEnmrU/YO9cpkTSRgUX+mNCPgyLMf4chwefwng4zSc6vKdMPOtpib4e3g
+	 9Eyb0WczdJUt9cVKmk8tTwMqwdzJvjWHxCJItaUMo9fa6vq6Rm3iWGy67wZLVqdK4N
+	 uq3mAJf/ZxSGkjoLXwEbo0IJo7j1tp4ggUNqYF474994zxs/EQh+mZ0xfuRtdb+89T
+	 rbaeeWVSfFGbesmR7VVwO55Y129hscfz4GwYAz98nyAEIVbtHVJCL6KfuSkIeBrpBS
+	 0r9yd5pW7VRuhzHkF48S0cz3lG+wDt6OMUd0TCPwrubo+r4FaJvw46M1/DZO14aR8i
+	 YzrZ4twyrNfJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 305AF5009F;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 01:22:48 +0300
+Subject: [PATCH v4 4/6] dt-bindings: PCI: Describe the CS7542 host
+ controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
+Message-Id: <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Krzysztof Wilczynski <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=4734;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=1M0SGA4AGWMmT+i2PMWVBYnEgxKZHs7qfaNcKYqu3Hk=;
+ b=PE4tamflJNNTf3P9T1NDcvQ1gyjK8ZvqrBqHl2y75vLbV1bA3Lvul1JoQ1A/QSsRxk6JsZEID
+ fp3PX3PwQ3lBjOF83xQ3myWfkSGpcqbwoNx5KuuZQ9zBvcJ2eH8YUoM
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,34 +112,194 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-On Sun, 22 Nov 2026 08:26:20 +0530, Krishna Chaitanya Chundru wrote:
-> Add the qcom,nord-pcie-ep compatible for the PCIe Endpoint controller on
-> the Qualcomm Nord platform.
-> 
-> Like the other DMA-capable controllers, it has three interrupts, requires
-> an IOMMU and uses the same five clocks as sa8775p. The instance that
-> supports MSI-X additionally exposes a dedicated MSI-X BAR as an eighth
-> "msix" register region, so permit Nord to carry seven or eight reg
-> entries while leaving the other controllers at seven.
-> 
-> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/pci/qcom,pcie-ep.yaml      | 38 +++++++++++++++++++++-
->  1 file changed, 37 insertions(+), 1 deletion(-)
-> 
+Describe the DesignWare host wrapper, clock/reset/PHY consumers, combined
+interrupt and INTx domain. Document the root configuration access limit.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/pci/cortina,cs7542-pcie.yaml          | 157 +++++++++++++++++++++
+ 1 file changed, 157 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+new file mode 100644
+index 000000000..64cd7c744
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+@@ -0,0 +1,157 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pci/cortina,cs7542-pcie.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 PCIe host controller
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  DesignWare host with a Cortina application wrapper. A single interrupt
++  multiplexes four INTx lines, the internal MSI receiver and link errors.
++  Root-port configuration is accessible only below offset 0x200; the
++  DesignWare private register bank starts at offset 0x700.
++
++allOf:
++  - $ref: /schemas/pci/snps,dw-pcie.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-pcie
++
++  reg:
++    items:
++      - description: DBI registers including the viewport iATU
++      - description: Downstream configuration window
++      - description: Application wrapper registers
++
++  reg-names:
++    items:
++      - const: dbi
++      - const: config
++      - const: app
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  interrupt-names:
++    const: msi
++
++  resets:
++    maxItems: 1
++
++  phys:
++    maxItems: 1
++
++  phy-names:
++    const: pcie
++
++  num-lanes:
++    const: 1
++
++  reset-gpios: false
++
++  interrupt-controller:
++    type: object
++    additionalProperties: false
++    properties:
++      "#address-cells":
++        const: 0
++      "#interrupt-cells":
++        const: 1
++      interrupt-controller: true
++    required:
++      - "#address-cells"
++      - "#interrupt-cells"
++      - interrupt-controller
++
++patternProperties:
++  "^pcie@[0-9a-f]+,[0-7]$":
++    type: object
++    $ref: /schemas/pci/pci-pci-bridge.yaml#
++    additionalProperties: true
++    description: |
++      The single Root Port of this controller. Endpoint PERST# belongs to
++      this port, rather than the host bridge.
++    properties:
++      reset-gpios:
++        maxItems: 1
++        description: Optional active-low endpoint PERST#
++    required:
++      - compatible
++      - reg
++      - device_type
++      - '#address-cells'
++      - '#size-cells'
++      - ranges
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - interrupts
++  - interrupt-names
++  - resets
++  - phys
++  - phy-names
++  - num-lanes
++  - pcie@0,0
++  - interrupt-controller
++  - interrupt-map
++  - interrupt-map-mask
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/cortina,cs7542-clock.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    pcie@80000000 {
++        compatible = "cortina,cs7542-pcie";
++        reg = <0x80000000 0x1000>, <0x80001000 0x1000>,
++              <0xf00a0000 0x100>;
++        reg-names = "dbi", "config", "app";
++        #address-cells = <3>;
++        #size-cells = <2>;
++        device_type = "pci";
++        bus-range = <0 0xff>;
++        num-lanes = <1>;
++        ranges = <0x82000000 0 0x80200000 0x80200000 0 0x1fe00000>;
++        clocks = <&global CS7542_CLK_PCIE0>;
++        interrupt-parent = <&gic>;
++        interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "msi";
++        resets = <&global CS7542_RESET_PCIE0>;
++        phys = <&serdes 0>;
++        phy-names = "pcie";
++        #interrupt-cells = <1>;
++        interrupt-map-mask = <0 0 0 7>;
++        interrupt-map = <0 0 0 1 &pcie_intc 1>,
++                        <0 0 0 2 &pcie_intc 2>,
++                        <0 0 0 3 &pcie_intc 3>,
++                        <0 0 0 4 &pcie_intc 4>;
++
++        pcie@0,0 {
++            compatible = "pciclass,0604";
++            reg = <0 0 0 0 0>;
++            device_type = "pci";
++            #address-cells = <3>;
++            #size-cells = <2>;
++            ranges;
++        };
++
++        pcie_intc: interrupt-controller {
++            #address-cells = <0>;
++            #interrupt-cells = <1>;
++            interrupt-controller;
++        };
++    };
+
+-- 
+2.53.0
+
 
 
 -- 
