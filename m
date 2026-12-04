@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB14606A322
-	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 03:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E368606A322
+	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 03:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QOk+xnoU;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=All+Brcf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G1aILA5X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zn4aHJAP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=onuWgTdJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,89 +14,74 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VJwFjWAzKSO6jAueVL5bWh861dOkAFZQPuQYwbPI1yw=; b=QOk+xnoUJM3DXh0KhgUNtdeFKm
-	wmVgQVQMN2WxryQyvor/nKWELU/u93NTbu/nIT5pxYMXT1ACLZ4sBby8V4Q1Ww5zarpm/PZ9STNg5
-	XmmgE9R0/1qbjNDCQ1x0b7IL3avAKKAzR7J4I5sPUIDvdyUvvRn12TZt8yb5hK4c3QzSCEZ2YlEAF
-	oJ3K0tEcVoBD5Ss4S5SVmLQfnrEJz6yc0AZ7ubDqQeLBxNv6yqDCm+pyHwg8LTLNCcwv3QI0MgDXT
-	vGId8BeKf9OfcAlXCVU+5Wv8cvXsykv6ULHNdUbx3oShMZipHLlcD+EglaWQpYrczEnnRb3+kNm2f
-	Cm7yMBuQ==;
+	bh=2GCUaOZb/kYgm8ygp3ZZQqn+SrGdmaXFTxuHD/gYG60=; b=zn4aHJAPP+G+Yeu33bjaFsROXs
+	zM/f348Id5bCM/Vl4k4HjlFhWO7qa1A1PaloWH+Bh7A3SVQNZgxPldIrTax/Eq5tcL1c+cjjHh1Kw
+	40EWL1a5ZbNiUh83ZatQVnEgoVQQYCG+RYU60aNfEvk21J+OHih3B5JQQdDJ3oXnuhtN4XSrEzY18
+	3mpNxv95bRhhp8rjQrf1UNNBr8FmYppV65bIXvFQuBRcAiT9XgY22WMKtsy5YMwQXNW/Ved50zYpH
+	HaAkR5XQpCrDJ7INPWIPCG3RsybM+G3rNJ2hAyUHqz7lUPk+wANdcpZ4g8swFQ++N8wvXI2XF1cEx
+	a1RHTOLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJqe-0000000GVKH-0hsv;
-	Fri, 04 Dec 2026 03:20:36 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xZJql-0000000GVPP-2hg2;
+	Fri, 04 Dec 2026 03:20:43 +0000
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJpn-0000000GUg1-1Fba
-	for linux-phy@bombadil.infradead.org;
-	Fri, 04 Dec 2026 03:19:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=A/f7zIsFvh//CAFfe9SoBpsUYm7vtbf8yvfJVyosCf8=; b=All+BrcfeJaz+vPmC8QvIlPIRq
-	jCGM2qpYZjocZRtyEMk/T0srFYOd6XYygrgQLu14lyJfpIxSUnYWF4elVNSLQuortWR4g3TxAhAEx
-	WK1NuS/L6JV3arzvQtLd07LlIzZqXClXX3DxBmujTXHCA3+x/Et+HNf+0JpKXWi0h5fNLw3FhZ656
-	C3k5Z/o5+U3pR3PvcGaj4DI6dr2SuUOHrmAgoApJxTfTkRP2JgNcs65njwPxYh1i+G9scheG9l4F7
-	Ri7eC256RbotQ8MC28x4jqMhvJLma4507tBfZvyqT4NxwJXzfWb1RM9h6VwGIoENDUFV48IbvW+lR
-	IHYTI6LA==;
-Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZJph-0000000200i-2XoH
+	id 1xZJpf-0000000GUa7-3fFF
 	for linux-phy@lists.infradead.org;
-	Fri, 04 Dec 2026 03:19:40 +0000
-Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8cda7e349b5so23288b3a.0
-        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 19:19:33 -0800 (PST)
+	Fri, 04 Dec 2026 03:19:50 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8d6a109a402so22339b3a.3
+        for <linux-phy@lists.infradead.org>; Thu, 03 Dec 2026 19:19:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796354367; x=1796959167; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796354375; x=1796959175; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A/f7zIsFvh//CAFfe9SoBpsUYm7vtbf8yvfJVyosCf8=;
-        b=G1aILA5X93uIyDDkgHBbOcbRU1Enj1cvExKnPFtqF6HKMP0TEJBQsq11YGxBkmq5pM
-         RUaDSD5a24N0wZUvc3C5OchLSbl2LXJRd+TXzijjfSwRhyfVgtZA27AzZhJT3Gbzu+V/
-         PhKSa3i5AG6H8yLGLcqIgDH1PsVuDBCwHiaknfgvNM+ivSeSoTKG7Ds2JyQW9JHIQs4O
-         sAziU8J9om89PczZDUsX/MHRsLeWQQc2lVm9uOS3eEhDJ2Mr9yj6DM98wjR5vihjZrVC
-         RMAwHlFZOttAHFifm6paRR0d7Cs5iulSvicytV8RD05uZOWXzQiWBKcxMpY4W9ParZKY
-         TB0Q==
+        bh=3GHyJWNyeICtA8Pe9BnwQ9ahk1Tq0rG8/kOJyNyrpS8=;
+        b=onuWgTdJsBTmaK+5kVqWwAVNSEDua3KAu2hgSHRxFGzxSt+GMts8ww8+Styrp0wxB7
+         zZ9/aP8ojOZ9Syt4foUNU84PUxrf6xzQdETJ1pYs1FFdqBIsidPhxA4QxVTVTwHzCi8D
+         /2l2sbWagiyvgh6feNoy5VOdp1hXDkOsawZTvyTtfF8+GT3Tphnr6GGKpbrkqZZ2vSSZ
+         8juIEgLpQsT7JkTBY8TJ1B2IWnVDcpsb+6dOGt+SdXmBZIlnjkJKjs87fJ5ux5fWryZc
+         3w//cZSIIP91jIO0IMFRWwkd055opDi+ov9kQuS79q9+lnzQVpKIAmcsAtP4dHnR9NDq
+         PhGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354367; x=1796959167;
+        d=1e100.net; s=20260707; t=1796354375; x=1796959175;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A/f7zIsFvh//CAFfe9SoBpsUYm7vtbf8yvfJVyosCf8=;
-        b=UHYxHeuSrPxCDI48rt4X+WaJ2njUnJ+ZWKPNa4/GE2OkzVIBUuf0ZqkB8QMjLmr5uL
-         B88nAIjnJrYpV09NspPcE1+6EJRpRgIg4IuAFvRTYwlEFhlWOFY8zOkz7iDRMDnBr1Bx
-         Uospig/n3Ksph2DaW0+22LSgOPrwux9xaQ8Pyj6hTyuyAXzLn8i1QYU/uVi5nH+gPume
-         EH28idueAJx4y/HAfKWpI7RUUKhNkWKTnUcUGY5J2JQ72oIpkxlRCxHtmTsbqlcAw40k
-         gOeEfNELkkR0Eg53aeg2Rtq0/PDjEQcyv6DhZNptjSE2fD3Ur+6zRQQQvTdX1JgmsM2J
-         pxqA==
-X-Forwarded-Encrypted: i=1; AL+hErEMb2x0C1YTVze0PaStx4zH4ak7FhaeXbq5GgP9/3pgzgDHA2SuhUrOIlI5oWxF732dv2bLzimC49c=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/ZQLvrwFLpIO1QDWGlbSYjtvLGHTk3DNMb4VMv2udKCqJusnFc
-	omu6sZkmsguupZsxdL6fiHtuku54R0viZPrC9pHepuOXmEuZaJARWhguLqgHbKlnFHA=
-X-Gm-Gg: AZFdTZd7kpY0BGEYRtyShe0CODXs1RgEPm7lJmL7gRMUq/xbYYdypz3FmMvEYUvq8+/
-	ILnRAnE0K8/Blgl/UISXSuv2xoTuA13mcdDtyQECQt0or87OgfWOVPfqxHCtpyAsmuimGvdg4qy
-	7eTy8tVLio79CU57aZYKMhP+rGt6q8T7zN9+A1fnLP//0bur4hNh/jJZB+e8XbgqLocMCQtVP2G
-	P+S2RiZ8rFV5fm7WXQPa38c/W0ZiPasME0WN/UFVdCTHF9v9EGIFr89YXmIdDzoh9cYMXSqzJ9L
-	lKuiZoJyd/zWDqbd3UKe6oYOcYBnQo87uYUZjYsQF2C9vDRan9w8p7hDIPVa8Mwtk1QKhucbbi/
-	tr9qSXRopsRgUr1Rkseii3iIVQFbuY/I1FQDkQDCEMwP4eEZNn4YBY2KXyH5ayVvkUCZ0UBi6YF
-	ETsm1LQYIDFB1pBMYWZUOtU7oDhAgAuIptj8biSJrqyNm9sJYPtcUF7CqcE5zrNPHTA2TNZpZU4
-	3hLTgl4NMucysooqgZBORdOliqSp/vU3Shg/BjfFSB/rG3UbwPsSNrb7P1oSnlLFhv4mgqUDCyz
-	7WAtJoy7eDPIeVye2MW0M2GjK3Jx/NaYaA8ze7qF00MMqvQEnfnkf/xi4CMFsHqe1swiDwXnOdL
-	ks7msafxlucxf94ofTrx3
-X-Received: by 2002:a17:903:388e:b0:2ed:4b23:c41b with SMTP id d9443c01a7336-2f1ba0ee4e8mr10263665ad.3.1796354366252;
-        Thu, 03 Dec 2026 19:19:26 -0800 (PST)
+        bh=3GHyJWNyeICtA8Pe9BnwQ9ahk1Tq0rG8/kOJyNyrpS8=;
+        b=J7gOUk3H5wAnnQnAe3G1/GiTp3M52rT8zvmeLkXhq0V5fi01fRRV1pFPYVqDwqwH7y
+         AOW8m41D6f/R4nBJxlIT/wo826lEN0YiLNva7oRrHOnCiyIwwMPa1DBZbJ9AHFwCpWcj
+         OAxbhOJbmhp/eM3AmTsFYKfLAdTgRSzGtDnr/nVUzYxnDFpG5pUqtuPAwm2zAOM60FMs
+         S9HuDBH30KC5rNmzTdpNqS1z2YNKT53BOqqLm7qJLAHcOn8PmNxcjJlJjat+y2J1tGPa
+         GRmRJzoXp/MVE6Snoy+0WUm4JgAcwj+KI8p4L7n/Qe3aLyn9TQHNeUJjHKA2btRPl1S2
+         3o2g==
+X-Forwarded-Encrypted: i=1; AL+hErGJRpLdQxzYk+MiasfpafbrRTFRXyAfbBtqB+8srAM2xWYFB4DlhiyeOknRzJyrOuG/m4nIK2lpojg=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ud/FG3yZI0CG90MO4DiVfL1dCbk9x6rU8zwYQgh6o28bH8Txw
+	gvSmR/vs/O5IQ2t8WNNTcv2OF/Bp7Bs2iDJgB6XMVt0hjICPEibaWcLASmF6qbcFSws=
+X-Gm-Gg: AZFdTZcwRQTTOU8MICsMPQHz5CxlamO97VbSsPDRRc09dNo0pYuar+8wKcwxh37zW/6
+	k/BuolB2Fl+41AdxEl15XDlKLkO6QSSvGVjheMpmSQaPn8g16N1yt/MZ5ugPp7bSi5XEQEPViB6
+	wkxTolFQofjCg0NuAL14LToqqcV+/Ew/O131qoysioNuX/sn6XC2p/O745ZG1YZWt0IGvbNWhAu
+	cmIhSeJtw91z2Vi5KhUDrL8n+gYb5DzTkRJfAFm1MEEtJ7M7kkTJyVCn/FQkXLwq+0ck0O3hG85
+	exWNFaBqqNM5uxJKryLkQzaW5bNiXtAFCOmOCZmPSBzyHFnFgppymrlgdW0aDPjpYnmwqvEB+0P
+	MAPDkGeAhAdWTb/xYIvTXtUVXnAyTF98HCqy847nANlRjCg4nD/H6CBgTSrb4GleW8/b/sFrpEl
+	pTOreCrOl+C91dXLOI92pToWy86WDpTJGbVBRhRAkd0uIjDVaKAO0ILT5rWXlDItcFBkIEGUqln
+	9S2ltjhXHohlTQh8Eqipp2IS0yJoEu9RBtx9UrQZOUJqyKLijjGy8UBlEdAs6r66+PmRgGAZAoj
+	WUiAWEzGaqNISsqBXgo2+9nwvpecDrzcKNAgk8XQbtYc3iEbB2tr95vbjSBhJHkAdLa2lLWVVwD
+	uIGDjCAzehR6iVQMjbRKE
+X-Received: by 2002:a17:903:1b0d:b0:2f0:3cbf:743d with SMTP id d9443c01a7336-2f1ba128fedmr9528315ad.4.1796354374665;
+        Thu, 03 Dec 2026 19:19:34 -0800 (PST)
 Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.22
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:19:25 -0800 (PST)
+        Thu, 03 Dec 2026 19:19:34 -0800 (PST)
 From: Jason Yang <jason98166@gmail.com>
-Date: Fri, 04 Dec 2026 11:18:56 +0800
-Subject: [PATCH v9 06/10] phy: rockchip-samsung-dcphy: Explicitly request
- exclusive reset controls
+Date: Fri, 04 Dec 2026 11:18:58 +0800
+Subject: [PATCH v9 08/10] phy: rockchip-samsung-dcphy: Support the new
+ phy-type and direction binding
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-dcphy-rx-v1-v9-6-fad1cfe7f536@gmail.com>
+Message-Id: <20261204-dcphy-rx-v1-v9-8-fad1cfe7f536@gmail.com>
 References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -115,17 +99,16 @@ Cc: Michael Riesch <michael.riesch@collabora.com>,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Jason Yang <jason98166@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=2028;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=3409;
  i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
- bh=EoR4W8V4/5mNIEtrKUNQbS1HekuiTOQnEYbc1lb5h7o=;
- b=10KX4h1/iCxB8+nFSknenrAUFDMm68RVHv5OOX7PxRSzrKEFv73DnaVcg6Rviwas5pK08dMEb
- 9SdpayS4HIAAwxg+REPt1J3R5ZuCE12CiUtuUfbN86kFPoxkCfZqqGj
+ bh=AUaZkHQE+oIVR/HqA9GOtYpcsUI8tU79Ey4oHVifaMM=;
+ b=YLKOrtpx7hc+PexVdn2Z/8F96OF6bZcs+LEbJCs9YUUm9QkHqYl14TaLfMX8P+u5RfZfYlKmg
+ 6PA4x/aUN5IAtyc0Jc81UbYWoDfMVnw6OfwtLB3dF5dsfelsgQqr4kk
 X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
  pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_031937_662036_61A4827A 
-X-CRM114-Status: UNSURE (   7.30  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261203_191938_746672_0D5AF996 
+X-CRM114-Status: GOOD (  13.20  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -147,48 +130,96 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since the reset controls obtained in the DC-PHY driver are exclusively
-used by the DC-PHY, use exclusive reset control request API calls.
+The binding now selects the PHY with the cell and the mode of the block
+with the phy-type property of the provider. Read phy-type in probe,
+D-PHY by default.
 
-No functional change intended.
+of_xlate() returns the transmitter for PHY_DIRECTION_TX. The deprecated
+PHY_TYPE_DPHY and PHY_TYPE_CPHY select the transmitter as today, so
+existing DTs are unaffected.
 
-Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
+A phy-type other than D-PHY or C-PHY fails probe. A deprecated cell
+value that does not match phy-type gets a warning, and the transmitter
+then refuses to power on, as in C-PHY mode today.
+
 Signed-off-by: Jason Yang <jason98166@gmail.com>
+Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
+Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 2-lane IMX219, CSI0 2-lane OV5675+DSI
 ---
- drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 32 ++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-index d6acc3e2d448..4685a9dead6d 100644
+index 7517cf4d4068..ee1c8f5219ae 100644
 --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
 +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-@@ -1596,22 +1596,22 @@ static int samsung_mipi_dcphy_probe(struct platform_device *pdev)
- 	if (IS_ERR(samsung->pclk))
- 		return dev_err_probe(dev, PTR_ERR(samsung->pclk), "Failed to get pclk\n");
+@@ -309,6 +309,7 @@ struct samsung_mipi_dcphy {
+ 	struct reset_control *grf_apb_rst;
+ 	struct samsung_mipi_phy tx;
+ 	u8 type;
++	bool legacy_mismatch;
  
--	samsung->m_phy_rst = devm_reset_control_get(dev, "m_phy");
-+	samsung->m_phy_rst = devm_reset_control_get_exclusive(dev, "m_phy");
- 	if (IS_ERR(samsung->m_phy_rst))
- 		return dev_err_probe(dev, PTR_ERR(samsung->m_phy_rst),
- 				     "Failed to get system m_phy_rst control\n");
+ 	const struct samsung_mipi_dcphy_plat_data *pdata;
+ };
+@@ -1384,6 +1385,9 @@ static int samsung_mipi_dcphy_tx_power_on(struct phy *phy)
+ {
+ 	struct samsung_mipi_dcphy *samsung = phy_get_drvdata(phy);
  
--	samsung->s_phy_rst = devm_reset_control_get(dev, "s_phy");
-+	samsung->s_phy_rst = devm_reset_control_get_exclusive(dev, "s_phy");
- 	if (IS_ERR(samsung->s_phy_rst))
- 		return dev_err_probe(dev, PTR_ERR(samsung->s_phy_rst),
- 				     "Failed to get system s_phy_rst control\n");
++	if (samsung->legacy_mismatch)
++		return -EOPNOTSUPP;
++
+ 	switch (samsung->type) {
+ 	case PHY_TYPE_DPHY:
+ 		return samsung_mipi_dphy_tx_power_on(samsung);
+@@ -1557,13 +1561,21 @@ static struct phy *samsung_mipi_dcphy_xlate(struct device *dev,
+ 		return ERR_PTR(-EINVAL);
+ 	}
  
--	samsung->apb_rst = devm_reset_control_get(dev, "apb");
-+	samsung->apb_rst = devm_reset_control_get_exclusive(dev, "apb");
- 	if (IS_ERR(samsung->apb_rst))
- 		return dev_err_probe(dev, PTR_ERR(samsung->apb_rst),
- 				     "Failed to get system apb_rst control\n");
+-	if (samsung->type != PHY_NONE && samsung->type != args->args[0])
+-		dev_warn(dev, "phy type select %d overwriting type %d\n",
+-			 args->args[0], samsung->type);
+-
+-	samsung->type = args->args[0];
+-
+-	return samsung->tx.phy;
++	switch (args->args[0]) {
++	case PHY_DIRECTION_TX:
++		return samsung->tx.phy;
++	case PHY_TYPE_DPHY:
++	case PHY_TYPE_CPHY:
++		if (args->args[0] != samsung->type) {
++			dev_warn(dev, "unsupported phy cell %u with phy-type %u\n",
++				 args->args[0], samsung->type);
++			samsung->legacy_mismatch = true;
++		}
++		return samsung->tx.phy;
++	default:
++		dev_err(dev, "invalid phy cell %u\n", args->args[0]);
++		return ERR_PTR(-EINVAL);
++	}
+ }
  
--	samsung->grf_apb_rst = devm_reset_control_get(dev, "grf");
-+	samsung->grf_apb_rst = devm_reset_control_get_exclusive(dev, "grf");
- 	if (IS_ERR(samsung->grf_apb_rst))
+ static int samsung_mipi_dcphy_probe(struct platform_device *pdev)
+@@ -1574,6 +1586,7 @@ static int samsung_mipi_dcphy_probe(struct platform_device *pdev)
+ 	struct phy_provider *phy_provider;
+ 	struct resource *res;
+ 	void __iomem *regs;
++	u32 type = PHY_TYPE_DPHY;
+ 	int ret;
+ 
+ 	samsung = devm_kzalloc(dev, sizeof(*samsung), GFP_KERNEL);
+@@ -1628,6 +1641,11 @@ static int samsung_mipi_dcphy_probe(struct platform_device *pdev)
  		return dev_err_probe(dev, PTR_ERR(samsung->grf_apb_rst),
  				     "Failed to get system grf_apb_rst control\n");
+ 
++	of_property_read_u32(np, "phy-type", &type);
++	if (type != PHY_TYPE_DPHY && type != PHY_TYPE_CPHY)
++		return dev_err_probe(dev, -EINVAL, "unsupported phy-type %u\n", type);
++	samsung->type = type;
++
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to enable runtime PM\n");
 
 -- 
 2.43.0
