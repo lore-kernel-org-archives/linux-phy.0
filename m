@@ -2,69 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132FA606A322
-	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 00:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7670C606A322
+	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 03:01:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EfiFG16/;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=QIFIo+mT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ailSEI3A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:MIME-Version:Cc:To:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QO882YsZSKwG51v38VL+COgo6BbRdjXe6uRNtEZW0eg=; b=EfiFG16/Wwa1tzXqQfZbr0QKcC
-	dgbMl3xLQacviSyUWRk5fp19hY5ZGcynOwssoNmpxa/3GB8906up7/BJrBThADbRD8r9iJmZCmhVY
-	bc80E61Rx/9UIYAYe1JMCvr8pk+OhaOKIumuBdL35ssPCJQXRvo+hzA2Kj0mEsAlGdiSjbdDxF1Dm
-	CleHaRWD8MdVfuF1E9BXRTGT/mgt1D8AV9t4pIHfg1KWaeTHg7oPwZ8LPhUufMHWRajyISPra9san
-	V1AXbeDLHmaQlP/0inZcPajNmlDrA/4HMGAcGVCxh1Fdtgk/ffpzXnEWPJO8YAdByJsl9eHCM1jxD
-	zP8hQnSw==;
+	bh=KeOcXR0gxwKyHseku9GstYaQVfxXZys0Ge0LISp1ggg=; b=ailSEI3AxP/6sxnFtpM4B4ifuh
+	jzkcEJY/S4/K1osrbZ5XUs2my+tL+kWXSReToSx7rPTYJb4PwCWUhtj8+CzS1WctWUvpBjR2x0Okw
+	S4pOx0BVYAqmTWYRk9hCznPELI4j/uZhtXPahYuG7y5o+nAoguVhssTZSunWOYWM2zZVB/8NPrUMC
+	TQbVEIZ7nqTm8AOeGCr52UpERW4hplJffGAcQyhEOi7tnoNUWvguW25vA91+ca21brv8GdKBKLHdi
+	Diy+SWj900kg5325DRWvDt0YLukjjiH55JVlMinmtFfNgmArBTWVc6uVSz/olxRT3jfkIfo/7wmeS
+	lOA8okzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGrY-0000000GDEj-2oyE;
-	Fri, 04 Dec 2026 00:09:22 +0000
-Received: from out-240.mta0.migadu.com ([2001:41d0:1004:224b::f0] helo=mta0.migadu.com)
+	id 1xZJYK-0000000GSux-0JQW;
+	Fri, 04 Dec 2026 03:01:40 +0000
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGrV-0000000GDEN-2xhU
-	for linux-phy@lists.infradead.org;
-	Fri, 04 Dec 2026 00:09:19 +0000
-X-Envelope-To: linux-phy@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=7gNQ6Fq2RYH2OKenWu4GUhodny6zEQCGuHFav6N6hhk=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796342951; v=1; x=1796947751;
- b=QIFIo+mTrZiHudH9NR0AZ9GQRk/kRo0+4UH6IYIj5qQdCnA7Re/KJCIbFjc8Vyf3W2+dfNUi
- J63MKfSdvV08cjbXFU+Il/j4f5Yxv+9Tnj+2XCddc3dqSYO0OAu7uX8BQkVlOe4/ApJt9faN9Bu
- OSqdi0ysuynS4ln3UeF3h+52ElFW5tGCUx+88HyqNW15NlyiiWD2bD45oPK41Ie495GPAEEinig
- bbloajArQU+KmcCZA0rlHwaFZN2CjWypMHTVdKIZaNA+gvpwZUNIXNKGSHmtk8ezsoelB6YueII
- eZEJs1DYYurjD+698t3jWJ4QCwLzK6VMHH5LQSrPZbF+w==
-X-Envelope-To: linux-phy@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 3dcf6c34dc27e5f7;
-	Fri, 04 Dec 2026 00:09:11 +0000
-X-Mizu-Trace-ID: 3dcf6c34dc27e5f7
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH] phy: cadence: Sierra: Assign .num before accessing .hws
-X-Change-ID: 20261202-phy-sierra-count-order-dbea75e514b9
-To: Vinod Koul <vkoul@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+	id 1xZJYG-0000000GSuG-2pgl;
+	Fri, 04 Dec 2026 03:01:38 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hvlFSzgKHbScUtPxNs40rajrVbpNBa1rty81XjzKXC1UppO/zSuNrtoIFvmhU1T40jJ4p14GhzOwQlSKcDKT8sw4cusHtN5H8pwAvP5jMyP1L4/OM/Yw+9SJpEpuACzX5uKB3cq7t15curxF2vaG4baHZ4ECTdVv3r9ORMnR+uZteg5jLW8M282JBoKTprI6rzCBkUhUWQQFhYEh80nW7GgHQd1kh/oOmmczi1KbBUZBH/zb2EU6wY4N3ONLj6UzFOYXNvkaLcOV1APXs0SbQXyS2LN1+1XGydO/TuE7DLAqdNpWIoFe3uf9eC79Gvl9jhFOtWTaqK+XErQy588b5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XnCNmSvOPqzjNz/TnaArupwiWWPN/EhTNFB3Wv6x1f8=;
+ b=m+KucBD+78lbj1jKkFiUR+d5wU/Wl4FEJaQMIQ9UIQD+QBdg/mUkwxND7giTYv+HKFm5gHqLQ0Ln9Qw5foHwfdxsigF5ObxbMvynMgktrpDa77tnyF3X0KCNcbLAIp6cQ9XWOYqur8JEHQwIptyR/CHvFJwJm4D1RNZnmGQ7CSqE/80EqG5BU1I/S1BhIKaoubNoc6MwEvS1Cugt44weexYFTiQhSHhmAcUZD5czbutzzYxdkQdB0NnE35hFrXpTCUzdkMNe2KvPLIBvFmgUlZL9ugz5e+RVQXgcZT2bFMC/OSNEqUTx7H4HgM6h+7BHmtgtCjxDYP8KYEW3Ic/azw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from KUZPR03CA0012.apcprd03.prod.outlook.com (2603:1096:d10:2a::11)
+ by SEYPR06MB8124.apcprd06.prod.outlook.com (2603:1096:101:2f5::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.5; Fri, 4 Dec 2026
+ 03:01:24 +0000
+Received: from SG2PEPF000B66CA.apcprd03.prod.outlook.com
+ (2603:1096:d10:2a:cafe::5b) by KUZPR03CA0012.outlook.office365.com
+ (2603:1096:d10:2a::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.7 via Frontend Transport; Fri, 4
+ Dec 2026 03:01:24 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG2PEPF000B66CA.mail.protection.outlook.com (10.167.240.22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 03:01:23 +0000
+Received: from gary-System-Product-Name (unknown [172.16.66.27])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 774D1427EFC1;
+	Fri,  4 Dec 2026 11:01:22 +0800 (CST)
+Date: Fri, 4 Dec 2026 11:01:21 +0800
+From: Gary Yang <gary.yang@cixtech.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fugang Duan <fugang.duan@cixtech.com>,
+	Luo Liu <Luo.Liu@cixtech.com>, cix-kernel-upstream@cixtech.com,
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Message-ID: <axItAW8CxG8eGXYv@gary-System-Product-Name>
+References: <20261203104915.231202-1-gary.yang@cixtech.com>
+ <20261203104915.231202-2-gary.yang@cixtech.com>
+ <20261203162138.GA3065975-robh@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 03 Dec 2026 16:08:56 -0800
-Message-Id: <20261203-phy-sierra-count-order-v1-1-eb023a382fdc@cressey.dev>
+Content-Disposition: inline
+In-Reply-To: <20261203162138.GA3065975-robh@kernel.org>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CA:EE_|SEYPR06MB8124:EE_
+X-MS-Office365-Filtering-Correlation-Id: effffae8-aa0f-4d76-9ddb-08df51b2e124
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|36860700016|82310400026|261028144727099003|10067099003|261022105027099003|261026121527099003|261102123227099003|261009223027099003|261021121427099003|261022075727099003|261026140227099003|56012099006|22082099003|18002099003|6133799003|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: QShMQVACgYlXasYJzFjEshsUpDwzEmEZEX4twdeJImlgR/9JgGb+gXVqXYp1uEOO6g1dPijeP2DLCL+lXlrfTxLCNZw14280YRp1tdrwJ+C2b29fzLPZ85X7JRMOAYlXBAA8VYjWa1TBb/9/b4+QQft8M4Jji93qKApwiihqOvec4eFLwym7eVONqq0Z0yKG9D8sEYD9f7npWIVJXMYuc1erY0cl743vNl/FQ3c7yyBdZxDWLF3JMJbl2VaKWpxDtUyqhmDJ1GreIY9+KB9Lo7/VrSOTpHRqIcT1oXpss5agRtH3I8EJF2BIJS6F46zK9HJTiitl+3E2EyYSh66E2eYQjgNyeIwVjjHtY8WEVSNhyJfHK+cT7uzzjzoCCwSJ1RgTtzE8q7ZrZHN1SClodyr0XW3KLVcCMoQxyeE+SR2VLezhk6RDgwJH92GXBplP0SJYwtUETxZetxkQHfVnkUPzsaT+a3aJYr5CQF/ZdgdHZ+pRVdC3UWkfqEjSxEmvqxS43IV8f5+OnM/9W2uloUEIv91BoOJMzbTZUlH09xVn1AfCDbfFwjaDbmrIW9Nx3raluNhhS/Uy9FU0Vv4H7KbQQC1zFH1IamubgGQeDg1jsERo7FPLgPLbVnB//Z8A4lsMitBKTHdOCD8Tk9Rx1w==
+X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(36860700016)(82310400026)(261028144727099003)(10067099003)(261022105027099003)(261026121527099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022075727099003)(261026140227099003)(56012099006)(22082099003)(18002099003)(6133799003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: qtcPuwbwG6Vbs/iI73GMmqMEiBsy1EmrhfBm/5b8bgSMKBqoIESwQzo0VWzzX6qjAoEE/6+2F2NmXn8KclSo8541F0z+dcPAVA0PfKCNwtMViurcxsxFuhowKKyh09wD1mQKSgHNrQYIQ8LySm7AtdNWmtgL8qF1mpjQ6g/87UV0yizLmvtdL9B/PRnXvGDEixVQJgpbEva4nEY2V8yRPvU/gjdZJqzfJRGjRQA/Wp21flKSH005SveIN6Otf7ZJm46KHospWVc3EPDD6fIrH65EWh0ifHBRatZXlTRJIJA1pidAv456TJ+LHQHZ4fmZIlBPXgx9f/OTagh6v2ILl3rN8X6Lkn21DWKW1z564TlCRpJVxckn/CLBjkziGEhqCmS6fyi/QEb2S3BW3Ho/5Foaw8AiM2smP5KLwAh3kr01hMiw94vHEFcr09tyayNp
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 03:01:23.0947
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: effffae8-aa0f-4d76-9ddb-08df51b2e124
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66CA.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB8124
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_160918_212673_B34A5EB3 
-X-CRM114-Status: GOOD (  10.20  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_190136_746840_F10A37BF 
+X-CRM114-Status: GOOD (  32.60  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,64 +119,234 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hws[] is annotated with __counted_by(num), but
-cdns_sierra_clk_register() sets num after its helpers have filled the
-array. The count is still zero with Clang 20 and 21, where
-devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which use
-devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS reports
-the accesses and CONFIG_UBSAN_TRAP makes the first one trap during
-probe.
+hi Rob:
 
-Set num in cdns_sierra_phy_probe(), after the allocation.
+Thanks for your review and kindly comments!
 
-Found by an LLM-assisted check of __counted_by users.
+On 2026-12-03 10:21, Rob Herring wrote:
 
-Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
-Functional tests ran under QEMU TCG on arm64, with the driver on
-RAM-backed registers. Mainline was built with Clang 20, v7.3 with GCC 15
-and Clang 22, and 6.18.y with GCC 15. Each build reported the accesses
-before the patch and none after it. Not tested on hardware.
+> EXTERNAL EMAIL
+> 
+> On Thu, Dec 03, 2026 at 06:49:14PM +0800, Gary Yang wrote:
+> > Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+> > provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+> > a USB Type-C port; consumers select the part they need with a PHY type
+> > cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
+> >
+> > The PHY performs Type-C plug orientation switching and USB/DP lane
+> > muxing in hardware and is therefore described with the properties of
+> > the common USB switch binding. The plug orientation is switched through
+> > the S5 system controller, identified by the "cix,s5-syscon" phandle
+> > followed by the PHY instance index.
+> >
+> > Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+> > Signed-off-by: Gary Yang <gary.yang@cixtech.com>
+> >
+> > ---
+> > Changes in v8:
+> > - Rename the system controller property to cix,s5-syscon, after the S5
+> >   system controller it points to. The previous name read as if the PHY
+> >   node referenced a syscon of its own.
+> > - Drop the redundant type of the orientation-switch and mode-switch
+> >   properties, which the common USB switch binding already defines.
+> > ---
+> >  .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 148 ++++++++++++++++++
+> >  1 file changed, 148 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> >
+> > diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> > new file mode 100644
+> > index 000000000000..0dd518768f33
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> > @@ -0,0 +1,148 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/phy/cix,sky1-usbdp-phy.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: CIX Sky1 USB/DP Combo PHY
+> > +
+> > +maintainers:
+> > +  - Gary Yang <gary.yang@cixtech.com>
+> > +
+> > +description:
+> > +  The CIX Sky1 USB/DP combo PHY provides one SuperSpeedPlus USB lane and
+> > +  up to four DisplayPort lanes for a USB Type-C port. Which of the two
+> > +  functions is in use depends on the Type-C alt mode and on the plug
+> > +  orientation.
+> > +
+> > +allOf:
+> > +  - $ref: /schemas/usb/usb-switch.yaml#
+> > +
+> > +properties:
+> > +  compatible:
+> > +    const: cix,sky1-usbdp-phy
+> > +
+> > +  reg:
+> > +    maxItems: 1
+> > +
+> > +  "#phy-cells":
+> > +    description: |
+> > +      Cell allows setting the type of the PHY. Possible values are:
+> > +      - PHY_TYPE_USB3
+> > +      - PHY_TYPE_DP
+> > +    const: 1
+> > +
+> > +  clocks:
+> > +    maxItems: 1
+> > +    description: PHY APB clock.
+> 
+> Please answer sashiko.
 
-Code and text developed with LLM assistance.
----
- drivers/phy/cadence/phy-cadence-sierra.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Should clocks also describe the per-instance x4 PHY reference clock
+> along with clock-names?
 
-diff --git a/drivers/phy/cadence/phy-cadence-sierra.c b/drivers/phy/cadence/phy-cadence-sierra.c
-index c90e3cd6365a9..57b341c725b06 100644
---- a/drivers/phy/cadence/phy-cadence-sierra.c
-+++ b/drivers/phy/cadence/phy-cadence-sierra.c
-@@ -922,7 +922,6 @@ static int cdns_sierra_clk_register(struct cdns_sierra_phy *sp)
- 		return ret;
- 	}
- 
--	sp->clk_data.num = CDNS_SIERRA_OUTPUT_CLOCKS;
- 	ret = of_clk_add_hw_provider(node, of_clk_hw_onecell_get,
- 				     &sp->clk_data);
- 	if (ret)
-@@ -1380,6 +1379,7 @@ static int cdns_sierra_phy_probe(struct platform_device *pdev)
- 	dev_set_drvdata(dev, sp);
- 	sp->dev = dev;
- 	sp->init_data = data;
-+	sp->clk_data.num = CDNS_SIERRA_OUTPUT_CLOCKS;
- 
- 	base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(base)) {
+No. The reference clock of this PHY is a 24MHz crystal, and there is only 
+a gate in clock tree. That gate is enabled by default and is never touched 
+by the OS: neither the driver nor the device trees consume the corresponding 
+clock IDs(CLK_TREE_USB3C_*_PHY_x4_REF / CLK_TREE_USB3C_*_PHY_REF). These IDs 
+are added to match the IDs in the firmware clock tree and don't use them.
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-phy-sierra-count-order-dbea75e514b9
+If you have any more questions about it, please let us know. Thanks
 
+> 
+> > +
+> > +  resets:
+> > +    items:
+> > +      - description: PHY core reset
+> > +      - description: PHY APB preset
+> > +
+> > +  reset-names:
+> > +    items:
+> > +      - const: core
+> > +      - const: apb
+> > +
+> > +  orientation-switch:
+> > +    description:
+> > +      The PHY handles Type-C plug orientation switching.
+> > +
+> > +  mode-switch:
+> > +    description:
+> > +      The PHY handles multiplexing of the USB and DisplayPort lanes.
+> > +
+> > +  cix,s5-syscon:
+> > +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> > +    items:
+> > +      - items:
+> > +          - description: phandle to the S5 system controller
+> > +          - description: PHY instance index within the system controller
+> > +    description:
+> > +      Phandle to the S5 system controller, which holds the Type-C plug
+> > +      orientation control register, followed by the PHY instance index.
+> > +
+> > +  ports:
+> > +    $ref: /schemas/graph.yaml#/properties/ports
+> > +
+> > +    properties:
+> > +      "#address-cells":
+> > +        const: 1
+> > +
+> > +      "#size-cells":
+> > +        const: 0
+> > +
+> > +      port@0:
+> > +        $ref: /schemas/graph.yaml#/properties/port
+> > +        description:
+> > +          Output endpoint of the PHY for USB, or for DisplayPort when
+> > +          configured into 4-lane mode, which should point to the
+> > +          SuperSpeed port of a USB Type-C connector.
+> 
+> blank line
+
+OK, add a blank line in next version.
+
+> 
+> > +      port@1:
+> > +        $ref: /schemas/graph.yaml#/properties/port
+> > +        description: Incoming endpoint from the USB controller.
+> 
+> blank line
+
+the same
+
+Best Regards
+Gary
+> 
+> > +      port@2:
+> > +        $ref: /schemas/graph.yaml#/properties/port
+> > +        description: Incoming endpoint from the DisplayPort controller.
+> > +
+> > +    additionalProperties: false
+> > +
+> > +required:
+> > +  - compatible
+> > +  - reg
+> > +  - "#phy-cells"
+> > +  - clocks
+> > +  - resets
+> > +  - reset-names
+> > +  - cix,s5-syscon
+> > +
+> > +additionalProperties: false
+> > +
+> > +examples:
+> > +  - |
+> > +    #include <dt-bindings/clock/cix,sky1.h>
+> > +    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
+> > +
+> > +    phy@9030000 {
+> > +        compatible = "cix,sky1-usbdp-phy";
+> > +        reg = <0x09030000 0x40000>;
+> > +        #phy-cells = <1>;
+> > +        clocks = <&scmi_clk CLK_TREE_USB3C_DRD_PHY3_GATE>;
+> > +        resets = <&s5_syscon SKY1_USB_DP_PHY0_RST_N>,
+> > +                 <&s5_syscon SKY1_USB_DP_PHY0_PRST_N>;
+> > +        reset-names = "core", "apb";
+> > +        orientation-switch;
+> > +        mode-switch;
+> > +        cix,s5-syscon = <&s5_syscon 0>;
+> > +
+> > +        ports {
+> > +            #address-cells = <1>;
+> > +            #size-cells = <0>;
+> > +
+> > +            port@0 {
+> > +                reg = <0>;
+> > +
+> > +                endpoint {
+> > +                    remote-endpoint = <&usb_c_connector>;
+> > +                };
+> > +            };
+> > +
+> > +            port@1 {
+> > +                reg = <1>;
+> > +
+> > +                endpoint {
+> > +                    remote-endpoint = <&usb3_controller>;
+> > +                };
+> > +            };
+> > +
+> > +            port@2 {
+> > +                reg = <2>;
+> > +
+> > +                endpoint {
+> > +                    remote-endpoint = <&dp_controller>;
+> > +                };
+> > +            };
+> > +        };
+> > +    };
+> > --
+> > 2.50.1
+> >
 
 -- 
 linux-phy mailing list
