@@ -2,57 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2723606A322
-	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 22:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5712606A322
+	for <linux-phy@archiver.kernel.org>; Fri,  4 Dec 2026 23:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q8Pao4cj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO9br+gL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bMopiX5b;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gttHO4oL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=itA99V4QNKMSvl2lKihSDOR4VMMCLi4HdMWhohIS1Vs=; b=Q8Pao4cjPtZ3baahX4p4uDwyL+
-	nCRF8FUXloCzyQtTvRgDS6XdSWA1auQ/7mYHwaS3FMhgI+9uYlQIP0AqM1tgWhWwKnNeu0CR2UPkv
-	FePcDYpJH0T6C/D9VAmgsu7dzBPo2Dxo0OcrLdeu+EjB/121kF8QHWQPaMT+PPZOfk/wigJ+m9XVk
-	zXd59Y52S8gVvQ4XCeMcJYSzhGGBrUNCIvyc1KEXaZJ9dYFupMXrqJt89qfK6Vj3DmxRL6iw3Upip
-	8ldQZ5intDraLZ0c4JDkX78ZJzMLhTdc5JIDh2DbckncbGzNxJKcu5lJ6UWCkRXxWjSp3eFPlcNTF
-	Hwq/RF0w==;
+	bh=U7kruCkdoIutloY/2NaxV+Nu6lWd6LexicucX0Pzau8=; b=bMopiX5bfG8Sc/8G6y5Vri/ZYi
+	odri7FnjMMZBJ9cdOb8xaxz1vV4Ic/e67PtnPV6z9shpQRmP/K0ui4kc7ZKhS5YhaSAJILrmbgrpA
+	b0WURQ37NqcBcUtsf+TMoYrKTER3qZjf+oBPK6Vg2HtpT7evVWO8x/8RIU9J/1puzIO0OYDUKVnSV
+	9WjrxvTQa2yjAPM7BQF71o9osIDZasAB3s2S6ciyOj2ro56uEU+sOu5lPp564iwNi0O7zxvNkCaSC
+	Rrn+kV+4tT4/61qYCaJlaVvvxFGSNmxZkDKdNDuqivcFgxj3Kwej4GHrd7PzmQMbBt0zpaGfCU+Cy
+	xtJGF+KA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZc82-00000001hmn-1wY1;
-	Fri, 04 Dec 2026 22:51:46 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZcHV-00000001ia2-10zR;
+	Fri, 04 Dec 2026 23:01:33 +0000
+Received: from sender6-op-o11.zoho.com ([165.173.180.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZc80-00000001hmg-1Mvf
-	for linux-phy@lists.infradead.org;
-	Fri, 04 Dec 2026 22:51:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BAC3D44851;
-	Fri,  4 Dec 2026 22:51:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512C91F00936;
-	Fri,  4 Dec 2026 22:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424703;
-	bh=6oWKCNu3oIANBB7HvClEniEILI4/OvXWvEq4WxnxygU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JO9br+gLe/1rO9/0dt1IsG3CblCHUurNY+sWdo5Z259UVML3IMzqIGmktGZ7h63Pf
-	 8lSg77x3PgM6fV6MKKhiQGFNX7Hvu4n/P9m49SForcX+Bv5t6fSF1kU6VmfEGR4XQi
-	 FFcKSrPAaDCOts2HK/3JmQV2qEvzp6DN0oqd+i8K+afc9Ra4HHaT+OhdKIPQpHMlsu
-	 SNaOsz25dvnloIS0FrGfCnpaOj7PO9upioBk5cxMhHOPF8ND2O2ANgL8GKZiS7if7Y
-	 DqD4uL3avPpC//9DZPR/BMywe8XBMB6VJrcXCkpmvY4AybpgRKSq31Q3g0cLVh+B97
-	 5blLDQhB3NUIQ==
-Message-ID: <sashiko-outbox-250784@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/6] PCI: cs7542: Add CS7542 PCIe host support
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261205-b4-cs7542-pcie-v4-5-6d0101b281b4@gmail.com>
-References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
- <20261205-b4-cs7542-pcie-v4-5-6d0101b281b4@gmail.com>
-Date: Fri, 04 Dec 2026 22:51:42 +0000
+	id 1xZcHR-00000001iZ2-37B1;
+	Fri, 04 Dec 2026 23:01:31 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796425280; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Jm7mDuzZTi/Sg5L5oePGrGtWP1lvlw2JspxOWv93U0ajp2PLnvs1FH/XYpk6cx9oz7pVImZarXZg0Rw0YsKT29fZpDb9WEDFfGDkllJ2TiPDordBOqAsRH/XcWADir32E0Q+gvAoQq+wzIHPd6nC0lLKT5oCp1O5U82HP+uRgxo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796425280; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; 
+	b=P2B07g6SAUFSyTGJJ/q+BNIxWFhRqPmWD6WVGOq9L0cyPJS6D0OagOJdYrTfHxsztxDaoL6H/Ll01KYslxqjauMBFfJToJZALOQ1TBpECVE08y7oe+ODA+lsZiIkaBDn8B1B5CltRAKrBXaYVFSU0Htj7nfNqsY+TkpF3YAtYVM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=gttHO4oLzxs0pRBWh9BlhG5gJZd4M2zaRLUxDRU7Dj3/XegCh4gKEk7351xjd2HVorTx7sHpCl9mDMV8o32o6amFxN/nt07FWGoZFao/0tQBaLF6LU5NcJc4bSb0FJZGs75brmLj9n7A0pILDIevzF2OAwiRTimzTHhGR3+tYE0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796425277650312.83747197888715;
+	Fri, 4 Dec 2026 15:01:17 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 5E5AD18205D; Sat, 05 Dec 2026 00:01:12 +0100 (CET)
+Date: Sat, 5 Dec 2026 00:01:12 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Jason Yang <jason98166@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Guochun Huang <hero.huang@rock-chips.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Michael Riesch <michael.riesch@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+Message-ID: <axNDWigNGkmijrtu@venus>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.417.51
+X-ZohoMailClient: External
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_150129_872804_5B5CFDE4 
+X-CRM114-Status: GOOD (  48.43  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -62,249 +79,299 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============9047045654369031429=="
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MTEgcG90ZW50aWFsCmlzc3VlcyB0byBjb25zaWRlcjoKLSBbSGlnaF0gUENJOiBjczc1NDI6IFJv
-b3QgUG9ydCBNU0kgZW5hYmxlIGRlZmVycmVkIHVudGlsIGFmdGVyIGVuZHBvaW50CiAgcHJvYmUK
-LSBbSGlnaF0gUENJOiBjczc1NDI6IGNvcnRpbmFfcGNpZV9pbnR4X21hcCgpIHJlZ2lzdGVycwog
-IGhhbmRsZV9zaW1wbGVfaXJxKCkgZm9yIElOVHgKLSBbTWVkaXVtXSBQQ0k6IGNzNzU0MjogY29y
-dGluYV9wY2llX3NodXRkb3duKCkgcmFjZXMgd2l0aAogIGNvcnRpbmFfcGNpZV9yZXNldF9yb290
-X3BvcnQoKQotIFtNZWRpdW1dIFBDSTogY3M3NTQyOiBJTlRfTElOS19ET1dOIGVuYWJsZWQgYmVm
-b3JlIGluaXRpYWwgbGluawogIHRyYWluaW5nIGluIHByb2JlCi0gW01lZGl1bV0gUENJOiBjczc1
-NDI6IGNvcnRpbmFfcGNpZV9ob3N0X2luaXQoKSBpZ25vcmVzCiAgcHAtPmVjYW1fZW5hYmxlZAot
-IFtNZWRpdW1dIFBDSTogY3M3NTQyOiBibG9ja2luZyBEQkkgYmVmb3JlIHBjaV9idXNfc2V0X29w
-cygpIHN0YWxscwogIHBjaV9sb2NrIDQ1IG1zCi0gW0xvd10gUENJOiBjczc1NDI6IElOVF9MSU5L
-X0RPV04gcmVtYWlucyB1bm1hc2tlZCB3aGVuCiAgZHdfcGNpZV9zdG9wX2xpbmsoKSBydW5zCi0g
-W0xvd10gUENJOiBjczc1NDI6IG93biBjb25maWcgb3BzIGJ5cGFzcyBzbG90IGNoZWNrIGF0IG9m
-ZnNldHMgPj0KICAweDIwMAotIFtMb3ddIFBDSTogY3M3NTQyOiBjb3J0aW5hX3BjaWVfcmVzZXRf
-cm9vdF9wb3J0KCkgdW5tYXNrcyBJUlFzIGJlZm9yZQogIGNsZWFyaW5nIHJlc2V0dGluZwotIFtM
-b3ddIFBDSTogY3M3NTQyOiBjb3J0aW5hX3BjaWVfcmVzZXRfcm9vdF9wb3J0KCkgbWl4ZXMgZ3Vh
-cmQobXV0ZXgpCiAgYW5kIGdvdG8KLSBbTG93XSBQQ0k6IGR3Yzogc3RyYXkgZXh0cmEgYmxhbmsg
-bGluZSBiZWZvcmUgZW5kbWVudSBpbiBLY29uZmlnCi0tCgpjb21taXQgY2Q3NGM3NDVkNWFmN2Vk
-YjI5ZDQyMzA4YWZlNzE2ZWMxMjc2ZmU4MQpBdXRob3I6IEZpbCBEdW5za3kgPGZpbGlwcC5kdW5z
-a3lAZ21haWwuY29tPgoKUENJOiBjczc1NDI6IEFkZCBDUzc1NDIgUENJZSBob3N0IHN1cHBvcnQK
-ClRoaXMgY29tbWl0IGFkZHMgdGhlIERlc2lnbldhcmUgUENJZSBob3N0IGNvbnRyb2xsZXIgZHJp
-dmVyIGZvciBDb3J0aW5hClN5c3RlbXMgQ1M3NTQyIFNvQ3MsIGluY2x1ZGluZyBzaGFyZWQgSU5U
-eC9NU0kgaW50ZXJydXB0IGRpc3BhdGNoLApEQkkvY29uZmlndXJhdGlvbi1zcGFjZSBmaWx0ZXJp
-bmcsIGFuZCBjdXN0b20gUm9vdCBQb3J0IHJlc2V0IGhhbmRsaW5nLgoKPiBkaWZmIC0tZ2l0IGEv
-ZHJpdmVycy9wY2kvY29udHJvbGxlci9kd2MvS2NvbmZpZyBiL2RyaXZlcnMvcGNpL2NvbnRyb2xs
-ZXIvZHdjL0tjb25maWcKPiBpbmRleCAwYTBkNTZmY2YwYWM5Li5hOWI0ODk4MDE3NzA2IDEwMDY0
-NAo+IC0tLSBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL0tjb25maWcKPiArKysgYi9kcml2
-ZXJzL3BjaS9jb250cm9sbGVyL2R3Yy9LY29uZmlnCgpbIC4uLiBdCgo+IEBAIC01NzcsNCArNTg4
-LDUgQEAgY29uZmlnIFBDSUVfVUxUUkFSSVNDCj4gIAkgIEJ5IGRlZmF1bHQsIHRoaXMgc3ltYm9s
-IGlzIGVuYWJsZWQgd2hlbiBBUkNIX1VMVFJBUklTQyBpcyBhY3RpdmUsCj4gIAkgIHJlcXVpcmlu
-ZyBubyBmdXJ0aGVyIGNvbmZpZ3VyYXRpb24gb24gdGhhdCBwbGF0Zm9ybS4KPiAgCj4gKwo+ICBl
-bmRtZW51CgpbU2V2ZXJpdHk6IExvd10KVGhpcyBpc24ndCBhIGJ1ZywgYnV0IHRoaXMgYWRkcyBh
-biB1bnJlbGF0ZWQgYmxhbmsgbGluZSBiZWZvcmUgZW5kbWVudS4KClsgLi4uIF0KCj4gZGlmZiAt
-LWdpdCBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaWUtY3M3NTQyLmMgYi9kcml2ZXJz
-L3BjaS9jb250cm9sbGVyL2R3Yy9wY2llLWNzNzU0Mi5jCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQK
-PiBpbmRleCAwMDAwMDAwMDAwMDAwLi40YmU3YTk5ZjAwNmQwCj4gLS0tIC9kZXYvbnVsbAo+ICsr
-KyBiL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaWUtY3M3NTQyLmMKClsgLi4uIF0KCj4g
-K3N0YXRpYyB2b2lkIGNvcnRpbmFfcGNpZV9zdG9wX2xpbmsoc3RydWN0IGR3X3BjaWUgKnBjaSkK
-PiArewo+ICsJc3RydWN0IGNvcnRpbmFfcGNpZSAqY3AgPSB0b19jb3J0aW5hX3BjaWUocGNpKTsK
-PiArCXUzMiB2YWx1ZSA9IHJlYWRsKGNwLT5hcHAgKyBBUFBfQ09SRV9DT05GSUcpOwo+ICsKPiAr
-CXdyaXRlbCh2YWx1ZSAmIH5DT1JFX0NGR19MVFNTTV9FTiwgY3AtPmFwcCArIEFQUF9DT1JFX0NP
-TkZJRyk7Cj4gK30KCltTZXZlcml0eTogTG93XQpDYW4gY29ydGluYV9wY2llX3N0b3BfbGluaygp
-IHRyaWdnZXIgYSBzcHVyaW91cyBJTlRfTElOS19ET1dOIGludGVycnVwdApkdXJpbmcgZHJpdmVy
-IHJlbW92YWwgb3IgcHJvYmUgZXJyb3IgdW53aW5kPwoKZHdfcGNpZV9ob3N0X2RlaW5pdCgpIGFu
-ZCB0aGUgZXJyX3N0b3BfbGluayBwYXRoIG9mIGR3X3BjaWVfaG9zdF9pbml0KCkKY2FsbCBkd19w
-Y2llX3N0b3BfbGluaygpIGJlZm9yZSBwcC0+b3BzLT5kZWluaXQoKSBydW5zCmNvcnRpbmFfcGNp
-ZV9xdWllc2NlKCkuICBCZWNhdXNlIElOVF9MSU5LX0RPV04gaXMgc3RpbGwgdW5tYXNrZWQgYW5k
-CmNwLT5yZXNldHRpbmcgaXMgZmFsc2UsIGNvcnRpbmFfcGNpZV9pcnFfaGFuZGxlcigpIGxvZ3Mg
-YSBzcHVyaW91cwpsaW5rLWxvc3Qgd2FybmluZyBhbmQgbGF0Y2hlcyBjcC0+bGlua19sb3N0IGJl
-Zm9yZSBkd19wY2llX2VkbWFfcmVtb3ZlKCkuCgpbIC4uLiBdCgo+ICtzdGF0aWMgc3RydWN0IGly
-cV9jaGlwIGNvcnRpbmFfaW50eF9jaGlwID0gewo+ICsJLm5hbWUJCT0gImNvcnRpbmEtSU5UeCIs
-Cj4gKwkuaXJxX21hc2sJPSBjb3J0aW5hX2ludHhfbWFzaywKPiArCS5pcnFfdW5tYXNrCT0gY29y
-dGluYV9pbnR4X3VubWFzaywKPiArfTsKPiArCj4gK3N0YXRpYyBpbnQgY29ydGluYV9wY2llX2lu
-dHhfbWFwKHN0cnVjdCBpcnFfZG9tYWluICpkb21haW4sIHVuc2lnbmVkIGludCBpcnEsCj4gKwkJ
-CQkgaXJxX2h3X251bWJlcl90IGh3aXJxKQo+ICt7Cj4gKwlpcnFfc2V0X2NoaXBfYW5kX2hhbmRs
-ZXIoaXJxLCAmY29ydGluYV9pbnR4X2NoaXAsIGhhbmRsZV9zaW1wbGVfaXJxKTsKPiArCWlycV9z
-ZXRfY2hpcF9kYXRhKGlycSwgZG9tYWluLT5ob3N0X2RhdGEpOwo+ICsJcmV0dXJuIDA7Cj4gK30K
-CltTZXZlcml0eTogSGlnaF0KU2hvdWxkIGNvcnRpbmFfcGNpZV9pbnR4X21hcCgpIHJlZ2lzdGVy
-IGhhbmRsZV9sZXZlbF9pcnEoKSBpbnN0ZWFkIG9mCmhhbmRsZV9zaW1wbGVfaXJxKCk/Cgpjb3J0
-aW5hX2ludHhfY2hpcCBwcm92aWRlcyBoYXJkd2FyZSBpcnFfbWFzayBhbmQgaXJxX3VubWFzayBj
-YWxsYmFja3MKd2l0aG91dCBpcnFfZGlzYWJsZSBvciBJUlFDSElQX09ORVNIT1RfU0FGRSwgYW5k
-IGNvcnRpbmFfcGNpZV9pcnFfaGFuZGxlcigpCmRvZXMgbm90IG1hc2sgQVBQX0lOVF9FTkFCTEUg
-YmVmb3JlIGRpc3BhdGNoaW5nLiAgVW5saWtlIGhhbmRsZV9sZXZlbF9pcnEoKSwKaGFuZGxlX3Np
-bXBsZV9pcnEoKSBuZXZlciBjYWxscyBtYXNrX2Fja19pcnEoKSBvciBtYXNrX2lycSgpLgoKRm9y
-IElSUUZfT05FU0hPVCB0aHJlYWRlZCBoYW5kbGVycyAob3IgYW55IFBDSSBJTlR4IGhhbmRsZXIg
-dW5kZXIKdGhyZWFkaXJxcyBvciBDT05GSUdfUFJFRU1QVF9SVCksIElOVF9JTlRYX0FTU0VSVCBy
-ZW1haW5zIHVubWFza2VkIGluCkFQUF9JTlRfRU5BQkxFIHdoaWxlIHRoZSBoYW5kbGVyIHRocmVh
-ZCBydW5zLCBhbGxvd2luZyBhbiBpbnRlcnJ1cHQgc3Rvcm0Kb3IgcmUtZW50cnkgb24gc2hhcmVk
-IElOVHggbGluZXMuICBJdCBhbHNvIGJyZWFrcyBsYXp5IGRpc2FibGVfaXJxKCksCmJlY2F1c2Ug
-aGFuZGxlX3NpbXBsZV9pcnEoKSByZXR1cm5zIHdpdGhvdXQgbWFza2luZyBoYXJkd2FyZSB3aGVu
-IGFuIElOVHgKYXJyaXZlcyB3aGlsZSBkaXNhYmxlZC4KClsgLi4uIF0KCj4gKwlpZiAoY3AtPmxp
-bmtfbG9zdCB8fCBjcC0+cmVzZXR0aW5nKSB7Cj4gKwkJcmV0ID0gUENJQklPU19ERVZJQ0VfTk9U
-X0ZPVU5EOwo+ICsJfSBlbHNlIGlmICh3aGVyZSA+PSBSQ19DRkdfTElNSVQgfHwgc2l6ZSA+IFJD
-X0NGR19MSU1JVCAtIHdoZXJlKSB7Cj4gKwkJKnZhbCA9IDA7Cj4gKwkJcmV0ID0gUENJQklPU19T
-VUNDRVNTRlVMOwo+ICsJfSBlbHNlIHsKPiArCQlyZXQgPSBwY2lfZ2VuZXJpY19jb25maWdfcmVh
-ZChidXMsIGRldmZuLCB3aGVyZSwgc2l6ZSwgdmFsKTsKPiArCX0KClsgLi4uIF0KCj4gKwlpZiAo
-Y3AtPmxpbmtfbG9zdCB8fCBjcC0+cmVzZXR0aW5nKQo+ICsJCXJldCA9IFBDSUJJT1NfREVWSUNF
-X05PVF9GT1VORDsKPiArCWVsc2UgaWYgKHdoZXJlID49IFJDX0NGR19MSU1JVCB8fCBzaXplID4g
-UkNfQ0ZHX0xJTUlUIC0gd2hlcmUpCj4gKwkJcmV0ID0gUENJQklPU19TVUNDRVNTRlVMOwo+ICsJ
-ZWxzZQo+ICsJCXJldCA9IHBjaV9nZW5lcmljX2NvbmZpZ193cml0ZShidXMsIGRldmZuLCB3aGVy
-ZSwgc2l6ZSwgdmFsKTsKCltTZXZlcml0eTogTG93XQpEbyBjb3J0aW5hX3BjaWVfcmRfb3duX2Nv
-bmYoKSBhbmQgY29ydGluYV9wY2llX3dyX293bl9jb25mKCkgYnlwYXNzIHRoZQpQQ0lfU0xPVChk
-ZXZmbikgPiAwIGNoZWNrIGZvciBvZmZzZXRzIGF0IG9yIGFib3ZlIFJDX0NGR19MSU1JVD8KClNs
-b3QgdmFsaWRhdGlvbiBvbmx5IGhhcHBlbnMgaW5zaWRlIGR3X3BjaWVfb3duX2NvbmZfbWFwX2J1
-cygpLiAgQ2hlY2tpbmcKUkNfQ0ZHX0xJTUlUIGZpcnN0IGNhdXNlcyBjb25maWcgcmVhZHMgdG8g
-YWJzZW50IHJvb3QtYnVzIHNsb3RzIGF0IG9mZnNldHMKPj0gMHgyMDAgdG8gcmV0dXJuIDAgYW5k
-IFBDSUJJT1NfU1VDQ0VTU0ZVTCAoYW5kIHdyaXRlcyB0byByZXR1cm4KUENJQklPU19TVUNDRVNT
-RlVMKSBpbnN0ZWFkIG9mIFBDSUJJT1NfREVWSUNFX05PVF9GT1VORC4KClsgLi4uIF0KCj4gK3N0
-YXRpYyBpbnQgY29ydGluYV9wY2llX3Jlc2V0X3Jvb3RfcG9ydChzdHJ1Y3QgcGNpX2hvc3RfYnJp
-ZGdlICpicmlkZ2UsCj4gKwkJCQkJc3RydWN0IHBjaV9kZXYgKnJvb3QpCj4gK3sKPiArCXN0cnVj
-dCBkd19wY2llX3JwICpwcCA9IGJyaWRnZS0+YnVzLT5zeXNkYXRhOwo+ICsJc3RydWN0IGR3X3Bj
-aWUgKnBjaSA9IHRvX2R3X3BjaWVfZnJvbV9wcChwcCk7Cj4gKwlzdHJ1Y3QgY29ydGluYV9wY2ll
-ICpjcCA9IHRvX2NvcnRpbmFfcGNpZShwY2kpOwo+ICsJc3RydWN0IHBjaV9vcHMgKnNhdmVkX29w
-czsKPiArCXVuc2lnbmVkIGxvbmcgZmxhZ3M7Cj4gKwl1MzIgbWFzaywgc3RhdHVzOwo+ICsJdTE2
-IGNvbnRyb2w7Cj4gKwlpbnQgcmV0Owo+ICsKPiArCWd1YXJkKG11dGV4KSgmY3AtPnJlc2V0X2xv
-Y2spOwoKW1NldmVyaXR5OiBMb3ddClRoaXMgaXNuJ3QgYSBidWcsIGJ1dCBjb3J0aW5hX3BjaWVf
-cmVzZXRfcm9vdF9wb3J0KCkgbWl4ZXMgc2NvcGUtYmFzZWQKZ3VhcmQobXV0ZXgpIHdpdGggZ290
-byBmaW5pc2ggZXJyb3IgdW53aW5kaW5nIGluIHRoZSBzYW1lIGZ1bmN0aW9uLiAgVXNpbmcKbXV0
-ZXhfbG9jaygpL211dGV4X3VubG9jaygpIG9yIGNvbnZlcnRpbmcgdGhlIGNsZWFudXAgYXZvaWRz
-IG1peGluZyB0aGUgdHdvCnN0eWxlcy4KClsgLi4uIF0KCj4gKwlXUklURV9PTkNFKGNwLT5yZXNl
-dHRpbmcsIHRydWUpOwo+ICsJY3AtPmRiaV9ibG9ja2VkID0gdHJ1ZTsKPiArCW1hc2sgPSByZWFk
-bChjcC0+YXBwICsgQVBQX0lOVF9FTkFCTEUpICYgfklOVF9JTlRYX0FTU0VSVF9NQVNLOwo+ICsJ
-d3JpdGVsKDAsIGNwLT5hcHAgKyBBUFBfSU5UX0VOQUJMRSk7Cj4gKwlyZWFkbChjcC0+YXBwICsg
-QVBQX0lOVF9FTkFCTEUpOwo+ICsJcmF3X3NwaW5fdW5sb2NrX2lycXJlc3RvcmUoJmNwLT5sb2Nr
-LCBmbGFncyk7Cj4gKwo+ICsJc3luY2hyb25pemVfaXJxKGNwLT5pcnEpOwo+ICsJLyogRHJhaW4g
-aW4tZmxpZ2h0IFBDSSBjb25maWcgYWNjZXNzIGJlZm9yZSByZXNldHRpbmcgdGhlIERCSSBhcGVy
-dHVyZS4gKi8KPiArCXNhdmVkX29wcyA9IHBjaV9idXNfc2V0X29wcyhyb290LT5idXMsICZjb3J0
-aW5hX3Jlc2V0X3BjaV9vcHMpOwoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiBzZXR0aW5nIGNwLT5k
-YmlfYmxvY2tlZCBiZWZvcmUgcGNpX2J1c19zZXRfb3BzKCkgc3RhbGwgZ2xvYmFsIHBjaV9sb2Nr
-CmZvciA0NSBtcyB3aXRoIGludGVycnVwdHMgZGlzYWJsZWQ/CgpPbiBBUk0sIFBDSSBjb25maWcg
-YWNjZXNzZXMgdGFrZSByYXdfc3Bpbl9sb2NrX2lycXNhdmUoJnBjaV9sb2NrKS4gIEEKY29uY3Vy
-cmVudCBkb3duc3RyZWFtIGNvbmZpZyByZWFkZXIgc3VjaCBhcyBjdXJyZW50X2xpbmtfc3BlZWRf
-c2hvdygpIGRvZXMKbm90IGNoZWNrIGRldi0+YmxvY2tfY2ZnX2FjY2VzcyBhbmQgY2FuIHJhY2Ug
-d2l0aCByZXNldCBlbnRyeToKCkNQVTAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-Q1BVMQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHBjaV9idXNfcmVhZF9j
-b25maWdfd29yZCgpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBsb2Nr
-KCZwY2lfbG9jaykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGR3X3Bj
-aWVfb3RoZXJfY29uZl9tYXBfYnVzKCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgZHdfcGNpZV9saW5rX3VwKCkgLT4gdHJ1ZQpjb3J0aW5hX3BjaWVfcmVzZXRfcm9v
-dF9wb3J0KCkKICBjcC0+cmVzZXR0aW5nID0gdHJ1ZQogIGNwLT5kYmlfYmxvY2tlZCA9IHRydWUK
-ICBwY2lfYnVzX3NldF9vcHMoKQogICAgbG9jaygmcGNpX2xvY2spICA8LS0gc3BpbnMgNDUgbXMK
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZHdfcGNpZV9wcm9nX291
-dGJvdW5kX2F0dSgpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-bWRlbGF5KDkpIHggNSAgPC0tIERCSSByZXR1cm5zIDAKCkJlY2F1c2UgY29ydGluYV9wY2llX3Jl
-YWRfZGJpKCkgcmV0dXJucyAwIHdoaWxlIGNwLT5kYmlfYmxvY2tlZCBpcyBzZXQsCmR3X3BjaWVf
-cHJvZ19vdXRib3VuZF9hdHUoKSBidXN5LXdhaXRzIDQ1IG1zIHVuZGVyIHBjaV9sb2NrIHdoaWxl
-IENQVTAKc3BpbnMgd2FpdGluZyBmb3IgaXQuICBTZXR0aW5nIGNwLT5kYmlfYmxvY2tlZCBvbmx5
-IGFmdGVyIHN5bmNocm9uaXplX2lycSgpCmFuZCBwY2lfYnVzX3NldF9vcHMoKSByZXR1cm4gYXZv
-aWRzIGJsb2NraW5nIGluLWZsaWdodCBjb25maWcgYWNjZXNzZXMuCgpbIC4uLiBdCgo+ICtmaW5p
-c2g6Cj4gKwlwY2lfYnVzX3NldF9vcHMocm9vdC0+YnVzLCBzYXZlZF9vcHMpOwo+ICsJcmF3X3Nw
-aW5fbG9ja19pcnFzYXZlKCZjcC0+bG9jaywgZmxhZ3MpOwo+ICsJaWYgKCFyZXQpIHsKPiArCQl3
-cml0ZWwoSU5UX0xJTktfRE9XTiB8IElOVF9MSU5LX1VQLCBjcC0+YXBwICsgQVBQX0lOVF9TVEFU
-VVMpOwo+ICsJCWlmIChjcC0+bGlua19sb3N0IHx8Cj4gKwkJICAgICEocmVhZGwoY3AtPmFwcCAr
-IEFQUF9QTV9TVEFUVVMpICYgQVBQX0xJTktfQUNUSVZFKSkKPiArCQkJcmV0ID0gLUVOT0xJTks7
-Cj4gKwl9Cj4gKwlpZiAocmV0KQo+ICsJCVdSSVRFX09OQ0UoY3AtPmxpbmtfbG9zdCwgdHJ1ZSk7
-Cj4gKwllbHNlCj4gKwkJd3JpdGVsKG1hc2sgfCBjcC0+aW50eF9lbmFibGVkLCBjcC0+YXBwICsg
-QVBQX0lOVF9FTkFCTEUpOwo+ICsJY3AtPmRiaV9ibG9ja2VkID0gZmFsc2U7Cj4gKwlXUklURV9P
-TkNFKGNwLT5yZXNldHRpbmcsIGZhbHNlKTsKPiArCXJhd19zcGluX3VubG9ja19pcnFyZXN0b3Jl
-KCZjcC0+bG9jaywgZmxhZ3MpOwoKW1NldmVyaXR5OiBMb3ddCkNhbiB1bm1hc2tpbmcgQVBQX0lO
-VF9FTkFCTEUgYmVmb3JlIGNsZWFyaW5nIGNwLT5yZXNldHRpbmcgY2F1c2UgYW4gSU5UeApoYW5k
-bGVyIG9uIGFub3RoZXIgQ1BVIHRvIGZhaWwgZG93bnN0cmVhbSBjb25maWcgYWNjZXNzZXM/CgpD
-UFUwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENQVTEKd3JpdGVsKC4uLiwgY3At
-PmFwcCArIEFQUF9JTlRfRU5BQkxFKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIGNvcnRpbmFfcGNpZV9pcnFfaGFuZGxlcigpCiAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBnZW5lcmljX2hhbmRsZV9kb21haW5faXJxKCkKICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgLi4uCiAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgY29ydGluYV9wY2llX2xpbmtfdXAoKQogICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUkVBRF9PTkNFKGNwLT5yZXNldHRpbmcpCiAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwtLSBzZWVzIHRy
-dWUsIGZhaWxzIGNvbmZpZwpXUklURV9PTkNFKGNwLT5yZXNldHRpbmcsIGZhbHNlKQoKSU5UeCBk
-aXNwYXRjaCBydW5zIHdpdGhvdXQgY3AtPmxvY2ssIGFuZCBjb3J0aW5hX3BjaWVfbGlua191cCgp
-IHJlYWRzCmNwLT5yZXNldHRpbmcgbG9ja2xlc3NseS4gIENsZWFyaW5nIGNwLT5kYmlfYmxvY2tl
-ZCBhbmQgY3AtPnJlc2V0dGluZwpiZWZvcmUgd3JpdGluZyBBUFBfSU5UX0VOQUJMRSBwcmV2ZW50
-cyB0aGlzIHdpbmRvdy4KClsgLi4uIF0KCj4gK3N0YXRpYyBpbnQgY29ydGluYV9wY2llX2hvc3Rf
-aW5pdChzdHJ1Y3QgZHdfcGNpZV9ycCAqcHApCj4gK3sKPiArCXBwLT5icmlkZ2UtPm9wcyA9ICZj
-b3J0aW5hX293bl9wY2lfb3BzOwo+ICsJcHAtPmtlZXBfcnBfbXNpX2VuID0gdHJ1ZTsKPiArCXBw
-LT5icmlkZ2UtPnJlc2V0X3Jvb3RfcG9ydCA9IGNvcnRpbmFfcGNpZV9yZXNldF9yb290X3BvcnQ7
-Cj4gKwlyZXR1cm4gMDsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1dCkRvZXMgY29ydGluYV9wY2ll
-X2hvc3RfaW5pdCgpIGNhdXNlIHR5cGUgY29uZnVzaW9uIG9uIGJ1cy0+c3lzZGF0YSBpZgpkd19w
-Y2llX2hvc3RfZ2V0X3Jlc291cmNlcygpIGVuYWJsZXMgRUNBTT8KCldoZW4gdGhlIERUIGNvbmZp
-ZyB3aW5kb3cgaXMgMjU2IE1pQi1hbGlnbmVkIGFuZCBjb3ZlcnMgYnVzLXJhbmdlLApkd19wY2ll
-X2hvc3RfZ2V0X3Jlc291cmNlcygpIHNldHMgcHAtPmVjYW1fZW5hYmxlZCA9IHRydWUgYW5kIGFz
-c2lnbnMKcHAtPmJyaWRnZS0+c3lzZGF0YSA9IHBwLT5jZmcgKGEgc3RydWN0IHBjaV9jb25maWdf
-d2luZG93ICopLiAgT3ZlcnJpZGluZwpwcC0+YnJpZGdlLT5vcHMgYW5kIHJlc2V0X3Jvb3RfcG9y
-dCB3aXRob3V0IGNoZWNraW5nIHBwLT5lY2FtX2VuYWJsZWQgdGhlbgptYWtlcyBjb3J0aW5hX3Bj
-aWVfcmRfb3duX2NvbmYoKSwgY29ydGluYV9wY2llX3dyX293bl9jb25mKCksIGFuZApjb3J0aW5h
-X3BjaWVfcmVzZXRfcm9vdF9wb3J0KCkgcGFzcyB0aGF0IHBvaW50ZXIgdG8gdG9fZHdfcGNpZV9m
-cm9tX3BwKCkKYW5kIGxvY2sgY3AtPmxvY2sgb3V0IG9mIGJvdW5kcywgY29ycnVwdGluZyBtZW1v
-cnkgb3IgcGFuaWNraW5nIGR1cmluZwpwcm9iZS4gIFJlamVjdGluZyBwcC0+ZWNhbV9lbmFibGVk
-IGhlcmUgKG9yIGhhbmRsaW5nIEVDQU0pIGF2b2lkcyB0aGlzLgoKWyAuLi4gXQoKPiArc3RhdGlj
-IGNvbnN0IHN0cnVjdCBkd19wY2llX2hvc3Rfb3BzIGNvcnRpbmFfcGNpZV9ob3N0X29wcyA9IHsK
-PiArCS5pbml0CQk9IGNvcnRpbmFfcGNpZV9ob3N0X2luaXQsCj4gKwkucG9zdF9pbml0CT0gY29y
-dGluYV9wY2llX2VuYWJsZV9tc2ksCj4gKwkuZGVpbml0CQk9IGNvcnRpbmFfcGNpZV9ob3N0X2Rl
-aW5pdCwKPiArCS5tc2lfaW5pdAk9IGNvcnRpbmFfcGNpZV9tc2lfaW5pdCwKPiArfTsKCltTZXZl
-cml0eTogSGlnaF0KRG9lcyB3aXJpbmcgY29ydGluYV9wY2llX2VuYWJsZV9tc2koKSB0byBwb3N0
-X2luaXQgbGVhdmUgUm9vdCBQb3J0ClBDSV9NU0lfRkxBR1NfRU5BQkxFIGNsZWFyZWQgd2hpbGUg
-ZG93bnN0cmVhbSBlbmRwb2ludCBkcml2ZXJzIHByb2JlPwoKZHdfcGNpZV9ob3N0X2luaXQoKSBy
-dW5zIHBjaV9ob3N0X3Byb2JlKGJyaWRnZSkgYmVmb3JlIHBwLT5vcHMtPnBvc3RfaW5pdCgpLgpJ
-bnNpZGUgcGNpX2hvc3RfcHJvYmUoKSwgcGNpX21zaV9pbml0KCkgY2xlYXJzIFBDSV9NU0lfRkxB
-R1NfRU5BQkxFIG9uIHRoZQpSb290IFBvcnQsIGFuZCBwY2lfYnVzX2FkZF9kZXZpY2VzKCkgdGhl
-biBzeW5jaHJvbm91c2x5IHByb2JlcyBkb3duc3RyZWFtCmVuZHBvaW50IGRyaXZlcnMgYmVmb3Jl
-IGNvcnRpbmFfcGNpZV9lbmFibGVfbXNpKCkgZXZlciBydW5zLgoKSWYgYW4gZW5kcG9pbnQgZHJp
-dmVyIGFsbG9jYXRlcyBNU0lzIGFuZCB3YWl0cyBmb3IgTVNJIGNvbXBsZXRpb25zIGR1cmluZwpw
-cm9iZSAoZm9yIGV4YW1wbGUgd2l0aCBDT05GSUdfUENJRVBPUlRCVVMgZGlzYWJsZWQgb3IgcGNp
-ZV9wbWU9bm9tc2kpLCBpdApyZWNlaXZlcyBubyBNU0lzIGFuZCB0aW1lcyBvdXQuICBTaW1pbGFy
-bHksIHVuYmluZGluZyBhIFJvb3QgUG9ydCBkcml2ZXIKbGF0ZXIgY2FuIGNsZWFyIFBDSV9NU0lf
-RkxBR1NfRU5BQkxFIHZpYSBjb3J0aW5hX3BjaWVfd3Jfb3duX2NvbmYoKSBhbmQKYnJlYWsgZW5k
-cG9pbnQgTVNJIGRlbGl2ZXJ5IGFnYWluLgoKWyAuLi4gXQoKPiArCWlycV9zZXRfY2hhaW5lZF9o
-YW5kbGVyX2FuZF9kYXRhKGNwLT5pcnEsIGNvcnRpbmFfcGNpZV9pcnFfaGFuZGxlciwgY3ApOwo+
-ICsJd3JpdGVsKElOVF9NU0kgfCBJTlRfRVJSX01BU0ssIGNwLT5hcHAgKyBBUFBfSU5UX0VOQUJM
-RSk7Cj4gKwlwY2ktPnBwLm9wcyA9ICZjb3J0aW5hX3BjaWVfaG9zdF9vcHM7Cj4gKwlyZXQgPSBk
-d19wY2llX2hvc3RfaW5pdCgmcGNpLT5wcCk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIHVubWFz
-a2luZyBJTlRfTElOS19ET1dOIGJlZm9yZSBkd19wY2llX2hvc3RfaW5pdCgpIHBlcm1hbmVudGx5
-IGxhdGNoCmNwLT5saW5rX2xvc3QgZHVyaW5nIGluaXRpYWwgbGluayB0cmFpbmluZz8KCklOVF9F
-UlJfTUFTSyBpbmNsdWRlcyBJTlRfTElOS19ET1dOLCBhbmQgY3AtPnJlc2V0dGluZyBpcyBmYWxz
-ZSBkdXJpbmcKcHJvYmUuICBJZiBpbml0aWFsIGxpbmsgdHJhaW5pbmcgb3IgU1BFRURfQ0hBTkdF
-IHJldHJhaW5pbmcgdHJpZ2dlcnMgYQp0cmFuc2llbnQgSU5UX0xJTktfRE9XTiwgY29ydGluYV9w
-Y2llX2lycV9oYW5kbGVyKCkgc2V0cyBjcC0+bGlua19sb3N0ID0KdHJ1ZSBhbmQgd3JpdGVzIDAg
-dG8gQVBQX0lOVF9FTkFCTEUsIGFuZCBub3RoaW5nIGNsZWFycyBjcC0+bGlua19sb3N0LgoKQmVj
-YXVzZSBkd19wY2llX2hvc3RfaW5pdCgpIG9ubHkgYWJvcnRzIG9uIC1FVElNRURPVVQgZnJvbQpk
-d19wY2llX3dhaXRfZm9yX2xpbmsoKSAoaWdub3JpbmcgLUVOT0RFViBhbmQgLUVJTyksIHByb2Jl
-IGNhbiBlaXRoZXIgZmFpbApvciByZXR1cm4gMCB3aXRoIGEgcGVybWFuZW50bHkgZGVhZCBob3N0
-IGNvbnRyb2xsZXIgd2hvc2UgY29uZmlnL0RCSQphY2Nlc3NlcyBhbmQgaW50ZXJydXB0cyBhcmUg
-YWxsIGJsb2NrZWQuCgpbIC4uLiBdCgo+ICtzdGF0aWMgdm9pZCBjb3J0aW5hX3BjaWVfc2h1dGRv
-d24oc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKPiArewo+ICsJc3RydWN0IGNvcnRpbmFf
-cGNpZSAqY3AgPSBwbGF0Zm9ybV9nZXRfZHJ2ZGF0YShwZGV2KTsKPiArCj4gKwljb3J0aW5hX3Bj
-aWVfcXVpZXNjZShjcCk7Cj4gKwljb3J0aW5hX3BjaWVfc3RvcF9saW5rKCZjcC0+cGNpKTsKPiAr
-CWdwaW9kX3NldF92YWx1ZV9jYW5zbGVlcChjcC0+cG9ydC5wZXJzdCwgMSk7Cj4gKwlyZXNldF9j
-b250cm9sX2Fzc2VydChjcC0+cmVzZXQpOwo+ICt9CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIGNv
-cnRpbmFfcGNpZV9zaHV0ZG93bigpIHJhY2Ugd2l0aCBjb3J0aW5hX3BjaWVfcmVzZXRfcm9vdF9w
-b3J0KCkKYmVjYXVzZSBpdCBkb2VzIG5vdCBhY3F1aXJlIGNwLT5yZXNldF9sb2NrPwoKZGV2aWNl
-X3NodXRkb3duKCkgb25seSBob2xkcyBkZXZpY2VfbG9jaygpIG9uIHRoZSBwbGF0Zm9ybSBkZXZp
-Y2UgYW5kIGl0cwpwYXJlbnQsIHNvIGEgY29uY3VycmVudCBzZWNvbmRhcnkgYnVzIHJlc2V0IChm
-b3IgZXhhbXBsZSB2aWEgc3lzZnMgcmVzZXQKb3IgQUVSIHJlY292ZXJ5KSBjYW4gaW50ZXJsZWF2
-ZSB3aXRoIHNodXRkb3duOgoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBD
-UFUxCmNvcnRpbmFfcGNpZV9yZXNldF9yb290X3BvcnQoKQogIGxvY2soJmNwLT5yZXNldF9sb2Nr
-KQogIHdyaXRldyhCVVNfUkVTRVQsIGRiaV9iYXNlICsgLi4uKQogIHVzbGVlcF9yYW5nZSgyMDAw
-LCAzMDAwKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNvcnRpbmFfcGNp
-ZV9zaHV0ZG93bigpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjb3J0
-aW5hX3BjaWVfcXVpZXNjZSgpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICByZXNldF9jb250cm9sX2Fzc2VydChjcC0+cmVzZXQpCiAgd3JpdGV3KC4uLiwgZGJpX2Jhc2Ug
-KyAuLi4pCiAgICA8LS0gREJJIHdyaXRlIHdoaWxlIGluIHJlc2V0CgpJZiBzaHV0ZG93biBmaW5p
-c2hlcyB3aGlsZSByZXNldF9yb290X3BvcnQoKSBpcyBzbGVlcGluZyBhY3Jvc3MKcmVzZXRfY29u
-dHJvbF9hc3NlcnQoKSBvciBjb3J0aW5hX3BjaWVfc3RhcnRfbGluaygpLCByZXNldF9yb290X3Bv
-cnQoKQpjYW4gYWxzbyBkZWFzc2VydCBjcC0+cmVzZXQgYW5kIFBFUlNUIyBhbmQgcmUtZW5hYmxl
-IExUU1NNIGFmdGVyIHNodXRkb3duCmNvbXBsZXRlcy4gIEFjcXVpcmluZyBjcC0+cmVzZXRfbG9j
-ayBiZWZvcmUgY29ydGluYV9wY2llX3F1aWVzY2UoKSBkcmFpbnMKYW55IGFjdGl2ZSByZXNldCBh
-bmQgY2F1c2VzIGxhdGVyIHJlc2V0cyB0byBzZWUgY3AtPmxpbmtfbG9zdCBhbmQgcmV0dXJuCi1F
-Tk9MSU5LLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9w
-YXRjaHNldC8yMDI2MTIwNS1iNC1jczc1NDItcGNpZS12NC0wLTZkMDEwMWIyODFiNEBnbWFpbC5j
-b20/cGFydD01CgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5m
-cmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9s
-aW51eC1waHkK
+
+--===============9047045654369031429==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="a4qqh3ragpqzh5la"
+Content-Disposition: inline
+
+
+--a4qqh3ragpqzh5la
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+MIME-Version: 1.0
+
+Hi,
+
+On Fri, Dec 04, 2026 at 11:18:50AM +0800, Jason Yang wrote:
+> The Samsung MIPI D-/C-PHY block on RK3588 and RK3576 has a transmitter
+> for DSI and a receiver for CSI-2. Both can be used at the same time.
+>=20
+> Mainline only supports the transmitter and models the block as a single
+> struct phy. The PHY core refcounts power_on() per struct phy, so the
+> receiver cannot be powered independently of it, and the single
+> devicetree cell selects the mode, so the provider cannot tell which of
+> the two a consumer refers to.
+>=20
+> This series registers a struct phy for the PHY transmitter and one for
+> the PHY receiver, and implements the D-PHY receiver. As suggested in
+> the v5 review, the single cell of the binding now selects the PHY
+> transmitter or the PHY receiver. The cell values are the new generic
+> PHY_DIRECTION_TX and PHY_DIRECTION_RX constants. The PHY transmitter
+> and the PHY receiver cannot run in different modes. A phy-type property
+> of the PHY node therefore sets the mode of the whole block, D-PHY by
+> default.
+>=20
+>   1/10  adds PHY_DIRECTION_TX and PHY_DIRECTION_RX to the generic header
+>   2/10  changes the single cell of the rockchip,rk3588-mipi-dcphy binding
+>         to select PHY_DIRECTION_TX or PHY_DIRECTION_RX, adds phy-type for
+>         the mode of the whole block, and keeps PHY_TYPE_DPHY and
+>         PHY_TYPE_CPHY as deprecated values
+>   3/10  unwinds the PHY transmitter power-on when the PLL fails to lock
+>   4/10  always writes the rate-dependent registers of the PHY transmitter
+>   5/10  moves the block-level setup (APB reset, BIAS) to runtime resume
+>   6/10  explicitly requests exclusive reset controls (no functional chang=
+e)
+>   7/10  names the transmitter helpers and ops (no functional change)
+>   8/10  takes the PHY mode from phy-type and the PHY from the cell, and
+>         keeps the deprecated cell values on the PHY transmitter
+>   9/10  registers the receiver's struct phy, takes PHY_DIRECTION_RX in
+>         of_xlate() and implements the D-PHY receiver bring-up
+>   10/10 adds the MIPI CSI-2 receiver nodes on RK3588 and connects them
+>         to VICAP
+>=20
+> 10/10 has to wait for 1/10 to 9/10. It uses PHY_DIRECTION_RX from 1/10,
+> and the csi nodes need a PHY driver with receiver support.
+>=20
+> Compatibility
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> In 2/10 and 8/10, the old cell values PHY_TYPE_DPHY and PHY_TYPE_CPHY
+> remain valid as deprecated values. They select the PHY transmitter, so
+> existing DTs keep working on a newer kernel.
+>=20
+> New DTs following 1/10 and 2/10 are an ABI break on an older kernel. The
+> older kernel ignores phy-type and takes any cell value as the mode of
+> the block. A DSI node with PHY_DIRECTION_TX therefore gets no display,
+> and a CSI-2 node with PHY_DIRECTION_RX gets no camera.
+>=20
+> In 10/10, the dsi nodes keep PHY_TYPE_DPHY, which older and newer kernels
+> both accept. With the csi nodes disabled, the display therefore keeps
+> working on either kernel.
+>=20
+> The csi nodes in 10/10 have no older value to keep and have to use
+> PHY_DIRECTION_RX. Enabling csi0 or csi1 therefore needs a PHY driver
+> with receiver support. Since v7.0, a CSI-2 host driver probes the csi
+> nodes. An older PHY driver then gives the CSI-2 host the PHY transmitter
+> that drives the display. The camera gets no frames, and the display can
+> stop working as well.
+>=20
+> Testing
+> =3D=3D=3D=3D=3D=3D=3D
+>=20
+> Tested on an RK3588 board, with a DSI panel and an IMX219 camera on
+> DCPHY0, and an LVDS panel behind a DSI-to-LVDS bridge on DCPHY1.
+>=20
+>   - The PHY transmitter and the PHY receiver run at the same time: with
+>     9/10 and 10/10, both panels light from boot, and the camera stream is
+>     shown live on the DCPHY0 panel.
+>   - The two can be powered independently: the DCPHY0 panel is turned
+>     off and back on during a 1200-frame capture, and the capture
+>     completes.
+>   - The PHY receiver does not need the PHY transmitter: with dsi0
+>     disabled, the camera alone brings the block up and streams, which
+>     relies on 5/10 moving the block-level setup to runtime resume.
+>   - Existing device trees keep working: with a single PHY_TYPE_DPHY
+>     cell in dsi0 as before this series, the DCPHY0 panel lights.
+>   - The DT of 10/10 keeps the display working on an older kernel: with
+>     the csi nodes disabled and without this series, both panels light.
+>   - The new cell works for the PHY transmitter: with PHY_DIRECTION_TX
+>     in dsi0, with and without phy-type =3D <PHY_TYPE_DPHY>, the DCPHY0
+>     panel lights.
+>=20
+> No WARNING, underflow, "Internal error" or Oops in dmesg in any of
+> these.
+>=20
+> Not covered: the receiver of DCPHY1 (tested by Quentin Schulz on v6),
+> the 3- and 4-lane receiver paths, and RK3576. 3/10 and 4/10 fix states
+> found by reading the code. Those states were not reproduced on
+> hardware.
+
+Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # RK3588 EVB1
+
+That's DCPHY0 with IMX415 (4 lane mode) with the DCPHY0 also driving
+a DSI panel in parallel.
+
+Greetings,
+
+-- Sebastian
+
+> This series was prepared with Claude through Claude Code:
+>=20
+>   - It checked the driver against the vendor driver and the TRM.
+>   - It drafted the code. I reviewed and reworked it before committing it
+>     to my tree.
+>   - It checked the wording and spelling of the commit messages and this
+>     cover letter.
+>   - After I ran the basic pipeline tests, it generated more test cases
+>     and ran them on my board.
+>=20
+> ---
+> Changes in v9:
+> - New 6/10: use devm_reset_control_get_exclusive() for all four reset
+>   controls instead of devm_reset_control_get(). (Philipp)
+> - Keep the Reviewed-by tags on 7/10 and 9/10, as the changes there only
+>   follow the getter change of 6/10.
+> - Link to v8: https://patch.msgid.link/20261127-dcphy-rx-v1-v8-0-9ddfef99=
+221d@gmail.com
+>=20
+> Changes in v8:
+> - 1/9 and 2/9: drop the Tested-by tag. (Krzysztof)
+> - Link to v7: https://patch.msgid.link/20261118-dcphy-rx-v1-v7-0-8de1adac=
+3a74@gmail.com
+>=20
+> Changes in v7:
+> - Collect the Reviewed-by and Tested-by tags. Keep them on 6/9 and 8/9,
+>   as the changes there only rename and move fields as Michael suggested.
+> - 6/9: also give the PLL helpers the tx_ prefix, and move the master
+>   reset and the PLL state, which only the transmitter uses, into
+>   struct samsung_mipi_phy. (Michael)
+> - 8/9: put the receiver-only and the transmitter-only fields of struct
+>   samsung_mipi_phy in a union, and move the slave reset there as well.
+>   (Michael)
+> - 8/9: use a single space before =3D in the receiver's phy_ops. (Michael)
+> - 9/9: restrict the commit message to what the patch does and how it
+>   affects an older kernel. (Michael)
+> - Thanks to Quentin Schulz for testing v6 and for pointing out that the
+>   U-Boot SPLL fix is merged.
+> - Test with mainline U-Boot v2027.01-rc2 and drop the note about the
+>   SPLL fix.
+> - Link to v6: https://patch.msgid.link/20261110-dcphy-rx-v1-v6-0-d681ba20=
+b36a@gmail.com
+>=20
+> Changes in v6:
+> - Rebase onto phy/next (v7.4-rc1).
+> - Collect the Reviewed-by tags on 1/9 and 6/9.
+> - 2/9: move the mode from the first cell to a phy-type property.
+>   (Michael, Heiko, Rob)
+> - New 3/9: power_on relied on the APB reset, which 5/9 moves to
+>   runtime resume, to clean up after a PLL lock failure. (Sashiko)
+> - New 4/9: power_on also relied on that reset to clear the
+>   rate-dependent registers, found while checking power_on for 3/9.
+> - 5/9: keep BIAS_CON4 with the other BIAS writes. (Michael)
+> - New 7/9: support the new phy-type and direction binding of 2/9.
+> - 8/9: merge v5's 5/8 and 6/8. (Michael)
+> - 8/9: trim the comments and name the magic numbers.
+> - Drop v5's 7/8: the dsi nodes keep PHY_TYPE_DPHY. (Michael, Krzysztof)
+> - 9/9: use a single PHY_DIRECTION_RX cell in the csi nodes.
+> - Describe the ABI break of new DTs in 2/9, 9/9 and the cover letter.
+>   (Rob, Krzysztof)
+> - Drop the Assisted-by tags.
+> - Link to v5: https://patch.msgid.link/20261016-dcphy-rx-v1-v5-0-e63b49ea=
+be2d@gmail.com
+>=20
+> Changes in v5:
+> - Rebase onto phy/next. The runtime PM fix this series applied on top
+>   of is now commit 261e84f9278f ("phy: rockchip-samsung-dcphy: Enable
+>   runtime PM at PHY core level"), so it is no longer carried here.
+> - 1/8: use PHY_DIRECTION_TX and PHY_DIRECTION_RX instead of
+>   PHY_TYPE_DSI and PHY_TYPE_CSI. (Michael)
+> - 2/8: use PHY_DIRECTION_* for the second cell and rewrite the
+>   description.
+> - Drop v4's 5/7: it has no benefit over the switch, and it moved a
+>   DC-PHY shared function into a D-PHY helper. (Michael)
+> - 5/8: rename protocol to direction in of_xlate() to follow 1/8.
+> - 6/8: use a switch in the receiver's power_on() and power_off(), as
+>   the transmitter does.
+> - New patches 7/8 and 8/8: switch the RK3588 DC-PHYs to two cells and
+>   add the MIPI CSI-2 receiver nodes.
+> - Link to v4: https://lore.kernel.org/r/20260821-dcphy-rx-v1-v4-0-f179763=
+4233d@gmail.com
+>=20
+> Changes in v4:
+> - Put the second cell back: the first cell selects the mode, the
+>   second the transmitter or the receiver.
+> - Drop the private use count and mutex; the runtime PM usage count
+>   does the same job.
+> - New patch 3/7: move the block-level setup to runtime resume.
+> - Split v3's 3/5 into 4/7 and 5/7.
+> - of_xlate() rejects a mix of D-PHY and C-PHY consumers.
+> - The runtime PM probe-order fix is now a separate patch [1] that this
+>   series applies on top of.
+> - Bryan O'Donoghue's Reviewed-by from v2 is not carried over; that
+>   patch was rewritten.
+> - Link to v3: https://lore.kernel.org/r/20260810-dcphy-rx-v1-v3-0-a2d25c2=
+9adfc@gmail.com
+>=20
+> ---
+> Jason Yang (10):
+>       dt-bindings: phy: Add PHY_DIRECTION_TX/RX definitions
+>       dt-bindings: phy: rockchip,rk3588-mipi-dcphy: Select TX or RX, add =
+phy-type
+>       phy: rockchip-samsung-dcphy: Unwind power-on on PLL lock failure
+>       phy: rockchip-samsung-dcphy: Always write the rate-dependent regist=
+ers
+>       phy: rockchip-samsung-dcphy: Move block-level setup to runtime resu=
+me
+>       phy: rockchip-samsung-dcphy: Explicitly request exclusive reset con=
+trols
+>       phy: rockchip-samsung-dcphy: Name the transmitter helpers and ops
+>       phy: rockchip-samsung-dcphy: Support the new phy-type and direction=
+ binding
+>       phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
+>       arm64: dts: rockchip: add the dcphy mipi csi-2 receiver nodes to rk=
+3588
+>=20
+>  .../bindings/phy/rockchip,rk3588-mipi-dcphy.yaml   |  18 +-
+>  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |  68 +++
+>  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c  | 663 +++++++++++++++=
+++----
+>  include/dt-bindings/phy/phy.h                      |   3 +
+>  4 files changed, 636 insertions(+), 116 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20260721-dcphy-rx-v1-9af57f3edfd9
+>=20
+> Best regards,
+> -- =20
+> Jason Yang <jason98166@gmail.com>
+>=20
+
+--a4qqh3ragpqzh5la
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsTRjQACgkQ2O7X88g7
++ppBahAAoTvFw3NQeJSMT70vY17GfMK1XbvHQSE3V7XpATcLdgySRXB6tbLzBYku
+bqARSk3zv/B7wT8Ekr30YKpHHg3CBkeThS2KRQDZxJDlVy4laVuSV21ccEegNGi/
+ASAnyaFIraN+KCHzduKM8qbpvGVqnzCbRCrYui6bs2PxB3kxejp1FPNYIpSWI0YW
+N62W6NDV2T3OGDnGxWAzdXkYeHPYE4xCj+D7tvlliJeIb27y4uST+iIsGQQkPH3P
+vJ9+uVaTgUCN3gHqEV6FV7nmVjAxw8mPpgn2bb5hLhB3HD8BPVFhzmmrpsspysYA
+rXJGlufTcyZ7uH6kFzOJbGJhdfZ6PyLT+l+z1wpeR0yzsaha+94Wo0C+arYLhHq1
+w7A43boL65fSNgclES8OiCjFkSzxmo0A9dtHCrE4wBEMe87SjrJQ+oe0T9R5K9ic
+lkeEv59BTD3prd+3S0VqWNRVBx50upspme1KBtmTSq85Fa3Uocxh0hlM/jLVR6My
+yoTzsKAILGGPEU9r/ruleDj0WQfwO5Hp4dJtJK25TLsBQXVwUEeLeWofXppPVcWS
+O9il/sVykwMtL0hbH1cE7hEpUuM38LpQi7TlB+0KMCLNm5SldptB46TEvHF/8orF
+MEOVxB30QkG3o7m3SmTFjf9pK9psUiTDaU3lGad0BSY5PJmF3cg=
+=pMQ/
+-----END PGP SIGNATURE-----
+
+--a4qqh3ragpqzh5la--
+
+
+--===============9047045654369031429==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
+
+--===============9047045654369031429==--
+
