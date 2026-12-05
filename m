@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0AFE606A322
-	for <linux-phy@archiver.kernel.org>; Sat,  5 Dec 2026 15:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C364E606A332
+	for <linux-phy@archiver.kernel.org>; Sat,  5 Dec 2026 15:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BE6GT4P9;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=ZIb+T0qo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bt7tZ7XP;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=nhHcpM1V
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n1gM4aV6BrJ6j+XAcKQ8q6SInJJ/WkF6B+sUYOBr0rE=; b=BE6GT4P9NuzuIkW2bd9ZOzpE2U
-	DFguxbqCxs1lEbf7XBaJCK6j1nbXGyHh8P67ZJZyWQKLBncPoUgl1y6ZiYo3BbxqN4boctoGaN5Fa
-	IpnHxkghrP8tCtZaLe0gIif5ICkGA6+oSGxfOgggunIL1zaX8sKKO7iHqYEfarhvtGpQ7a2hkRwvB
-	4PzgbewEjH7LY2YzXcJDnWiwCXNj+q8H4wpks90+sv5527kNCqhZgXCZHlpVY+zbkoACAn+ca7Vb4
-	VT3tsafp9YPR1BIad2JPMKn92JkD4uT3VFEacpALasNdv6np4TPz4iuAOnGYzd1+2e1N758pko9TD
-	VpGAjzlg==;
+	bh=ZjPtfxhia4e3fM6MaF+wuNlvPkujxMvdfeb7Ha+Wnow=; b=Bt7tZ7XPL4VADKsfcyiNZYRtJ3
+	z+68nSzrptm3AdWJsbkGUTjilKA1lnTLWX9UFiUuLmv0yJ5WtBlCrbBuhIsxTX33I9U6grKpmDN12
+	sld4/LtuqE4+Xg5eziVUYXpzx5skRCKo/rXeQ6t25g71r5COQC/1wrOXPHh7pEJd8ZJROFkxZWFoT
+	UNwMWW+Q06VBjPN9en/YczaFc/QZfeVc6Af84b/7ZkBCwEoSX7a17XpiEO//x8zj75NrtrnPXAKSj
+	I1aho58fJGfS0e00StRHyRQ4k7kA9rNNelbdwX8cfJbVclhGrtM1kjxLqZ0ZI1jg+tOqwLf8TRuXK
+	+9Hy14gQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZrST-00000002Zkx-19nx;
-	Sat, 05 Dec 2026 15:13:53 +0000
-Received: from out-243.mta1.migadu.com ([2001:41d0:203:375::f3] helo=mta1.migadu.com)
+	id 1xZrSb-00000002Zox-26nl;
+	Sat, 05 Dec 2026 15:14:01 +0000
+Received: from out-249.mta1.migadu.com ([2001:41d0:203:375::f9] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZrSP-00000002Zjb-2928
+	id 1xZrSY-00000002Zml-2r4o
 	for linux-phy@lists.infradead.org;
-	Sat, 05 Dec 2026 15:13:52 +0000
+	Sat, 05 Dec 2026 15:13:59 +0000
 X-Envelope-To: linux-phy@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Ubxs3QCk06CjWQ0wPUVYzljx8W5MGPzReteclOU6Jb8=;
+DKIM-Signature: a=rsa-sha256; bh=zxKqz8KOPjXKobxYzQXb9XRJKLcNk8nAn1pazlRChZs=;
  c=simple/simple; d=mieulab.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796483626; v=1; x=1797088426;
- b=ZIb+T0qou1rOelq5jcBv3NLLDYWEd51zPJ6OsSY3h+PatmnGZmKXMUi9iZxO7CQ77OkFvwPe
- LUSDCPYvJ4x/Cg3e/fcynlML+da0ASgFblSZNNwX+qNyJK8CT0s0YCS6lf02iBv3dxNY7NhVZuz
- +1XH1O2pyxqPfA74KrMZ6RWKJ+Zg8lCyyr+UeN1MJqApQJe1QefXgwkcWYzGk+8dxaUlGeWH/+u
- nO09YNEWEDd8O0MaL7LjUlIsB+nyXXHSfknJ+bciaWYiL2vDDYOETsxX9iyQw20tx7yfRMykAej
- cVJ/vxr3VPsrMkxfs0qYqYEuuxrjcsNgTQdjOVSNQGzfQ==
+ t=1796483636; v=1; x=1797088436;
+ b=nhHcpM1Votmh+3wfRbE1mbhSlhCmD8KDnU2gxHVARB6ZHpL5k+UTLSpX5w0JzqwGcOSl6zbh
+ CcD5sHXfjfGNnhfIcLb5zF5IupUJyzJ0PjdJbt1sCqGnngVFpbUPW3G7gtxDuFFggsXZH/Sv8Qb
+ LuybieLSKJU62M1gTHMCT8WWvQ8b4oXaJfFlqnu26pJrhFkXj1oLesZYVFbO+Ggc4qJUmGGaQtc
+ rR6yUlQ5ekn+mcgk5JZOlpTzhBAsvhyZvgC7+EgldNqgLtNoLe9A371YTIEi12FcxoUc/qU8lkG
+ kUGmAGvESeShUa3PGHxSbg5yEJQdjNzdk8FLSsEEX7v5g==
 X-Envelope-To: linux-phy@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 9d7478db39c02602;
-	Sat, 05 Dec 2026 15:13:45 +0000
-X-Mizu-Trace-ID: 9d7478db39c02602
+Received: by smtp.migadu.com with ESMTPS id 7f1d02e6f7eb86e0;
+	Sat, 05 Dec 2026 15:13:56 +0000
+X-Mizu-Trace-ID: 7f1d02e6f7eb86e0
 X-Migadu-Flow: FLOW_OUT
 From: Zinan Zhou <zinan@mieulab.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>
@@ -67,15 +67,17 @@ Cc: Zinan Zhou <zinan@mieulab.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-phy@lists.infradead.org
-Subject: [RFC PATCH v2 0/3] drm/meson: add HDMI support for GXLX2
-Date: Sun,  6 Dec 2026 00:13:14 +0900
-Message-ID: <20261205151317.4017910-1-zinan@mieulab.com>
+Subject: [RFC PATCH v2 1/3] dt-bindings: display: amlogic: describe GXLX2 HDMI TX and HHI
+Date: Sun,  6 Dec 2026 00:13:15 +0900
+Message-ID: <20261205151317.4017910-2-zinan@mieulab.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261205151317.4017910-1-zinan@mieulab.com>
+References: <20261205151317.4017910-1-zinan@mieulab.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_071349_706079_220289BE 
-X-CRM114-Status: UNSURE (   6.16  )
+X-CRM114-CacheID: sfid-20261205_071358_882065_169E2CB6 
+X-CRM114-Status: UNSURE (   8.82  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -90,42 +92,71 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Neil and Ronald,
+GXLX2 uses direct register access for its HDMI controller and TOP block.
+Its HHI system controller supplies the HDMI TX PHY. Describe both
+compatibles so a board can select the controller and reference its PHY.
 
-Following Neil's rebase request, I ported the July GXLX2 HDMI RFC to
-Ronald's v6 HDMI TX PHY series [1]. GXLX2 (S905L3) combines a GXL-like
-display pipeline with a directly mapped HDMI controller and TOP block.
+Assisted-by: Codex:gpt-5.6-sol
+Assisted-by: Codex:gpt-6
+Signed-off-by: Zinan Zhou <zinan@mieulab.com>
+---
+ .../bindings/display/amlogic,meson-dw-hdmi.yaml    |    7 +++++--
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |    2 ++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Changes since the July RFC [2]:
-- Describe the GXLX2 HHI PHY provider alongside the HDMI TX binding.
-- Move the PHY rate table and provider matching into the dedicated PHY
-  and HHI drivers. Keep the DRM changes focused on controller access.
+diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+index 7ece4ea262bdbef7eaffee787e6a73b3177f7e64..3666a4bdd23ac71a1cb65a8b1ff5be5b1aff81b5 100644
+--- a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
++++ b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+@@ -29,8 +29,10 @@ description: |
+   The HDMI TOP block only supports HPD sensing.
+   The Synopsys HDMI Controller interrupt is routed through the
+   TOP Block interrupt.
+-  Communication to the TOP Block and the Synopsys HDMI Controller is done
+-  via a pair of dedicated addr+read/write registers.
++  Communication with the TOP Block and the Synopsys HDMI Controller uses a pair
++  of dedicated address/data registers on GXBB, GXL and GXM. GXLX2 and G12A
++  instead expose byte-addressed controller registers and a directly mapped TOP
++  window.
+   The HDMI PHY is configured by registers in the HHI register block.
+ 
+   Pixel data arrives in "4:4:4" format from the VENC block and the VPU HDMI mux
+@@ -54,6 +56,7 @@ properties:
+               - amlogic,meson-gxm-dw-hdmi # GXM (S912)
+           - const: amlogic,meson-gx-dw-hdmi
+       - enum:
++          - amlogic,meson-gxlx2-dw-hdmi # GXLX2 (S905L3)
+           - amlogic,meson-g12a-dw-hdmi # G12A (S905X2, S905Y2, S905D2)
+ 
+   reg:
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f277e22a98ffedfe50a82034ce59c9e9b6be4783..f4dfd4897eb30c0f0d22ef3c72d7876029bf4d3a 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -16,6 +16,7 @@ properties:
+           - amlogic,meson-hhi-sysctrl
+           - amlogic,meson-g12a-hhi-sysctrl
+           - amlogic,meson-gxl-hhi-sysctrl
++          - amlogic,meson-gxlx2-hhi-sysctrl
+           - amlogic,meson-gxbb-hhi-sysctrl
+           - amlogic,meson-gx-hhi-sysctrl
+           - amlogic,meson-gx-ao-sysctrl
+@@ -68,6 +69,7 @@ allOf:
+             enum:
+               - amlogic,meson-g12a-hhi-sysctrl
+               - amlogic,meson-gxl-hhi-sysctrl
++              - amlogic,meson-gxlx2-hhi-sysctrl
+               - amlogic,meson-gxbb-hhi-sysctrl
+               - amlogic,meson-gx-hhi-sysctrl
+               - amlogic,meson-axg-hhi-sysctrl
 
-I built and booted this stack on a FiberHome HG680-LC with a local board
-DT. The binding and board DTB checks passed. The HDMI console worked at
-1080p60. XFCE worked at 1080p75 and at 2560x1440 at both 59.95 and
-74.97 Hz. The latter mode has a 304.250 MHz pixel clock and exercises
-the GXLX2-specific 297 MHz PHY table entry. At 1440p59.95 I also heard
-both channels over HDMI with 48 kHz, 16-bit ALSA playback. 4K output
-remains unverified on this stack.
-
-To reproduce the tested stack, start at linux-next commit
-6d582d78fad9d828e575ca0cdcff8ea47a77220b, apply Ronald's v6 [1] and
-the independent DW-HDMI regmap range fix [3], then apply this series.
-
-[1] https://lore.kernel.org/all/20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr/
-[2] https://lore.kernel.org/all/20260718111527.119231-1-zinan@mieulab.com/
-[3] https://lore.kernel.org/all/20260718090710.70534-1-zinan@mieulab.com/
-
-Thanks,
-Zinan
 
 -- 
 linux-phy mailing list
