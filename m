@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD9160A2607
-	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 20:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9BA606A684
+	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 20:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZC3UUgnG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JkqmONUB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJCNcWKv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,40 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=A7SoHsm/7+9ZMYP+twH4KONoh+Ly5gKOMeAY7FtqwaM=; b=ZC3UUgnGLD/tgGqeHNCjZHUdHc
-	FHgRqgCO0jCuRrqH4JdvbHlto+7nw5+IGvui9QaQAYO4OUW2Hj+VVAt165IrqYGDcQq3gE/cxdMfr
-	jSHdwDRE/BwdqvXAAZ7TR1ogwcZjTPGjH1Jvb9HspR3/IanwqHH0x/weje8qII7u3hTP87Z3YWj/i
-	ne64OoA6+Je7aTmcF5y0v2XsODhMxLI8ykOrkCiPiUZ+OXGmsoo8zS9jh/2ZfnUK/E3Gj9Lo+rynd
-	TwlffyhrwucZk3uwrrd/MeyNhrNWhuhQekQcpRoYl4ZZL8u+9X5uNbYZ/CTPQamr3k9r2IGyM6qtw
-	0yr+hG5w==;
+	bh=FfnY1ZyEMxwvRNqUWUAN8RTyK+Kd5ZMEjy1YDEjalMg=; b=JkqmONUB64UEZPg4mPaLMYU4F4
+	b9Xl7RDrIWR7T/k+AfIw+ytIHGCEKT5j/ZJIgsvtyvdfJvUmI3NWwG2XwxOLIyrvqPgcYCrrf2iP8
+	YxD54FBJClqvEk0UpFeI9ziYMYXV1eml1tdZE9dLx2sRq5xnpy/Jqy+DQrbaAliPq0OVqEAZG3B1i
+	LWmfAHbgxLQxQh6QclJbjE8vmo2Z6u3ZRuvt7Dsmg0CzWNXKwsYS9dIvg6RW+2rNXYHwlxANH6yT/
+	SbwUa3cnRU4HhmgnQ056uhKw6Y7hUzQV9W/g7giU4jI4VZazpidz6701r0s3XnSAh2fRIsSosDytg
+	NYdFBORQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafTU-00000007FgT-3ILL;
-	Mon, 07 Dec 2026 20:38:16 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xafYh-00000007G9r-283z;
+	Mon, 07 Dec 2026 20:43:39 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafTS-00000007Fg3-0MjQ;
-	Mon, 07 Dec 2026 20:38:14 +0000
+	id 1xafYg-00000007G9c-1UFm;
+	Mon, 07 Dec 2026 20:43:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2FC8A61944;
-	Mon,  7 Dec 2026 20:38:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921011F00A14;
-	Mon,  7 Dec 2026 20:38:12 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 81D9462295;
+	Mon,  7 Dec 2026 20:43:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E31F00936;
+	Mon,  7 Dec 2026 20:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675892;
-	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
+	s=k20260515; t=1796676217;
+	bh=p6Emh/eP40C2l3uvHC2e9y/KifqFpXhpLyrAUf0OxeU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HifqFCqj1g9J2/2TydK9KynRKekygS346Ba0PXGs0lHZ77BnzyzS1ZbRviY2AAv0B
-	 XPrHMQiG+FPOt+996rnP8uvsxtVGlzVkY0OkBWrj+F32nMxwjw59cw33srmEZXbuJV
-	 0PvO12dsZryc40c5fCp2FjE/krFcefE+19GbBTvYPRJBNZOL0VpgjqxtELXY9LiZ/1
-	 0rHIo+xX7pKfP8PSEmQeDCAOtqYgSLo5Z/n3rfOvRYsncB45KxwxFvibuIchxYYuAw
-	 nW+/5U55PtdNXQkcKDf7/txVfUanzzqkW0PwVpeXtNRqh6FMVyVuJfZqUI4cC9yLlK
-	 vJYLBZwMRVOsQ==
-Date: Mon, 7 Dec 2026 14:38:10 -0600
+	b=oJCNcWKvylwNGZJJYquhL2fXZaD6DInBfScbQQFYMty0vWT194oWuOE4l6H70OuAI
+	 MT/rpW1Ua7jKSbgfDEXnI7isF05DdR1l24yUKFE4VUbZFYbdLcZxZMsq7g3v+Vqbvr
+	 dmiODXnBAph8lvQyRc1Rz+9fAxaNvRXbGw1RbliC1QsENtG5blcXe6Wt57UZnyhBfd
+	 eDzfiOI4hIAdvDpPrp9RWY172OubnjBB0MTWNcD+K285F+V/GbmR1VqsLxyXERnlDD
+	 JKCwjh0IChrxhnnZy2y3J028B8z9VVntuu+nSZsS5M7bvdLPE8POqGzS63b+dzAA4Y
+	 98Z/4EmHD6Njg==
+Date: Mon, 7 Dec 2026 14:43:33 -0600
 From: Rob Herring <robh@kernel.org>
 To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -61,20 +60,19 @@ Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	Andre Przywara <andre.przywara@arm.com>,
 	Daniel Golle <daniel@makrotopia.org>,
 	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
 	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
- Add Allwinner A733
-Message-ID: <20261207203810.GA3287559-robh@kernel.org>
+Subject: Re: [PATCH v2 2/9] dt-bindings: usb: generic-{ehci,ohci}: Add
+ Allwinner A733
+Message-ID: <20261207204333.GA3292921-robh@kernel.org>
 References: <20261130011623.3475209-1-alastair@d-silva.org>
- <20261130011623.3475209-2-alastair@d-silva.org>
- <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
- <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+ <20261130011623.3475209-3-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+In-Reply-To: <20261130011623.3475209-3-alastair@d-silva.org>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,64 +85,50 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 10:07:49AM +1100, Alastair D'Silva wrote:
+On Mon, Nov 30, 2026 at 12:16:16PM +1100, Alastair D'Silva wrote:
+> Add the Allwinner A733 EHCI and OHCI compatible strings to the generic
+> EHCI and OHCI bindings.
 > 
-> On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
-> > Hi Alastair,
-> > 
-> > On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> > > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
-> > > to the two PHY reference clocks.
-> > 
-> > My A733 PHY binding v2 [1] already adds this compatible with the D1
-> > fallback, and Krzysztof acked it. Your patch adds the same compatible
-> > without the fallback and requires a third clock.
-> > 
-> > On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-> > specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-> > left enabled by firmware, so this doesn't establish that the clock
-> > is unnecessary.
-> > 
-> > Is there a manual reference or a test showing that the PHY needs
-> > this clock explicitly? Could we keep the D1 fallback when combining
-> > the binding changes, if it's still appropriate?
-> > 
-> > [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
-> > 
-> > Thanks,
-> > Vinicius
+> The A733 EHCI controller requires 5 clocks (bus EHCI, bus OHCI, OHCI
+> module, AHB USB SYS, and MBUS MSI-Lite2) and the OHCI controller
+> requires 4 clocks. Constrain the clock counts for the A733 compatibles.
 > 
-> Hi Vinicius,
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../devicetree/bindings/usb/generic-ehci.yaml   | 17 ++++++++++++++++-
+>  .../devicetree/bindings/usb/generic-ohci.yaml   |  5 ++++-
+>  2 files changed, 20 insertions(+), 2 deletions(-)
 > 
-> Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
-> an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
-> 
-> - With `CLK_BUS_OTG = 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
->   (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
->   is unaffected.
-> - With `CLK_BUS_OTG = 1` (even with `RST_BUS_OTG = 0`): `phy_ctrl` reads
->   `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
-> 
-> I also booted your v2 series on the OrangePi 4 Pro without
-> `clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt = 0`) and
-> the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
-> 
-> I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
-> fallback. Since none of the four A733 boards enable USB0, we can leave
-> `CLK_BUS_OTG` for when PHY0/USB0 is used.
+> diff --git a/Documentation/devicetree/bindings/usb/generic-ehci.yaml b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+> index 908b02d9175e..ae376b8d7c04 100644
+> --- a/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+> +++ b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
+> @@ -21,6 +21,7 @@ properties:
+>                - allwinner,sun50i-h616-ehci
+>                - allwinner,sun55i-a523-ehci
+>                - allwinner,sun5i-a13-ehci
+> +              - allwinner,sun60i-a733-ehci
+>                - allwinner,sun6i-a31-ehci
+>                - allwinner,sun7i-a20-ehci
+>                - allwinner,sun8i-a23-ehci
+> @@ -98,7 +99,7 @@ properties:
+>  
+>    clocks:
+>      minItems: 1
+> -    maxItems: 4
+> +    maxItems: 5
 
-No, Vinicius' series should be fixed. We don't want incomplete bindings 
-nor patches that don't apply because of dependencies.
-
-Or maybe this is another case of needing a bus/interconnect driver to 
-manage bus clocks?
+No, add your own schema and drop 'generic-ehci'. This binding has no 
+constraints on the clocks and we don't want to add more. And 
+'generic-ehci' is useless because it alone won't work for you. Most of 
+what's here we inherited from before having schemas.
 
 Rob
 
