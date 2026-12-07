@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D2A606A32D
-	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 21:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCA5606A33E
+	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 21:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VwkDRWxi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Afg5pz1/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gMBnbkzX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri8cpwYd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,39 +14,40 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ue02OPnBThxFTCzD0imFgx1+S3uII7rFTZYddz7DH8c=; b=VwkDRWxiEc3kNale/1+MLzma3I
-	3FRlM6tQi5Zd3n3ifcB4CVjannOAs064a4viVypS2UIadY/oomleKX0yJdN+O7DyTTKK5ENmIbl0j
-	fi4aCzJJp56Rqto4MIQLtRrwUunqZXYQBBS0X4EhFdeorgRnbYbYC+ZYriJ928UWf0tXZjjv9xiIr
-	g3/GLjFxswMxnJ/jBAm0arw9N3bMYUl4dv2u4PtgPSFCZ1Lsd3Bc7dl48Urrl9a2dK4X8pT+TIVsj
-	PyByP8UWMkrQRMxOCGvS30yGjc1ie/vrYcSodjiuNfR8FegW4wa1YZx8p+HVnYpPh6zn8le4n7x8U
-	JVDyM2tA==;
+	bh=d0a4ZBxpZ74MK3dfC/L13Tt3P++0HWMPKS74ZOgxnLU=; b=gMBnbkzXfFNWn9k4YmXA/2/q6Q
+	3LTtgYbDYcGr8IgbTTy+zmnh3L51qttxWaRD/KD654TV2BOfp55kCq57dsIxAtLVdNkpLdnZZj+kf
+	uqc4ozKSzo3dKuHjWPArltIxASN+MapHb1Hxdc3eQVY95hYEQ2510WYJgMl/yTpHBdlMb+pVp1UH9
+	cWb1MO1tz8TGkunZ19TXmCN4zKhPwDIhs1o+rGcnBI/y+/AEY1cA2CSbNXpPWe0SRfHpL4AUI8t8k
+	cGSR60sRDjPj2icmWQeXJryqTewFefbN2b5d9tOC/ADkwzz73N3OCWomACb593cfgXxoFLZbhusyk
+	Ynqias+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xag6l-00000007P8u-3Pkt;
-	Mon, 07 Dec 2026 21:18:51 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xagG1-00000007RKt-3dru;
+	Mon, 07 Dec 2026 21:28:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xag6j-00000007P8W-2HfL;
-	Mon, 07 Dec 2026 21:18:49 +0000
+	id 1xagFz-00000007RJg-4B7E;
+	Mon, 07 Dec 2026 21:28:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B23E761518;
-	Mon,  7 Dec 2026 21:18:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143741F0093B;
-	Mon,  7 Dec 2026 21:18:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BBF8B43BC1;
+	Mon,  7 Dec 2026 21:28:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED741F00936;
+	Mon,  7 Dec 2026 21:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678328;
-	bh=MYNDa//+BFUeAzjMKVd66vAeCMQ7GJNZOhEhwfV+t+g=;
+	s=k20260515; t=1796678902;
+	bh=i5xtZX29XNfmANOMuDKjRc/kAPu1jARkZ1zoAolzUaQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Afg5pz1/2UOluO0Jta7piWvJfBtsa0MsYvbEf3/ANSRrpdvHiBfoyUMfVBJzGXsjf
-	 HBhJYI+gcpcbW/4UMfcb5Hb19SHg1FW7HQfCnLGTrZJTAv2U0QKD6QdH9f6nomba0x
-	 tnAGp6wHWsgdg4hY7KDgVRAxMO7bhIEtP+6tD9tLla5fkxjO7v58p//XDYaO9iAhQt
-	 MMlBSC4RBuzywLRyMYjot3MHK86TxlC13sNTf+d/aUOLgfpCwUO4hxcV+jcADrYNA6
-	 wqSAnU2Jeg2vJrnlAoEwJWYEeUPRbNBRD+7OxxM5UsX76wtUiY9Va8m7/dQIOhdazv
-	 57ceQtoaDceaA==
-Date: Mon, 7 Dec 2026 15:18:45 -0600
+	b=Ri8cpwYdu2jsJFxxQd3Ls4fnOzgzjfXH8cvxwzjxry4LuVUvVZwYHLa44a9JGl5wt
+	 GLdykyJbr1CQFajLaN9FJCmGOhjZyMOoW/TdcylgCdOmg74hJ2G7YuuDOBhXHh+jJQ
+	 AEe68zF8q9f2T8rLQQDcAbTH16fuwKRhTXxY0A8nVZgKwYRV5F49cWHkkNMT1v6Nx/
+	 WmjGRACxpkAuxSXZuwV5qdOYSgRR8RJf/LvpfQ2l9bYGdf5McpW93itKaIalccY3zc
+	 SpUrAwu77VM7N6k8cnXSsEHc+ggD1TQDWSAKMec2rV5GqpH2ZbyZqpTaER8TjxQcNJ
+	 EIeskHOx05rZQ==
+Date: Mon, 7 Dec 2026 15:28:20 -0600
 From: Rob Herring <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Alastair D'Silva <alastair@d-silva.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -63,15 +64,15 @@ Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun60i-a733-combophy:
- Add binding
-Message-ID: <20261207211845.GA3342070-robh@kernel.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
- <20261130052450.177136-2-alastair@d-silva.org>
+Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
+ binding
+Message-ID: <20261207212820.GA3369152-robh@kernel.org>
+References: <20261130052450.177136-4-alastair@d-silva.org>
+ <20261130201816.GA347006@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261130052450.177136-2-alastair@d-silva.org>
+In-Reply-To: <20261130201816.GA347006@bhelgaas>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,69 +85,33 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 04:24:42PM +1100, Alastair D'Silva wrote:
-> Add Devicetree binding for the Allwinner A733 (sun60i) Cadence Combo PHY
-> and register the SerDes subsystem syscon compatible in syscon.yaml.
+On Mon, Nov 30, 2026 at 02:18:16PM -0600, Bjorn Helgaas wrote:
+> On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
+> > Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
+> > Root Complex controller.
 > 
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../devicetree/bindings/mfd/syscon.yaml       |  1 +
->  .../phy/allwinner,sun60i-a733-combophy.yaml   | 84 +++++++++++++++++++
->  2 files changed, 85 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
-> index 23141dd450bc..172bbba857a2 100644
-> --- a/Documentation/devicetree/bindings/mfd/syscon.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
-> @@ -31,6 +31,7 @@ properties:
->                - allwinner,sun8i-h3-system-controller
->                - allwinner,sun8i-v3s-system-controller
->                - allwinner,sun50i-a64-system-controller
-> +              - allwinner,sun60i-a733-serdes-syscon
+> Please structure in a way that allows multiple Root Ports per
+> controller.  Even if no current devices will have multiple RPs, future
+> ones might, and it's helpful to use a similar structure across
+> drivers.  See
+> https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
+> for examples.
 
-If this is just serdes, then do you need a syscon node? Could the 
-address range just be part of the phy node? Another option that's been 
-used is make the serdes node a phy provider. Then the combophy is also a 
-phy consumer. I don't really love that either, but a syscon phandle 
-should really be the last resort.
+I agree, but the only thing I see in this that should be moved is 
+'vpcie3v3-supply' being a somewhat standard PCI slot signal. 'phys' 
+might be, but really we don't know for controller specific things 
+what could be per RP until we have more than one RP. If there is more 
+than 1 in the future, then that's going to be a new compatible and 
+binding anyways.
 
->                - altr,l3regs
->                - altr,sdr-ctl
->                - ambarella,cv75-sec-scratchpad
-> diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
-> new file mode 100644
-> index 000000000000..5e6727acb832
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
-> @@ -0,0 +1,84 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/phy/allwinner,sun60i-a733-combophy.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 (sun60i) Cadence Combo PHY
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +  - Chen-Yu Tsai <wens@kernel.org>
-> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
-> +
-> +description: |
-
-Don't need '|' here.
-
-> +  The Allwinner A733 (sun60i) SoC integrates a Cadence Combo PHY within its
-> +  SerDes subsystem, supporting PCIe Gen3 (up to 8.0 GT/s).
-
+Rob
 
 -- 
 linux-phy mailing list
