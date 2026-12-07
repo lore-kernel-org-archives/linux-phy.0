@@ -2,107 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0FC606A321
-	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 05:01:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE011606A31F
+	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 05:01:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W/pPTrTL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AF3rC3Hk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aHk/GtUd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0mQ+E2Xw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hOJZGv8g;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CmpDRsKp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9r/QCKgIftoKAtzyjPeX9fLHPlEPw6zdjy70Esj7PR8=; b=W/pPTrTLqwEyvh5QvttL9UsgS9
-	unE9TlMgQ4zDg60zjSvLICifb6sl9Qi4Q1OAVV51XD7LjmLHZCmaB6uuj6CDEKr1ycmQ/WjQPEWF7
-	Ryw6CA7tPEUavXEfsPbaPviFNZbGtwku1JjWPJJJm3q2mdGvoITMh7xzjvfTLpTCbQyUoKNOEzdXJ
-	qianna5lzoQYh2uTQ8VHxhRDqPkS1uc/UZFbWQembenOTec+xJjhqussrU77gAokHhRx5JmtxEFw/
-	GR4vkXNzbFpqBv2kat3ykcRfJpaJNVvY+X2FqdNg/YIG1SJWxtzBvUfB4dfqnCtgrF1a2WScVqBmf
-	gszTJjzA==;
+	bh=fd30YasGUyyKmmFBDzXJtwJeFoQKLWSdH5bNDJr1Sg8=; b=0mQ+E2XwNZakw1KSPr/yQDy0ZE
+	l0tBpR3MswDoQJdhW54M1hj2nDZGfD0e9/D+KNwEtMrckuf8sK90WPRDUIYeMkXR/COqKjFO07w4t
+	NFlQqyzcbXwtORaElGiv+e198UXid62RNU+n88cccTiCEjTylxABkZuYVHrFGTiqG89i3VMZDHVlh
+	Es6sPB8pGUqHrstmBF2+hZ0pL88oCWPwP4yLhGuTaQdlfLeZfJ0sGbRwy6l7tFTexBF2x9EmelwMk
+	zlbs2yTd9RqvPdfdyHyuQpBPw8R/9ALe4Ae3e1hKsetGkU18tPzchgZIR2qpmyAGzcGY1xsZ3ny2y
+	YutfJ22w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaQqg-00000004dUm-2weA;
+	id 1xaQqg-00000004dUT-2feb;
 	Mon, 07 Dec 2026 05:01:14 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaQqK-00000004dOu-2xQG
+	id 1xaQqH-00000004dOr-3kie
 	for linux-phy@lists.infradead.org;
 	Mon, 07 Dec 2026 05:00:57 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746U5g3297356
-	for <linux-phy@lists.infradead.org>; Mon, 7 Dec 2026 05:00:51 GMT
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746Mx33400139
+	for <linux-phy@lists.infradead.org>; Mon, 7 Dec 2026 05:00:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cDeyufeqzHNvcSTXlMTOaKNkB6mGZ3SIovHFLkJ3T68=; b=AF3rC3HkUt5oNnkK
-	WsQvOR0nTZKnaAB3ahVey/vnrBdoK1co9IMBD0Hp0k3fbJ0eRKc6fHuvUF9b0Pzx
-	0Dh+yTVwCutZGnLotCn0RD5z0d47uvkioMog5e63a6cN7au0bdObwIrB6moyvHEW
-	MMPQ6fSKBBlAwrDu0oeMhUIWe71WOp73F/YcTGuqAZrkzKE+VsoGphqGS2viMwVq
-	bknpuwyPX/LipSY6tahOoV8zWTdw/r2THUBLnV0TSIz1H9p3RhBwrIJcyjbu9Pw4
-	V/DzYZ4i9u2a++XgaairPUVQOBdopuuVE+gQdCFRzvxHccxBepXRGdhUszpqaF2E
-	GCI/+A==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwwmy3-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=2xamIuegJ/oOulIs97YshX
+	YARi7V2vf2QyDXGAOx4xM=; b=hOJZGv8g8xK3oli+y7uUx4H8DuQf/MVZtCFkNQ
+	Gijiisyt3Of0I/R3nDE29CD/T5vWIcoK9x3iszI6g/Szpsb1wmDCQphElhCg0ZRS
+	ATwdj28nTFp6+oZUic7ayVWsZdkLA5JWvvZdk/AIc8StoMbFPsxHxf+x3Hc7Oksk
+	HzPkQufgOa2m2eztmWywx0XxfVjee03dq0QaGNpaQXAZDlknNrn3tQ+Liq7pZAeE
+	aJZ7t18II0PNZUSbTPoMT96GmML+Cyahh7l9nx6U17ljjA8aLyMLbCELtVeBk0qp
+	+D1XkRA/63dxt9nHEzH5cudi27JmK4gbd6eilhaztpqGKvhA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjh5men-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Mon, 07 Dec 2026 05:00:51 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f17334f36fso28056745ad.3
-        for <linux-phy@lists.infradead.org>; Sun, 06 Dec 2026 21:00:51 -0800 (PST)
+	for <linux-phy@lists.infradead.org>; Mon, 07 Dec 2026 05:00:49 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so2553092a91.3
+        for <linux-phy@lists.infradead.org>; Sun, 06 Dec 2026 21:00:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796619650; x=1797224450; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cDeyufeqzHNvcSTXlMTOaKNkB6mGZ3SIovHFLkJ3T68=;
-        b=aHk/GtUdUPq1vRXgBn7t+g6EbV7ftgzleWjwE8U1pxpqavQdVw8AIqDU6LS6dZCcC+
-         Jrsq0InxupteOIHfDT9Oc9/1Biok5Rl86J1+58RJvjdQwIEV/tFtMblC5ALKrkKXPcX8
-         Qn/diRg3QXMolp+eLNoKWhlzfy9zXCnmBxkzjLkeGgznAu9cg2JsYta2KeGD/LWFelBE
-         XM3vuJraNFhqsufkfxwPsyOxlGhdRcw78deVA8ea6U6cBFvwfmLsAR/dDxaG8+G3vMrw
-         GlGZWIcTjPVcxFSeuVJmbAHbA2msoJj5Un1CoTBIEl2D52EgqPQVSTPEZqCrZxt1cfrY
-         zqlQ==
+        d=oss.qualcomm.com; s=google; t=1796619648; x=1797224448; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2xamIuegJ/oOulIs97YshXYARi7V2vf2QyDXGAOx4xM=;
+        b=CmpDRsKpSyxHHBqwnH3Iw/EnO8V44Ahn/0NgFXydwW3GS6IA7V3/LEPMefRhTPUYow
+         ZFv2ElYIEIhyhJtqG3uccYByewKdHk3Js3fV5m8kcKoOqaSR+TcIFq6F/nlqmvOi8m+d
+         FfjgyUEwiyhjtmYlx3Q9GxRo2HmHkb6LDVpAme+y8SkHn50L+U3C7pnXe2r2QSL2N6Iu
+         AjfEq60J3LB/sTFrGSchYyXM3AlPRbP0FEupHiytA8K0t1vPZ42M1TO9LhajwY3OsUgI
+         KlvLgM+cFk+xMped8UTA4iPiyTNlMHL6zKra4NfauBqApF/kceh7DN/5bW3a51NxaVpR
+         dBQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796619650; x=1797224450;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cDeyufeqzHNvcSTXlMTOaKNkB6mGZ3SIovHFLkJ3T68=;
-        b=BMVw6LfiZfECoA8WgX2sKgnzpXi5vQ5Szxz1zbwiemYVufKhcy9SM1fkBXqztI0dlw
-         tdwd1o2bk8Uj6pv9+LZD+ecMzftWSlgYkksKVsRUoGd5jMFoMP7ed6+ONJ68JyKGfGJU
-         1hC4k8sWjJD47dinwIvGWhEq1RJTHcLJIipGQ6nKdysvyFbXYzRmVjPivKS1j/O0IOQL
-         iT8Qx4kvbVOort/+gOu6aNLiCscf+rIf9sZPm6vLFdA6sXUmvhSCeqiVt6E8HtdeXOVh
-         W5hJJ1LxrwjjU6G4+wYOVzLf9/WKBxp54NVtfWshs9BPGFYsy2oEVW6zQIeELllz1IEy
-         ikYw==
-X-Forwarded-Encrypted: i=1; AL+hErHKDvYbc4ldjRYWBuTptRYz36YfTFa9nqS641SKJMktFXWJct9Xt6nQmXgLFyq+9wAkwXygxYA/1GQ=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGYRSmgBiy4pSOlvaOmOjbhLEpqWz63WbT1qtvCZP85w7x/JYiC
-	dcrtVyucEcfm1guNvfGMj1DjQVTnEL83Akxqp3SzGLTZ3DrRrF6zq9hzVV8fFOpusOcn6Z0/T7s
-	VbVUfiySMKEvNv7KErQKHupLLOhgb9fbSOFko+cRCEpk0G7LTGhXK/g5SNU0Hj+4G1NyDFIHG0G
-	j/
-X-Gm-Gg: AZFdTZfoDtSS9SxeL0Fy5a0D1hkhiXl7xtNl9XIEMLYcEAmvZN59FoVZoIYS9konqpU
-	3rD0oHrug7VgXIklpFhEVDw+twR+jNjG9gZqx4JglLUeg3SNv+I0OcrGYfqhdmH9peV/UOeVVG5
-	O8A8oNJRVQMQoKmkAEuyMfCgmwyvPAk2yAg751KFAMHADZ5sar7zZKJyGaFd5/4zXw5eBs8KLkK
-	aBIhDqQLRMTZHa6SmoqJRzDgFvV7wRWQci5HZdNrYbgiJJuorSBRy8CiBLorSWr1tYEUqAkifgJ
-	4POGAcm6fv5XWsFqwNAa2JMOTK0OahN5sMv+menQ2+Y9m5T5vLWlVTTUpMcE3AGATpalrScJxjw
-	JzUhQIRgGL5EjI/E0HCacPWyV2spXbQ7HkkZMua7EX+x3NvyNn1rnl0EtwJ/+yfpf5JXJpuFjdd
-	ZDwJjaoKyPhM3svmZj0sQHU4wRzJOM
-X-Received: by 2002:a17:902:f54c:b0:2f0:3e5f:2a18 with SMTP id d9443c01a7336-2f1ba133c08mr85423915ad.39.1796619650048;
-        Sun, 06 Dec 2026 21:00:50 -0800 (PST)
-X-Received: by 2002:a17:902:f54c:b0:2f0:3e5f:2a18 with SMTP id d9443c01a7336-2f1ba133c08mr85423505ad.39.1796619649576;
-        Sun, 06 Dec 2026 21:00:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796619648; x=1797224448;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2xamIuegJ/oOulIs97YshXYARi7V2vf2QyDXGAOx4xM=;
+        b=omfXf8XnJ55YbmfWrwd2a2rVUlk9jWYo3zvjImi0GkRBNsOtf3HssJejHa/Cvx9s6p
+         sk9tjYZdSaB1n+XEWaEHtVpdNC3+govv1kq27zac5PVva+55P6hbc2t0Fxa4GHQXHGmc
+         5mg6K2LTyNJBUquae9hGGc65WuRadUzrcrcWW0N2FPzx9cuFojOT0O2uJHocwH+n8qsP
+         /QJuYsBn0uOwKt+DlMUAroxz83BdwxvtAbJZlYlw74PEWhMaD/ALPoGdogthHITXrmEl
+         We5ym2AplbgIMwxQR0px2jznsZFRsv3CTpZrYimRE9JgiCwtEPeGwo93hPYxVue2Iajr
+         UczQ==
+X-Forwarded-Encrypted: i=1; AL+hErEu95KSGPuaxw8IO9V2uyjIcYr2DW325twGSMdyK65F00QEuBfeuorFMvOO3wvtgjYcGtpEXJXhNKM=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtc9wDRjs+SZjAKV6IVhsMfeJC0C6AhKD0b1zuJhnDQ7HXkzzX
+	Iu4jHun/gUR3JwBEWP3rGAmCOlh1wMlPj6SLKOWoz/fepyoGMXoKgPT36Rp7rCR4g+4/4pj9yVn
+	lYi/GiS7uX3bj0OWVv0Df1+1Yw7ZCsjfHVrb4kkEmK6rBe2hRZwe0aYsZsaIEeC3kHtdV
+X-Gm-Gg: AZFdTZfvt2uV4h8h+61DHu/55hZdlOyjkDDsqiwF7en1LlimeQRziJmzTL1E1ypq/O3
+	bQRIEcccNhdSMbL44u3YB+1gcf0+9WyntA8Wkk9PENnR7UWUp+HUFGDnOSXurBJbCGL0rKNqiLo
+	ZnX8+KGPNeSq3DFjX2PPPtlsrXiDa6Myi7qpq7YzFqmAzvxIhae8zOOHQCan2UeOsYB9StWVRFc
+	0qPMLOwk72KuX20V0HO0MuOKPw2EIVdWzkNi3LtLfBz97cwDvkpPqhs165aWtAHOqgQDVl5gid1
+	Hszr5OUvXbyoOrerKd0umLx55oV+6fg4BFK8f1DYLQn/fxekDCUHTa6E+MGbX8rUiYXJkgT5eMw
+	shqnoFsCUTqsAmL7++7x27dC5O8brkK6plDI5FTZBNlo2DUqpeR1eI2wNKWqAuKte5922f3q7aR
+	Weual7ifTQqpsPOJNGgf81KYhrcUMI
+X-Received: by 2002:a17:90b:5624:b0:3ad:d29c:5e64 with SMTP id 98e67ed59e1d1-3b5e0651439mr8820445a91.65.1796619648212;
+        Sun, 06 Dec 2026 21:00:48 -0800 (PST)
+X-Received: by 2002:a17:90b:5624:b0:3ad:d29c:5e64 with SMTP id 98e67ed59e1d1-3b5e0651439mr8820400a91.65.1796619647673;
+        Sun, 06 Dec 2026 21:00:47 -0800 (PST)
 Received: from localhost (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7967c6bsm42338595ad.70.2026.12.06.21.00.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6321a2ffdsm5306576a91.0.2026.12.06.21.00.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 21:00:34 -0800 (PST)
+        Sun, 06 Dec 2026 21:00:35 -0800 (PST)
 From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 06:00:19 +0100
-Subject: [PATCH v2 2/8] dt-bindings: display/msm: eliza-hdmi-phy: Add Eliza
- HDMI PHY
+Subject: [PATCH v2 0/8] drm/msm/hdmi: Add Eliza HDMI and HDMI PHY
+Date: Mon, 07 Dec 2026 06:00:17 +0100
+Message-Id: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261207-drm-msm-hdmi-eliza-v2-2-844fad3d958d@oss.qualcomm.com>
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
-In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Pyw6CMBBFf4V07RBaxRJX/odxUeggYyxIpxAf8
+ d9tIe7cTHKSe+/JvAWjJ2RxyN7C40xMQx9BbTLRdKa/IJCNLFSh9kWldmC9A8cOOusI8EYvA/X
+ WmrJtS12VUsTi3WNLj2X0dF6Zp/qKTUhLKdERh8E/F+ssU+4nqP4JZgkF7HW12yqtLUp9HJjzc
+ TK3ZnAuj0ecP6vI4zjFJ8JqF7VhhBSicMh6fARIHqkKGRufLywwqCb+AAAA
+X-Change-ID: 20260824-drm-msm-hdmi-eliza-b3da5ff57851
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
         Dmitry Baryshkov <lumag@kernel.org>,
         Abhinav Kumar <abhinav.kumar@linux.dev>,
@@ -125,53 +124,53 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org,
         Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
         linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2299;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2922;
  i=krzysztof.kozlowski@oss.qualcomm.com; h=from:subject:message-id;
- bh=y79C4ypTBWYTAsotqihzWCPNqp3qFGuIsghQpGzfbiY=;
- b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrFj1qDXs747TW/OWY99dMQAMuSg9hbYMEa0fIa
- u25PyHjdiSJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxY9agAKCRDBN2bmhouD
- 12vMD/9Tbcp5JSGoZlUvyANR8vmjqXVY8T8toob2A/boHL6+GYBj5XCtZ0BX8izNS2CG9QCczBJ
- lfI41trqNo8Yg/RUhBp3UpXAnuo0iDt2CZvg7W26LWWDYEdzuGUqBYmnEcDXYKYjCEnvlrFQnmW
- UK3fZ5eIXXirZcPJeJUmB41EeT2g3VsCgQ6S3h/gPRAAXHhewDJ2BqTbPiGJgSyJ3sWS8PwuhKQ
- 1Txx24yRf5dKxjG/wl6mhPzmDJfWVu76Gw/+A5E2/5IY2gdmajsrUWRnTZYcTonrUUzC8MEPH6V
- AWCXfr79mVBCTbs6uKcb4vGJKagYUccZ4GsOO2sDoN+y9lGw0jrpV2hiytmBsNL1SLTY5ZU1BQ9
- PH1ER3QAwfBP8n1qsEaRjVvJG8/DWvxcnb6aW1XN3C5MOeLp+SYy7sntOkp/vfLYi+ytYlOyh4M
- KjzPJwHTWQwgeHNN/iA5iYx6Nl547+WD5sNYztvZmUMEpZVujNE1NyY9CLDN8TQ/a9YHmSHID5D
- Yrhu4i+WYhKUSGvxOcVHvhFerqwnJB2ebSombCQivxjqixtCe+UdETTEnNz0Pm2zZRKT7poHaTG
- F0ZTa8uv8o4rIYTxPd37jieDIwJeHMeFfoY7ZYmxN36JiirAe68A7ybCWESMHJILfIponSwq9iI
- qdie7abQi50Ymmw==
+ bh=8ublTxAyuzLXrbLWX31Jfvm2kjhlCfDdkGvKuGfi6w8=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrFj1ojlWPztgYdz+lSumZBr8gChC7KUqHAdLxv
+ qj7IHn66+yJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxY9aAAKCRDBN2bmhouD
+ 1xOLD/4hjcJIIb9W+UgdRkgrRMSQ16OCmEJXP5TJYMnEXYjZN6xhZOiv3fX5gL2K5ztzLaxm5Gb
+ OAxw9Bp9V6Uu76oK06CMpxUUwg0QRvPkPTx4ORoI94s/rLWl1U5vFJjlug8mzth5t5BDwAHtbof
+ tcx5MLZ9m8RZ859tlC0862yaIdBLzH+jWsVY3jIBZy1WLLh1vDEbVv4bX3QOVDemFrmdHEMOHFy
+ WR4saWJ4Q2iuZ41JpYInxndk1JtVDJPpZKJWrdSMXbzZta3c+FvzrSQ97yBNILznJYp43f64URN
+ gpfMT4aMGaYGyvWjkWy2tGhDh6Zm9GEgpUv4QFqSLyUy7uRuRdmucnOD7jp759yTZtW45BDWCdJ
+ GC7477I17dn7FhXYR5fd79ZnJQsOmrmjm+ZVoT02IVJykQzNU/A9TRZO6IBVjppOsnqDJZnhgGZ
+ uX+qED7z7KL4jI/6QdDB9AgDmZQBznrjfMB/bjAV5YHHKHen3p+eFKcoOEW4hDibGzftK+lAxvK
+ ZUj6bNJai/fp9TCS1vkT/bkHJy5gVqIyYS+Z8cRlLzqjwGNh07gE819qDIhO7mqfuknNHau2AeY
+ TEXTMHyBGazqIXGY+Z54gRWXQ2Z2vCWBsSHgURx4u1XKeMFIS1AJV9RtlM5xBCueMXTdJ9NzOpT
+ shtFHB6v13/OxjQ==
 X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp;
  fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-X-Proofpoint-GUID: 76POkxvMzrX5nKfgKUizPVn4BzBzNRUN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX/P8jB7iSV7XL
- 6Q8z3v+TEQT78b+RFe2ICuWgemiPdfC1au6uvJrKeEbua5dME5wXnzfrBinbaF8sCW/NZHmnELI
- 5MHhmCF4CKp4JCQyEqUn2JFhiAvpilA=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b163d83 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX0d11M6YcAm3P
+ 2kAw2+a/ZwZvgUAkj9MIF7bQPA0fj43yvWHTQ3jbYRhWbCWhkXaM19od5hEi/Xw/G1hvLdeV9XY
+ qEhJwYkyNfhfk8kfA/ik/JJVYBKxCdvEltp9vHmcfo10IgaFxcbQAH47XuwLVpxXp5IKkmzQhBD
+ g4DP1XOv2W8PEJIGMTqI34wF1HuscAdsEqgMk1Pv/V/AK9j1C5CW1ILkIJ9m8T5p4izeincItGD
+ 7VEhzmw3J4yP3tGi6yxvdeUKS2lkTXiu6zdj2wETn9wymYom0HXSPrzqwLmn4Ik+Zq6sB8N3Atb
+ KldTuXGVX1paRIjCejXbEpD3aLZaayaWvQmFCjXTL6jNdzPw7hF6c1Rrjo6DAIShVCRIfTzGNwd
+ 8gYwoeFS0LjTXxFpHPWBaQBXGf/cxusJ1FJCEk4Ntunj69j/qA3vFekIh/q05fdd7Grym6vZUxg
+ +WTxW5qv98uNZj3wkDQ==
+X-Authority-Analysis: v=2.4 cv=NYpzRGD4 c=1 sm=1 tr=0 ts=6b163d81 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=m4uPUOG36isBoBWOdqQA:9
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX4FhstUuA9xlr
- 9vCjGx7ouF1/Z+mbdztSltvSM/N6XixkEulzBmuNn/ojH1h2colrgq3W7DiT9hEqlm6q+dW+s8m
- I3UsQJSf/ay1GEmawKYYtA9M4xDczemuyMr1lwUp+KSgokdsmHfoCg5PQ/sf0ThlPTymN3skGU1
- PSwIt2WJTGZHopwkcctzxT27hgsBgiI0c2Pgm5PpN0qAhUwCMCdnBpQFLMm9DVo39RQxuJxQXjH
- dJp1/GQ98sBkP7z20WrOq6FbbeqlJ/f2Mjfsp7mORgdo0MXXFiEhCFI+BKX2LrqaaS+i3bN1XJG
- rJNvB/rQDJOxLY0tMjMpFS6y6+YxY6ZmQlTQS11jSuR9vYi7oVUss8LV81hSnPoTwRZouIOtLF1
- J/IM7cPHtj7I7+m6j6Or5MTN1FXQ6nlZhXiTUgpZ/Ag4uy7cJJ1OfzWXjmWWkKNeKKQb3xQMnv9
- rpqv8i/NVeuPg1PrVkg==
-X-Proofpoint-ORIG-GUID: 76POkxvMzrX5nKfgKUizPVn4BzBzNRUN
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=2F9TvbxiLr9xKynHWmIA:9
+ a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: SaUqpLheaKSdUPydzzqyFvRQXHb5uvqT
+X-Proofpoint-GUID: SaUqpLheaKSdUPydzzqyFvRQXHb5uvqT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX13eRaIytvd8A
+ Eyf5JMMMKVkiPOmRKt3UqPRC1LABXHQdlRF3gTLvPI/J2mnPlPc1dHZzM0hZ8x2iluLAOXMceRJ
+ B66bFCP2d6QA8mSoQ3ufTpg61OiBVUk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ spamscore=0 bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
+ adultscore=0 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070011
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_210055_487457_5D60FA32 
-X-CRM114-Status: GOOD (  12.48  )
+X-CRM114-CacheID: sfid-20261206_210055_486417_5631285F 
+X-CRM114-Status: GOOD (  11.38  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -185,103 +184,73 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Qualcomm Eliza SoC comes with an Synopsys HDMI phy, unlike previous
-variants with HDMI support, thus no compatibility is expressed.  There
-is no documentation, except register list and register programming
-sequence, and downstream sources do not point to any supplies.
+Changes in v2:
+- Drop applied patches
+- DT bindings: correct compatible in allOf (doubled vendor prefix)
+- DT bindings: re-order properties, use generic node name for phy
+- Implement review:
+  - Handle runtime PM resume and enable failures, as well clock prepare failures
+  - dev_pm_opp_set_opp(NULL) when unpreparing the display
+  - Implement Sashiko review (see:
+    https://lore.kernel.org/all/20260828141923.8E5F81F00A3A@smtp.kernel.org/)
+- Handle different TMDS clock rates, including not-perfectly rounded
+  174499999 Hz
+- Several Snps phy driver changes after more debugging, including
+  implementing proper recalc_rate() callback for PLL
 
-Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+- Link to v1: https://patch.msgid.link/20260828-drm-msm-hdmi-eliza-v1-0-67843277de17@oss.qualcomm.com
+
+Best regards,
+Krzysztof
+
 ---
- .../bindings/phy/qcom,eliza-hdmi-phy.yaml          | 71 ++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+Krzysztof Kozlowski (8):
+      dt-bindings: display/msm: hdmi: Add Eliza HDMI TX
+      dt-bindings: display/msm: eliza-hdmi-phy: Add Eliza HDMI PHY
+      drm/msm/hdmi: Split PHY init from power up
+      drm/msm/hdmi: Add support for PM OPP table
+      drm/msm/hdmi: Add HDMI for Eliza SoC
+      drm/msm/hdmi_phy_eliza: Add support for Synopsys-based HDMI phy on Eliza
+      arm64: dts: qcom: eliza: Add HDMI display with HDMI PHY
+      arm64: dts: qcom: eliza-evk: Add native HDMI
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,eliza-hdmi-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,eliza-hdmi-phy.yaml
-new file mode 100644
-index 000000000000..1d6dc5b2609d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/qcom,eliza-hdmi-phy.yaml
-@@ -0,0 +1,71 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+
-+$id: http://devicetree.org/schemas/phy/qcom,eliza-hdmi-phy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Eliza SoC HDMI phy (Synopsys)
-+
-+maintainers:
-+  - Rob Clark <robdclark@gmail.com>
-+  - Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-+
-+properties:
-+  compatible:
-+    enum:
-+      - qcom,eliza-hdmi-phy
-+
-+  reg:
-+    maxItems: 1
-+
-+  '#clock-cells':
-+    const: 0
-+
-+  clocks:
-+    maxItems: 3
-+
-+  clock-names:
-+    items:
-+      - const: iface
-+      - const: ref
-+      - const: xo
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  '#phy-cells':
-+    const: 0
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - '#clock-cells'
-+  - '#phy-cells'
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,eliza-dispcc.h>
-+    #include <dt-bindings/clock/qcom,eliza-tcsr.h>
-+    #include <dt-bindings/power/qcom,rpmhpd.h>
-+
-+    phy@aea1000 {
-+        compatible = "qcom,eliza-hdmi-phy";
-+        reg = <0x0aea1000 0x1000>;
-+
-+        #clock-cells = <0>;
-+        clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+                 <&tcsr TCSR_HDMI_CLKREF_EN>,
-+                 <&bi_tcxo_div2>;
-+        clock-names = "iface",
-+                      "ref",
-+                      "xo";
-+
-+        #phy-cells = <0>;
-+
-+        power-domains = <&rpmhpd RPMHPD_CX>;
-+    };
+ .../devicetree/bindings/display/msm/hdmi.yaml      |  67 +-
+ .../bindings/display/msm/qcom,eliza-mdss.yaml      |  96 ++-
+ .../bindings/phy/qcom,eliza-hdmi-phy.yaml          |  71 ++
+ arch/arm64/boot/dts/qcom/eliza-evk.dtsi            | 103 +++
+ arch/arm64/boot/dts/qcom/eliza.dtsi                |  94 ++-
+ drivers/gpu/drm/msm/Makefile                       |   1 +
+ .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h |   8 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c  |  15 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h  |   3 +
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h        |   3 +
+ drivers/gpu/drm/msm/hdmi/hdmi.c                    |  44 ++
+ drivers/gpu/drm/msm/hdmi/hdmi.h                    |  27 +
+ drivers/gpu/drm/msm/hdmi/hdmi_bridge.c             | 149 ++++-
+ drivers/gpu/drm/msm/hdmi/hdmi_phy.c                |  28 +-
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8960.c           |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8996.c           |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8998.c           |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8x60.c           |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8x74.c           |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c          | 740 +++++++++++++++++++++
+ drivers/gpu/drm/msm/msm_drv.h                      |   5 +
+ drivers/gpu/drm/msm/registers/display/hdmi.xml     | 140 ++++
+ 22 files changed, 1570 insertions(+), 29 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260824-drm-msm-hdmi-eliza-b3da5ff57851
 
--- 
-2.53.0
+Best regards,
+--  
+Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 
 -- 
