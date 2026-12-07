@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEDE606A335
-	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 20:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD9160A2607
+	for <linux-phy@archiver.kernel.org>; Mon,  7 Dec 2026 20:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JASaMb8Y;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmsbDv8R
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZC3UUgnG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HifqFCqj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,59 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bhvvCEZrNiOldqnL6CCWHVIo1h+TxhRdD8gLdfJ7rQY=; b=JASaMb8Y3O/pHWg9lRY2+3Ru8K
-	5UYYa8lO69NWa79syhFqW11l+nDG0MUI0Jc8KYanxrpE3xQPP6lNWXmuPMsivCnWc0yFIfLYyibEd
-	ssBrbKkFDqmF3/n9IDRXZ9GJMQ/JITdjMRT30pAJ6Ygg4dY4hXyCoy2lrPyWYxthRS0ikTI+aw+pm
-	kCQdRhL6Q31NiM6aWgTFmCKS1VNplMDAz7wp+wdaQ/Z51CR5U+LZe+afQbRda5yqiGJqR16kEc5zL
-	fKB66G9oUbywmtfiGxFNi2JtniW4tH97vtvegxUfyAxOcobNu60JsjJOQWFDKHH8tedGO6Hyrwsvw
-	6Z2VfFUw==;
+	bh=A7SoHsm/7+9ZMYP+twH4KONoh+Ly5gKOMeAY7FtqwaM=; b=ZC3UUgnGLD/tgGqeHNCjZHUdHc
+	FHgRqgCO0jCuRrqH4JdvbHlto+7nw5+IGvui9QaQAYO4OUW2Hj+VVAt165IrqYGDcQq3gE/cxdMfr
+	jSHdwDRE/BwdqvXAAZ7TR1ogwcZjTPGjH1Jvb9HspR3/IanwqHH0x/weje8qII7u3hTP87Z3YWj/i
+	ne64OoA6+Je7aTmcF5y0v2XsODhMxLI8ykOrkCiPiUZ+OXGmsoo8zS9jh/2ZfnUK/E3Gj9Lo+rynd
+	TwlffyhrwucZk3uwrrd/MeyNhrNWhuhQekQcpRoYl4ZZL8u+9X5uNbYZ/CTPQamr3k9r2IGyM6qtw
+	0yr+hG5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafHO-00000007Dwo-2QzA;
-	Mon, 07 Dec 2026 20:25:46 +0000
+	id 1xafTU-00000007FgT-3ILL;
+	Mon, 07 Dec 2026 20:38:16 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xafHN-00000007Dvf-0Qrc;
-	Mon, 07 Dec 2026 20:25:45 +0000
+	id 1xafTS-00000007Fg3-0MjQ;
+	Mon, 07 Dec 2026 20:38:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4ADB961E77;
-	Mon,  7 Dec 2026 20:25:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B742B1F0093B;
-	Mon,  7 Dec 2026 20:25:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2FC8A61944;
+	Mon,  7 Dec 2026 20:38:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921011F00A14;
+	Mon,  7 Dec 2026 20:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675144;
-	bh=1x0RgS6h+sLUh30oMO4fm4hv9jaUGGonHtE5bA8TGFc=;
+	s=k20260515; t=1796675892;
+	bh=j7qeTw34CYXx3HWNvBWb2VnHQN9HGSAckM4iNabo5B0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PmsbDv8RuhsDaLDRFfBiEtVmeEJ4AWeJlDNp0X51yCJYWI918BSy6MiQUmyIr1HzF
-	 vg7O+EDlSpbsM3tL0cjiQXPCwDRw4PD0jXb8Ct1SP8FRQG0WT03/rY/jBU1426wQa9
-	 FyMg3ouyfTxcknMhZIwgQBlisZTm+UWn6qpXV0ilxZkJvYkevrlpb5vOqlCvPa0A3X
-	 hRAWC25QcTzAmb1Bv1JBr/DgAA7Z9b4OZ8bWAQ8o1F4BXrXVxdoimGyyHKsXoFobwq
-	 mtXZUhQ5BL3kOmqgkWnH4lZjfbYE+rl9DJcxF7m2j1MoTSK8+YV9w6nkbZgOPkBpDy
-	 rUXh8ZndNnuGA==
-Date: Mon, 7 Dec 2026 14:25:41 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Lucas Tanure <tanure@linux.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	b=HifqFCqj1g9J2/2TydK9KynRKekygS346Ba0PXGs0lHZ77BnzyzS1ZbRviY2AAv0B
+	 XPrHMQiG+FPOt+996rnP8uvsxtVGlzVkY0OkBWrj+F32nMxwjw59cw33srmEZXbuJV
+	 0PvO12dsZryc40c5fCp2FjE/krFcefE+19GbBTvYPRJBNZOL0VpgjqxtELXY9LiZ/1
+	 0rHIo+xX7pKfP8PSEmQeDCAOtqYgSLo5Z/n3rfOvRYsncB45KxwxFvibuIchxYYuAw
+	 nW+/5U55PtdNXQkcKDf7/txVfUanzzqkW0PwVpeXtNRqh6FMVyVuJfZqUI4cC9yLlK
+	 vJYLBZwMRVOsQ==
+Date: Mon, 7 Dec 2026 14:38:10 -0600
+From: Rob Herring <robh@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>, linux-phy@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 7/9] dt-bindings: phy: amlogic,g12a-usb3-pcie-phy: add
- the T7 compatible
-Message-ID: <179667514139.3268250.5413900284116362615.robh@kernel.org>
-References: <20261129092810.146043-1-tanure@linux.com>
- <20261129092810.146043-8-tanure@linux.com>
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
+ Add Allwinner A733
+Message-ID: <20261207203810.GA3287559-robh@kernel.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+ <20261130011623.3475209-2-alastair@d-silva.org>
+ <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+ <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261129092810.146043-8-tanure@linux.com>
+In-Reply-To: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,31 +87,66 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Sun, 29 Nov 2026 09:28:08 +0000, Lucas Tanure wrote:
-> The Amlogic T7 has the G12A USB3 + PCIe combo PHY, but it is not
-> described, so its USB ports cannot run at SuperSpeed.
+On Tue, Dec 01, 2026 at 10:07:49AM +1100, Alastair D'Silva wrote:
 > 
-> The T7 PHY needs different settings, so it needs its own compatible. It
-> also has a second reset, for its register interface. Its USB 3 lane is
-> tuned through USB control registers outside the PHY range, so it takes
-> them as a second register range.
+> On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
+> > Hi Alastair,
+> > 
+> > On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
+> > > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
+> > > to the two PHY reference clocks.
+> > 
+> > My A733 PHY binding v2 [1] already adds this compatible with the D1
+> > fallback, and Krzysztof acked it. Your patch adds the same compatible
+> > without the fallback and requires a third clock.
+> > 
+> > On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
+> > specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
+> > left enabled by firmware, so this doesn't establish that the clock
+> > is unnecessary.
+> > 
+> > Is there a manual reference or a test showing that the PHY needs
+> > this clock explicitly? Could we keep the D1 fallback when combining
+> > the binding changes, if it's still appropriate?
+> > 
+> > [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
+> > 
+> > Thanks,
+> > Vinicius
 > 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  .../phy/amlogic,g12a-usb3-pcie-phy.yaml       | 46 ++++++++++++++++++-
->  1 file changed, 44 insertions(+), 2 deletions(-)
+> Hi Vinicius,
 > 
+> Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
+> an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
+> 
+> - With `CLK_BUS_OTG = 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
+>   (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
+>   is unaffected.
+> - With `CLK_BUS_OTG = 1` (even with `RST_BUS_OTG = 0`): `phy_ctrl` reads
+>   `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
+> 
+> I also booted your v2 series on the OrangePi 4 Pro without
+> `clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt = 0`) and
+> the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
+> 
+> I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
+> fallback. Since none of the four A733 boards enable USB0, we can leave
+> `CLK_BUS_OTG` for when PHY0/USB0 is used.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+No, Vinicius' series should be fixed. We don't want incomplete bindings 
+nor patches that don't apply because of dependencies.
 
+Or maybe this is another case of needing a bus/interconnect driver to 
+manage bus clocks?
+
+Rob
 
 -- 
 linux-phy mailing list
