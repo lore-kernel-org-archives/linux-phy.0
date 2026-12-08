@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE76606A31D
-	for <linux-phy@archiver.kernel.org>; Tue,  8 Dec 2026 03:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E62E606A32D
+	for <linux-phy@archiver.kernel.org>; Tue,  8 Dec 2026 03:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NeyWJDIH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EvBDKRHH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GTVT52U9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQPE8UDF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U1Q3q7jy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KxpYjbXm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,91 +15,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LcaM1kkXHeffr+MMOZ9ykt0HNHrDMdSOSAGabPI0uZg=; b=NeyWJDIHTEDaK/UnmGlQMFalmO
-	9+pNhqecw1Y1d/G4X0BTtb+OCjxjWzmuPJx40CHUabJSK0lFLKZf/XICFclzjzXKu+xVXYNqfErqG
-	ZLTHdD221EyyaLtKfZktLtfo7PUvUR10Sa+0XWd6GTTsJ1lJWnK7ru6YW1/ayeKkDyBENWwRM1rAp
-	zfhopoW+6/4rJ5gTcX6ZZhXVBQiMl96Pyl+y6o8o0+dYh93RmFEdm1/O+RLL2NNVtUP5VlWaBl3oI
-	PhRfnsVRdFYlMFYjX76psCwf4qYw3vbmO8GASQ9EhWaVHBn+LV/GS+swzoP4yBzs3BkQvyRuYvsF4
-	cukB/47Q==;
+	bh=P9U8TJA4Gv5LG3/+xmwJWtK9u7BezfR8dNXoeWiDyaQ=; b=uQPE8UDFAlfH0h5NYxx+ySDrkX
+	WbPBvj+0T2sAg8h2JlkIvYnlubXuGnai6k+MP4XKvDOBjlQjQw8Vqg7iie8rG2BMp+rxxIAQAlb/N
+	Sdtm7S5THu9SOtgKz02wB0ZLghOMmwvxrwKE4101icg+aWCP/Nvkgax7fxD8haOGr/LhpiP9Mowfn
+	7MBIUphmC8W2XoFwGxNL7Pb2U7fr0GJfEoxRUSf+WkFeB9VoEgPhMDuZC0SHjJo52dguuxesO2UWV
+	9CHzFuQdsVPkKKbF12lMBDhqLbCUZxqWUOzUYiMvhPTww4x2Y/lhwwXGn6gcqHxbpMPLIzW6mSaFF
+	uIpmr9KA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamAQ-0000000872n-301J;
-	Tue, 08 Dec 2026 03:47:02 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xamAY-0000000875O-3G1p;
+	Tue, 08 Dec 2026 03:47:10 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xamAM-0000000871L-2uPZ
+	id 1xamAV-0000000873u-4189
 	for linux-phy@lists.infradead.org;
-	Tue, 08 Dec 2026 03:47:02 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDL6L1299506
-	for <linux-phy@lists.infradead.org>; Tue, 8 Dec 2026 03:46:58 GMT
+	Tue, 08 Dec 2026 03:47:09 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDbP62547890
+	for <linux-phy@lists.infradead.org>; Tue, 8 Dec 2026 03:47:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0/+Wa1AE3FkjzKzsjfEGbCUZuGkJ4th30CL06wkLeRI=; b=EvBDKRHHV3mnXC4w
-	VOso4AUUpKlnsn/KixPK+1uiDw2XKhI/Ja+TE2ccC0Oo7jWsU8JMkedBB7fUDApl
-	Kc9Vwl/1HIV5DPSV8OFTmEuOMpCb91a9ySx+IfZ9dvcTHyAPqo0i6BTwdHD2ePrU
-	3/3l8phBMFq40ku/NZC878SoNTmGxfQXsV7eJVN0lCgBG5es9pIbZthIXavMQ3Z5
-	LleWyvDCDBSVbFi/mxXx/ECkERvO4IZKQiVJJVPPYd/HXW1hMc5BWQlHKpNmrdqm
-	+HR4O1vamH9cu4NKFVa11hVOUx62dtYWFZFC2oneSQf2Auloifri2usLSXkuAS61
-	vUVD+A==
+	FFy/2cZYNKBXnypCYQPq6UiRKF87uk/dgnZY2clzo58=; b=U1Q3q7jyhaPvq4b9
+	vwtE5HHyeNvG0oVceMHCQrxvZoUP2mj16VvRYyqLh0/eXleQVICjU5LHsagjurdJ
+	WpseOcs5NvNXJAvi9E+J8gEkeS3boklfC10m+W2gv22+H7l2zeWnbILi1bmPVk71
+	aiyprpXldyFnPCM5jCmn/9UHbhEIwRYIJiylwu2C+mKKgRAn68OryWc8YhmHuYhc
+	IEVWfrczr4NIJ7H8ezOPkdqp5fchczrnmrpcT8jN6YWpBkFIhIwiCCwSSQKC17FP
+	XMF0DsW9Gbg3cLuEL7tlFaIeQTPiyEk45EVKpRwx7avRqCzChmEJdWXPwxbAAHr1
+	qFHPLg==
 Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduewbtqs-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je2j39qh6-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Tue, 08 Dec 2026 03:46:58 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0329e57eeso3737575ad.3
-        for <linux-phy@lists.infradead.org>; Mon, 07 Dec 2026 19:46:58 -0800 (PST)
+	for <linux-phy@lists.infradead.org>; Tue, 08 Dec 2026 03:47:06 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17b9759d2so54700895ad.3
+        for <linux-phy@lists.infradead.org>; Mon, 07 Dec 2026 19:47:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796701618; x=1797306418; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1796701626; x=1797306426; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0/+Wa1AE3FkjzKzsjfEGbCUZuGkJ4th30CL06wkLeRI=;
-        b=GTVT52U9gvxAO6UupW0k6aYviMLpe5LVHzNn9Q7aLyV2TBZ3FtHLAFINctr8AbfiEF
-         n8qyNBGl104aHn1oRgfI4DnD7yr00oWR80ka9c7y8jMLuNIFaKlWlkHsPKrweo+FOSOZ
-         Q0sH0ri8UwZMXr+VM04LmQFMg1DoM+McYYZlZvRdRWVAwygM1s8XSGmEfa0hopAeGQmW
-         A3N4AN6wpCBg5n88TVkspVjKduBRxZ2RxgpY4xP0UrnBT4EW2qdZUZ0ZEqCWVbWzeM+e
-         mGgX65eXIPcBoNag3lmSbFfges4dK0d3E+h2uXq1A2wwAtYPqnATPntCxIsy5v6Jdi7F
-         CL/g==
+        bh=FFy/2cZYNKBXnypCYQPq6UiRKF87uk/dgnZY2clzo58=;
+        b=KxpYjbXm+7UUX5laOhJxskn432lJ8HNltiGGGIJHWb0eY3Z92foKiG1DXE/KOik3Ch
+         aG/40QVpDyERibP58FTd7cBa+MHlgqU921ZwNDfgKC9xHJY3Bbyeq3O7Qtye2hasmWTp
+         QZTi1QE7ldrKBdK7rrx6HFKT25qkfodFRr/LBe72beYbogClnEjk5Zs7CFRJhCnj5LHF
+         t0sXeZodsEh8yq+cbQ/QXbQUwKZSo08gRMknEHNcHh9+CmcVDR2QOwuZCxNaX9yXF3Nn
+         YaN7UKxL5PFIL4/L3eQH4/vOJKNX1mNYZ4xRWSzQG5NtNw25LzGVYwaMhVH0ZaYjhWn8
+         2XEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701618; x=1797306418;
+        d=1e100.net; s=20260707; t=1796701626; x=1797306426;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0/+Wa1AE3FkjzKzsjfEGbCUZuGkJ4th30CL06wkLeRI=;
-        b=jGSoY5lQFv9aMZWpf6zbn5SmAPs2zHNDeIUjqkxaRktjJ0zZDp5u2e/C+wUnabpkla
-         fvvWsBejc2i1FIBOB+uFYJ4MUQNm3RAG5Ex6njDe9nlmnifeNl0uUCFc1mbOPpnR1/pe
-         Aiu7qfaA1HEQimGG3NUk1kAHm7FupyBGrkL3nU8iHXbOP6pcXQM8/FbEhXvW/V86BW7v
-         ZrskJpGVRa71tF6mO8v+jZWk4PYV3dPaQv1s3mrzDo/rRDRfVilEGBdh2nj17ZhysyzZ
-         /NzrTAWKrjyRR3dKZ9gZ3OugcK88hQz17T+YUWoRlUjptp0jETVd0SpUYf2SzG2JB5pv
-         wCpw==
-X-Forwarded-Encrypted: i=1; AL+hErGVJwe7ZDliz+hRxggHlHF+PGfdmO1hi/1I3CnBODGigcfdpYrNH9h2A/GN23AG/PHfCtT6RsGZn/I=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEpjWbVz7dM18BToCOWlNOizsLEADxKAtidkqZ8wpNBmqd+Wbvh
-	m5WjYpvMiiHIginZtNqd2IbtEDuzAhOmUkCI4rP+/Lat60V8+rO4iCpAygkSnKM/043vGLf/XAF
-	DE2tJJUgXoSAlfiKIw7Nq/Omfn5c7BWE9VQKZcCbkO9/jt69ZueTI3t7dwcw6ulDY1ml/
-X-Gm-Gg: AZFdTZduxVFsnAVDrE0P7fsxtWRWmkHG3Feura4GY//nvPAXB4EJxC19PpIxyEkBkFY
-	fCubC3+x6+EuVSxKcCtOOYg+TjDviPzIgWqXftgZHFPiZtWTFRfal518sKiJ2M3/A7daAoyTiMi
-	YWMzX0bQmU96KAmQYJn05ptNY5Ja9ijZcTyr8XQLfxpDb4Nsi5yMa1vMMdNkGGI10sn96OLBh7t
-	0soLRAeLVHZ0nHbSO6keCPJpf3F68sC97Af2QPDHQpjrSZUTBFTEr1So0IZfSM8i2NMf5lmU/09
-	ZTki8Oe/Q/3Zmd//RQB+cCV9L5xDC72Rp07ojOAOsPvob4MAYZm6SYw8GCwUvXUPrBkn2bkJCmN
-	tpJH2DrWRs96hsjINxxVJ+itzhMr9Ysdk7+V09vZsVFE+6FxWmJBhqLTflnbVD+dsS4kWP7wm+s
-	dWd6zl
-X-Received: by 2002:a17:902:ce07:b0:2ed:e22b:77a2 with SMTP id d9443c01a7336-2f1ba225c8cmr113468885ad.55.1796701617581;
-        Mon, 07 Dec 2026 19:46:57 -0800 (PST)
-X-Received: by 2002:a17:902:ce07:b0:2ed:e22b:77a2 with SMTP id d9443c01a7336-2f1ba225c8cmr113468645ad.55.1796701617122;
-        Mon, 07 Dec 2026 19:46:57 -0800 (PST)
+        bh=FFy/2cZYNKBXnypCYQPq6UiRKF87uk/dgnZY2clzo58=;
+        b=qGd4jdZjpaDyitZhBDLVxOljH9hy9zzHdN/WR/y1AHGcGaBUFSFqqgC83+HzcGpEho
+         wlqItz+FTmoArVIMASlpkOphP2tmtJnUT5Sbv9XTXPdaQ+8/CYkfnY6v88tcpZ3qnOqc
+         2avUqV//nh901iSChl83uYJTb7PPKGGPMM6T6qN2DgjB8xiDgj2Kej/doJGM0kgZJS5Y
+         aZWJTY7g1ojczGKp+OKE2yOpBBX3IcxSP0GBFMRUUdiSgLemgIa8/slQr3WKL4je3v9X
+         H/tDo4wZJZu7XBFmc1n2qI/WsYIhAx8XajRcWSTewstd6G+v9h2UoJJioYYnBGgoojdd
+         8Ycw==
+X-Forwarded-Encrypted: i=1; AL+hErGH68QJlxbUhBH3mcDp8IevFZC9LurMu5iBXlYLi/x/+jwKXG3fGBhL1J7ej7r6HcSWpKohpNQsKQk=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEU+p4m5SlmBV6I10Mp4+PfWokbjt+lGmNl2NyBG2C3L32ADklc
+	bS3+Heo4PBHvygWEY4B4dkyTq98z9gBVUvno8VIoRayDjfJn4uSVmD/uqwBbHNLDQHrub/1wDqf
+	Q42BvN6xrcYvoU8mjSeiJbBBdVwHkd+l4zgz6ixh8pwmJNVprwZ5zC7a8yhsF9aA1EcOD
+X-Gm-Gg: AZFdTZeoH8H/xUxw1HtYBH/jdR45ZvwlO1pMWm/fX9zaG8vn4TBqMIHpyPWSeOs9vrz
+	1vpFlH5X9u+4TgAV0jZZJJkiW0rYAjyRq3P//V512SUgLWnC7Piw4Jv0SkaJJ9odWcL/dv6htJY
+	mgXCe53FejHfdKgusAyloRmjMvsaW2V45AVHIaj7U0frI19X6xRXDXotVfAyrfEI2Y02raNygM0
+	bo19B9Ym4L6tJxVhURxm/ZyJ6pFTNR9sTSMgKd2TPwjFM4TJS12RYimWXt9m3LAE3IeUOykPeQ/
+	mhGZGlYaWQfZ/jKJ5YEIpzaFdUElcKsFfulBfCSi9ZdWJPHaseAhdRKIxih3EQu5v9DcNoC+MGO
+	qJl9BIwHEaFpVUyFpDhTKHxzBioc/+C1kwXQov0OYc/0UwuvavwhaUaAK/bvzGVPdqkQa5ywAFP
+	yIMjSX
+X-Received: by 2002:a17:903:468e:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f1ba226089mr113521215ad.55.1796701625551;
+        Mon, 07 Dec 2026 19:47:05 -0800 (PST)
+X-Received: by 2002:a17:903:468e:b0:2ed:a96:8a03 with SMTP id d9443c01a7336-2f1ba226089mr113520885ad.55.1796701625062;
+        Mon, 07 Dec 2026 19:47:05 -0800 (PST)
 Received: from hu-jkona-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm58800275ad.46.2026.12.07.19.46.49
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm58800275ad.46.2026.12.07.19.46.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:56 -0800 (PST)
+        Mon, 07 Dec 2026 19:47:04 -0800 (PST)
 From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 09:15:57 +0530
-Subject: [PATCH v2 6/9] usb: dwc3: qcom: Add support to keep GDSC On during
- host mode bus suspend
+Date: Tue, 08 Dec 2026 09:15:58 +0530
+Subject: [PATCH v2 7/9] phy: qcom: combo: Keep the PHY GDSC ON during host
+ bus suspend
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261208-usb-pcie-gdsc-suspend-v2-6-9d9ef2e48434@oss.qualcomm.com>
+Message-Id: <20261208-usb-pcie-gdsc-suspend-v2-7-9d9ef2e48434@oss.qualcomm.com>
 References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
 In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -121,39 +121,39 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
         linux-pci@vger.kernel.org,
         Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-        Prashanth K <prashanth.k@oss.qualcomm.com>
+        Prashanth K <prashanth.k@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.14.2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfX/6DbxoZKGA87
- /cgN8ZYeZtQO+MVoUrtxr9OuTcz1wEhibMipOZHx2a/bdJnV+j2xEmyw3LgqnZcfW0inHx2Zl8c
- AzVLVF9omErSto4WdAcKcmAP/ipKLJWbGz/yRQtDS+cxl1O1B+zv+hPO29C7CHO71pe25EllHAp
- m2MutYJJuc75/1kCAPRp8VItcSoSSSvj4j55Bl9O1isRzYW/qF1lzj1lVnwOmbd2nZVRbMeEoEq
- CwzjqRZshHo5sD0H4ShDqFlUaCuKQmuHFnyZpIR4YKk6luOQW2lWPwSr2qdYT3gptLw71cmaxza
- vFP4zsLjqDtlS+FHvga7b0GVO1CQ6rF6v/edfxHfasGNN2GLJI5ZDlUcaGRN9O2aTc2b5hz1Rlp
- TSBGk3ce5bbvhxKTfMPHtrTc87tkUP+j2OnPz6OvV4GgE5wNrxCgxS26kZsJIIF4rpgGwYuKW2/
- bdS86+9i2xEt1wiuEww==
-X-Proofpoint-ORIG-GUID: JWLwHc3mHMMzLKWSden9xTAZpKuBg0fA
-X-Proofpoint-GUID: JWLwHc3mHMMzLKWSden9xTAZpKuBg0fA
-X-Authority-Analysis: v=2.4 cv=EYhd0/mC c=1 sm=1 tr=0 ts=6b177db2 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfXw+WPBz28oz17
+ AFBBT9ThOy2XG5P0vq2EzXXsZzXeI0x6bI5WWnDfCWd+NNOtjWakxu4FqhXvaTxWoIEG1OLk/KO
+ ttkU3s99YcfOsHw2A4QEm9cZaO95WxCwTqLXH0jLso00dqjilvLQ5pekTQ8TDFCvHIUFurovcBy
+ DEEOZlwy+n3M5PKchO/ha1iHLsGZ12VHcLRzGI00pm03SWDDQBCMyxH0CbA6bjqIPFrXhmVPsN5
+ z+ax6ifoHoYjJKG52tTsDivW44YTVHcojTW2n/IzjDGgz4SptshhDpu/WfSeGC0Wpl3tU+MsE4P
+ coQy82XTHK957ynhAF12gjdNg0iiKDBeHgUfdhGNrSjbJp0yx9fuSXL9kBz4QPNzHrVM+3/exeM
+ 8w54M40Cu297rHSx6GJ+YXocwjfCWE/73RT++RqxgjjgrQdFKqp21lvvYq4bUoZ24p4gck173gR
+ n5hAyJK9zdTDmgsaSTQ==
+X-Authority-Analysis: v=2.4 cv=JdspPkKV c=1 sm=1 tr=0 ts=6b177dba cx=c_pps
  a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=g78jQFkTSXp5-VZghQ0A:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=-5rFW9DF29b7OOe1maEA:9 a=QEXdDO2ut3YA:10
  a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfX2sPk3lFadBTC
- I+1Ige/MZDvVfs5zy5S9s9ottrLXls+CPX2ShWXOuIDQeukgiLIPBFg+k+6vHRN4cqHHOTJyh0X
- 2v81cQ5YIlM2+6cdLaqTluWCkR2Bn5c=
+X-Proofpoint-ORIG-GUID: kZsv2OFWnnYBdTn4Axb09Xn6gjvsznq2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfX1VsgEnfjK3gD
+ HavSlYhm9QRNvJlIxmSzT122nFdrFAk1iXwhG2EBa1/AHvtPGtAXy8vOSIJKLMHvvT8NnAarixB
+ zfco4XmqmEZbPXy3T1hJB6+jCZqa5ZY=
+X-Proofpoint-GUID: kZsv2OFWnnYBdTn4Axb09Xn6gjvsznq2
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 priorityscore=1501 adultscore=0 impostorscore=0
- bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015 lowpriorityscore=0
+ lowpriorityscore=0 suspectscore=0 adultscore=0 malwarescore=0 impostorscore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 phishscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080014
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_194701_033326_082677FA 
-X-CRM114-Status: GOOD (  14.82  )
+X-CRM114-CacheID: sfid-20261207_194708_182393_742FA309 
+X-CRM114-Status: GOOD (  15.85  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -174,52 +174,76 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+From: Prashanth K <prashanth.k@oss.qualcomm.com>
 
-When we perform suspend in host mode, there is a xHCI crash seen on
-resume. During bus suspend use case if the device is wakeup capable,
-the GDSC needs to be kept ON to retain memory and avoid SMMU faults.
-Set GDSCs hwmode to true to keep the GDSC ON during suspend. And set
-it to false to ensure GDSC is turned OFF during cable disconnect or
-non-wakeup scenarios.
+Keep the PHY GDSC ON while the PHY is runtime suspended in host mode,
+so that PHY can resume without losing PHY state.  Allow it to turn off
+when init_count is zero, or when set_hwmode_dev() isn't supported.
+This allows PHY to consume lesser power when nothing is connected.
 
-Co-developed-by: Prashanth K <prashanth.k@oss.qualcomm.com>
 Signed-off-by: Prashanth K <prashanth.k@oss.qualcomm.com>
-Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 ---
- drivers/usb/dwc3/dwc3-qcom.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index 850e377aaab6bca8f411f0bbb6f8dda5de8baffc..0b514a6b2869150807ffad28ef4c04da42bb4067 100644
---- a/drivers/usb/dwc3/dwc3-qcom.c
-+++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -13,6 +13,7 @@
- #include <linux/kernel.h>
- #include <linux/interconnect.h>
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+index c560accce5ed637594c25e82b52b5541bd68a542..cdba749c0649aff7ba19782dd359eb0b646632b6 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+@@ -16,6 +16,7 @@
+ #include <linux/of_graph.h>
+ #include <linux/phy/phy.h>
  #include <linux/platform_device.h>
 +#include <linux/pm_domain.h>
- #include <linux/phy/phy.h>
- #include <linux/usb/of.h>
+ #include <linux/regulator/consumer.h>
  #include <linux/reset.h>
-@@ -410,6 +411,7 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
- 		for (i = 0; i < qcom->num_ports; i++)
- 			qcom->ports[i].usb2_speed = dwc3_qcom_read_usb2_speed(qcom, i);
- 		dwc3_qcom_enable_interrupts(qcom);
-+		dev_pm_genpd_set_hwmode(qcom->dev, true);
+ #include <linux/slab.h>
+@@ -2592,6 +2593,9 @@ struct qmp_phy_cfg {
+ 	unsigned int pcs_usb_offset;
+ 
+ 	bool invert_cc_polarity;
++
++	/* true, if GDSC must stay enabled while this PHY is in use across suspend */
++	bool toggle_gdsc;
+ };
+ 
+ struct qmp_combo {
+@@ -3432,6 +3436,7 @@ static const struct qmp_phy_cfg glymur_usb3dpphy_cfg = {
+ 	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
+ 	.vreg_list		= qmp_phy_vreg_refgen,
+ 	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_refgen),
++	.toggle_gdsc		= true,
+ };
+ 
+ static const struct qmp_phy_cfg nord_usb3dpphy_cfg = {
+@@ -4723,16 +4728,25 @@ static void qmp_combo_disable_autonomous_mode(struct qmp_combo *qmp)
+ static int __maybe_unused qmp_combo_runtime_suspend(struct device *dev)
+ {
+ 	struct qmp_combo *qmp = dev_get_drvdata(dev);
++	const struct qmp_phy_cfg *cfg = qmp->cfg;
+ 
+ 	dev_vdbg(dev, "Suspending QMP phy, mode:%d\n", qmp->phy_mode);
+ 
+ 	guard(mutex)(&qmp->phy_mutex);
++	dev_pm_genpd_set_hwmode(dev, false);
+ 
+ 	if (!qmp->init_count) {
+ 		dev_vdbg(dev, "PHY not initialized, bailing out\n");
+ 		return 0;
  	}
  
- 	qcom->is_suspended = true;
-@@ -426,6 +428,8 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
- 	if (!qcom->is_suspended)
- 		return 0;
- 
-+	dev_pm_genpd_set_hwmode(qcom->dev, false);
++	/*
++	 * Keep the PHY GDSC ON during suspend, so that phy can resume
++	 * without losing its state after host mode bus suspend.
++	 */
++	if (cfg->toggle_gdsc)
++		dev_pm_genpd_set_hwmode(dev, true);
 +
- 	if (dwc3_qcom_is_host(qcom) && wakeup)
- 		dwc3_qcom_disable_interrupts(qcom);
+ 	qmp_combo_enable_autonomous_mode(qmp);
  
+ 	clk_disable_unprepare(qmp->pipe_clk);
 
 -- 
 2.56.1
