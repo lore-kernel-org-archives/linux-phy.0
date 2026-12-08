@@ -2,86 +2,211 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DFB606A31D
-	for <linux-phy@archiver.kernel.org>; Tue,  8 Dec 2026 17:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BFB606A330
+	for <linux-phy@archiver.kernel.org>; Tue,  8 Dec 2026 18:12:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HiY30E+e;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ADIvGl7S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tK0lgDGO;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Fqi7rba6;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SFP28K77
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:CC:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gIRQ3vmbPK6IwgquwehrjrCo9D6rq9P3g4OZYOXOs6o=; b=HiY30E+em6Y5WoRy65Y1LoStQ9
-	uPyPcE6qywdRIizA5vAVizas3O0sd51586daY+lIRZnhKtnbBgra8Yd5ODewaEkDvU0QgZA1YEciI
-	Ig1WCunDQ5Ua9JOvWLs4Chk6xM8ku9Lh3kJRFz4ipsHcdYw2r3kr7bzu/pUQyWq71YiiGEXbyL6Sp
-	COxg3joyMFme7c7RxZQnHR++GCAw25LEO1OIfwZ0r0jx299JkJKKuuv3IvbqmHQ0mZoAwT+VKHpmk
-	Y29+j1187ZenabKtsUOBgvN1/sSQO5115Kj3q/aXUHcIN07x+myp+LXsqqAT4lDPkufoDec+tTdL2
-	tNo6FQSQ==;
+	bh=0te5kLqOaYETiipdA+hEU7kD38QA4vW9k6IsSJVW+SY=; b=tK0lgDGOPJUwAbGLrfMmy3kK6y
+	CDGRplIQMSwNd1u0NkPjEctIXSdItUb7ytfR8uLG7n2TfRjVL6acytPgByvf/Mn0xA2eXdvzxCwm7
+	YXmt34VKR/a8TuTeDKZDBaN4ZL+FxIJ8colSwUkrZN5ACk0VPjvg+2fiProseKagnUuE0ZSnT53zG
+	JMjGUHjI42TmauRS9w9gCOUIdwVZsJJ4F32HZPk2m1dHVJ3+07riAJdH6zIWSJlSJX3uXExDpY4hi
+	R75Mjeoltq0ezEkIpiFLixcxaRRnDb+M5/LQYyZCHcDwJ1AbblCSRwOQKEAvqQwmt+HtzOZuEQgej
+	vmnRcmHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaz8W-00000009qPc-1Bu4;
-	Tue, 08 Dec 2026 17:37:56 +0000
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
+	id 1xazfv-00000009whb-40cM;
+	Tue, 08 Dec 2026 18:12:27 +0000
+Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaz8N-00000009qND-3cIn
-	for linux-phy@lists.infradead.org;
-	Tue, 08 Dec 2026 17:37:52 +0000
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261208173743euoutp0185de326be3dadf2bca483d7da81d1290~vV__5VMNk0806808068euoutp01Z
-	for <linux-phy@lists.infradead.org>; Tue,  8 Dec 2026 17:37:43 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261208173743euoutp0185de326be3dadf2bca483d7da81d1290~vV__5VMNk0806808068euoutp01Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796751463;
-	bh=xKLP7gcUp2vE1Q18glogmCgSpDOWLtkXGbWeFCtWGAk=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=ADIvGl7Sh8vl73cKXNGEhemAptBkQRTpAiaEKsNwNlSRHlExh+5ddg+bYZDYOZiBf
-	 LLFqATCwWJFI2bINkYFLzXrgaxY/FVaGSBfqocvDHzJpTIlm4wta4pY3SPjufjscVI
-	 L37J5+PKwLj9WGO3UniX5z622FLuYiTr2fX8+w28=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208173742eucas1p22c451723cb77d198af195b12804b8a15~vV__Xyhy71326013260eucas1p2w;
-	Tue,  8 Dec 2026 17:37:42 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261208173741eusmtip273a34a44af1b84b9bc16ad4ab4afa4c4~vV_9f8oDT2437224372eusmtip2R;
-	Tue,  8 Dec 2026 17:37:41 +0000 (GMT)
-Message-ID: <adb42737-8b59-498f-858a-604663dbb10a@samsung.com>
-Date: Tue, 8 Dec 2026 18:37:41 +0100
+	id 1xazfo-00000009weJ-0Gjd;
+	Tue, 08 Dec 2026 18:12:26 +0000
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B8I6pJk2500457;
+	Tue, 8 Dec 2026 12:11:52 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7Ff
+	S0=; b=Fqi7rba6Yax5GeRwmiO9QEa3TymLDWqQJLIMhAWU2UXIQGy0rd4yemZlj
+	bPUaZnDfyr2g4IBdV+41EWbPSsHZL+m6yPai8CDVrrJQLYC1270fBzxrC1IdYcNa
+	CtZy53Rt3u1Mc6jnP2IXcjIUffK9gZbac/Rw61jp/5h6Nb7xsjkBMNyDSJVUKt1U
+	f2UqnMwD74M35TRDEIpzEuiA0vmWcUL06EEf8xtkx4EtkcrrHAYctf7Kfhi3Ojnf
+	Tk5CaOY1hFE4cg4/nHIOVCLd3doeM8fuBaLlA+hn0QLATF3TLcvn8B108aV6AKUq
+	glchcgIqgT4LdqbQ92vaG2WjBlpTw==
+Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013042.outbound.protection.outlook.com [40.107.201.42])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4je8cwckvq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 12:11:51 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=O7HfOp9IO3kawh6pIFQco6NYuWOj8l6Sdi12B+6wGajAh6F9095DHc3lQhqQKGUcBxB8uq25exkUjvfdliex3+mVnelyos9/zPhr/gabqfzrMmv1oonfyhCwm+t67hE4yZ+OJ00Rgr+xKG12ahGdERCTleQKHsXEjM/CZF1R3PQSMP9yyj794XAMhudhBf4hzpT94+8cFDD349gwLjeW/ioSoCShXQNwggMqeBi8l8SEg9Z/83BSLblDmFDLaUhEcM3shwy57lRwjNxb7JVeE5udHvn4R8lf9T8lWwnzYDdd66lWCkY9quxA7R2Sq8IvK5PEDAQxotJgrO5wc1S0Ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7FfS0=;
+ b=jgLkL8D7IchDLu5FEZyfY24asbdehRllAASMGQLLYSFUSvwsCEfwCDmq2K1rda58jtpUYBTVeW0cPEcNTSUAao6kcKiJ3Dg/GuIaMhn0RQSovlsaZ3nT/oTbtBN33s7EXlguw8h1sZVXZ15OXruVZuDjS5T1vJqpEAzcgPAKQHF+CEdF/XWxRV7/EwdjqWpyEIhWddScpUtWRREONaeUbmqEfkEUPigfysX7usgvbSATLGYTpWA00uPMoWnlp4GLzAhvz2ZQ6YEJftBG5nbc0yY0ZsU3xNBciyxq7dAuzKdm9c2tNTsVTGj7MRlHBTvkXdt55j1vA8k5e39T9TpTGw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FI1cqK4icino8NQaYwfpEhVrFiMldJBn5VjFRZ7FfS0=;
+ b=SFP28K77yEowRUDnKLKp2HxR4M+d6yUNPEG1Xus2OBCOASnftMBZxAcTRcsVCh3oEGvc0f7RGE5/KS4R89nE4PsdeStzOeA9nCwpEKiB30LJkQxqXGPVH0/cgkJg62sKbdaF9IdSzvDZu8+DmCGt4tbJZWk4a6Paf2R0Ghp5pLg=
+Received: from MN2PR06CA0029.namprd06.prod.outlook.com (2603:10b6:208:23d::34)
+ by SJ1PR10MB5977.namprd10.prod.outlook.com (2603:10b6:a03:488::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 18:11:42 +0000
+Received: from BL4PEPF000003F1.namprd04.prod.outlook.com
+ (2603:10b6:208:23d:cafe::ad) by MN2PR06CA0029.outlook.office365.com
+ (2603:10b6:208:23d::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
+ Dec 2026 18:11:37 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
+Received: from lewvzet200.ext.ti.com (198.47.23.194) by
+ BL4PEPF000003F1.mail.protection.outlook.com (10.167.249.5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 18:11:36 +0000
+Received: from DLEE212.ent.ti.com (157.170.170.114) by lewvzet200.ext.ti.com
+ (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 12:11:04 -0600
+Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE212.ent.ti.com
+ (157.170.170.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 8 Dec
+ 2026 12:11:04 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE210.ent.ti.com
+ (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 8 Dec 2026 12:11:04 -0600
+Received: from [10.249.35.225] ([10.249.35.225])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B8IB3iG731491;
+	Tue, 8 Dec 2026 12:11:03 -0600
+Message-ID: <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
+Date: Tue, 8 Dec 2026 12:11:02 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] phy: Add the StarFive JH7110 Innosilicon HDMI
- PHY
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
-	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
-	Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
-	Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Emil Renner
-	Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, Dominique
-	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, Marek
-	Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng
-	<zhengxingda@iscas.ac.cn>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua
-	Peisach <jpeisach@ubuntu.com>, Byron Stanoszek <gandalf@winds.org>, OOHehir
-	<oo.hehir@gmail.com>
+Subject: Re: [PATCH v2 08/22] phy: cadence-torrent: replace regmap with
+ readw/writew
+To: Benjamin Robin <benjamin.robin@bootlin.com>, Nishanth Menon <nm@ti.com>,
+        Vignesh Raghavendra <vigneshr@ti.com>, Tero Kristo <kristo@kernel.org>,
+        "Rob
+ Herring" <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        "Conor
+ Dooley" <conor+dt@kernel.org>,
+        Siddharth Vadapalli <s-vadapalli@ti.com>,
+        Andrzej Hajda <andrzej.hajda@intel.com>,
+        Neil Armstrong
+	<neil.armstrong@linaro.org>,
+        Robert Foss <rfoss@kernel.org>,
+        Laurent Pinchart
+	<Laurent.pinchart@ideasonboard.com>,
+        Jonas Karlman <jonas@kwiboo.se>,
+        "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>,
+        Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Vinod Koul <vkoul@kernel.org>,
+        "Manivannan
+ Sadhasivam" <mani@kernel.org>,
+        Swapnil Jakhade <sjakhade@cadence.com>,
+        "Yuti
+ Amonkar" <yamonkar@cadence.com>,
+        Philipp Zabel <p.zabel@pengutronix.de>
+CC: <thomas.petazzoni@bootlin.com>, Chintan Vankar <c-vankar@ti.com>,
+        "Abhash
+ Kumar Jha" <a-kumar2@ti.com>,
+        Thomas Richard <thomas.richard@bootlin.com>,
+        Gregory CLEMENT <gregory.clement@bootlin.com>,
+        =?UTF-8?Q?Th=C3=A9o_Lebrun?=
+	<theo.lebrun@bootlin.com>,
+        Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+        Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-phy@lists.infradead.org>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
 Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-X-CMS-MailID: 20261208173742eucas1p22c451723cb77d198af195b12804b8a15
-X-Msg-Generator: CA
-X-RootMTR: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
-X-EPHeader: CA
-X-CMS-RootMailID: 20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71
-References: <CGME20261124095554eucas1p15e201436f33ffd2920ab65afc1a44e71@eucas1p1.samsung.com>
-	<20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+From: Andrew Davis <afd@ti.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL4PEPF000003F1:EE_|SJ1PR10MB5977:EE_
+X-MS-Office365-Filtering-Correlation-Id: 028b7398-8605-4bf5-7293-08df5556b31c
+X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|4143699003|6133799003|261009223027099003|18002099003|921020|22082099003|261028144727099003|10067099003|56012099006|261026140227099003|261102123227099003|261021121427099003|261026121527099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: xyKF7yfaim9EdtttqQH++Q6QUq0wCnb5uSVYO1MOeqc7x3UxPYCbpGsHOK3tMQoE1zRrqBnQand8uawKOIUiDoynD3fE8o2RmPIkeo9d4D6m5N5sEOSl79NwzQKKC/qlS6mgU9wngR/EOzRCBkTZYc77thg3zLPNtrPfw0BaSQprqHB07PsVSQCxu7fRuMmMsQ+Cw6xfDw9nkQYWTQ1Y7zkPjAXl4wHLnlLOxQxqytl4tQ5nqbl/D5v3NJsW6heS8BA4ZRBVEmCaUvMFIOHxKXXiNZYlvx0mk0QxXltHTsScsUo6ruMqnAl5vp9YqfCYJj+1PqvYev0SFciY7jJhZalxdmRz1SLxlIHF2jNkFNvSczJn9dHWlnzryvduXFPsEgQXRaoKud2mWV8Gadsh9A7StYbB8W4J4qDkGTdlWK/WNALShrJgTuUm2z2iKAPfIrGvjULB45NvxcE+NVrcKKfjGH4E8fqjrHDdx6kGjHGzV/KvCEGX0I6ZxBwuRhx/zCHflAd3yW4NAXUs+AGinDJCp+bjq6JS+4HA3lvmV7Z08ZVrD/NkNiktnscRlMV0a2XqS2uI6giq+AQLKFps6FZmTxOMNtUtgUfCm+ElGKL7/hA/X7yNVPSYbeJJtcC5KpXyMthsRLhRZCP2Qr/zNpYLBTU+dpTRIl+cznASP8LAIHWaH2TDkvFU0EgBfhpLh0yoMNiEWVH+2yL2uiOVfLL/F4ebYYMQvhNXkTiZCaLG8Y9V6e77Y9tbRd7gOeir
+X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(4143699003)(6133799003)(261009223027099003)(18002099003)(921020)(22082099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 5k33rFg4NnBYK67AOdqG869T9UVGtadCDbwTptUWtGlMMu64gjtSKJ8CnVtqqDP0q0spU59I894ZWAz65PVz7KF5VIFMkuwGSUPwzzC+NrforeAqxVHGb/wzOY6nwumQMkkIa7P3PlYn3u16w1OXWOWTJTU2GVu1OU8XBMmpWb9zGu4gEB/O6Du6F5U7n10v0NsR5Ws+XrG8YNMu+iO21sS2+1P5HwEOkbj+FwwAPqduNrpiod6btIrzr3znwd/B1GRgzAgZN/hHVLwMb5OcwGEvcogXlwiZJD4642d8O/qoBOq63eZTlWld34NEUj4vOStsYqHXtQXBu3eV5vkFclA3LHPeL5j/2bsmaKUlUaMcNBqu59iMOQzBLXKRg/qpjZwiVf7AdDr++Ul8uYqtdCId3f8VYKexwQ7oWb6ZWhugqthqvNm4gv6annOH+es5
+X-Exchange-RoutingPolicyChecked: WMELFLc3e7MCafb2NpA2d+Qvac6mf2Mgiz23sp7zb4Qe3RZkEV1B1LxM++U+H8MLVnn2EfLQQLeJA43vv1fLT8u6CKGKKISeoLarn4T+jhEs77XwYkhjVpO43mSHgjb8KaGMVizTRDsOjPTNMFIok6A4EgU03a+wGvdd5wuCExGF+iavB19C84bNrS9ztj56utDL7Ozc2RLxLdBfhAKW1iicpDV5WRSWfCMmnrWL7CzEsxjIndbkWVSHZUGgm8rG0GxUCpyH9U3uN5bYrBxGEy51sicw6ODnLev4l/y1y3BHZ+vHOxqLTefm7zEaFn3WiFuvakLYYjfagblYHmq0wg==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 18:11:36.9589
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 028b7398-8605-4bf5-7293-08df5556b31c
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: BL4PEPF000003F1.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR10MB5977
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NSBTYWx0ZWRfXw+igSn7qvEbJ
+ 5Yxm6D3CeBDl5JJFhd09NTeOZ/xEQp15aNdfqmbX13mb2YoSLlWEFJ+ImXAf9sZx2eaS4Bh9upa
+ dPAyGBUIvaRbjTdJXVXm3jHsPF2i+MI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NSBTYWx0ZWRfX6DvgxtuX8lZh
+ 64eNCkNnjNiB+UvkfygMNGqHZM/BRpnylGBwFoaQv32mcR9igzbCZzfl2Th6gO256XR1GqQdTyh
+ 5oi654xi71sTczWPWV0y+GjmyRZ8Z1/XrGePOad13uGMj4Tx/6KIryXlPTywLj97wbmjp6uAUUp
+ V+p3fHXnqFzj2pPXm3jT3MNz2q5wL6LyYPG5QStlZrf8pZ9d7Pyp9mCoTs/znORYnXxKQcUcnZR
+ zQaKNuD18iB7t66On4U74xbrBwh85SN/ScFaNV0U1/RBgAgg3NV77RsV7r/zcN1GwqV75yK7mIC
+ 68nTpDMYsM1sn73AiW1BPHUFKrBwY8wqZTUJCuIuj2no3qbFmShentJH7TdGFCD9l8uQDgCLpTr
+ 9HR/XhlnYfBJWoaqeLncRJ/EEwAAEgOBvKihIRsJTipM8ndBYeiYXJPqp7kmsvPP8npRfgmOEmU
+ PUDCfzqH8dAgwaC4KxQ==
+X-Proofpoint-ORIG-GUID: OTWywW1wOYFME2kj380dFox19C3y5Pxm
+X-Authority-Analysis: v=2.4 cv=AZIkjHXG c=1 sm=1 tr=0 ts=6b184867 cx=c_pps
+ a=MKhdtnkEmnO/r5iZxkZDBQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22 a=P-IC7800AAAA:8
+ a=58Gngjauyl4Owbwzio8A:9 a=QEXdDO2ut3YA:10 a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-GUID: OTWywW1wOYFME2kj380dFox19C3y5Pxm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 impostorscore=0 spamscore=0
+ lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 malwarescore=0
+ clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080065
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_093748_985811_C3C234B5 
-X-CRM114-Status: GOOD (  31.70  )
-X-Spam-Score: -5.2 (-----)
+X-CRM114-CacheID: sfid-20261208_101220_330638_35221F00 
+X-CRM114-Status: GOOD (  15.08  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,133 +216,61 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 12/2/26 9:08 AM, Benjamin Robin wrote:
+> Drop the regmap and regmap_field abstractions in favour of direct
+> memory-mapped access to the PHY registers. The 16-bit CDB register
+> blocks and the 32-bit DisplayPort PHY registers are all placed at fixed
+> offsets (initialized from compatible configuration), so the regmap layer,
+> its configuration tables and the custom read/write callbacks only add
+> unnecessary indirection.
+> 
 
+While I welcome a good philosophical debate on the line between
+"useful abstraction" and "unnecessary indirection", regmap is well
+established to be in the former.
 
-On 11/24/26 10:53, Michal Wilczynski wrote:
-> This series adds the HDMI PHY driver for the StarFive JH7110 and shares
-> the pre-PLL code it has in common with the Rockchip RK3328 Innosilicon
-> HDMI PHY.
+You may save a few lines by re-implementing all the same helpers
+and doing raw read/writes directly, but you lose standardization.
+Regmap can handle the fixed offsets you mention just the same.
+
+Andrew
+
+> Introduce two helpers to describe the register map:
 > 
-> Up to v5 it was part of the JH7110 display series [1]. It is split out
-> as Vinod suggested, so it can go through linux-phy on its own; the rest
-> continues as v6 of "drm: starfive: jh7110: Enable display subsystem".
-> Nothing here depends on the display series. The display series depends
-> on this one: its HDMI subsystem binding references the PHY binding from
-> patch 1, and it needs the PHY driver at runtime.
+> - struct tp_reg_base, describing a register block (its __iomem base,
+>    the register-offset shift and the block offset), used for whole
+>    register accesses;
+> - struct tp_reg_field, describing a single register bit-field (its
+>    address and mask), used for the read-modify-write field accesses.
 > 
-> [1] https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
+> Add the matching low-level helpers tp_reg_read()/tp_reg_write(),
+> tp_reg_set_bits()/tp_reg_clear_bits(), tp_reg_field_read()/
+> tp_reg_field_write() and tp_reg_dptx_read()/tp_reg_dptx_write(), which
+> use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
+> polling (regmap_field_read_poll_timeout) is replaced by
+> readl_poll_timeout().
 > 
-> The JH7110 has the same Innosilicon PHY as the RK3328, offset by 0x100
-> because it sits behind the HDMI controller in a shared register block.
-> Patch 2 factors out the pre-PLL config format, table lookup,
-> determine_rate, recalc_rate and the pre-PLL programming; patch 3 moves
-> Rockchip onto it; patch 4 adds the JH7110 driver. Pixel clock tables,
-> post-PLL and analog config stay SoC specific.
+> Each access is traced with dev_dbg to aid validation of the driver.
 > 
-> Patch 3 should be a no-op for Rockchip - same writes, same order, same
-> values - and RK3228, whose pre-PLL is at different addresses, keeps its
-> own register code and shares only the lookup. I have no Rockchip
-> hardware, so it is build tested only (arm and riscv). A Tested-by would
-> help.
+> Set up the blocks and fields in tp_reg_bases_init() and
+> tp_reg_fields_init(), replacing the previous devm_regmap_* and
+> regmap_field_alloc() calls. The refclk clock structures are now embedded
+> in struct tp_data, removing the need to allocate regmap structures.
 > 
-> Patch 5 adds MAINTAINERS entries for the common Innosilicon HDMI PHY
-> library and for the JH7110 binding and driver.
+> No functional change intended.
 > 
-> Testing
-> =======
-> 
-> Tested on a VisionFive 2 v1.3B together with the display series, using
-> modetest: all 42 modes the sink advertises work, with pixel clocks from
-> 25.175 MHz up to 297 MHz. Display off/on at an unchanged pixel clock
-> and unbinding/rebinding the PHY driver work too.
-> 
-> Every commit builds for riscv and arm.
-> 
-> Changes in v8:
-> - Address the Sashiko review findings (Vinod):
->   - Fix the fractional dividers of eight JH7110 pre-PLL table entries
->     (25.175 MHz, 25.2 MHz and the six *.75 MHz rates) so that each
->     entry produces the rate it describes; the 25.2 MHz entry
->     (640x480@60) came out at 25 MHz and the others did not read back
->     as a table rate
->   - Avoid 32-bit overflows in inno_hdmi_phy_pre_pll_recalc_rate() and
->     log the actual VCO rate
->   - Make the JH7110 bias and RX enables follow the pixel clock prepare
->     state, keep the cached rate across disable, and wait for the pre-PLL
->     to lock when .set_rate runs on a prepared clock, so re-enabling at
->     an unchanged rate works
->   - Power the post-PLL down while its dividers are written
->   - Drop the unused inno_read() and register macros, and use the
->     macros instead of raw values
->   - Get the reference clock and register the clock provider through
->     devres so teardown runs in reverse probe order; drop .remove
-> - Add a MAINTAINERS entry for the common Innosilicon HDMI PHY library
-> - Link to v7: https://lore.kernel.org/r/20261106-jh7110-inno-hdmi-phy-v7-0-d49368303800@samsung.com
-> 
-> Changes in v7:
-> - Point the binding example comment at the hdmi-subsystem binding's new
->   location in bindings/display/starfive/, where the display series moved
->   it
-> - Rebased onto v7.4-rc1
-> - Link to v6: https://lore.kernel.org/r/20261028-jh7110-inno-hdmi-phy-v6-0-f3379684d97e@samsung.com
-> 
-> Changes in v6:
-> - Split out of the JH7110 display series (Vinod)
-> - inno_read() returns the regmap_read() error and recalc_rate checks it,
->   instead of a failed read turning into a zero divisor (Vinod)
-> - Bound the pre-PLL and post-PLL table walks with the table size instead
->   of relying on a sentinel (Vinod)
-> - Lowercase hex in the JH7110 pixel clock table (Vinod)
-> - New patch 5: a MAINTAINERS entry for the JH7110 HDMI PHY, moved out of
->   the display series' entry
-> - Rebased onto v7.3, collected tags
-> - Link to v5: https://lore.kernel.org/all/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com/
-> 
+> Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 > ---
-> Michal Wilczynski (5):
->       dt-bindings: phy: Add starfive,jh7110-inno-hdmi-phy
->       phy: Add common Innosilicon HDMI PHY helpers
->       phy: rockchip: inno-hdmi: Use the common Innosilicon PHY helpers
->       phy: starfive: Add jh7110-inno-hdmi-phy driver
->       MAINTAINERS: Add entries for the Innosilicon and JH7110 HDMI PHYs
-> 
->  .../phy/starfive,jh7110-inno-hdmi-phy.yaml         |  49 ++
->  MAINTAINERS                                        |  13 +
->  drivers/phy/Kconfig                                |   8 +
->  drivers/phy/Makefile                               |   1 +
->  drivers/phy/phy-inno-hdmi.c                        | 359 +++++++++++++
->  drivers/phy/rockchip/Kconfig                       |   1 +
->  drivers/phy/rockchip/phy-rockchip-inno-hdmi.c      | 169 +------
->  drivers/phy/starfive/Kconfig                       |  20 +
->  drivers/phy/starfive/Makefile                      |   1 +
->  drivers/phy/starfive/phy-jh7110-inno-hdmi.c        | 561 +++++++++++++++++++++
->  include/linux/phy/inno-hdmi-phy.h                  |  88 ++++
->  11 files changed, 1126 insertions(+), 144 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261028-jh7110-inno-hdmi-phy-83e5cfa643e3
-> 
-> Best regards,
-
-Hi Vinod
-
-Gentle ping on this series. v8 addresses all the Sashiko findings you
-pointed to in v7. Is there anything else needed from my side for it to
-be picked up?
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
 
 -- 
 linux-phy mailing list
