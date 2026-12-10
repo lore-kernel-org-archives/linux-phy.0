@@ -2,92 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F296606A33A
-	for <linux-phy@archiver.kernel.org>; Wed,  9 Dec 2026 17:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4F3606A31A
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 07:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4d5BL9+P;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxMbM1SQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=op+mGvMM;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MlNRelWS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Rpz2qVIkQUhfYVx+KvOPDR5Iyvyug5VTZ1++W1gnYQI=; b=4d5BL9+PJE9uL7xe6DR1bknfla
-	Op5ajn+BtndPjad0sUDg+/D/hAWQWmFj4vIqnYhLOn/2MdNDQ1Zyl3C2DqpjgM9C3CToJFRqQ+yyc
-	hq1y6hqE8+ZB7Vzsfqr3BvlwrZzzjs6K/e3WaIdycDbqmIIX4P1tos98bbkRHKZMk1UWtZlZ+ipWY
-	DLUe5Gfd+RrPrhUYgmBl63ThdVWZT4BPUl4X/OqlOBNAeeHJ0958Cppkk2e8JcApnB6vFcGxavcLB
-	PJxRHFVnWSHubllQX/l43KTn7kFvfzv/ta6fgm9Zm6VMg4+EYVHx1ejlL/iJp6/bdzdZsl01QErF4
-	kP6SGo9Q==;
+	bh=cQBCjFqAcfAgmlqchyD8N0GDotoNxL3QM4cBEwsHoHM=; b=op+mGvMMHH7X49oPnRypWirRcG
+	XQ9kLKBKUqBwS+AuGe20x/Y1TWAUpoZzgPKqPyBT+wug+xDfDXoaSzHFRVWC8lEOYf5gMNOqzoKJd
+	PvXStKt5ndI7X75kWBZ9zNuRaC/3A6sVbgGNOK07VgmTvOSrl9jMOYouiq6lPW4TvkUvJTFmGEJHK
+	S1b9ZSammzRMDQZKV7GH8HBA/23IZYnaOeYpUnFsjf5Wi2zuYKizhR7v5a/ghukBGbwGDManUxhv+
+	xfPNmnxdui9VLh6GktPicK5LeEA3NJtyexUB5aT000FOZyPfOlGK3+jZejl98l/iU8HOvDE9Sqgds
+	/i5HFB6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLFF-0000000CoNk-13KU;
-	Wed, 09 Dec 2026 17:14:21 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbZ3P-0000000E5K8-219W;
+	Thu, 10 Dec 2026 07:59:03 +0000
+Received: from mail-m15595.qiye.163.com ([101.71.155.95])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbLFD-0000000CoNV-3Bnq;
-	Wed, 09 Dec 2026 17:14:19 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F285761B41;
-	Wed,  9 Dec 2026 17:14:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645A71F00A07;
-	Wed,  9 Dec 2026 17:14:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836458;
-	bh=FbflQq4jEt1xICGBmw/WAdkX7CFmkpVo4WGsM6kzfMI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CxMbM1SQcTVEbg7y1OwrwXQ/zZKEk2Z8jiZSg+O7N1YvUp53fanEyhWFL7wRAasxy
-	 G58R188vo6JP+ALxiwQTEWaEdeTb9UHIohb6KQyx9gGcyGyHf996V1UZ8TwwkWSzgU
-	 JmzjlH4bB5JdT/hCg6arv+ChHOpSTEsCX9Ksdw0wecHPk+6GgB09evCOrkOYrak78U
-	 eoheXneOhYPFZvaqiRJ3diqH+Ujg4FeuLBJ+cHyygJmpIyZQ3J36OaGrb9bImdYcLX
-	 zSK/yyED9+lEY8cn/ynDR0iZT7j2xeGFAFex3p5mAxyh/bj2C11NftvToq8kUipcMF
-	 Uq156nHJTRU1Q==
-Date: Wed, 9 Dec 2026 11:14:12 -0600
-From: Rob Herring <robh@kernel.org>
-To: Benjamin Robin <benjamin.robin@bootlin.com>
-Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
-	Tero Kristo <kristo@kernel.org>,
+	id 1xbZ3M-0000000E5Jk-25ms;
+	Thu, 10 Dec 2026 07:59:02 +0000
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d13602;
+	Thu, 10 Dec 2026 15:58:55 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Rob Herring <robh@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Swapnil Jakhade <sjakhade@cadence.com>,
-	Yuti Amonkar <yamonkar@cadence.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
-	Abhash Kumar Jha <a-kumar2@ti.com>,
-	Thomas Richard <thomas.richard@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-phy@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 03/22] dt-bindings: phy: cadence-torrent: make
- cdns,num-lanes optional again
-Message-ID: <20261209171412.GC2241606-robh@kernel.org>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-3-0b493387347b@bootlin.com>
- <20261208171801.GA972052-robh@kernel.org>
- <vu8NViMlRySeCKjr0_25CQ@bootlin.com>
+	Heiko Stuebner <heiko@sntech.de>,
+	Niklas Cassel <cassel@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH 0/3] Support using internal reference clk in SRNS mode
+Date: Thu, 10 Dec 2026 15:58:18 +0800
+Message-Id: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <vu8NViMlRySeCKjr0_25CQ@bootlin.com>
+X-HM-Tid: 0aa25ef6651403a4kunm0cf6f6ae15331e
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTElIVh8aQ0xNHk0aTEgaHlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=MlNRelWSto0Q+lXq/iybhg6WksrTfn+3vd4FMsBJIWuC8Scu6Y/KKmdqRPz2gmE22aIa4M62/afSiDszwrpSXhKYDcHe85r/FE5VAxXEvDF7l8FgdfEfPz+zfeErFGvJtpXD7fXWRkz7Onr33WInmulY1VEUFe6QtYRNIc1bDfQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=oMZdV1irxEWEazGHU6UVCRScY7wKexYt+UxFjAszL6g=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_235901_052831_DBE171A2 
+X-CRM114-Status: UNSURE (   7.49  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,28 +74,47 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gV2VkLCBEZWMgMDksIDIwMjYgYXQgMDk6Mzc6NTVBTSArMDEwMCwgQmVuamFtaW4gUm9iaW4g
-d3JvdGU6Cj4gT24gVHVlc2RheSwgRGVjZW1iZXIgOCwgMjAyNiBhdCA2OjE44oCvUE0sIFJvYiBI
-ZXJyaW5nIHdyb3RlOgo+ID4gT24gV2VkLCBEZWMgMDIsIDIwMjYgYXQgMDQ6MDg6NDhQTSArMDEw
-MCwgQmVuamFtaW4gUm9iaW4gd3JvdGU6Cj4gPiA+IE1ha2UgdGhlIGNkbnMsbnVtLWxhbmVzIHBy
-b3BlcnR5IG9wdGlvbmFsIGFnYWluIGJ5IGRlZmF1bHRpbmcgdG8gNCBsYW5lcwo+ID4gPiB3aGVu
-IGl0IGlzIGFic2VudCBmcm9tIHRoZSBQSFkgbm9kZSwgcmVzdG9yaW5nIHRoZSBiZWhhdmlvciBi
-ZWZvcmUgaXQKPiA+ID4gd2FzIG1hZGUgbWFuZGF0b3J5IGluIGEgcHJldmlvdXMgY29tbWl0Lgo+
-ID4gCj4gPiBXaHk/Cj4gCj4gSSBhbSBjb25mdXNlZC4gQmVjYXVzZSB5b3UgY2xlYXJseSBjb25m
-aXJtZWQgdG8gZ28gdGhhdCB3YXk6Cj4gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvYWxsLzIwMjYx
-MjAxMjA1OTA0LkdBMzg3MDUxMS1yb2JoQGtlcm5lbC5vcmcvCgpUaGF0IHdhcyBodW5kcmVkcyBv
-ZiBlbWFpbHMgYWdvLCBkbyB5b3UgZXhwZWN0IG1lIHRvIHJlbWVtYmVyPwoKPiBPciBkbyB5b3Ug
-bWVhbiB0aGF0IHRoZSBjb21taXQgbWVzc2FnZSBzaG91bGQgYmUgaW1wcm92ZWQ/CgpZZXMsIGNv
-bW1pdCBtc2dzIHNob3VsZCBhbnN3ZXIgd2h5LCBub3Qgd2hhdC4KClJvYgoKLS0gCmxpbnV4LXBo
-eSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0
-cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcGh5Cg==
+
+On RK3588 a PCIe3 PHY port takes its reference clock either from the
+external ref_pad_clk or from the internal ref_alt_clk derived from PPLL.
+In separate-reference-clock (SRNS) mode, allow a port to select the
+internal ref_alt_clk instead of the external pad clock.
+
+Patch 1 adds the per-port DT properties and lets the RK3588 PHY take the
+PHY0/PHY1 ref_alt_clk gate clocks. Patch 2 programs ref_use_pad per port
+and rejects a port whose two lanes disagree on the RX common-refclk mode,
+since a port has a single reference-source selection. Patch 3 is a example
+which describes the ref_alt_clk gates and drops PPLL to 100 MHz, the clock
+they feed.
+
+
+
+Shawn Lin (3):
+  dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
+  phy: rockchip: snps-pcie3: support per-port internal refclk
+  arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
+
+ .../bindings/phy/rockchip,pcie3-phy.yaml      | 29 +++++++++++++--
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  2 +-
+ .../arm64/boot/dts/rockchip/rk3588-extra.dtsi |  7 +++-
+ .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 37 +++++++++++++++++++
+ 4 files changed, 69 insertions(+), 6 deletions(-)
+
+-- 
+2.25.1
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
