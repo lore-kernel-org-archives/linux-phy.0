@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BBF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E6F606A327
 	for <linux-phy@archiver.kernel.org>; Mon, 14 Dec 2026 05:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UybTuVsF;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aD4Gz9os
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nH/fzf39;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dAF1TMAq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,46 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Q1Jd4xun0PZJ9+8KjhLXmBi4h7VBmT5uftigD7OixU4=; b=UybTuVsFTpJIkDbMS6o/dBqL42
-	Np41NyQixL6RTvTWwIGD1taHYWrV7QKOuiJxkP6LQDHCpzKn/VLdnF/e4zlkB9q2DvLUAeLOdo6zK
-	hxPIjID9C9GKlvyirvN7l8jxWnAzXQV8bVSRPWpmO6zBuct82XolAlzOSXqHHKIrx1tBrfXtPQBB1
-	twcs2IEPrBMvKX79poLWW6Sc+ah3eh2PrheqyF7JMRrlpvunhkrIOSjsQXegDh3dw2OoQjZIczxh8
-	ZB/ggfLVcVd1AduwSIttSpzxajTOlON1/KG3ZurlvzfgD/OeamjdjO+HdlEnjev2s3GeRqrZkZGTt
-	pcSHW1ig==;
+	bh=yL2u4BVQrz0LJ0i8zq54ZvUXs+CdGo8xn7KUyiuTdLQ=; b=nH/fzf39hGZRWJlWHandaPJQ4C
+	daDDpjlC7hYCjPUBYFjVHXs4f9YpHy6mZCKAOf+q0zDKuJvkznZLEBuiAt3VVH3bmjwl0z2P/Q6/6
+	hCN0sBkULwfCeoi7AjItFxi1/YaPkU+Kg0UVV264O2FNGy4iR/rbn1d2Nck1lpKn43Sp6C9w3qXcU
+	LY1LcezwLHj+dZ5Z8LQGI14QfpMIE6eJzUHC8SEazwhAr2pgwTQ2evSgV8BoqnAINE9UboIa9CYoC
+	u7GqKRkQhmDt5+Rrweb+qHjsrqYLijdvxnovqC7JEY3iSgyGxPuKqpt/P9suPokckPj6nw7ISG4tR
+	An39H8ew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcykh-00000006Goa-3RFH;
-	Mon, 14 Dec 2026 05:37:35 +0000
+	id 1xcykh-00000006Goe-46Vk;
+	Mon, 14 Dec 2026 05:37:36 +0000
 Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzc-0000000BtAx-457H
-	for linux-phy@lists.infradead.org;
-	Wed, 02 Dec 2026 15:11:50 +0000
+	id 1xbfcn-0000000FefM-3eIL;
+	Thu, 10 Dec 2026 15:00:19 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3E5FEC01336;
-	Wed,  2 Dec 2026 15:11:46 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 68E0BC026DF;
+	Thu, 10 Dec 2026 15:00:14 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 37FFD6075F;
-	Wed,  2 Dec 2026 15:11:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DB7FC11EA1BFA;
-	Wed, 02 Dec 2026 16:11:27 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D34BC604ED;
+	Thu, 10 Dec 2026 14:59:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C6AB411ED12C4;
+	Thu, 10 Dec 2026 15:59:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224292; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914797; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=t6/o3UemYgugJlsEL2v2mpVxmymt0epvgUsJ4NU9Faw=;
-	b=aD4Gz9ostKE+H8JOeADRSNPuROMDsBebCsc8tvcXM4T01mK33xLhNBvTJ1ALZipA/pCHLv
-	IXk2RBfNimy6bISzH/oxz0PWHn7DXR1qJbwMprEJQ5LBIewsXNmLbITJnT7fvjEiM/DM0V
-	y/ZpO1v1G+jfKi5Hu5GKWwCz/x04921/bEHnce25j/PCCRXJsvDQolmzwW9iA9q1SrhfTS
-	nBjKUfsYsL4eK46ntRuh/4qzSX1E39l/hbA01H0DBJ78y7wRXri0fnglMVNEVgCR3BysP3
-	muJVq1EgeS0sKqSD8I7rn7mfSQeVr+lO+JcQaN1DurFAKckddvG6nKoP0v25mQ==
+	bh=ala4NkkMpORS11MqNO8D3kII8A6C3cfhxdvM9FYDohQ=;
+	b=dAF1TMAqKmHNvNhK3cZydq9wi9xWrLJ0nzWbDntOzmk7n2dpN49Hrnq3DDKu8+uT4km9/Y
+	spDeM/MyGp76LRpfEVdhEfa80uj7/uBh1IYES1A8xuldsS9HmAkKy0quaJWNsdfhijRYky
+	HhBLT3BSH+ev/i5aKljRQX+pDWB46NxbT6Oon2GNI8hgZbSvD+T3YyKozV0zrRk7WIhQgQ
+	UaMxQKarCFXDBi6RcdBjFOLkM/v8+G15or/tF6WU6A/58PZv6pV6mwusY/EwrHFT3/x/sn
+	tNRUB0GthZE7alRKzup0LNWN+8j73qXyxSzOGkk7W6jT6EtVyeg5IHjhL/Sghg==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:06 +0100
-Subject: [PATCH v2 21/22] phy: cadence-torrent: rewrite Torrent PHY driver
+Date: Thu, 10 Dec 2026 15:57:27 +0100
+Subject: [PATCH v3 19/21] phy: cadence-torrent: rewrite Torrent PHY driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-21-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-19-2ccdd4be45dd@bootlin.com>
+References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -68,10 +67,9 @@ To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
+Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>, 
  Thomas Richard <thomas.richard@bootlin.com>, 
  Gregory CLEMENT <gregory.clement@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
@@ -82,7 +80,7 @@ Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
  linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
-X-Spam-Note: CRM114 run bypassed due to message size (276410 bytes)
+X-Spam-Note: CRM114 run bypassed due to message size (278145 bytes)
 X-Spam-Score: -2.1 (--)
 X-Mailman-Approved-At: Sun, 13 Dec 2026 21:37:34 -0800
 X-BeenThere: linux-phy@lists.infradead.org
@@ -154,11 +152,11 @@ spreadsheet.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 7088 ++++++++++++++---------------
- 1 file changed, 3408 insertions(+), 3680 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 7185 ++++++++++++++---------------
+ 1 file changed, 3441 insertions(+), 3744 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 7c4c20b005a9..21ad6c30a3f2 100644
+index 5b159aa15633..eecdc4b49c47 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
 @@ -2,7 +2,7 @@
@@ -340,7 +338,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  #define CMN_DIAG_BIAS_OVRD1		0x01E1U
  
  /* PMA TX Lane registers */
-@@ -288,94 +249,251 @@ struct tp_refclk_driver {
+@@ -288,95 +249,252 @@ struct tp_refclk_driver {
  #define tp_received_refclk_to_tp_data(_hw) \
  	container_of(_hw, struct tp_data, received_refclk)
  
@@ -357,11 +355,11 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -};
 -
 -enum cdns_torrent_ref_clk {
+-	CLK_ANY,
 -	CLK_19_2_MHZ,
 -	CLK_25_MHZ,
 -	CLK_100_MHZ,
 -	CLK_156_25_MHZ,
--	CLK_ANY,
 -};
 -
 -enum cdns_torrent_ssc_mode {
@@ -467,16 +465,16 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	STD_TYPE_USXGMII,
 +};
 +
-+#define STD_FLAG_NONE		CDNS_TORRENT_MODE_NONE
-+#define STD_FLAG_USB_G1		CDNS_TORRENT_MODE_USB_G1
-+#define STD_FLAG_USB_IO_11V	CDNS_TORRENT_MODE_USB_IO_11V
-+#define STD_FLAG_XAUI_LP	CDNS_TORRENT_MODE_XAUI_LP
-+#define STD_FLAG_SATA_LP	CDNS_TORRENT_MODE_SATA_LP
-+#define STD_FLAG_SGMIIP		CDNS_TORRENT_MODE_2500_BASEX
-+#define STD_FLAG_QSGMII		0x0100
-+#define STD_FLAG_PCIE_ML	0x0200
-+#define STD_FLAG_S_SSC		0x0400 /* Same SSC */
-+#define STD_FLAG_U_SSC		0x0800 /* No SSC for PCIe */
++#define STD_FLAG_NONE		0
++#define STD_FLAG_USB_G1		BIT(1)
++#define STD_FLAG_USB_IO_11V	BIT(2)
++#define STD_FLAG_XAUI_LP	BIT(3)
++#define STD_FLAG_SATA_LP	BIT(4)
++#define STD_FLAG_SGMIIP		BIT(5)
++#define STD_FLAG_QSGMII		BIT(6)
++#define STD_FLAG_PCIE_ML	BIT(7)
++#define STD_FLAG_S_SSC		BIT(8) /* Same SSC */
++#define STD_FLAG_U_SSC		BIT(9) /* No SSC for PCIe */
 +
 +#define STD_FLAG_FIND_CFG_MASK	(STD_FLAG_USB_G1 | STD_FLAG_XAUI_LP | STD_FLAG_SATA_LP | \
 +				 STD_FLAG_SGMIIP | STD_FLAG_PCIE_ML)
@@ -637,6 +635,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  
  	bool already_configured;
  	bool ref_clks_initialized;
+ 	bool rst_asserted;
  	u8 mask_used_lanes;
  	u8 nb_phy_on;
 +	u8 nb_links;
@@ -652,7 +651,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  
  	struct tp_reg_base reg_common_cdb;
  	struct tp_reg_base reg_phy_pcs_common_cdb;
-@@ -400,57 +518,462 @@ enum phy_powerstate {
+@@ -401,57 +519,462 @@ enum phy_powerstate {
  	POWERSTATE_A3 = 3,
  };
  
@@ -1161,7 +1160,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  /*
   * Structure used to store values of PHY registers for voltage-related
   * coefficients, for particular voltage swing and pre-emphasis level. Values
-@@ -598,414 +1121,2379 @@ static void tp_dptx_deassert_phy_reset(const struct tp_data *tp_data)
+@@ -605,421 +1128,2391 @@ static void tp_dptx_deassert_phy_reset(const struct tp_data *tp_data)
  	tp_reg_dptx_write(tp_data, PHY_RESET, val | 0x0100);
  }
  
@@ -1205,17 +1204,6 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	}
  }
  
--static bool tp_dp_is_valid_bit_rate(u32 bit_rate)
--{
--	switch (bit_rate) {
--	case 1620:
--	case 2430:
--	case 3240:
--	case 2160:
--	case 4320:
--	case 2700:
--	case 5400:
--	case 8100:
 +static const char *tp_get_revision_desc(enum tp_revision rev)
 +{
 +	switch (rev) {
@@ -1250,6 +1238,12 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	return "?";
 +}
 +
++/* ***************************************************************************
++ * Compute and program the PLL, the reference clock and the TX/RX
++ * lane registers (values, calibration and tuning).
++ * ***************************************************************************
++ */
++
 +static enum tp_pll_fb_div_mode tp_calc_pcie_pll_fb_div_mode(const struct tp_data *tp_data)
 +{
 +	u32 tech_tag = tp_data->tech_tag;
@@ -1277,7 +1271,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +{
 +	enum tp_pll_fb_div_mode div_mode;
 +	const struct tp_standard *std0 = &tp_data->standards[0];
-+	const struct tp_standard *std1 = &tp_data->standards[0];
++	const struct tp_standard *std1 = &tp_data->standards[1];
 +
 +	if (std0->type == STD_TYPE_PCIE) {
 +		div_mode = tp_calc_pcie_pll_fb_div_mode(tp_data);
@@ -1308,409 +1302,85 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +static bool tp_is_pll_fractional_mode_required(const struct tp_pll_data *pll)
 +{
 +	if (pll->ssc)
- 		return true;
--	default:
--		break;
--	}
--
--	return false;
--}
--
--/*
-- * Set registers responsible for enabling and configuring SSC, with second and
-- * third register values provided by parameters.
-- */
--static
--void cdns_torrent_dp_enable_ssc_19_2mhz(struct tp_data *tp_data,
--					u32 ctrl2_val, u32 ctrl3_val)
--{
--	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
- 
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0001);
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, ctrl2_val);
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, ctrl3_val);
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0003);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0001);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, ctrl2_val);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, ctrl3_val);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0003);
++		return true;
++
 +	return (pll->freq_khz % (pll->ref_clk_khz * 2U)) != 0;
- }
- 
--static
--void cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(struct tp_data *tp_data,
--					     u32 rate, bool ssc)
++}
++
 +static u32 tp_dp_pll_freq_from_bit_rate(u32 bit_rate)
- {
--	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
--
--	/* Assumes 19.2 MHz refclock */
--	switch (rate) {
--	/* Setting VCO for 10.8GHz */
--	case 2700:
--	case 5400:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0119);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x4000);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x00BC);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0012);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0119);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x4000);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x00BC);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0012);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x033A, 0x006A);
--		break;
--	/* Setting VCO for 9.72GHz */
++{
 +	/* provide the PLL frequency in kHz */
 +	switch (bit_rate) {
- 	case 1620:
- 	case 2430:
- 	case 3240:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01FA);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x4000);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0152);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01FA);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x4000);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0152);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x05DD, 0x0069);
--		break;
--	/* Setting VCO for 8.64GHz */
++	case 1620:
++	case 2430:
++	case 3240:
 +		return 9720000;
- 	case 2160:
- 	case 4320:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01C2);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x012C);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01C2);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x012C);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x0536, 0x0069);
--		break;
--	/* Setting VCO for 8.1GHz */
++	case 2160:
++	case 4320:
 +		return 8640000;
 +	case 2700:
 +	case 5400:
 +		return 10800000;
- 	case 8100:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01A5);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0xE000);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x011A);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01A5);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0xE000);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x011A);
--		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x04D7, 0x006A);
++	case 8100:
 +		return 8100000;
 +	default:
- 		break;
- 	}
- 
--	if (ssc) {
--		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x025E);
--		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0005);
--		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x025E);
--		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0005);
--	} else {
--		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x0260);
--		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x0260);
--		/* Set reset register values to disable SSC */
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL2_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL3_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0003);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL2_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL3_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0003);
--	}
--
--	tp_reg_write(reg_base, CMN_PLL0_LOCK_REFCNT_START, 0x0099);
--	tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_START, 0x0099);
--	tp_reg_write(reg_base, CMN_PLL1_LOCK_REFCNT_START, 0x0099);
--	tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_START, 0x0099);
--}
--
--/*
-- * Set registers responsible for enabling and configuring SSC, with second
-- * register value provided by a parameter.
-- */
--static void cdns_torrent_dp_enable_ssc_25mhz(struct tp_data *tp_data,
--					     u32 ctrl2_val)
--{
--	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
--
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0001);
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, ctrl2_val);
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x007F);
--	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0003);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0001);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, ctrl2_val);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x007F);
--	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0003);
++		break;
++	}
++
 +	return 0;
- }
- 
--static
--void cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(struct tp_data *tp_data,
--					   u32 rate, bool ssc)
++}
++
 +static u16 tp_dp_pll_clk_sel_from_bit_rate(u32 bit_rate)
- {
--	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
--
--	/* Assumes 25 MHz refclock */
--	switch (rate) {
--	/* Setting VCO for 10.8GHz */
--	case 2700:
--	case 5400:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01B0);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0120);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01B0);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0120);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x0423);
--		break;
--	/* Setting VCO for 9.72GHz */
++{
 +	/* calculates the CMN_PDIAG_PLL{0,1}_CLK_SEL_M{0,1} register value */
 +	switch (bit_rate) {
- 	case 1620:
--	case 2430:
++	case 1620:
 +		return 0x0F01;
- 	case 3240:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0184);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0xCCCD);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0104);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0184);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0xCCCD);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0104);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x03B9);
--		break;
--	/* Setting VCO for 8.64GHz */
++	case 3240:
 +		return 0x0B00;
- 	case 2160:
++	case 2160:
 +	case 2430:
 +	case 2700:
 +		return 0x0701;
- 	case 4320:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0159);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x999A);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x00E7);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0159);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x999A);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x00E7);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x034F);
--		break;
--	/* Setting VCO for 8.1GHz */
++	case 4320:
 +	case 5400:
 +		return 0x0301;
- 	case 8100:
--		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0144);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x00D8);
--		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0144);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x00D8);
--		if (ssc)
--			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x031A);
++	case 8100:
 +		return 0x0200;
 +	default:
 +		__WARN();
- 		break;
- 	}
- 
--	tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--	tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
++		break;
++	}
++
 +	return 0;
 +}
- 
--	if (ssc) {
--		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x0315);
--		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0005);
--		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x0315);
--		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0005);
--	} else {
--		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x0317);
--		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x0317);
--		/* Set reset register values to disable SSC */
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL2_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL3_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0003);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0002);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL2_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL3_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0000);
--		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0003);
--	}
--
--	tp_reg_write(reg_base, CMN_PLL0_LOCK_REFCNT_START, 0x00C7);
--	tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_START, 0x00C7);
--	tp_reg_write(reg_base, CMN_PLL1_LOCK_REFCNT_START, 0x00C7);
--	tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_START, 0x00C7);
--}
--
--static
--void cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(struct tp_data *tp_data,
--					    u32 rate, bool ssc)
++
 +static u16 tp_dp_xcvr_diag_hsclk_div_from_bit_rate(u32 bit_rate)
- {
--	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
--
--	/* Assumes 100 MHz refclock */
--	switch (rate) {
--	/* Setting VCO for 10.8GHz */
--	case 2700:
--	case 5400:
--		if (tp_data->dp_pll & DP_PLL0)
--			tp_reg_write(reg_base, CMN_PLL0_DSM_FBH_OVRD_M0, 0x0022);
--
--		if (tp_data->dp_pll & DP_PLL1) {
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0028);
--			tp_reg_write(reg_base, CMN_PLL1_DSM_FBH_OVRD_M0, 0x0022);
--			tp_reg_write(reg_base, CMN_PLL1_DSM_FBL_OVRD_M0, 0x000C);
--		}
--		break;
--	/* Setting VCO for 9.72GHz */
++{
 +	/* calculates the XCVR_DIAG_HSCLK_DIV register value */
 +	switch (bit_rate) {
- 	case 1620:
--	case 2430:
- 	case 3240:
--		if (tp_data->dp_pll & DP_PLL0) {
--			tp_reg_write(reg_base, CMN_PLL0_DSM_DIAG_M0, 0x0004);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_PADJ_M0, 0x0509);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_IADJ_M0, 0x0F00);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_FILT_PADJ_M0, 0x0F08);
--			tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0061);
--			tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x3333);
--			tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--			tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0042);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--		}
--		if (tp_data->dp_pll & DP_PLL1) {
--			tp_reg_write(reg_base, CMN_PLL1_DSM_DIAG_M0, 0x0004);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0509);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_IADJ_M0, 0x0F00);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_FILT_PADJ_M0, 0x0F08);
--			tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0061);
--			tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x3333);
--			tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--			tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0042);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
--		}
--		break;
--	/* Setting VCO for 8.64GHz */
++	case 1620:
++	case 3240:
 +		return 0x0002;
- 	case 2160:
++	case 2160:
 +	case 2430:
 +	case 2700:
 +		return 0x0001;
- 	case 4320:
--		if (tp_data->dp_pll & DP_PLL0) {
--			tp_reg_write(reg_base, CMN_PLL0_DSM_DIAG_M0, 0x0004);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_PADJ_M0, 0x0509);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_IADJ_M0, 0x0F00);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_FILT_PADJ_M0, 0x0F08);
--			tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0056);
--			tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x6666);
--			tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--			tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x003A);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--		}
--		if (tp_data->dp_pll & DP_PLL1) {
--			tp_reg_write(reg_base, CMN_PLL1_DSM_DIAG_M0, 0x0004);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0509);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_IADJ_M0, 0x0F00);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_FILT_PADJ_M0, 0x0F08);
--			tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0056);
--			tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x6666);
--			tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--			tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x003A);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
--		}
--		break;
--	/* Setting VCO for 8.1GHz */
++	case 4320:
 +	case 5400:
- 	case 8100:
--		if (tp_data->dp_pll & DP_PLL0) {
--			tp_reg_write(reg_base, CMN_PLL0_DSM_DIAG_M0, 0x0004);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_PADJ_M0, 0x0509);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_IADJ_M0, 0x0F00);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_FILT_PADJ_M0, 0x0F08);
--			tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0051);
--			tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
--			tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0036);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
--		}
--		if (tp_data->dp_pll & DP_PLL1) {
--			tp_reg_write(reg_base, CMN_PLL1_DSM_DIAG_M0, 0x0004);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0509);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_IADJ_M0, 0x0F00);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_FILT_PADJ_M0, 0x0F08);
--			tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0051);
--			tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
--			tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0036);
--			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
--		}
++	case 8100:
 +		return 0x0000;
 +	default:
 +		__WARN();
- 		break;
- 	}
++		break;
++	}
 +
 +	return 0;
- }
- 
--/* Set PLL used for DP configuration */
--static int cdns_torrent_dp_get_pll(struct tp_data *tp_data,
--				   enum cdns_torrent_phy_type phy_t2)
++}
++
 +static const struct tp_link *tp_dp_link_from_pll_id(const struct tp_data *tp_data,
 +						    enum tp_pll_id pll_id)
- {
--	switch (phy_t2) {
--	case TYPE_PCIE:
--	case TYPE_USB:
--		tp_data->dp_pll = DP_PLL1;
--		break;
--	case TYPE_SGMII:
--	case TYPE_QSGMII:
--		tp_data->dp_pll = DP_PLL0;
--		break;
--	case TYPE_NONE:
--		tp_data->dp_pll = DP_PLL0 | DP_PLL1;
--		break;
--	default:
--		dev_err(tp_data->dev, "Unsupported PHY configuration\n");
++{
 +	u8 std_idx;
 +
 +	if (pll_id == PLL0_MODE0)
@@ -1789,9 +1459,9 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	/* Check if both standards should share the same SSC since sharing PLL0 */
 +	if (has_std1 && (std1->flags & STD_FLAG_S_SSC) && std0->ssc_mode != std1->ssc_mode) {
 +		dev_err(dev, "Both standards must share the same SSC");
- 		return -EINVAL;
- 	}
- 
++		return -EINVAL;
++	}
++
 +	/* Configure SSC for PLLs */
 +	std0_ssc = (std0->ssc_mode == CDNS_SERDES_INTERNAL_SSC);
 +	std1_ssc = (std1->ssc_mode == CDNS_SERDES_INTERNAL_SSC);
@@ -1824,7 +1494,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	for (u8 i = 0; i < tp_data->nb_links; ++i) {
 +		const struct tp_link *link = &tp_data->links[i];
 +
-+		tp_write_lanes_reg(reg_base, link->mlane, link->num_lanes, reg, val);
++		tp_write_lanes_reg(reg_base, link->mlane, link->max_lanes, reg, val);
 +	}
 +}
 +
@@ -1853,7 +1523,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	}
 +
 +	if (found)
-+		tp_write_lanes_reg(reg_base, link->mlane, link->num_lanes, reg, val);
++		tp_write_lanes_reg(reg_base, link->mlane, link->max_lanes, reg, val);
 +}
 +
 +static void tp_write_tx_lane_reg(const struct tp_data *tp_data, const struct tp_link *link,
@@ -3449,7 +3119,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +{
 +	u16 val = tp_data->link_cfg->xcvr_diag_hsclk_sel[link->std_idx];
 +
-+	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->num_lanes,
++	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->max_lanes,
 +			   XCVR_DIAG_HSCLK_SEL, val);
 +}
 +
@@ -3462,7 +3132,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	else
 +		val = tp_data->link_cfg->xcvr_diag_hsclk_div[link->std_idx];
 +
-+	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->num_lanes,
++	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->max_lanes,
 +			   XCVR_DIAG_HSCLK_DIV, val);
 +}
 +
@@ -3471,7 +3141,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +{
 +	u16 val = tp_data->link_cfg->xcvr_diag_plldrc_ctrl[link->std_idx];
 +
-+	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->num_lanes,
++	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->max_lanes,
 +			   XCVR_DIAG_PLLDRC_CTRL, val);
 +}
 +
@@ -3848,35 +3518,408 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	return 0;
 +}
 +
+ /* ***************************************************************************
+  * DisplayPort link helpers (rates, lanes, voltages) and the generic
+  * PHY framework operations (init, configure, power on/off).
+  * ***************************************************************************
+  */
+ 
+-static bool tp_dp_is_valid_bit_rate(u32 bit_rate)
 +static int tp_dp_update_pll_freq(struct tp_data *tp_data, const struct tp_link *link,
 +				 enum tp_pll_id pll_id, u32 bit_rate, bool ssc)
-+{
+ {
+-	switch (bit_rate) {
+-	case 1620:
+-	case 2430:
+-	case 3240:
+-	case 2160:
+-	case 4320:
+-	case 2700:
+-	case 5400:
+-	case 8100:
+-		return true;
+-	default:
+-		break;
+-	}
 +	const struct tp_link_cfg *link_cfg = tp_data->link_cfg;
 +	struct tp_pll_data *pll = &tp_data->plls[pll_id];
 +	u32 pll_freq_khz = 0;
 +	u16 val;
-+
+ 
+-	return false;
+-}
+-
+-/*
+- * Set registers responsible for enabling and configuring SSC, with second and
+- * third register values provided by parameters.
+- */
+-static
+-void cdns_torrent_dp_enable_ssc_19_2mhz(struct tp_data *tp_data,
+-					u32 ctrl2_val, u32 ctrl3_val)
+-{
+-	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
+-
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0001);
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, ctrl2_val);
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, ctrl3_val);
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0003);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0001);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, ctrl2_val);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, ctrl3_val);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0003);
+-}
+-
+-static
+-void cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(struct tp_data *tp_data,
+-					     u32 rate, bool ssc)
+-{
+-	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
+-
+-	/* Assumes 19.2 MHz refclock */
+-	switch (rate) {
+-	/* Setting VCO for 10.8GHz */
+-	case 2700:
+-	case 5400:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0119);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x4000);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x00BC);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0012);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0119);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x4000);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x00BC);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0012);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x033A, 0x006A);
+-		break;
+-	/* Setting VCO for 9.72GHz */
+-	case 1620:
+-	case 2430:
+-	case 3240:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01FA);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x4000);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0152);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01FA);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x4000);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0152);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x05DD, 0x0069);
+-		break;
+-	/* Setting VCO for 8.64GHz */
+-	case 2160:
+-	case 4320:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01C2);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x012C);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01C2);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x012C);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x0536, 0x0069);
+-		break;
+-	/* Setting VCO for 8.1GHz */
+-	case 8100:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01A5);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0xE000);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x011A);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01A5);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0xE000);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x011A);
+-		tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_19_2mhz(tp_data, 0x04D7, 0x006A);
+-		break;
+-	}
+-
+-	if (ssc) {
+-		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x025E);
+-		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0005);
+-		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x025E);
+-		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0005);
+-	} else {
+-		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x0260);
+-		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x0260);
+-		/* Set reset register values to disable SSC */
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL2_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL3_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0003);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL2_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL3_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0003);
+-	}
+-
+-	tp_reg_write(reg_base, CMN_PLL0_LOCK_REFCNT_START, 0x0099);
+-	tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_START, 0x0099);
+-	tp_reg_write(reg_base, CMN_PLL1_LOCK_REFCNT_START, 0x0099);
+-	tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_START, 0x0099);
+-}
+-
+-/*
+- * Set registers responsible for enabling and configuring SSC, with second
+- * register value provided by a parameter.
+- */
+-static void cdns_torrent_dp_enable_ssc_25mhz(struct tp_data *tp_data,
+-					     u32 ctrl2_val)
+-{
+-	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
+-
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0001);
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, ctrl2_val);
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x007F);
+-	tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0003);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0001);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, ctrl2_val);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x007F);
+-	tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0003);
+-}
+-
+-static
+-void cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(struct tp_data *tp_data,
+-					   u32 rate, bool ssc)
+-{
+-	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
+-
+-	/* Assumes 25 MHz refclock */
+-	switch (rate) {
+-	/* Setting VCO for 10.8GHz */
+-	case 2700:
+-	case 5400:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x01B0);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0120);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x01B0);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0120);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x0423);
+-		break;
+-	/* Setting VCO for 9.72GHz */
+-	case 1620:
+-	case 2430:
+-	case 3240:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0184);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0xCCCD);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0104);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0184);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0xCCCD);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0104);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x03B9);
+-		break;
+-	/* Setting VCO for 8.64GHz */
+-	case 2160:
+-	case 4320:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0159);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x999A);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x00E7);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0159);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x999A);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x00E7);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x034F);
+-		break;
+-	/* Setting VCO for 8.1GHz */
+-	case 8100:
+-		tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0144);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x00D8);
+-		tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0144);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x00D8);
+-		if (ssc)
+-			cdns_torrent_dp_enable_ssc_25mhz(tp_data, 0x031A);
+-		break;
+-	}
+-
+-	tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-	tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-
+-	if (ssc) {
+-		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x0315);
+-		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0005);
+-		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x0315);
+-		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0005);
+-	} else {
+-		tp_reg_write(reg_base, CMN_PLL0_VCOCAL_PLLCNT_START, 0x0317);
+-		tp_reg_write(reg_base, CMN_PLL1_VCOCAL_PLLCNT_START, 0x0317);
+-		/* Set reset register values to disable SSC */
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL1_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL2_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL3_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_SS_CTRL4_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_THR, 0x0003);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL1_M0, 0x0002);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL2_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL3_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_SS_CTRL4_M0, 0x0000);
+-		tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_THR, 0x0003);
+-	}
 +	if (link_cfg->pll_freq[pll_id] != PLL_DP)
 +		return -EINVAL;
-+
+ 
+-	tp_reg_write(reg_base, CMN_PLL0_LOCK_REFCNT_START, 0x00C7);
+-	tp_reg_write(reg_base, CMN_PLL0_LOCK_PLLCNT_START, 0x00C7);
+-	tp_reg_write(reg_base, CMN_PLL1_LOCK_REFCNT_START, 0x00C7);
+-	tp_reg_write(reg_base, CMN_PLL1_LOCK_PLLCNT_START, 0x00C7);
+-}
 +	pll_freq_khz = tp_dp_pll_freq_from_bit_rate(bit_rate);
 +	if (pll_freq_khz == 0)
 +		return -EINVAL;
-+
+ 
+-static
+-void cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(struct tp_data *tp_data,
+-					    u32 rate, bool ssc)
+-{
+-	const struct tp_reg_base *reg_base = &tp_data->reg_common_cdb;
 +	pll->freq_khz = pll_freq_khz;
 +	pll->ssc = ssc;
 +	pll->fractional_mode = tp_is_pll_fractional_mode_required(pll);
-+
+ 
+-	/* Assumes 100 MHz refclock */
+-	switch (rate) {
+-	/* Setting VCO for 10.8GHz */
+-	case 2700:
+-	case 5400:
+-		if (tp_data->dp_pll & DP_PLL0)
+-			tp_reg_write(reg_base, CMN_PLL0_DSM_FBH_OVRD_M0, 0x0022);
 +	val = tp_dp_pll_clk_sel_from_bit_rate(bit_rate);
 +	tp_reg_write(&tp_data->reg_common_cdb, CMN_PDIAG_PLLx_CLK_SEL_Mx(pll_id), val);
-+
+ 
+-		if (tp_data->dp_pll & DP_PLL1) {
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0028);
+-			tp_reg_write(reg_base, CMN_PLL1_DSM_FBH_OVRD_M0, 0x0022);
+-			tp_reg_write(reg_base, CMN_PLL1_DSM_FBL_OVRD_M0, 0x000C);
+-		}
+-		break;
+-	/* Setting VCO for 9.72GHz */
+-	case 1620:
+-	case 2430:
+-	case 3240:
+-		if (tp_data->dp_pll & DP_PLL0) {
+-			tp_reg_write(reg_base, CMN_PLL0_DSM_DIAG_M0, 0x0004);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_PADJ_M0, 0x0509);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_IADJ_M0, 0x0F00);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_FILT_PADJ_M0, 0x0F08);
+-			tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0061);
+-			tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x3333);
+-			tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-			tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0042);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-		}
+-		if (tp_data->dp_pll & DP_PLL1) {
+-			tp_reg_write(reg_base, CMN_PLL1_DSM_DIAG_M0, 0x0004);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0509);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_IADJ_M0, 0x0F00);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_FILT_PADJ_M0, 0x0F08);
+-			tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0061);
+-			tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x3333);
+-			tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-			tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0042);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-		}
+-		break;
+-	/* Setting VCO for 8.64GHz */
+-	case 2160:
+-	case 4320:
+-		if (tp_data->dp_pll & DP_PLL0) {
+-			tp_reg_write(reg_base, CMN_PLL0_DSM_DIAG_M0, 0x0004);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_PADJ_M0, 0x0509);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_IADJ_M0, 0x0F00);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_FILT_PADJ_M0, 0x0F08);
+-			tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0056);
+-			tp_reg_write(reg_base, CMN_PLL0_FRACDIVL_M0, 0x6666);
+-			tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-			tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x003A);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-		}
+-		if (tp_data->dp_pll & DP_PLL1) {
+-			tp_reg_write(reg_base, CMN_PLL1_DSM_DIAG_M0, 0x0004);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0509);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_IADJ_M0, 0x0F00);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_FILT_PADJ_M0, 0x0F08);
+-			tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0056);
+-			tp_reg_write(reg_base, CMN_PLL1_FRACDIVL_M0, 0x6666);
+-			tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-			tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x003A);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-		}
+-		break;
+-	/* Setting VCO for 8.1GHz */
+-	case 8100:
+-		if (tp_data->dp_pll & DP_PLL0) {
+-			tp_reg_write(reg_base, CMN_PLL0_DSM_DIAG_M0, 0x0004);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_PADJ_M0, 0x0509);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CP_IADJ_M0, 0x0F00);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_FILT_PADJ_M0, 0x0F08);
+-			tp_reg_write(reg_base, CMN_PLL0_INTDIV_M0, 0x0051);
+-			tp_reg_write(reg_base, CMN_PLL0_FRACDIVH_M0, 0x0002);
+-			tp_reg_write(reg_base, CMN_PLL0_HIGH_THR_M0, 0x0036);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL0_CTRL_M0, 0x0002);
+-		}
+-		if (tp_data->dp_pll & DP_PLL1) {
+-			tp_reg_write(reg_base, CMN_PLL1_DSM_DIAG_M0, 0x0004);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_PADJ_M0, 0x0509);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CP_IADJ_M0, 0x0F00);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_FILT_PADJ_M0, 0x0F08);
+-			tp_reg_write(reg_base, CMN_PLL1_INTDIV_M0, 0x0051);
+-			tp_reg_write(reg_base, CMN_PLL1_FRACDIVH_M0, 0x0002);
+-			tp_reg_write(reg_base, CMN_PLL1_HIGH_THR_M0, 0x0036);
+-			tp_reg_write(reg_base, CMN_PDIAG_PLL1_CTRL_M0, 0x0002);
+-		}
+-		break;
+-	}
+-}
 +	val = tp_dp_xcvr_diag_hsclk_div_from_bit_rate(bit_rate);
 +	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->max_lanes,
 +			   XCVR_DIAG_HSCLK_DIV, val);
-+
+ 
+-/* Set PLL used for DP configuration */
+-static int cdns_torrent_dp_get_pll(struct tp_data *tp_data,
+-				   enum cdns_torrent_phy_type phy_t2)
+-{
+-	switch (phy_t2) {
+-	case TYPE_PCIE:
+-	case TYPE_USB:
+-		tp_data->dp_pll = DP_PLL1;
+-		break;
+-	case TYPE_SGMII:
+-	case TYPE_QSGMII:
+-		tp_data->dp_pll = DP_PLL0;
+-		break;
+-	case TYPE_NONE:
+-		tp_data->dp_pll = DP_PLL0 | DP_PLL1;
+-		break;
+-	default:
+-		dev_err(tp_data->dev, "Unsupported PHY configuration\n");
+-		return -EINVAL;
+-	}
 +	tp_write_pll_lock_tmr(tp_data, pll_id);
 +	tp_write_pll_regs(tp_data, pll_id);
-+
+ 
  	return 0;
  }
  
@@ -3886,22 +3929,42 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	const struct tp_reg_base *reg_base = &tp_data->reg_phy_pma_common_cdb;
  	u16 pll_mask;
  	u16 val;
+-	int ret;
  
 -	pll_mask = tp_data->dp_pll;
 +	pll_mask = 1U << link->std_idx;
  
  	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
  	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-@@ -1015,7 +3503,7 @@ static int tp_dp_enable_pll(const struct tp_data *tp_data)
+@@ -1029,24 +3522,11 @@ static int tp_dp_enable_pll(const struct tp_data *tp_data)
  	 * For PLL0 - PHY_PMA_CMN_CTRL2[0] == 1
  	 * For PLL1 - PHY_PMA_CMN_CTRL2[1] == 1
  	 */
--	return read_poll_timeout(tp_reg_read, val, (val & pll_mask) == pll_mask, 0,
+-	if (pll_mask & DP_PLL0) {
+-		ret = read_poll_timeout(tp_reg_read, val, (val & 1) != 0, 0,
+-					 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
+-		if (ret)
+-			return ret;
+-	}
+-
+-	if ((pll_mask & DP_PLL1) && tp_data->nb_links != 1) {
+-		ret = read_poll_timeout(tp_reg_read, val, (val & 2) != 0, 0,
+-					POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
+-		if (ret)
+-			return ret;
+-	}
+-
+-	return 0;
 +	return read_poll_timeout(tp_reg_read, val, (val & pll_mask) != 0, 0,
- 				 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
++				 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
  }
  
-@@ -1133,7 +3621,7 @@ static int tp_dp_run(const struct tp_data *tp_data, const struct tp_link *link)
+-/* Enable or disable PLL for selected lanes */
++/* Enable or disable PLL for selected lanes. */
+ static int tp_dptx_set_pll_en(const struct tp_data *tp_data, u32 mlane, u32 num_lanes,
+ 			      bool enable)
+ {
+@@ -1162,7 +3642,7 @@ static int tp_dp_run(const struct tp_data *tp_data, const struct tp_link *link)
  {
  	int ret;
  
@@ -3910,7 +3973,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	if (ret)
  		return ret;
  
-@@ -1159,70 +3647,6 @@ static int tp_dp_run(const struct tp_data *tp_data, const struct tp_link *link)
+@@ -1188,70 +3668,6 @@ static int tp_dp_run(const struct tp_data *tp_data, const struct tp_link *link)
  	return 0;
  }
  
@@ -3975,13 +4038,13 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -		/* PMA common configuration 100MHz */
 -		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, bit_rate, ssc);
 -
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->num_lanes);
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->max_lanes);
 -}
 -
  /*
   * Perform register operations related to setting link rate, once powerstate is
   * set and PLL disable request was processed.
-@@ -1235,7 +3659,7 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+@@ -1264,7 +3680,7 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
  	u16 val;
  	int ret;
  
@@ -3990,7 +4053,27 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  
  	/*
  	 * Disable the associated PLL (cmn_pll0_en or cmn_pll1_en) before
-@@ -1256,15 +3680,17 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+@@ -1277,23 +3693,19 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+ 	 * For PLL0 - PHY_PMA_CMN_CTRL2[2] == 1
+ 	 * For PLL1 - PHY_PMA_CMN_CTRL2[3] == 1
+ 	 */
+-	if (tp_data->dp_pll & DP_PLL0) {
+-		ret = read_poll_timeout(tp_reg_read, val, ((val >> 2) & 1) != 0, 0,
+-					POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
+-		if (ret)
+-			return ret;
+-	}
++	ret = read_poll_timeout(tp_reg_read, val, (val & (pll_mask << 2)) != 0, 0,
++				POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
++	if (ret)
++		return ret;
+ 
+-	if ((tp_data->dp_pll & DP_PLL1) && tp_data->nb_links != 1) {
+-		ret = read_poll_timeout(tp_reg_read, val, ((val >> 3) & 1) != 0, 0,
+-					POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
+-		if (ret)
+-			return ret;
+-	}
  	ndelay(200);
  
  	/* Reconfigure registers associated with link rate */
@@ -4003,16 +4086,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  
  	link->bit_rate = dp->link_rate;
  	return 0;
- }
- 
--/*
-- * Verify, that parameters to configure PHY with are correct.
-- */
-+/* Verify, that parameters to configure PHY with are correct. */
- static int tp_dp_verify_config(const struct tp_link *link,
- 			       const struct phy_configure_opts_dp *dp)
- {
-@@ -1275,7 +3701,7 @@ static int tp_dp_verify_config(const struct tp_link *link,
+@@ -1308,7 +3720,7 @@ static int tp_dp_verify_config(const struct tp_link *link,
  		if (dp->link_rate > link->phy->attrs.max_link_rate)
  			return -EINVAL;
  
@@ -4021,7 +4095,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  			return -EINVAL;
  	}
  
-@@ -1460,7 +3886,7 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
+@@ -1489,7 +3901,7 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
  
  	guard(mutex)(&tp_data->lock);
  
@@ -4030,8 +4104,8 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  		return -EINVAL;
  
  	ret = tp_dp_verify_config(link, &opts->dp);
-@@ -1547,13 +3973,13 @@ static int tp_phy_on(struct phy *phy)
- 		goto failed;
+@@ -1574,13 +3986,13 @@ static int tp_start_link(const struct tp_data *tp_data, const struct tp_link *li
+ 		return 0;
  	}
  
 -	if (link->phy_type == TYPE_DP) {
@@ -4039,14 +4113,14 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  		ret = tp_dp_run(tp_data, link);
  		if (ret < 0) {
  			dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
- 			goto failed;
+ 			return ret;
  		}
 -	} else if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
 +	} else if (link->type == STD_TYPE_PCIE || link->type == STD_TYPE_USB_TXRX) {
- 		struct tp_reg_base *reg_base = &tp_data->reg_phy_pcs_lane_cdb[link->mlane];
+ 		const struct tp_reg_base *reg_base = &tp_data->reg_phy_pcs_lane_cdb[link->mlane];
  
  		ret = read_poll_timeout(tp_reg_read, val, (val & 2) == 0, 1000,
-@@ -1598,27 +4024,8 @@ static int tp_phy_off(struct phy *phy)
+@@ -1652,27 +4064,8 @@ static int tp_phy_off(struct phy *phy)
  	return 0;
  }
  
@@ -4075,7 +4149,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	/* enable AUX */
  	tp_reg_dptx_write(tp_data, PHY_AUX_CTRL, 0x0003);
  
-@@ -1642,7 +4049,7 @@ static int tp_phy_init(struct phy *phy)
+@@ -1696,7 +4089,7 @@ static int tp_phy_init(struct phy *phy)
  	if (tp_data->already_configured)
  		return 0;
  
@@ -4084,7 +4158,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  		ret = tp_dp_phy_init(tp_data, link);
  
  	return ret;
-@@ -1661,7 +4068,7 @@ static void tp_init_already_configured_links_opts(struct tp_data *tp_data)
+@@ -1969,7 +4362,7 @@ static void tp_init_already_configured_links_opts(struct tp_data *tp_data)
  	for (u8 i = 0; i < tp_data->nb_links; ++i) {
  		struct tp_link *link = &tp_data->links[i];
  
@@ -4093,7 +4167,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  			tp_dp_find_used_lanes(tp_data, link);
  	}
  }
-@@ -1962,422 +4369,6 @@ static void tp_reg_bases_init(struct tp_data *tp_data)
+@@ -2028,424 +4421,6 @@ static void tp_reg_bases_init(struct tp_data *tp_data)
  	tp_reg_base_init(tp_data, block_offset, &tp_data->reg_phy_pma_common_cdb);
  }
  
@@ -4146,7 +4220,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -	if (xcvr_diag_vals) {
 -		reg_pairs = xcvr_diag_vals->reg_pairs;
 -		num_regs = xcvr_diag_vals->num_regs;
--		for (i = 0; i < link->num_lanes; i++) {
+-		for (i = 0; i < link->max_lanes; i++) {
 -			reg_base = &tp_data->reg_tx_lane_cdb[i + link->mlane];
 -			for (j = 0; j < num_regs; j++)
 -				tp_reg_write(reg_base, reg_pairs[j].off, reg_pairs[j].val);
@@ -4200,7 +4274,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -	if (tx_ln_vals) {
 -		reg_pairs = tx_ln_vals->reg_pairs;
 -		num_regs = tx_ln_vals->num_regs;
--		for (i = 0; i < link->num_lanes; i++) {
+-		for (i = 0; i < link->max_lanes; i++) {
 -			reg_base = &tp_data->reg_tx_lane_cdb[i + link->mlane];
 -			for (j = 0; j < num_regs; j++)
 -				tp_reg_write(reg_base, reg_pairs[j].off, reg_pairs[j].val);
@@ -4215,7 +4289,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -	if (rx_ln_vals) {
 -		reg_pairs = rx_ln_vals->reg_pairs;
 -		num_regs = rx_ln_vals->num_regs;
--		for (i = 0; i < link->num_lanes; i++) {
+-		for (i = 0; i < link->max_lanes; i++) {
 -			reg_base = &tp_data->reg_rx_lane_cdb[i + link->mlane];
 -			for (j = 0; j < num_regs; j++)
 -				tp_reg_write(reg_base, reg_pairs[j].off, reg_pairs[j].val);
@@ -4358,7 +4432,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -
 -			mlane = tp_data->links[node].mlane;
 -			ssc = tp_data->links[node].ssc_mode;
--			num_lanes = tp_data->links[node].num_lanes;
+-			num_lanes = tp_data->links[node].max_lanes;
 -
 -			/**
 -			 * PHY configuration specific registers:
@@ -4511,12 +4585,14 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -		if (link->phy_type == TYPE_DP)
 -			tp_dp_update_pll_freq(tp_data, link, link->bit_rate, false);
 -	}
+-
+-	return 0;
 -}
 -
  static int tp_clk_register(struct tp_data *tp_data)
  {
  	struct device *dev = tp_data->dev;
-@@ -2460,8 +4451,56 @@ static int tp_of_get_clk(struct tp_data *tp_data)
+@@ -2528,8 +4503,56 @@ static int tp_of_get_clk(struct tp_data *tp_data)
  	return 0;
  }
  
@@ -4574,7 +4650,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  {
  	struct device *dev = tp_data->dev;
  	u32 ref_clk_rate;
-@@ -2480,25 +4519,15 @@ static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const
+@@ -2548,25 +4571,15 @@ static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const
  		goto disable_clk;
  	}
  
@@ -4607,25 +4683,49 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	return 0;
  
  disable_clk:
-@@ -2513,14 +4542,14 @@ static int tp_ref_clks_init(struct tp_data *tp_data)
+@@ -2576,33 +4589,33 @@ static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const
+ 
+ static int tp_ref_clks_init(struct tp_data *tp_data, bool *changed)
+ {
+-	enum cdns_torrent_ref_clk ref_clk_rate;
++	u32 ref_clk_khz;
+ 	int ret;
+ 
  	if (tp_data->ref_clks_initialized)
  		return 0;
  
--	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_rate);
-+	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_khz);
+-	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &ref_clk_rate);
++	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &ref_clk_khz);
  	if (ret)
  		return ret;
  
+-	if (ref_clk_rate != tp_data->ref_clk_rate) {
+-		tp_data->ref_clk_rate = ref_clk_rate;
++	if (ref_clk_khz != tp_data->ref_clk_khz) {
++		tp_data->ref_clk_khz = ref_clk_khz;
+ 		*changed = true;
+ 	}
+ 
  	if (!tp_data->clk1) {
--		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
-+		tp_data->ref_clk1_khz = tp_data->ref_clk_khz;
+-		ref_clk_rate = tp_data->ref_clk_rate;
++		ref_clk_khz = tp_data->ref_clk_khz;
  	} else {
--		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_rate);
-+		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_khz);
+-		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &ref_clk_rate);
++		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &ref_clk_khz);
  		if (ret) {
  			clk_disable_unprepare(tp_data->clk);
  			return ret;
-@@ -2540,6 +4569,90 @@ static void tp_ref_clks_uninit(struct tp_data *tp_data)
+ 		}
+ 	}
+ 
+-	if (ref_clk_rate != tp_data->ref_clk1_rate) {
+-		tp_data->ref_clk1_rate = ref_clk_rate;
++	if (ref_clk_khz != tp_data->ref_clk1_khz) {
++		tp_data->ref_clk1_khz = ref_clk_khz;
+ 		*changed = true;
+ 	}
+ 
+@@ -2619,6 +4632,90 @@ static void tp_ref_clks_uninit(struct tp_data *tp_data)
  	}
  }
  
@@ -4716,7 +4816,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
  {
  	u8 mask_available_lanes;
-@@ -2565,18 +4678,32 @@ static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
+@@ -2644,17 +4741,30 @@ static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
  	return -EINVAL;
  }
  
@@ -4740,25 +4840,15 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	struct tp_link *link = NULL;
  	struct reset_control *lnk_rst;
 +	u32 link_flags = STD_FLAG_NONE;
-+	u32 supported_flags = 0;
++	u32 std_flags = STD_FLAG_NONE;
  	u32 phy_type = PHY_NONE;
  	int ret = -EINVAL;
  	struct phy *gphy;
 +	u8 std_idx = 0;
  	u32 mlane = 0;
-+	u32 std_flags;
  
  	/* First check the master lane and the number of lanes */
- 	if (of_property_read_u32(child, "reg", &mlane)) {
-@@ -2596,36 +4723,86 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
- 		return -EINVAL;
- 	}
- 
-+	/* Get optional mode */
-+	of_property_read_u32(child, "cdns,phy-mode", &link_flags);
-+
- 	/* Get SSC mode */
- 	of_property_read_u32(child, "cdns,ssc-mode", &ssc_mode);
+@@ -2680,31 +4790,67 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
  
  	switch (phy_type) {
  	case PHY_TYPE_PCIE:
@@ -4767,7 +4857,6 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +		break;
 +	case PHY_TYPE_USB3:
 +		std_type = STD_TYPE_USB_TXRX;
-+		supported_flags = CDNS_TORRENT_MODE_USB_G1 | CDNS_TORRENT_MODE_USB_IO_11V;
  		break;
  	case PHY_TYPE_DP:
 -		std_type = TYPE_DP;
@@ -4775,23 +4864,20 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +		break;
 +	case PHY_TYPE_XAUI:
 +		std_type = STD_TYPE_XAUI;
-+		supported_flags = CDNS_TORRENT_MODE_XAUI_LP;
  		break;
  	case PHY_TYPE_SGMII:
 -		std_type = TYPE_SGMII;
 +		std_type = STD_TYPE_SGMII;
-+		supported_flags = CDNS_TORRENT_MODE_2500_BASEX;
  		break;
  	case PHY_TYPE_QSGMII:
 -		std_type = TYPE_QSGMII;
 +		std_type = STD_TYPE_SGMII;
-+		link_flags |= STD_FLAG_QSGMII;
++		link_flags = STD_FLAG_QSGMII;
  		break;
 -	case PHY_TYPE_USB3:
 -		std_type = TYPE_USB;
 +	case PHY_TYPE_SATA:
 +		std_type = STD_TYPE_SATA;
-+		supported_flags = CDNS_TORRENT_MODE_SATA_LP;
  		break;
  	case PHY_TYPE_USXGMII:
 -		std_type = TYPE_USXGMII;
@@ -4805,14 +4891,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  		return -EINVAL;
  	}
  
-+	if (link_flags & ~supported_flags) {
-+		dev_err(dev, "Unsupported modes 0x%X for this PHY type %u\n",
-+			link_flags, std_type);
-+		return -EINVAL;
-+	}
-+
-+	/* Remove link specific flags */
-+	std_flags = link_flags & (~STD_FLAG_QSGMII);
++	link_flags |= std_flags;
 +
 +	/* Find associated standard */
 +	for (u8 i = 0; i < MAX_NUM_STANDARDS; ++i) {
@@ -4847,7 +4926,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	if (tp_data->nb_links >= MAX_NUM_LANES)
  		return -EINVAL;
  
-@@ -2639,9 +4816,10 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
+@@ -2718,9 +4864,10 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
  		return PTR_ERR(lnk_rst);
  	}
  
@@ -4860,7 +4939,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	link->mlane = mlane;
  	link->num_lanes = num_lanes;
  	link->max_lanes = num_lanes;
-@@ -2665,7 +4843,7 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
+@@ -2744,7 +4891,7 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
  		}
  
  		of_property_read_u32(child, "cdns,max-bit-rate", &max_bit_rate);
@@ -4869,7 +4948,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  			dev_err(dev, "unsupported max bit rate: %u Mbps\n", max_bit_rate);
  			return -EINVAL;
  		}
-@@ -2678,17 +4856,128 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
+@@ -2757,17 +4904,128 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
  
  	link->phy = gphy;
  	phy_set_drvdata(gphy, link);
@@ -5000,7 +5079,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  			has_dp = true;
  			break;
  		}
-@@ -2731,13 +5020,13 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+@@ -2798,13 +5056,13 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
  	struct tp_data *tp_data;
  	struct device *dev = &pdev->dev;
  	struct phy_provider *phy_provider;
@@ -5017,7 +5096,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  		return -EINVAL;
  
  	tp_data = devm_kzalloc_obj(dev, *tp_data);
-@@ -2747,8 +5036,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+@@ -2814,8 +5072,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
  	dev_set_drvdata(dev, tp_data);
  	mutex_init(&tp_data->lock);
  	tp_data->dev = dev;
@@ -5027,9 +5106,9 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  
  	tp_data->sd_base = devm_platform_ioremap_resource(pdev, 0);
  	if (IS_ERR(tp_data->sd_base))
-@@ -2803,6 +5091,16 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 		tp_init_already_configured_links_opts(tp_data);
- 	}
+@@ -2865,6 +5122,16 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	/* Enable APB */
+ 	reset_control_deassert(tp_data->apb_rst);
  
 +	ret = tp_read_techno_revision(tp_data);
 +	if (ret)
@@ -5041,10 +5120,10 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 +	if (ret)
 +		goto cleanup;
 +
- 	ret = tp_dp_reg_base_init(pdev, tp_data);
- 	if (ret)
- 		goto cleanup;
-@@ -2819,15 +5117,12 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	tp_data->already_configured = tp_is_already_configured(tp_data);
+ 	if (!tp_data->already_configured) {
+ 		bool ref_clk_changed = false;
+@@ -2899,15 +5166,12 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
  		goto cleanup;
  	}
  
@@ -5065,8 +5144,8 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  
  	return 0;
  
-@@ -2846,152 +5141,6 @@ static void cdns_torrent_phy_remove(struct platform_device *pdev)
- 	tp_cleanup_remove(tp_data);
+@@ -2936,152 +5200,6 @@ static void cdns_torrent_phy_remove(struct platform_device *pdev)
+ 	tp_ref_clks_uninit(tp_data);
  }
  
 -/* Multilink PCIe and USB Same SSC link configuration */
@@ -5215,10 +5294,10 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
 -	.num_regs = ARRAY_SIZE(sgmii_qsgmii_xcvr_diag_ln_regs),
 -};
 -
- static void tp_refclk_driver_suspend(struct tp_data *tp_data)
- {
- 	struct clk_hw *hw = tp_data->clk_hw_data->hws[CDNS_TORRENT_REFCLK_DRIVER];
-@@ -3091,2439 +5240,18 @@ static int tp_resume_noirq(struct device *dev)
+ /* ***************************************************************************
+  * Power management operations, per-IP init data and the platform
+  * driver registration.
+@@ -3206,2439 +5324,18 @@ static int tp_resume_noirq(struct device *dev)
  static DEFINE_NOIRQ_DEV_PM_OPS(cdns_torrent_phy_pm_ops,
  			       tp_suspend_noirq, tp_resume_noirq);
  
@@ -7662,7 +7741,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  };
  
  static const struct of_device_id cdns_torrent_phy_of_match[] = {
-@@ -5533,11 +5261,11 @@ static const struct of_device_id cdns_torrent_phy_of_match[] = {
+@@ -5648,11 +5345,11 @@ static const struct of_device_id cdns_torrent_phy_of_match[] = {
  	},
  	{
  		.compatible = "ti,j721e-serdes-10g",
@@ -7676,7 +7755,7 @@ index 7c4c20b005a9..21ad6c30a3f2 100644
  	},
  	{}
  };
-@@ -5554,6 +5282,6 @@ static struct platform_driver cdns_torrent_phy_driver = {
+@@ -5669,6 +5366,6 @@ static struct platform_driver cdns_torrent_phy_driver = {
  };
  module_platform_driver(cdns_torrent_phy_driver);
  
