@@ -2,71 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B347606A31A
-	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 07:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CCA606A31D
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 08:11:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ePpkkxuX;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=UI0XPym1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4OBhBsQ6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqImfm8z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mWPpVX5dZMRsvwvzIjvp8rJmHUj30ni0aUdAiNptg2k=; b=ePpkkxuXpomtzVxoDfZbvF0In9
-	hbqSlwuMp3LDZ3pyITg4NEAkLDpkL/+CsRARTzCJNke6hIkLt7xGEB6HGxKOOH1YqZedogtwvM2M8
-	NyQCOFbBB/Mft6+jueYG9ydr4OajCMQVqJw4cEt6mqACtMkU5mHWmOaEeDupQd9tC165suXE53gTY
-	nKcqwtsFxT7DV2dly04ptRxHOyGlILmiMcOk5D5CZTbl+BQ7EDfgU+efdcWKCnkRrD/uLEi0fE0k4
-	2jOeB93mgbmH9viy+suVpKObOVOOEbvGixxfitKgPDVOgVSUEtyKI3zPnwjsei6a2EIURx4DMo0TT
-	lAV4LawQ==;
+	bh=t/I6+ZvP/qOV4jZcB5o+bdtw1yxXU9L4BeEk1OG3nJ8=; b=4OBhBsQ6L6x5pb/7N61HMRiXLm
+	fw/2VXuszjZSXuxkZSFKQAG6c/wW4Cdmv53tic8uaUXw8ADLfJCQxHHBWiRAbaOY8iZJ0gwG0JMcX
+	BeNkTGQ7tHuXPkZuvDWc3FHU/3W53s51zeDVxqa3XZFxLSLlCYy7LPnlGriSFByEfnWE8y9f9bS8P
+	5aK+0YqFNmzTs27l6SDdM/vohTQxLxLDUJ3RnnW9sFlh9SO2fWtoulNriWe+SV5ozsCAGz8ATtxD8
+	IapbkgNiyJMJn/ZgelLv9alsmCMqy0ijp7Fjhe2NhgJcReePQugZP56ey5nZZMJr2+NFl0OZKxCX2
+	LuWMNzGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZ3m-0000000E5RV-3xki;
-	Thu, 10 Dec 2026 07:59:27 +0000
-Received: from mail-m19731101.qiye.163.com ([220.197.31.101])
+	id 1xbZFK-0000000E6SU-1f6m;
+	Thu, 10 Dec 2026 08:11:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZ3j-0000000E5Pt-2wwd;
-	Thu, 10 Dec 2026 07:59:25 +0000
-Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d19acb;
-	Thu, 10 Dec 2026 15:59:20 +0800 (GMT+08:00)
-From: Shawn Lin <shawn.lin@rock-chips.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Niklas Cassel <cassel@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [PATCH 3/3 DON'T MERGE] arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
-Date: Thu, 10 Dec 2026 15:58:21 +0800
-Message-Id: <20261210075821.3039234-4-shawn.lin@rock-chips.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+	id 1xbZFI-0000000E6S1-1diI
+	for linux-phy@lists.infradead.org;
+	Thu, 10 Dec 2026 08:11:20 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4595C61242;
+	Thu, 10 Dec 2026 08:11:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27FE1F00936;
+	Thu, 10 Dec 2026 08:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890279;
+	bh=DoBnXbhWHYWn0FFEL2siryXJZ9uwgl5ZEQCA3JWetQw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MqImfm8zstX8l4UMACwsHxhI8UYVIo9x70xn/qYodIpdoDEldq0y5ZV/eg0bNG14s
+	 XNS+iY1uwAVH8iVGfFrDTvxToUuIFWZbVbttE75RWwkyTsA9MpMv8QzFUIlT5c5YEP
+	 L7A+JI0vDsKsZEWzVo9kZF8m31meBjw1R3qnUVYVBF8Y3LXD6+SNsKrb8/yi/UsYMk
+	 q386gXA34m1TjI6pzskFkJ69ukq3SyjVtn/kRIvuu9nbDFycBEHkeCLrr+k86JWi8/
+	 dvvNwYyadRUiANjonExqYVCuuxCkA8zww72M1KUny63y/5tBzlfp/GLQTICaqA1Y4K
+	 q0O9RNU5Ap/1w==
+Message-ID: <sashiko-outbox-260491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: phy: rockchip: pcie3: add per-port
+ internal refclk
+To: "Shawn Lin" <shawn.lin@rock-chips.com>
+Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261210075821.3039234-2-shawn.lin@rock-chips.com>
 References: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+ <20261210075821.3039234-2-shawn.lin@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa25ef6c76203a4kunm0cf6f6ae15348c
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR8YVhgdQkgeH0JCGh1LTFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=UI0XPym15brPE0AdPWhSlGmWG3Gsldo4C/hNe6KqnY5pPvo+Yib8HHQ5DNaGX+s60ED2Uz6dnQfaHm5128vUAEJh7sYx7V4V16VNFviDKUfOunJ4V43s9vdAtaTsjtKeMji69T7B5gDzXY5TskWQifx5H4iBbNFIbslcF2YaOKo=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=hdONmknkw1gYzSNxjNAyTnZwUbrYWgDZOUpSlVnkCPc=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_235923_904911_84791378 
-X-CRM114-Status: UNSURE (   9.29  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Date: Thu, 10 Dec 2026 08:11:18 +0000
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,65 +65,76 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the PHY0/PHY1 ref_alt_clk gates on the RK3588 PCIe3 PHY so the
-driver can enable them when a port uses the internal reference clock.
-The gates are sourced from PPLL, so set PPLL to 100 MHz which is the
-reference clock fed to the PHY.
-
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-
----
-
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi  | 2 +-
- arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi | 7 +++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-index dd1c2a79fb0a..90b929427460 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-@@ -753,7 +753,7 @@ cru: clock-controller@fd7c0000 {
- 			<&cru ACLK_BUS_ROOT>, <&cru CLK_150M_SRC>,
- 			<&cru CLK_GPU>;
- 		assigned-clock-rates =
--			<1100000000>, <786432000>,
-+			<100000000>, <786432000>,
- 			<850000000>, <1188000000>,
- 			<702000000>,
- 			<400000000>, <500000000>,
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi
-index 2bcf30d8a338..341708b5b8c2 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi
-@@ -663,8 +663,11 @@ pcie30phy: phy@fee80000 {
- 		compatible = "rockchip,rk3588-pcie3-phy";
- 		reg = <0x0 0xfee80000 0x0 0x20000>;
- 		#phy-cells = <0>;
--		clocks = <&cru PCLK_PCIE_COMBO_PIPE_PHY>;
--		clock-names = "pclk";
-+		clocks = <&cru PCLK_PCIE_COMBO_PIPE_PHY>,
-+			 <&cru CLK_PHY0_REF_ALT_P>, <&cru CLK_PHY0_REF_ALT_M>,
-+			 <&cru CLK_PHY1_REF_ALT_P>, <&cru CLK_PHY1_REF_ALT_M>;
-+		clock-names = "pclk", "phy0_ref_alt_p", "phy0_ref_alt_m",
-+			      "phy1_ref_alt_p", "phy1_ref_alt_m";
- 		resets = <&cru SRST_PCIE30_PHY>;
- 		reset-names = "phy";
- 		rockchip,pipe-grf = <&php_grf>;
--- 
-2.25.1
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtMb3ddIGR0LWJpbmRpbmdzOiBwaHk6
+IHJvY2tjaGlwOiBkaXNhbGxvdyBSSzM1ODggaW50ZXJuYWwtcmVmY2xrCiAgcHJvcHMgb24gUksz
+NTY4Ci0gW0xvd10gZHQtYmluZGluZ3M6IHBoeTogcm9ja2NoaXA6IFJLMzU4OCBjbG9ja3Mgc2No
+ZW1hIGFsbG93cyBwYXJ0aWFsCiAgcmVmX2FsdCBwYWlycwotLQoKY29tbWl0IGUyMzg1ZDAwNDdl
+OTQ5YWEwNjc1OTgzNzM5YzRlMjcyNTBhMjY0MWIKQXV0aG9yOiBTaGF3biBMaW4gPHNoYXduLmxp
+bkByb2NrLWNoaXBzLmNvbT4KCmR0LWJpbmRpbmdzOiBwaHk6IHJvY2tjaGlwOiBwY2llMzogYWRk
+IHBlci1wb3J0IGludGVybmFsIHJlZmNsawoKVGhpcyBjb21taXQgYWRkcyB0aGUgcm9ja2NoaXAs
+cG9ydDAtdXNlLWludGVybmFsLXJlZmNsayBhbmQKcm9ja2NoaXAscG9ydDEtdXNlLWludGVybmFs
+LXJlZmNsayBib29sZWFuIHByb3BlcnRpZXMgdG8gdGhlIFJvY2tjaGlwClBDSWUzIFBIWSBiaW5k
+aW5nLCBhbmQgZXh0ZW5kcyB0aGUgUkszNTg4IGNsb2NrIGxpc3QgdG8gYWxsb3cgdGhlIGZvdXIK
+UEhZMC9QSFkxIHJlZl9hbHRfY2xrIGdhdGUgY2xvY2tzIGFsb25nc2lkZSBwY2xrLgoKPiBkaWZm
+IC0tZ2l0IGEvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3BoeS9yb2NrY2hpcCxw
+Y2llMy1waHkueWFtbCBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9waHkvcm9j
+a2NoaXAscGNpZTMtcGh5LnlhbWwKPiBpbmRleCA1NTQyMTFkMjIwNzdkLi5kNTZjZTZlZWNjZDMz
+IDEwMDY0NAo+IC0tLSBhL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9waHkvcm9j
+a2NoaXAscGNpZTMtcGh5LnlhbWwKPiArKysgYi9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmlu
+ZGluZ3MvcGh5L3JvY2tjaGlwLHBjaWUzLXBoeS55YW1sCgpbIC4uLiBdCgo+IEBAIC02Nyw2ICs2
+NywyMiBAQCBwcm9wZXJ0aWVzOgo+ICAgICAgICBtaW5pbXVtOiAwCj4gICAgICAgIG1heGltdW06
+IDEKPiAgCj4gKyAgcm9ja2NoaXAscG9ydDAtdXNlLWludGVybmFsLXJlZmNsazoKPiArICAgIGRl
+c2NyaXB0aW9uOgo+ICsgICAgICBVc2UgdGhlIFBIWSBpbnRlcm5hbCByZWZlcmVuY2UgY2xvY2sg
+Zm9yIHBvcnQgMCAobGFuZXMgMC8xKSBpbnN0ZWFkIG9mCj4gKyAgICAgIHRoZSBleHRlcm5hbCBy
+ZWZlcmVuY2UgY2xvY2suIFRoaXMgaXMgb25seSBtZWFuaW5nZnVsIG9uIGEKPiArICAgICAgc2Vw
+YXJhdGUtcmVmZXJlbmNlLWNsb2NrIChlLmcuIFNSTlMpIGFyY2hpdGVjdHVyZSwgaS5lLiB3aGVu
+IGJvdGggbGFuZXMKPiArICAgICAgb2YgdGhlIHBvcnQgYXJlIG5vdCBpbiBSWCBjb21tb24gcmVm
+ZXJlbmNlIGNsb2NrIG1vZGUuCj4gKyAgICB0eXBlOiBib29sZWFuCj4gKwo+ICsgIHJvY2tjaGlw
+LHBvcnQxLXVzZS1pbnRlcm5hbC1yZWZjbGs6Cj4gKyAgICBkZXNjcmlwdGlvbjoKPiArICAgICAg
+VXNlIHRoZSBQSFkgaW50ZXJuYWwgcmVmZXJlbmNlIGNsb2NrIGZvciBwb3J0IDEgKGxhbmVzIDIv
+MykgaW5zdGVhZCBvZgo+ICsgICAgICB0aGUgZXh0ZXJuYWwgcmVmZXJlbmNlIGNsb2NrLiBUaGlz
+IGlzIG9ubHkgbWVhbmluZ2Z1bCBvbiBhCj4gKyAgICAgIHNlcGFyYXRlLXJlZmVyZW5jZS1jbG9j
+ayAoZS5nLiBTUk5TKSBhcmNoaXRlY3R1cmUsIGkuZS4gd2hlbiBib3RoIGxhbmVzCj4gKyAgICAg
+IG9mIHRoZSBwb3J0IGFyZSBub3QgaW4gUlggY29tbW9uIHJlZmVyZW5jZSBjbG9jayBtb2RlLgo+
+ICsgICAgdHlwZTogYm9vbGVhbgoKW1NldmVyaXR5OiBMb3ddClNob3VsZCByb2NrY2hpcCxwb3J0
+MC11c2UtaW50ZXJuYWwtcmVmY2xrIGFuZApyb2NrY2hpcCxwb3J0MS11c2UtaW50ZXJuYWwtcmVm
+Y2xrIGJlIGRpc2FsbG93ZWQgb24Kcm9ja2NoaXAscmszNTY4LXBjaWUzLXBoeT8KClBlciByb2Nr
+Y2hpcF9wM3BoeV9yazM1NjhfaW5pdCgpLCBSSzM1NjggaGFzIG9ubHkgdHdvIGxhbmVzICgwLzEp
+IGFuZApkb2VzIG5vdCBzdXBwb3J0IGludGVybmFsIHJlZmNsaywgc28gZHRic19jaGVjayB3aWxs
+IHNpbGVudGx5IGFjY2VwdApSSzM1ODgtb25seSBwcm9wZXJ0aWVzIG9uIFJLMzU2OCBub2Rlcy4g
+IFNldHRpbmcgYm90aCBwcm9wZXJ0aWVzIHRvIGZhbHNlCmluIHRoZSBhbGxPZiBlbHNlIGJyYW5j
+aCB3b3VsZCBwcmV2ZW50IHRoaXMuCgpbIC4uLiBdCgo+IEBAIC04OCwxNCArMTA0LDIxIEBAIGFs
+bE9mOgo+ICAgICAgdGhlbjoKPiAgICAgICAgcHJvcGVydGllczoKPiAgICAgICAgICBjbG9ja3M6
+Cj4gLSAgICAgICAgICBtYXhJdGVtczogMQo+ICsgICAgICAgICAgbWluSXRlbXM6IDEKPiArICAg
+ICAgICAgIG1heEl0ZW1zOiA1Cj4gICAgICAgICAgY2xvY2stbmFtZXM6Cj4gKyAgICAgICAgICBt
+aW5JdGVtczogMQo+ICAgICAgICAgICAgaXRlbXM6Cj4gICAgICAgICAgICAgIC0gY29uc3Q6IHBj
+bGsKPiArICAgICAgICAgICAgLSBjb25zdDogcGh5MF9yZWZfYWx0X3AKPiArICAgICAgICAgICAg
+LSBjb25zdDogcGh5MF9yZWZfYWx0X20KPiArICAgICAgICAgICAgLSBjb25zdDogcGh5MV9yZWZf
+YWx0X3AKPiArICAgICAgICAgICAgLSBjb25zdDogcGh5MV9yZWZfYWx0X20KCltTZXZlcml0eTog
+TG93XQpEb2VzIGFsbG93aW5nIGFueSBwcmVmaXggb2YgMSB0byA1IGNsb2NrcyBvbiBSSzM1ODgg
+bGV0IGR0YnNfY2hlY2sgYWNjZXB0CnNwbGl0IGRpZmZlcmVudGlhbCBwYWlycz8KClRoZSBmb3Vy
+IHJlZl9hbHQgZ2F0ZXMgaW4gcmszNTg4X2Nsa19icmFuY2hlcyBmb3JtIHR3byBmaXhlZCBkaWZm
+ZXJlbnRpYWwKUC9NIHBhaXJzLCBzbyAyLWNsb2NrIGFuZCA0LWNsb2NrIGxpc3RzIGFyZSBwaHlz
+aWNhbGx5IGludmFsaWQsIGFuZCB0aGUKbWluSXRlbXMvbWF4SXRlbXMgYm91bmRzIGhlcmUgYWxz
+byBkdXBsaWNhdGUgdGhlIHRvcC1sZXZlbCBjbG9ja3MKcHJvcGVydGllcy4KCldpdGggbWluSXRl
+bXM6IDEsIGEgbm9kZSBjYW4gYWxzbyBzZXQgYW4gaW50ZXJuYWwtcmVmY2xrIHByb3BlcnR5IHdp
+dGhvdXQKdGhlIHJlZl9hbHQgY2xvY2tzIChsZWF2aW5nIHRob3NlIGdhdGVzIGRpc2FibGVkKSBv
+cgpyb2NrY2hpcCxyeC1jb21tb24tcmVmY2xrLW1vZGUuICBVc2luZyBvbmVPZiBmb3IgMSBvciA1
+IGNsb2NrcyBhbmQKcmVxdWlyaW5nIGFsbCA1IHdoZW4gYW4gaW50ZXJuYWwtcmVmY2xrIHByb3Bl
+cnR5IGlzIHNldCB3b3VsZCBmaXggdGhpcy4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRw
+czovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTAwNzU4MjEuMzAzOTIzNC0xLXNoYXdu
+LmxpbkByb2NrLWNoaXBzLmNvbT9wYXJ0PTEKCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0Cmxp
+bnV4LXBoeUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2xpbnV4LXBoeQo=
