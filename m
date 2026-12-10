@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABC660A2615
-	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F58606A6A5
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 15:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1lOpfP4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e7z42Nx9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SKNi9ewj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KfEcQ1YX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OsfSmUW6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vAW2nhvP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,60 +15,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D8KBgezFlFo6qp4D/p+Rmik3X9Uj2U4s1EKzv+vFQGg=; b=v1lOpfP4O0NktiViP1qbbFLBTk
-	eToYEdW11aDyL6S2sWnkn4wGsg4nZozFlkEwcJ0dmkYJNUghJU2ePULeWEqLpZwUqTBGxqK+a2pgi
-	DGWtIVh3x5E56McAPqUrUUK8/KsuopwTPyhvaY1CECD5FqXPvFj+kKdQd8NOgaPcDwyTprOOfDIoi
-	gi2/giCRCWh+TKls8JAEPEJEmAZzUUvTIqe8X7lUhjIEwWrdS8lZB2ca+X2hFKaKG38W4ebMByery
-	Kx3gu8JKG+E38+vW6tRzVMtDoZA535mVE5pZLxBFgPqBQd5NfW8XMENHwuvjkybfaAhNGbq5skVjw
-	z32aaAgQ==;
+	bh=/RtCuvJ8T4cV6hQ+n30ggSZqrOGhcAYk9JoduCJggu4=; b=KfEcQ1YXJHVR+x7YolmQUhQ4le
+	IXFp6NW1X5vQ6kI3aFn8ieXpu+pYmgrq+5AzayNUKPBIGIX6XmROPm+CQYTr5sXhElUnUq1081C1b
+	6Vh14UTmu/Pv/R+/eBHIy7pvQncm8uIoAIBt1NrFXsroV+PZLsb4xGx2Z+8gNOFBVvHfBjPuOC6hS
+	v05JV0//up5ynuyd7XcvyDm/8e6poHRBMj+M49487gVNqg6T0TFX/v9ldsSQNGISbWXSfKl4YxR4j
+	xq/A/EWs7g9W3Z/tuwtC3+fOQDSz7mvX2zJ0FPvdEyoLuJCte3anVER4cLO1e6W1deQGyI/ikplJa
+	/+Y8vyRA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfcR-0000000FeG6-1Ul0;
-	Thu, 10 Dec 2026 14:59:39 +0000
+	id 1xbfcn-0000000Fegz-2LA2;
+	Thu, 10 Dec 2026 15:00:01 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfcP-0000000FeDU-0Him
-	for linux-phy@bombadil.infradead.org;
-	Thu, 10 Dec 2026 14:59:37 +0000
+	id 1xbfcd-0000000FeUu-34YU;
+	Thu, 10 Dec 2026 14:59:51 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=RsWsHzJ+zhhDj/dVglmqlrwZAsLWc7t6I5YQWK/Mt6M=; b=e7z42Nx9I+lXyqRFdpirn9xqvJ
-	I4dPb7fDTMYC+sW+VFc4GKBNnEGV5abLBvZShcWm1QnmoW+Y9MM0ubHG2fIMh3Rdy3QaugBNHJWaE
-	4ZZVaUvGChasxsziJWyAAUJZM+ellQQJWWARS2Z+78V7MOljbQJoqzZxFDo8stDUH4SzLcOQcgu7T
-	M1dDg1hzMuW8IvhxF/qX7WShhRSJgn0vPE19RoP5JIymYrCnQOFQQKkruaIqtXivJfozQSS9ca/LA
-	4LhHH/ykINtjWeeYKr7Rc98M70Vt3+IjiGNBG0OG7t8j4T3pW6MLFYNXey3NBm7zyHTikEvliHNIU
-	tIRB7paQ==;
+	bh=AW/3+huGEDDdiB/Id/mEWcYL8p+GG7iQULodUb+E4hI=; b=OsfSmUW6fBy5CKy/ipzKliEBVt
+	gZzL70/7fMitnVqnmZ0PhTGIJLjVvILQwsVp1WcbEyjWJa/1N7voOeimD3tU0nY0pEhamtvMJctGn
+	VVBFHv6VYIgWumDeKdLfbInh3vO9p0nPK0VPCMXlmry0aa3gjKPucTuh9rN8k1vGJcj3tf9bEiSx+
+	mbc18dZ/cbcXv/zn6/QWr/LfvjehqYLursYhrG71dTfaBEBmOVIpZqCmns4imtWQSa6WtsHfJqUri
+	adtmCZUrsdnyRECes5gZ8qOiCKuAcuPo5H2gWW14DC68ICuNfzkKwkkPZyCLWpm2MBTw9/RprScZB
+	ygzDPioA==;
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfcL-00000001ml0-45bD
-	for linux-phy@lists.infradead.org;
-	Thu, 10 Dec 2026 14:59:35 +0000
+	id 1xbfcY-00000001mnn-3MzU;
+	Thu, 10 Dec 2026 14:59:50 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C58D11A1A15;
-	Thu, 10 Dec 2026 14:59:32 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 988651A1A12;
+	Thu, 10 Dec 2026 14:59:44 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 91518604ED;
-	Thu, 10 Dec 2026 14:59:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C523211ED12BB;
-	Thu, 10 Dec 2026 15:59:21 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5C2BE604ED;
+	Thu, 10 Dec 2026 14:59:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 400F611ED12D8;
+	Thu, 10 Dec 2026 15:59:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914765; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914781; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=RsWsHzJ+zhhDj/dVglmqlrwZAsLWc7t6I5YQWK/Mt6M=;
-	b=SKNi9ewjXz4wqGlDBxQtUWPIWdQoQVoi8pW/WT6+nrkytcnGJheBl3ne91/NGCdXD5GO7v
-	QBESNkYAtz+MUX4KrKHL/8fWhuMpjdALI9jpTtNCk0mbQ+pF2OJFmA4yHn1bJ9MADScLAR
-	c8U3bG/z7FBdhXZm9Y7RcMIY2+QDP1ulSg8qaa1DPkS3WKmrw3NQsEalRNf2yyNIx6+V44
-	lT4nz/1jTNFWsLzOQLPRP5DuW6RrwoG3I3MHH1tGrxjNPN0XAOa0qHPaQBIxWCT40xoHLk
-	1RTqPCnQGtGiS8GOyhp5z2ggvL7zxOZUu6eMMMqhZa6pHH6ePcGGMe7DaGyGzQ==
+	bh=AW/3+huGEDDdiB/Id/mEWcYL8p+GG7iQULodUb+E4hI=;
+	b=vAW2nhvPWL0025pXA0fHb8aRKLNOeY587yiHx+JFYyx9PdL+cBHYbxfUIItG2wg6gOq3DS
+	1viTUC6xGO4Zz6n6h3tlakHQKCiKKs6PIaERxxB1F84hwEIF1G4mOunvkrgJ2/piFI+7eb
+	sdoseONjcwl6PEr/JI7ykayJbmBZXm96K/9JyYlRZOEDhfB9nvIRnmNt7yLuPeUE8J1YVn
+	CqEUs4rTfsK3hhiXRvdUJ6SDQQ055Dr15GfTR9A2yBzzn/oKNRvAlYP+1cLP5upLLFGzAb
+	/JOSy04VF/wjAOPPaDqJ8U2vbX7thIYNE3GU0tHn8y3biXaQKBqLuUNuHBbKdQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:22 +0100
-Subject: [PATCH v3 14/21] phy: cadence-torrent: factor out DP PLL frequency
- update
+Date: Thu, 10 Dec 2026 15:57:24 +0100
+Subject: [PATCH v3 16/21] phy: cadence-torrent: allow config on an
+ already-configured DP link
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-14-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-16-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -99,8 +97,8 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_145934_415873_D938B829 
-X-CRM114-Status: GOOD (  10.72  )
+X-CRM114-CacheID: sfid-20261210_145946_966674_E1FD0A31 
+X-CRM114-Status: GOOD (  14.98  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,83 +119,89 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The initial DP PHY configuration and link rate changes both select VCO
-settings based on the reference clock and program the associated lane
-rate registers. Factor this sequence into tp_dp_update_pll_freq() and
-call it from both paths.
+Allow DisplayPort configuration requests even when the PHY was already
+configured from the bootloader. Recover the active lane count from
+PHY_RESET by examining the lane reset and transmitter electrical-idle
+bits, so lane and voltage configuration use the previously configured
+lane count.
 
-No functional change intended.
+Rate changes are still skipped when the reference clocks have not been
+initialized and their frequency is unknown.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 40 +++++++++++++++----------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 37 ++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 92f8c7ab55f1..2c8971388688 100644
+index 40ebddcce821..f9ca0d1f6699 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -1181,6 +1181,23 @@ static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
- 			     XCVR_DIAG_HSCLK_DIV, hsclk_div_val);
+@@ -1338,6 +1338,27 @@ static int tp_dp_verify_config(const struct tp_link *link,
+ 	return 0;
  }
  
-+static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
-+				  u32 bit_rate, bool ssc)
++static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struct tp_link *link)
 +{
-+	/* DP Rate Change - VCO Output settings. */
-+	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
-+		/* PMA common configuration 19.2MHz */
-+		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, bit_rate, ssc);
-+	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
-+		/* PMA common configuration 25MHz */
-+		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, bit_rate, ssc);
-+	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
-+		/* PMA common configuration 100MHz */
-+		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, bit_rate, ssc);
++	u32 mlane = link->mlane;
++	u32 used_lanes_mask;
++	u32 all_lane_mask;
++	u32 value;
 +
-+	cdns_torrent_dp_pma_cmn_rate(tp_data, link, bit_rate, link->max_lanes);
++	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
++	value = tp_reg_dptx_read(tp_data, PHY_RESET);
++
++	/* only keep the lanes not in reset */
++	used_lanes_mask = value & all_lane_mask;
++
++	/* only keep the lanes with Tx differential output not into electrical idle */
++	used_lanes_mask &= (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_mask;
++
++	/* update the number of used lanes */
++	used_lanes_mask >>= mlane;
++	link->num_lanes = __ffs(~used_lanes_mask);
 +}
 +
- /*
-  * Perform register operations related to setting link rate, once powerstate is
-  * set and PLL disable request was processed.
-@@ -1221,18 +1238,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
+ /* Configure lane count as required. */
+ static void tp_dp_set_lanes(const struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
+ {
+@@ -1461,9 +1482,6 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
+ 
+ 	guard(mutex)(&tp_data->lock);
+ 
+-	if (tp_data->already_configured)
+-		return 0;
+-
+ 	if (link->phy_type != TYPE_DP)
+ 		return -EINVAL;
+ 
+@@ -1902,6 +1920,16 @@ static int tp_refclk_driver_register(struct tp_data *tp_data)
+  * ***************************************************************************
+  */
+ 
++static void tp_init_already_configured_links_opts(struct tp_data *tp_data)
++{
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		struct tp_link *link = &tp_data->links[i];
++
++		if (link->phy_type == TYPE_DP)
++			tp_dp_find_used_lanes(tp_data, link);
++	}
++}
++
+ static void tp_reg_fields_init(struct tp_data *tp_data)
+ {
+ 	tp_reg_field_init(&tp_data->reg_phy_pcs_common_cdb, PHY_PLL_CFG, GENMASK_U16(1, 0),
+@@ -2803,6 +2831,9 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 		ret = tp_configure_links(tp_data);
+ 		if (ret)
+ 			goto cleanup;
++	} else {
++		dev_dbg(dev, "already configured\n");
++		tp_init_already_configured_links_opts(tp_data);
  	}
- 	ndelay(200);
  
--	/* DP Rate Change - VCO Output settings. */
--	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
--		/* PMA common configuration 19.2MHz */
--		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, dp->link_rate, dp->ssc);
--	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
--		/* PMA common configuration 25MHz */
--		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, dp->link_rate, dp->ssc);
--	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
--		/* PMA common configuration 100MHz */
--		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->ssc);
--
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->max_lanes);
-+	/* Reconfigure registers associated with link rate */
-+	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
- 
- 	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
- 	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-@@ -1590,14 +1597,7 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
- 	 * PHY PMA registers configuration functions
- 	 * Initialize PHY with max supported link rate, without SSC.
- 	 */
--	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
--		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, link->max_bit_rate, false);
--	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
--		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, link->max_bit_rate, false);
--	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
--		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, link->max_bit_rate, false);
--
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, link->max_bit_rate, link->max_lanes);
-+	tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
- 
- 	/* take out of reset */
- 	tp_dptx_deassert_phy_reset(tp_data);
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
 
 -- 
 2.56.1
