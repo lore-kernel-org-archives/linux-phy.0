@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA04606A329
-	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6360360A380B
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pFBBth/k;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ch9OP21F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kNXYGBUy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=a/RZhKjp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=34wKD62+yZo06Q9Ngn64FGJVWUQHx9w/dxHPF0TtDD4=; b=pFBBth/k8zDgOp8xIaZncIZh+W
-	+ghNKtCWagQpakEK4fXcJJnACSMJm2R2+/1f0ixMmQnhR0PLb/piWZTzgjQOieE4bsxWTA8wVqwUh
-	16QIz5aC8cvfewO4JX+hfxmFGODcpHAZF5tRmBsWH/EdvD8w++aGCEU0LeCSPZUESjtKziwTGT0H/
-	FSVqvBGNfcGX036W1tgDbi3d8Xv7IuWqik+ECzwasLFl1czPnlFp3Uzk8hOMDpUPMeeZaSGkqXksb
-	nhuuAeTQkfKnHOhDUtmfDLDX7VYoxxJWZPcBbGvAvd21i9h7N1USTLeGtYw78DoVqxX1L4oLDEcNM
-	oGjlCe2Q==;
+	bh=xIkUkZSEgOMES1SAeUbKhIh3kvk/ULNF5NV5bOdjHwM=; b=kNXYGBUytRPtXe9vkr+VgU0YCp
+	dfXfQIaf8lhVmhNYpgZ8vR5nt4G+eMAxcIChQwEXZuHoQ15BUsc6N9c8yrcfjvOjf+WjWv9ReTfPi
+	70ShrXBg8LOwKk5VuV/pxRZikUfcUmCdhYDn/dcJe9ghvXmcskH9gLxOiOMOyh/Et0OJ0Uia49r7X
+	cROShVygpB8W0vkaA2qkN5tkbAydmE8XUoGec1aZj8apPn6BrRlmoiuQFWDm21nsKIdiNpmwoOWfH
+	kWZPgOjF67JB1N1aZG9CX11YCWEKwUTMuW4GdnCNzYZGdyx5viGKiUj+TnoU4TnCDI6BC2h7BCvNU
+	oPiOEu7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfbA-0000000Fcmd-3LM4;
-	Thu, 10 Dec 2026 14:58:20 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xbfbT-0000000Fd2f-0C9h;
+	Thu, 10 Dec 2026 14:58:39 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbfb7-0000000FciC-27Wz
-	for linux-phy@lists.infradead.org;
-	Thu, 10 Dec 2026 14:58:19 +0000
+	id 1xbfbC-0000000Fcna-3Wvx;
+	Thu, 10 Dec 2026 14:58:27 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C0C7F4E41949;
-	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 308931A1A15;
+	Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8A25F604ED;
-	Thu, 10 Dec 2026 14:58:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 67F8511ED0BE5;
-	Thu, 10 Dec 2026 15:58:07 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EFB8D604ED;
+	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E5C111ED0E13;
+	Thu, 10 Dec 2026 15:58:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796914692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796914698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=3X+/5PIbkNtAjy786KZTWsVZgz3ec+4L68GaZOkvFh4=;
-	b=ch9OP21F6qay7QnqB6mr1K7jqs0SeW0jtr2chXzexMrD61OVQIr37uz5TEYMxUd/3UHpWV
-	am9E0hEE+BJYXG+/U40eV42k773q4nrpbUpUxw74YFqVbvNJVV7FfGgt/WNKP6rYabbzPF
-	sWUR1NktTrTl1Kk2uK+theEhxMlaGtAeGae8C1AhN3t6CiZQwFiwKAxrneshAy1AZHb914
-	Cj+QAgOiX2v/JE53m1C8p5KRJB5XTYD6lNP8oByS2zdsL8g0e1aetORwb9O5MxlV14edxy
-	T1diONIK39Ix7dp/s5zvmVgd4rjLYZ9sUJ5atXxGmULTrjEt2OiFScwPg3fBNQ==
+	bh=eXdAML5lg/KjvxeaRMeF/IZzRu2Bz2RJZBNucojF9VU=;
+	b=a/RZhKjpx4yTMcWM0acszRwvYuQq+TJbDPsYqR2TnNmHUzYjWYdKRgQOwkURGqSO0a7xgs
+	WqLHmkazVTTLj6CqbYh4AMU8cD/LNXQ8C+rHeL/KLvLDWx23dembL+DsZ7VY3NP5Ij6g1T
+	LUuNb3oUI7pLHPZSl1nLS6A+OcYJm9giJaJzC3qXl8+yUJDyqycQmbNK8tkGqeebp4JN/2
+	xz3ftyMxYhnsY+Z//ygWE4gfYEJN5dU3CeLVnNsdDYPfWLIUWRMuHPkjvK0+tE37ajaAg6
+	UdkSIM4bZhgtthAf22sj1SUPAlYMCHuvO1+DG2nkT62y7AnA1fQLN2cECVptFQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Thu, 10 Dec 2026 15:57:11 +0100
-Subject: [PATCH v3 03/21] dt-bindings: phy: cadence-torrent: make
- cdns,num-lanes optional again
+Date: Thu, 10 Dec 2026 15:57:12 +0100
+Subject: [PATCH v3 04/21] phy: cadence-torrent: make cdns,num-lanes
+ optional again
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261210-phy-cadence-torrent-ng-v3-3-2ccdd4be45dd@bootlin.com>
+Message-Id: <20261210-phy-cadence-torrent-ng-v3-4-2ccdd4be45dd@bootlin.com>
 References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 In-Reply-To: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -84,9 +83,8 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_065817_713685_726ACFDF 
-X-CRM114-Status: UNSURE (   8.38  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_065823_050229_5F27FC08 
+X-CRM114-Status: GOOD (  10.22  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,33 +105,49 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The binding originally allowed cdns,num-lanes to be omitted and specified
-a default of four lanes. A later change, as specified by the "Fixes" tag,
-made the property required (while leaving the default in place) causing
-probe to fail for device trees lacking this property.
+The driver originally defaulted to four lanes when a PHY child node did
+not specify cdns,num-lanes. A later change, as specified by the "Fixes"
+tag, made the property mandatory, causing probe to fail for device trees
+lacking this property.
 
-Remove cdns,num-lanes from the required properties to restore the
-previous binding for PHY child nodes that omit it. The default remains
-four lanes; a corresponding driver change restores that behavior.
+Initialize the lane count to four before reading cdns,num-lanes, so that
+nodes without the property work again. Explicit lane counts continue to
+be used and checked against the total lane limit.
 
-Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
 Cc: stable@vger.kernel.org
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-index 9af39b33646a..827f76e5edba 100644
---- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-+++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-@@ -129,7 +129,6 @@ patternProperties:
-       - resets
-       - "#phy-cells"
-       - cdns,phy-type
--      - cdns,num-lanes
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 1e178aa2ffd7..42d60102c0f8 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -27,6 +27,7 @@
+ #define REF_CLK_100MHZ		100000000
+ #define REF_CLK_156_25MHZ	156250000
  
-     additionalProperties: false
++#define DEFAULT_NUM_LANES	4
+ #define MAX_NUM_LANES		4
+ #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
+ 
+@@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 			goto put_child;
+ 		}
+ 
+-		if (of_property_read_u32(child, "cdns,num-lanes",
+-					 &cdns_phy->phys[node].num_lanes)) {
+-			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
++		cdns_phy->phys[node].num_lanes = DEFAULT_NUM_LANES;
++		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].num_lanes);
+ 
+ 		total_num_lanes += cdns_phy->phys[node].num_lanes;
  
 
 -- 
