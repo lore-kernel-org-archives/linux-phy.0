@@ -2,35 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4F3606A31A
-	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 07:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBEA606A31A
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 07:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=op+mGvMM;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MlNRelWS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jA/flYd/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fTQPS3bH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cQBCjFqAcfAgmlqchyD8N0GDotoNxL3QM4cBEwsHoHM=; b=op+mGvMMHH7X49oPnRypWirRcG
-	XQ9kLKBKUqBwS+AuGe20x/Y1TWAUpoZzgPKqPyBT+wug+xDfDXoaSzHFRVWC8lEOYf5gMNOqzoKJd
-	PvXStKt5ndI7X75kWBZ9zNuRaC/3A6sVbgGNOK07VgmTvOSrl9jMOYouiq6lPW4TvkUvJTFmGEJHK
-	S1b9ZSammzRMDQZKV7GH8HBA/23IZYnaOeYpUnFsjf5Wi2zuYKizhR7v5a/ghukBGbwGDManUxhv+
-	xfPNmnxdui9VLh6GktPicK5LeEA3NJtyexUB5aT000FOZyPfOlGK3+jZejl98l/iU8HOvDE9Sqgds
-	/i5HFB6g==;
+	bh=Fyb+vO6go7x54W43zr/6StM2/7BwPK/VDbxDRjgBSHg=; b=jA/flYd/Db2+dFs+46ykPKkTLD
+	31k//OfrqjXChrZFHKfVnO3Fbd67KfwyEtfq/Q8AH2sdM+MNHxbByTDmB2EuMHbLWjJPTgtlBRYJd
+	mABr9ha4T8IzfuGLgyvulQlckaDHOblHMiY3mu29e1HsYd+C0oCBXt2SAsp7q6/KGGSQ0SIx26UCq
+	0d1ir0zOZbPHFPLqb+Pbd0oTzezW1sdqb5TjEnO3r1WbeV8F1bS1eBH+IgwqTQw4jJTJ7S5BB47Ce
+	Nnlwjdhsx361mTp7mE04gHaSBfmwISNxnNqUn4Ge5ewz+5VodGJkPF8seftIYgqLBgyajrwbDiFxh
+	cVXaPPfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZ3P-0000000E5K8-219W;
-	Thu, 10 Dec 2026 07:59:03 +0000
-Received: from mail-m15595.qiye.163.com ([101.71.155.95])
+	id 1xbZ3W-0000000E5M4-2hme;
+	Thu, 10 Dec 2026 07:59:10 +0000
+Received: from mail-m32111.qiye.163.com ([220.197.32.111])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZ3M-0000000E5Jk-25ms;
-	Thu, 10 Dec 2026 07:59:02 +0000
+	id 1xbZ3T-0000000E5KY-1P7L;
+	Thu, 10 Dec 2026 07:59:08 +0000
 Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706d13602;
-	Thu, 10 Dec 2026 15:58:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d16414;
+	Thu, 10 Dec 2026 15:59:03 +0800 (GMT+08:00)
 From: Shawn Lin <shawn.lin@rock-chips.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -44,25 +44,27 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	linux-rockchip@lists.infradead.org,
 	linux-phy@lists.infradead.org,
 	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [PATCH 0/3] Support using internal reference clk in SRNS mode
-Date: Thu, 10 Dec 2026 15:58:18 +0800
-Message-Id: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+Subject: [PATCH 1/3] dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
+Date: Thu, 10 Dec 2026 15:58:19 +0800
+Message-Id: <20261210075821.3039234-2-shawn.lin@rock-chips.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
+References: <20261210075821.3039234-1-shawn.lin@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa25ef6651403a4kunm0cf6f6ae15331e
+X-HM-Tid: 0aa25ef6845203a4kunm0cf6f6ae15339a
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTElIVh8aQ0xNHk0aTEgaHlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSR0aVkkdGE9MSkgYGEsZHlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
 	JDQ0xVSktLVUtZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=MlNRelWSto0Q+lXq/iybhg6WksrTfn+3vd4FMsBJIWuC8Scu6Y/KKmdqRPz2gmE22aIa4M62/afSiDszwrpSXhKYDcHe85r/FE5VAxXEvDF7l8FgdfEfPz+zfeErFGvJtpXD7fXWRkz7Onr33WInmulY1VEUFe6QtYRNIc1bDfQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=oMZdV1irxEWEazGHU6UVCRScY7wKexYt+UxFjAszL6g=;
+	b=fTQPS3bHlALZ9hQza2ScEo/NgJ/vfusjxfLJxKtRjZ4xVrSy8rz+wLFAAb2rdG/GoFCKdE9U+4fYymr2Lu4O+jX0JipkWQwusP2S8qWAmzLng57E8E8FL+2kn8Snlb2MtuRDV6NNKaBtO+OgiHLjkpl2AUpbRcrk6HJiheuCIKE=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=bdhfTO6CcgiLKJisLsaisaH/n3NoACiXs+mmRwa/E0o=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_235901_052831_DBE171A2 
-X-CRM114-Status: UNSURE (   7.49  )
+X-CRM114-CacheID: sfid-20261209_235907_565198_CDF36EF7 
+X-CRM114-Status: UNSURE (   9.38  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -77,39 +79,91 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Add rockchip,port0-use-internal-refclk and
+rockchip,port1-use-internal-refclk to select the PHY internal reference
+clock (ref_alt_clk from the SoC PLL) for a port.  They are only
+meaningful in separate-reference-clock (SRNS) mode.
 
-On RK3588 a PCIe3 PHY port takes its reference clock either from the
-external ref_pad_clk or from the internal ref_alt_clk derived from PPLL.
-In separate-reference-clock (SRNS) mode, allow a port to select the
-internal ref_alt_clk instead of the external pad clock.
+Also allow the RK3588 PHY to take the four PHY0/PHY1 ref_alt_clk gate
+clocks in addition to pclk.
 
-Patch 1 adds the per-port DT properties and lets the RK3588 PHY take the
-PHY0/PHY1 ref_alt_clk gate clocks. Patch 2 programs ref_use_pad per port
-and rejects a port whose two lanes disagree on the RX common-refclk mode,
-since a port has a single reference-source selection. Patch 3 is a example
-which describes the ref_alt_clk gates and drops PPLL to 100 MHz, the clock
-they feed.
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
 
+ .../bindings/phy/rockchip,pcie3-phy.yaml      | 29 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 3 deletions(-)
 
-
-Shawn Lin (3):
-  dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
-  phy: rockchip: snps-pcie3: support per-port internal refclk
-  arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
-
- .../bindings/phy/rockchip,pcie3-phy.yaml      | 29 +++++++++++++--
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  2 +-
- .../arm64/boot/dts/rockchip/rk3588-extra.dtsi |  7 +++-
- .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 37 +++++++++++++++++++
- 4 files changed, 69 insertions(+), 6 deletions(-)
-
+diff --git a/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml b/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
+index 554211d22077..d56ce6eeccd3 100644
+--- a/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/rockchip,pcie3-phy.yaml
+@@ -20,11 +20,11 @@ properties:
+ 
+   clocks:
+     minItems: 1
+-    maxItems: 3
++    maxItems: 5
+ 
+   clock-names:
+     minItems: 1
+-    maxItems: 3
++    maxItems: 5
+ 
+   data-lanes:
+     description: which lanes (by position) should be mapped to which
+@@ -67,6 +67,22 @@ properties:
+       minimum: 0
+       maximum: 1
+ 
++  rockchip,port0-use-internal-refclk:
++    description:
++      Use the PHY internal reference clock for port 0 (lanes 0/1) instead of
++      the external reference clock. This is only meaningful on a
++      separate-reference-clock (e.g. SRNS) architecture, i.e. when both lanes
++      of the port are not in RX common reference clock mode.
++    type: boolean
++
++  rockchip,port1-use-internal-refclk:
++    description:
++      Use the PHY internal reference clock for port 1 (lanes 2/3) instead of
++      the external reference clock. This is only meaningful on a
++      separate-reference-clock (e.g. SRNS) architecture, i.e. when both lanes
++      of the port are not in RX common reference clock mode.
++    type: boolean
++
+   firmware-name:
+     description:
+       Name of the PHY firmware loaded into the internal SRAM on RK3568.
+@@ -88,14 +104,21 @@ allOf:
+     then:
+       properties:
+         clocks:
+-          maxItems: 1
++          minItems: 1
++          maxItems: 5
+         clock-names:
++          minItems: 1
+           items:
+             - const: pclk
++            - const: phy0_ref_alt_p
++            - const: phy0_ref_alt_m
++            - const: phy1_ref_alt_p
++            - const: phy1_ref_alt_m
+     else:
+       properties:
+         clocks:
+           minItems: 3
++          maxItems: 3
+ 
+         clock-names:
+           items:
 -- 
 2.25.1
 
