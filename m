@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8765606A330
-	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C70606A331
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R+M30/fj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pnb26hpO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ln2H3MMa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FROfcn88
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=k2mXrt1i/BATIO5jURp19Ock/omSnCeqRprbUaFJKJc=; b=R+M30/fjoPgDJsBXgOIYPN+Ujn
-	pSnPr0CoLMQ5TraLQFmbdEZ3fRbHwzSBG57HhjcSEJw/rk219t4V56xjMXCstGx1dE+XgPU56gJKY
-	OLzTnheq31I+2NZ+1D7eoOhqeGFI80MoS29/FWa1h59r+AdOpmPnXq8CBv5Z06WiM69vYZ6U6ztod
-	qqIPB2sIxOQzHDHSFyZoqmjOpx1hxQscQFApzu0pJjSV+uu+n4N21ETTB1julFAGDyVirms1ls7Y2
-	zMWUh3x+abas64d20qDUEtQToPiyeWVhZR+zO6aFAgG6oeXWW5x+YuFpvX+s4GfFbdjWDwOTKI2++
-	EU9QGFrg==;
+	bh=/SExbilNPhi6A5j0BVk4b2PkFIOxvdCVki1Bb+iofnU=; b=Ln2H3MMaYDovEhOfcU75BetMQ1
+	GLxfu8Kr4LqIoJ2Zj0fu26++Mk3rScziGaaE8xUqASGu++BSzGLAXsG87tpv0yTYGsRGhvwshG3bH
+	ynccHbz2abylVSr0LXGkN4jH99VjMrxq9866Erd8hZe3wqT4rkBhj06awyrGGmCwdJfA8IAajKkzq
+	jUl9RFl2Ap43cf7v3VebySvJEZCRkz9Myz3FNd18iTM+xtcmPjxZbgduQk5yEvVJkOdHUvQNlzsl2
+	uQzRgkF7EhSIV4vh5arCcHbC5AYpqTDt0a4e5pyVEcV7sMaYgiPemJQyhEsHGzCZlxdXTl7AVu6Mb
+	dwu+BynA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf27-0000000FTen-2KvB;
-	Thu, 10 Dec 2026 14:22:07 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xbf2B-0000000FTkL-2KCf;
+	Thu, 10 Dec 2026 14:22:11 +0000
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf1m-0000000FTBh-2mQP
+	id 1xbf1w-0000000FTNx-2pFn
 	for linux-phy@lists.infradead.org;
-	Thu, 10 Dec 2026 14:21:49 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so18280295e9.0
-        for <linux-phy@lists.infradead.org>; Thu, 10 Dec 2026 06:21:46 -0800 (PST)
+	Thu, 10 Dec 2026 14:22:00 +0000
+Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so15270045e9.0
+        for <linux-phy@lists.infradead.org>; Thu, 10 Dec 2026 06:21:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912504; x=1797517304; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796912513; x=1797517313; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TnuJ/9nDNHnEyyDZoO4uBSVs3Sb64egQ7wZzQFQyuvk=;
-        b=Pnb26hpOuMT0aeJ9rzJ+tKxVlKuMeI44guw/IS4w6HTnW7y0TRQmMtcmPljIMXT2H3
-         RZwEHtx21Hdq5HvOCoKKb7YAORq0wPn8JsZAB8BLQGD9wyPS9wOWmojC/HBuxEPX+XQW
-         xdfMoXgm5Pbn5W7rdkkijmhWR6+EJxXhaNpbQkfAtcChoE6KxAz7dlZJiCbjkkRB29JE
-         iut/YzKG+WvnPJvgwm+2ilRxTfH29WZSzvduwLzqCof3N50austEaunmKzdeC+PGyJIt
-         AaVya0dE2qXTW5aO9T38R92QJ+cCjal4ZiNSim+WovlSehUkHnn0nm8Y2CI0nXQpDAZf
-         fLZQ==
+        bh=X3PP2XLoHcSoSK8+w6q9I/8e0T5dlvDnBmYm0jnH/NI=;
+        b=FROfcn88SA0Py22bHaMoAVKw8P0xqeglvm4YMdWLwVuthGzd9f4b626snmLUdK0ROc
+         Z59JCo6lI7irIWgzgZD3hG+pB7nHPjIkCwk0h3ptH8sbpj4Cr2X2XIXopej6+dhaf5Do
+         SdsNsSKu5o8n/jt1gO9D0bOeTYU0hbUPhJDyCoadUevRcCW99j59UyZFsXXQ1XBbZ861
+         f2Iy9h/zWjHrwoFZ4Iicmt2B1QDyD6ibpn1/CFvx0wPkRlWdzF+ZhzesWPWzzbOqcxVl
+         E4tQxvV7x4tKV439zTw0zjfhHAyyXNZf+KH12eSTCuOlzTt2w5vXKwYk+BvBGzVzP1Yk
+         INkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912504; x=1797517304;
+        d=1e100.net; s=20260707; t=1796912513; x=1797517313;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TnuJ/9nDNHnEyyDZoO4uBSVs3Sb64egQ7wZzQFQyuvk=;
-        b=u76+AY+wBfhSSfFt1yZG60jAo/Tvpz8p0mBtJRWKm33LFaJLDRn5V6yI2C+S54yOS1
-         F0rM8HFMZZ6IUuJ5Ab+vjDCr9VDuWAzkenGuVvrYS6f7YphxoY8ERTrlf8J5nVktXHNj
-         KRjmt2p7B5uqMQBD9OHxV7dWjrrt3/Q3XZ5QbNG9wMHxUcPj1DtTLtIsNBX44+QBrC4f
-         LebutXDkrOW3UzrGKiNd4BZcQkz08GaYnNTL+yttxVBkZkQ533LeEHnO9UwmnSrYa++r
-         +zdNQSDEup+38+3iREZgtx+dAlyV3m/1Uhytk1wZFYVeHM28FCo0q11pppMTRoGS/BBQ
-         KYBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFBGw3vLC2+XBnvZNP9sy1ONoUOC+iE3qgoMS78zJzaG816WSASA8YaV9FaSO0KeZ3dhlybK/utP0M=@lists.infradead.org
-X-Gm-Message-State: APuU4Z+an3UAcoaRX8JvhP5eToXClhTRmcS0x5t4/RX0qHTxpPyprooZ
-	zj7V62wJyXhubtXGirja5PMvWMHwScCFpc2rJrejnLQzG7qra7m+yTVG
-X-Gm-Gg: AZFdTZc8hpNUajNNG1wGCRc/bV5dpLrJBNmVg0FTog/kPEbx5DSZa4FkmKcqTpTs69E
-	3dzlpVpaOyZd+VPWdgxJJXpYSf1fCsLFsfGTNOpjz5HjeLEGKWaX1qKnCvwimnQLn3ulsbmWDI2
-	GI/SpCksCZFSfx9YgTDvdFA9yEKvWYgifCEe0mC4SdGevD68zk0oYa6l/7sv1JKecNcnnVpg/rK
-	oWrSPb1/aIXW18grXVNYQ0Ysbw/JGteVC0ym/gcHzmAj+Ik+PWJ8A9HILTjC7VTlDjT0GOksHd4
-	bYddQbSo2mqz3WrvEPWJnF96K+mNPtwhjU4PyJ4SbKBnPZgtu5sDU7b8ReX/Pd04Ea+Q8Cp9rbb
-	JlK99X8TQHGhjh84yM9Kpw98+P5+fOjhruQt9RASEv5R65BfReKqvSkqKmYFMtP5Qz26YN3GeiO
-	Mv+p5Tk/ijKQYKIz9Lf56E8FED7C69ymteScjv01Kg7/8biZ8nSKkhB+QdY5JUvEMFO62al6Nm3
-	9anax2nA6V/Ohp4pwoKLfztpA6/llzbTrMUF/e4MZO5s/v8cYxG/C1Tv02v+KhhxP8rpq86QIj/
-	hCpq8ihp6qP7BvHmv992qL2sQ+sM+L/nzCwQlNkZxgYvUks1aPinPdkyEigPp+MO/Byk3p7kQP0
-	G
-X-Received: by 2002:a05:600c:3b04:b0:4bb:d24b:91da with SMTP id 5b1f17b1804b1-4bc0ed66394mr106336275e9.33.1796912504076;
-        Thu, 10 Dec 2026 06:21:44 -0800 (PST)
+        bh=X3PP2XLoHcSoSK8+w6q9I/8e0T5dlvDnBmYm0jnH/NI=;
+        b=0jb4TF6nXWZ8qZehTGRr1RsCxOi56XP7JpFOIqkyGTA6NWootIBzwBIMr6FiuWbhgg
+         SWmx/cIwL4QtAthxib+3FVZ27+/+yKIRucwWSXiDZD8Z2D8jGt5F5myklyqg/iXvGWo+
+         5bGa2Km3F+eWt00vks3ZXiaXhuXJVHtjREWN+kY2K98UC6tAZytri6rGCgrdQESebPmc
+         nZwI41/8A3uqdCmuVWRQYS7e4OwT5VXSP9ZSSkCqU1fzCM783VeF18+R8bFOqHOgyE6K
+         IcHvsalFxGoVmOtEY29N5/yM4a62ZdARWXkPpdRIsjp+V7WZvVGuvgG4+Ru+RtfGFvbU
+         Lg4g==
+X-Forwarded-Encrypted: i=1; AL+hErE0c/MEMj618W7Q74rzJGLGYJMXiKfBCkbmJnhdemYFsXdoXjrt+TC/Ad6aP3B7bNFmoQA6aEDU+8o=@lists.infradead.org
+X-Gm-Message-State: APuU4Z99ZgKCD/hwNh1lOe2Ei8+BkMH5B0PIx8K+Ia5NlcJEKbYKJ2Ec
+	wNWW0IL/qWsoRoUbnV63uJZ+2WU6EuStar17cowxNk7aiDxvOtZMk8Nr
+X-Gm-Gg: AZFdTZdP3gb4lkl6FrEk2NXweTA8ipOH1DAGbXPwSSGXgd09GjATWAEfsqahU4+Vbrq
+	O83+MED4oxhayb5iUs9oyC2TC2/nPiTJeeUgrwnyXyqmtvJWn0ZLbi7lJ7UOIVlo2u0z/9qk+7g
+	j7H+gk2Ksm/K3pLkTYqkoiqhfzHIlNXiCQYMazwPi+vCXeYlEGOZff6MJcV+a4bqYqLR10qyfqF
+	S+ikaVZ/qCu/HBUlvRcvgWpGm2oS7fgw4IJx4k/3mCy0ucGMhu/Tqx9PWYNVsqhd2HyFN+ofjPh
+	X/tdx86fAtOkdhjUm89q6sdBYHcUk2zyTyBO3/HMqnjR054KVvSGhLXQ7S/vYH7EccG9mBZw0rU
+	4tu6E+i1kSfIwzv2wVEfGTCvTg29fi10BEImOq0TfsYL9DzqjHFrB8LnkUSD2nxlqL5GxEVvMxA
+	wqTV3ZijOUhwnpAg43g511o92kl5W3GZ2so0Z0k5fzGOQCpAXe0unc1QOB1TqtVtcl8HXhtHxHF
+	OWdyi0ZB7S5L+zWgXKdVv4t7CC6ujs+NoKfJPEFb3mWfiJ1RoWG0aUcWl/w4CDbiZTrSOETFKmj
+	k7L6SEjsiAaG1psqvMOh/W3w7r/i4/CTzKZ3MKi8V70up7A1Gdx/9YdGYDjy1iS6zrag5J03w+d
+	6
+X-Received: by 2002:a05:600c:3e0c:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bc0ed141aamr115134425e9.11.1796912513549;
+        Thu, 10 Dec 2026 06:21:53 -0800 (PST)
 Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.40
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:43 -0800 (PST)
+        Thu, 10 Dec 2026 06:21:52 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:48 +0000
-Subject: [PATCH v5 08/10] soc: qcom: socinfo: Add SXR2250P SoC ID
+Date: Thu, 10 Dec 2026 14:20:50 +0000
+Subject: [PATCH v5 10/10] arm64: dts: qcom: Add Samsung Galaxy XR
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261210-halliday-dts-v5-8-43cdd5b695dd@gmail.com>
+Message-Id: <20261210-halliday-dts-v5-10-43cdd5b695dd@gmail.com>
 References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -100,18 +100,18 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
  linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1280;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=8134;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=0TEV+PmG2AXZY3/qzSypHYsOGcmB29liY3lBLwzGes8=;
- b=+pOSr7kkyFb9Was3xR4nGe5C4zX0iV5TuHY39gNpA6joJWl4GSxIEP1LXIYpiIx1xWjrdG6Wy
- acrUvC2+XdyBbmDeKGi3z2xQa5e0LeW5ynJD0C2AgDfSFLHy3IaW8Ph
+ bh=MUbN6TsYNMzwTU43dtqhIt9vDN94ULaGUwfoRoPWYc0=;
+ b=MIyTb6zolMVE47x7R9ogGx/6m6CatRf9OBuKTLWQ7d1XKnbqLckFSkI7xriueZLNRcchU0/OB
+ R4G9Io7rpqPDaeq6EaLBrRAANVRgvAjxrsRQeLLFTXZVdb4X4rfJj8U
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_062146_756040_6120FFCD 
-X-CRM114-Status: GOOD (  10.21  )
+X-CRM114-CacheID: sfid-20261210_062157_245742_5C7DD2C9 
+X-CRM114-Status: GOOD (  15.46  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,39 +133,301 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the SoC ID for the Qualcomm SXR2250P (Snapdragon XR2+ Gen 2).
+Add the device tree for the Samsung Galaxy XR headset, which is based on
+the Qualcomm Halliday SoC (SXR2250P).
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Supported so far: the PMICs and their regulators, the power and volume
+down keys, USB in high-speed peripheral mode and UFS storage.
+
+The vendor firmware has separate device trees for rev22 and rev25.
+They differ in hardware that is not described here yet: the display
+panels, their supplies and the DMIC drive strength. So the two .dts
+files only set the model and the compatible for now, and the rest is
+in halliday-samsung-xrvst2.dtsi.
+
+Tested on a headset with board id 24, which gets rev22. The rev25 one
+is not tested on hardware.
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- drivers/soc/qcom/socinfo.c       | 1 +
- include/linux/soc/qcom/socinfo.h | 1 +
- 2 files changed, 2 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile                  |   2 +
+ .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |  13 ++
+ .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |  13 ++
+ .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     | 214 +++++++++++++++++++++
+ 4 files changed, 242 insertions(+)
 
-diff --git a/drivers/soc/qcom/socinfo.c b/drivers/soc/qcom/socinfo.c
-index 1b18f3d7c061..d63d7864b7b1 100644
---- a/drivers/soc/qcom/socinfo.c
-+++ b/drivers/soc/qcom/socinfo.c
-@@ -553,6 +553,7 @@ static const struct soc_id soc_id[] = {
- 	{ qcom_board_id(SM7635) },
- 	{ qcom_board_id(SM6650) },
- 	{ qcom_board_id(SM6650P) },
-+	{ qcom_board_id(SXR2250P) },
- 	{ qcom_board_id(IPQ5321) },
- 	{ qcom_board_id(IPQ5424) },
- 	{ qcom_board_id(QCM6690) },
-diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
-index 1241a26008b6..d33b26d50754 100644
---- a/include/linux/soc/qcom/socinfo.h
-+++ b/include/linux/soc/qcom/socinfo.h
-@@ -170,6 +170,7 @@ enum qcom_socinfo_feature_code {
- #define QCOM_ID_SM7635			636
- #define QCOM_ID_SM6650			640
- #define QCOM_ID_SM6650P			641
-+#define QCOM_ID_SXR2250P		649
- #define QCOM_ID_IPQ5321			650
- #define QCOM_ID_IPQ5424			651
- #define QCOM_ID_QCM6690			657
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 5b99987ec2bb..b6851fd4c0dd 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -27,6 +27,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-hp-omnibook-ultra-kg0xxx.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-lenovo-yoga-slim7x.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-qcb.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-sip-crd.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev22.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev25.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-advantech-som-db5830.dtb
+ 
+ hamoa-advantech-som-db5830-el2-dtbs	:= hamoa-advantech-som-db5830.dtb x1-el2.dtbo
+diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
+new file mode 100644
+index 000000000000..10d34ed9b264
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
++ */
++
++/dts-v1/;
++
++#include "halliday-samsung-xrvst2.dtsi"
++
++/ {
++	model = "Samsung Galaxy XR (rev 22)";
++	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
++};
+diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
+new file mode 100644
+index 000000000000..0d022c2ec125
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
++ */
++
++/dts-v1/;
++
++#include "halliday-samsung-xrvst2.dtsi"
++
++/ {
++	model = "Samsung Galaxy XR (rev 25)";
++	compatible = "samsung,xrvst2-rev25", "samsung,xrvst2", "qcom,halliday";
++};
+diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
+new file mode 100644
+index 000000000000..cc225c78016d
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
+@@ -0,0 +1,214 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
++ */
++
++#define PMK8550VE_SID 5
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++
++#include "halliday.dtsi"
++#include "pm7550.dtsi"
++#include "pm8550ve.dtsi"
++#include "pm8550vs.dtsi"
++#include "pmk8550.dtsi"
++
++/delete-node/ &adsp_mem;
++/delete-node/ &cdsp_mem;
++/delete-node/ &video_mem;
++
++/ {
++	chassis-type = "headset";
++
++	reserved-memory {
++		video_mem: video-region@87c00000 {
++			reg = <0x0 0x87c00000 0x0 0x700000>;
++			no-map;
++		};
++
++		adsp_mem: adsp-region@88300000 {
++			reg = <0x0 0x88300000 0x0 0x3400000>;
++			no-map;
++		};
++
++		cdsp_mem: cdsp-region@8b700000 {
++			reg = <0x0 0x8b700000 0x0 0xf00000>;
++			no-map;
++		};
++
++		sec_xbl_ramdump_mem: sec-xbl-ramdump-region@a7d00000 {
++			reg = <0x0 0xa7d00000 0x0 0x300000>;
++			no-map;
++		};
++
++		uh_heap_mem: uh-heap-region@b0200000 {
++			reg = <0x0 0xb0200000 0x0 0x40000>;
++			no-map;
++		};
++
++		uh_guest_mem: uh-guest-region@b1000000 {
++			reg = <0x0 0xb1000000 0x0 0x1e00000>;
++			no-map;
++		};
++
++		splash_mem: splash-region@bfc00000 {
++			reg = <0x0 0xbfc00000 0x0 0x7e90000>;
++			no-map;
++		};
++
++		sec_debug_pool_mem: sec-debug-pool-region@800100000 {
++			reg = <0x8 0x00100000 0x0 0xff000>;
++			no-map;
++		};
++
++		sec_debug_log_mem: sec-debug-log-region@8001ff000 {
++			reg = <0x8 0x001ff000 0x0 0x901000>;
++			no-map;
++		};
++	};
++};
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm7550-rpmh-regulators";
++		qcom,pmic-id = "b";
++
++		vreg_l1b_0p912: ldo1 {
++			regulator-name = "vreg_l1b_0p912";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3b_1p2: ldo3 {
++			regulator-name = "vreg_l3b_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l10b_1p8: ldo10 {
++			regulator-name = "vreg_l10b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13b_2p504: ldo13 {
++			regulator-name = "vreg_l13b_2p504";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <2504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l15b_3p072: ldo15 {
++			regulator-name = "vreg_l15b_3p072";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "c";
++
++		vreg_l2c_1p2: ldo2 {
++			regulator-name = "vreg_l2c_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "d";
++
++		vreg_l1d_0p88: ldo1 {
++			regulator-name = "vreg_l1d_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-3 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "f";
++
++		vreg_l2f_0p88: ldo2 {
++			regulator-name = "vreg_l2f_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&gcc {
++	vdda-refgen-0p9-supply = <&vreg_l2f_0p88>;
++	vdda-refgen-1p2-supply = <&vreg_l2c_1p2>;
++};
++
++&pm8550vs_c {
++	status = "okay";
++};
++
++&pm8550vs_d {
++	status = "okay";
++};
++
++&pon_pwrkey {
++	status = "okay";
++};
++
++&pon_resin {
++	linux,code = <KEY_VOLUMEDOWN>;
++
++	status = "okay";
++};
++
++&sleep_clk {
++	clock-frequency = <32764>;
++};
++
++&ufs_mem_hc {
++	reset-gpios = <&tlmm 224 GPIO_ACTIVE_LOW>;
++
++	vcc-supply = <&vreg_l13b_2p504>;
++	vcc-max-microamp = <1300000>;
++	vccq-supply = <&vreg_l3b_1p2>;
++	vccq-max-microamp = <1200000>;
++
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l2f_0p88>;
++	vdda-pll-supply = <&vreg_l2c_1p2>;
++
++	status = "okay";
++};
++
++&usb_1 {
++	dr_mode = "peripheral";
++	maximum-speed = "high-speed";
++	qcom,select-utmi-as-pipe-clk;
++
++	status = "okay";
++};
++
++&usb_1_hsphy {
++	vdda-pll-supply = <&vreg_l1d_0p88>;
++	vdda18-supply = <&vreg_l10b_1p8>;
++	vdda33-supply = <&vreg_l15b_3p072>;
++
++	status = "okay";
++};
++
++&xo_board {
++	clock-frequency = <76800000>;
++};
 
 -- 
 2.56.1
