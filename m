@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D345606A6A7
-	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4430C606A6A1
+	for <linux-phy@archiver.kernel.org>; Thu, 10 Dec 2026 14:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ku9tBuot;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STIkVkLe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XdmTBNPK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwcCl2gp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,74 +14,74 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=a0QgnJ8mrZGbREuKfOT+FYqantYATHe6emH+Exs2S9M=; b=ku9tBuotPSuXQi6LAKvWyq/Ywo
-	RPizQwK1Qim0q7yJC7UOleeh6mh1MBLp+HsGXFpPXz1V5quuK35Buof8xUiSWluTEgrY6HcYgxnO0
-	sVMFn5vKG9C//QYKLbMT0Tm6jiVwbMvWPf+605YrE0Axk8E9pdUvt+qRsfdjPgHfs+J/kKfJXtBcb
-	AhcPWVdtllA5g2S/8K0BMy4Nx47NO9832d2SQU6lgGoi4mD72rWjdat9fHViFqPxU21z7dKio1BBE
-	Zi0Uqx6NV5BCdmt9Q9Pz1SvQ7G/YSmAipTQsbQADgZ/tM6S7WqDLudR6an24uHNF3mMlAnW9UZ4qg
-	XNY52f+Q==;
+	bh=qHJhzdHAjl2Kv2ZPba9ARN7lor8OsBGzTNEQ+L5gq4Y=; b=XdmTBNPK0+EosRJSl7e6GhhBY0
+	UdZGkA0RwDPX7a/IBpwthCLpIRhUyQMPPB2n2qgOn1pNDaUStayryZI46LhEg1O82gbC6qUZR2sEN
+	Qyf7qEiqY8/uwms8MXaku6dNXdbK0aRO5AfzK/84RQRSjiXb0uJuwGsFpRhr36lfrfcCDIcdlimeg
+	sAY0ZoxOI77dCam7+I8JrwGE4Ys3mViHN0zxZW141v9T3ZSNSwWKxLqT+CJkTcPg1SLarFC+NE+Oa
+	vFTxtg3d3P5mDScK+FJOOt7yyd37LqHDowxpikESb/8nGP3GMR37eCEV8dF2TavNnpG8muv1NHvl0
+	WX46svyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf1a-0000000FSxi-3z4j;
-	Thu, 10 Dec 2026 14:21:34 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xbf1k-0000000FTBc-3eDo;
+	Thu, 10 Dec 2026 14:21:44 +0000
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbf1X-0000000FSsj-1bGH
+	id 1xbf1d-0000000FSwe-11eX
 	for linux-phy@lists.infradead.org;
-	Thu, 10 Dec 2026 14:21:32 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so18277375e9.0
-        for <linux-phy@lists.infradead.org>; Thu, 10 Dec 2026 06:21:31 -0800 (PST)
+	Thu, 10 Dec 2026 14:21:41 +0000
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so7063255e9.3
+        for <linux-phy@lists.infradead.org>; Thu, 10 Dec 2026 06:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912490; x=1797517290; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796912493; x=1797517293; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tZmjGJEXctPQioUz5HNHMEpqPgMmW+AxTwrXG0KCNPw=;
-        b=STIkVkLeVLFu/gp7EW/qJBXn4Ph2sIDxT+B2Tgw1RxQVCVge89gXBI0SEDkGVqrlQ/
-         HWOrZhX33lF7deQ/cvKpbfCYcSCG3/IWHjgF5q58PLppJlQewDoJG9yG2nBUxysAK49N
-         U/FEtWw2PY4dQpC4V2oi1jNnYPTGNYJ9Xop8MVOnb7QiLlx48Ao5o3A9poyCaeNq+XM2
-         TOljrgxMOgCM+vL6XUyTrh0E8jhEgGeJkqtk024RK9wGAVr4/A6VmtiYa5ptnNZjQZqe
-         h+X3s0YMFiMdQe7D6bC1GQ9MdsW0OzdUbZmHb4VbXxwEW5OtCJTW9gjyMgezD6w0Yd6X
-         eOig==
+        bh=8b3ohC3jpdkYiuwRaefCqaOLaz/crAiVxPqDCG4GDeg=;
+        b=RwcCl2gpvuPVlCRgpz/3gJ2+Qpnb3ab0ldj63ppv/TLfzP4eRIr1TUrzLZvkvVlHc0
+         BjQlgnw4GJqDgdX/ODmSbA3Dnj62SX+bpKyZDTENvtEiGWIbtfTO4BwzWEd+xKQKcFFK
+         d0+GPLQKK9fm3zC6Nv3BdlMp0/xi6Y8K/tQlseu3mnjCXyyYQ1NBtVXD3DF2jIUU5MAy
+         oOU33obPw21WgIOiUq3JMqZahvc0djQJiUqYHYU0tATZBatbymRt/woqvmusdM2Lg0Eq
+         jCnhns2Rz4tzzHzegNZUhJYeIWhmQjouUF0qDcRvddvsUCgf49hRKHkv281IT7fzIRCS
+         wEDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912490; x=1797517290;
+        d=1e100.net; s=20260707; t=1796912493; x=1797517293;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tZmjGJEXctPQioUz5HNHMEpqPgMmW+AxTwrXG0KCNPw=;
-        b=bsS6GITWVPv8lPG4vgUqxUjYJ/x5Qp/m8rUwFxKMbnKiFAk2vokZBAOzgLBStB4o+p
-         ovGCZIUUpzsDyRIapMuKRz1e5JdJ67ZIb5pH9bzuM/TBsqS6Bjp3pXc9T4kjeXMYWQQZ
-         SmQUhkEMqDA10/DxTpIP3Q+eqc03bJ482sQXBOcBxwsHnBr3f8ESFwGh0I6MnlRJ7JTZ
-         UfPG6xPZ79OMo3wv1+Oo6ME55xvFeCXUGxk/EzE60hGdxlzYTTlEqVamKXyoTbNurrCE
-         nYfdTJcX6DjbQXVuzbYF3JRVQujJmAJdk3XnOqhqc16nlQQf6RpsIAiII2Sf3qcLWwRn
-         ghzw==
-X-Forwarded-Encrypted: i=1; AL+hErGzyCcB7tDcdic23MW2qmEtwT+uE+7APEQ9qH3V4+5L5widWlqjtRNDXS8fmGfQClmOhvLGr8fNzZQ=@lists.infradead.org
-X-Gm-Message-State: APuU4Z9reqV3a+WYHOty316kAcH27oMpp/2suvyBNthIi9miZqDUWPh7
-	bGPw0Sber7oEruCxPGYeT79QRdS1hJ8NxHoDMegpuXJV3P1RHrYIz5sN
-X-Gm-Gg: AZFdTZfe1G9FD7m219oO7kIm81viC311LeSs3FRzyoO50Y0pOJSbA5sbJAKr2q/hFga
-	ztcV3iZbY7s9MhxVJXcJtqUMO3zoJYQ2aaa7r5SmAV6W2Qr1bgfVhQLK91D12NrIT2B+PUEQ8IJ
-	acT0leWEjLpV9RBqWGQYWyfrPBIKJyCEoKbiRbRM/EcrkJWZYZ0zb+TglUP9VAwb08i6OhHKtnB
-	hnHMiK9nLpXyPRsopg+PpfZ0WPCpQPr/jl8dKBNFUgsKv3ZVhAngIRCkXSeJdoMjlVOGvCxhd70
-	Kffk8aBLH5eDErUYMSdQ8dSTdmZAGM2q6Z8s90ys4/rRp/KWByOYQb4HA/Chq8YLL9bjEDyYYZh
-	LyibkT5Isnr0TWrB6EZw/mVverQ5Ifn3m3cvjNxg7BA50IHpXJEmb6CNwnoB4gWh9/WNODo4FQo
-	2z9DDmxckVkHOzE6zAqIM5HtLw322NY1mNjiM1UWi86Q7CNWwvYih3SYV63k4Mc15xbdthwLv95
-	s0rbMLDqqhfy9pUkUZIancWJSSQGmcWR0UDsnKRbiCcncro5V6CVj72oMjU9jkN07R24OHb1eTy
-	6u851o4rE27adQacyl9o32GVch18Vavzk8s63g/55koNnpnUZ2430eo9oIMXVu2khk0n/PYZ5Qk
-	l
-X-Received: by 2002:a05:600c:64c7:b0:4bc:2368:13b8 with SMTP id 5b1f17b1804b1-4bc236841c1mr18000115e9.29.1796912489804;
-        Thu, 10 Dec 2026 06:21:29 -0800 (PST)
+        bh=8b3ohC3jpdkYiuwRaefCqaOLaz/crAiVxPqDCG4GDeg=;
+        b=z8ztKzFYN3tvEBWJrnKtC7Besx1R3WnkQc4EzCiDJ1iH9/82MZnlAVUN8pOL7Get31
+         DvppjRUJJo+ss8pbJvDlLw+7amlK7VRK1b3koV7xk+N0+VANU2UJ+xjZvoCMRhRGtLoS
+         bnkxfl9+tykIWx1LdjWIr11ZsQADJh9Ds6/bkcdHJSL26FA1U5UevsA4wlR+mm8nUZGL
+         lCo/kXV5lN5rFlVvPmcKt/oPwD5n1BRdQejR+tbPeEYu2+zSg8TPsAWoo5o+H2qoFJXF
+         PqDhv7L3dX+fjrQnIHPciV7onymQ2GjMRQV8bayNdX0p8tR2Qufxyc3mpcvhk4ehIY1I
+         5atg==
+X-Forwarded-Encrypted: i=1; AL+hErHZHiJdJIsTf0px/lHpJMsoU2dEMdC7CVAztSvAMIVcvl71ZSqebH4mE/46CAa8CwC1wfTnptqdZZY=@lists.infradead.org
+X-Gm-Message-State: APuU4Z/lkqeQZzRFOwXWfC/Ja1SBYBd90yfo3srQhP9JEN0DKiXW4hSZ
+	OtsNS5j1HSSgNc9lDQnHVihNzx5ztcHHKyiuOd+zdyg1E2YEMqoT3tWf
+X-Gm-Gg: AZFdTZcXoVFYAlXrHWZdEN703O5tha9jYmpRjyEkBs7naTMyulidDDUswPujlgMMrFG
+	OD43bKLdjFa9pH/LNpDKWnr5t5pgjecXPjqCgkATJzzbeF9pAdsv1AGuhlhl62RLh3RJQ0KC74N
+	4Z7KaYFbitUqZvBs51stx/Z0EmXrdfiSqJIZwyRgOawywSwKING5twSNR9rNbFv5mvR4DBvVDLF
+	vZ7ETFZG0skVqeI62KuRSqz6Y3OAcRJhaAavzcGEzoWwQLGygMTN4H/sscDfo+mOxvd1kyZYZ9J
+	2nroQbqvq8CZW70myxipg4VCNokX9b/f5eXdLpvEe9JgUjc1O+nZ/aC0dkZMp2oa55J5MnYgLjo
+	ybvMHuBDqitkUEw1rq4kj0uKuCclhP90M1wp1I0Inl0kFMLd2BKCsRXjYtdBeeEiuwVkkS7Oah4
+	NIqWb6meZ+oWgDRTRizjrd258tHTQoLVaBrtHu7NXfRwonDHAwM4lJ1s8VHNkGwvWbu61k2lXip
+	nH8WxjJ9uL1UwcLjUKx21gaHMkSraJ522M3pNumF34OO7U9G3+PNouu5fUG+/SjZ2QZYcrezG67
+	WNUJcAr0KFMRr9FvF7zxNWwpb3mST/oQ0bRH4rTrUITJfmCZcki7v8q3+NZqCTd6rZ8MxE/Kfgm
+	j
+X-Received: by 2002:a05:600c:3b83:b0:4bc:1f4e:ba0c with SMTP id 5b1f17b1804b1-4bc1f4ebccdmr30694645e9.12.1796912493325;
+        Thu, 10 Dec 2026 06:21:33 -0800 (PST)
 Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.26
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:29 -0800 (PST)
+        Thu, 10 Dec 2026 06:21:32 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:44 +0000
-Subject: [PATCH v5 04/10] dt-bindings: phy: qcom,usb-snps-femto-v2: Add
- Halliday HS PHY
+Date: Thu, 10 Dec 2026 14:20:45 +0000
+Subject: [PATCH v5 05/10] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: Add
+ Halliday
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261210-halliday-dts-v5-4-43cdd5b695dd@gmail.com>
+Message-Id: <20261210-halliday-dts-v5-5-43cdd5b695dd@gmail.com>
 References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -103,16 +103,16 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=961;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1066;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=nq2I76WtSoyzNXWSnUp5g1XlpOyHpW4jDegy1F7Qxn8=;
- b=eHYWjTX+KUiaqBeoRH7P+Z+dHoc4SlCalMmJsRHT0wgN+4gLJkUgduvs3fAxRWQkDbPA5bk2T
- SJXMlmXhE/6DbBI1YAb/ZrlSenYwhugRyxPvtCclFlxdn1W8adADULo
+ bh=m1sk2hA+3Nxq6t+0dlLFRrQWhQuwxbCLoMu+SE1/ne0=;
+ b=TZtxs0l5jlX/tdV3NkOSVg5cQIp+kbW+dRZwweqy730O0zsLzCsOm4II9vimNB+bVfDYD7VQZ
+ IMhKSOjAvzICYluZ190nux/I9bIGUYCpPjlzbR8VFLRxVQD+1RaebNb
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_062131_470806_18A3B247 
-X-CRM114-Status: UNSURE (   7.48  )
+X-CRM114-CacheID: sfid-20261210_062137_352377_BCA29758 
+X-CRM114-Status: UNSURE (   8.10  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -135,27 +135,30 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Synopsys femto USB high-speed PHY on the Qualcomm Halliday
-SoC.
+Document the QMP UFS PHY on the Qualcomm Halliday SoC, which is
+compatible with the SM8450 one.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml b/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml
-index db00f5a99d80..0832f7c6ccac 100644
---- a/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml
-@@ -24,6 +24,7 @@ properties:
-           - const: qcom,usb-snps-hs-5nm-phy
+diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
+index 10435a0b5230..a42bba9b550d 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
+@@ -28,6 +28,10 @@ properties:
+           - enum:
+               - qcom,qcs615-qmp-ufs-phy
+           - const: qcom,sm6115-qmp-ufs-phy
++      - items:
++          - enum:
++              - qcom,halliday-qmp-ufs-phy
++          - const: qcom,sm8450-qmp-ufs-phy
        - items:
            - enum:
-+              - qcom,halliday-usb-hs-phy
-               - qcom,qcs8300-usb-hs-phy
-               - qcom,qdu1000-usb-hs-phy
-               - qcom,sc7280-usb-hs-phy
+               - qcom,x1e80100-qmp-ufs-phy
 
 -- 
 2.56.1
