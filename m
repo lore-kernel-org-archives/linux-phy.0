@@ -2,59 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27ECF606A339
-	for <linux-phy@archiver.kernel.org>; Fri, 11 Dec 2026 07:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250C9606A31A
+	for <linux-phy@archiver.kernel.org>; Fri, 11 Dec 2026 08:03:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zBh8TDyx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oweu3nmZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VGFUZM/d;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VmFx53p4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=07RELoFQXgDtBDnkweNtkuvY/+Mx4QDMPSFI3b70vHI=; b=zBh8TDyxpoqFRckbqER5HP0s/M
-	uoTBx8p3S2LPbBGHN8KBks5ljJ37sk6qEJMedoRozuX28DkrTOVk7yaGJnVBE77gGn7zXCiHEJgJS
-	qskGdJngpcTpVwl0KWLgl/vIe1f0CDB6+kk5C+ywRa+ED8WPJfgZhIdkBihOVRIzSTc79qej4SmBb
-	jIYzvPpmryQFdIYDfsTP2jmj87AxvyZjrPC8sOT+zOQ4G+X8dvCSe+D4tqtE2kHN9jLJr9aKdx9VL
-	OIVnH6MMsTnClYNTHRqrwW38t1pPccOlnVERJy4iU3o48rlG1fDNqsaVI8jQRcRE1ShfuPQBCTI8P
-	7gqd85Gg==;
+	bh=cR3ExFf4S6E9mhoVH3Slk4v8UaDnRsGHo1hOjq22Bss=; b=VGFUZM/dEr3UK5IXes4qguD3/D
+	vN+Ipyvbc4O+3ze7bu8AzrJ9OKAlJcVEw0dFJ4Xd0dUeLHNjs7aqVjrQksAlHpWnUHPkKlm/PT8o3
+	6jt72PcGj6UqopkfVxXv4JnUP3yv/rB5SHGodW8Tl50J9zBm5dRpNHlh0uGmlVXw1vUgpXSkf7V1V
+	w80HGSMt1eBsWMxjQ7w8K6ah5qWqHfKoSqJPOU3WL+erhdQYVynH+lwUtGdZXFKDfyqnS8yAzEW++
+	UsBwN1CMORKOJFRC2OtLoEFDzYWA56G+8iywlHh2d/kE0qc0tiRprLb2wnjCA4q4eDS4fr5vngy4x
+	Dq8KtmSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbukd-0000000HVLP-2yzf;
-	Fri, 11 Dec 2026 07:09:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbvbA-0000000017O-3mkn;
+	Fri, 11 Dec 2026 08:03:24 +0000
+Received: from mail-m128124.netease.com ([103.209.128.124])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbukc-0000000HVLH-1E3H
-	for linux-phy@lists.infradead.org;
-	Fri, 11 Dec 2026 07:09:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0BF2043302;
-	Fri, 11 Dec 2026 07:09:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1CD11F0093B;
-	Fri, 11 Dec 2026 07:09:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972945;
-	bh=QM8gTftuYgA+qchiGbde7swdk9cpNKrWFPpP8UTyO/A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oweu3nmZ4emBG7pdO7H9aZ0L+XbfAZkHjC6mfHvhO1nM17odkxwSHHZG2cva7ujCK
-	 YjCCMYajb4YkdE84c4EV0j/P0sGD9fi5G/IVO/uE4/T4b4u8BmDF168zKC4VDhssnK
-	 jkIkyvMNspjFVrxkTzCH64cWcq5AHhbqH4FCXVlvMNZswCqBrWYmX/GXDtZmEBtJDX
-	 Zln4Q1HrGg+XU5SgsM7ze1vTeHwgOW5mrA+T2mhTF/MZmnG/aRgh8QAinLyQgk5FXK
-	 CjtC/UadQ9aDX+mkUkpWSmadtoze6A0fSMwRSaJ8hCKFGcrIpp4SCEh7G5kcjLHpzc
-	 F2xgMawqNvcpA==
-Message-ID: <sashiko-outbox-262733@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] phy: qcom: eusb2-repeater: reset the repeater and
- program host CM.Lx at init
-To: "Tapas Rana" <tapas.rana@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261211065220.590630-1-tapas.rana@oss.qualcomm.com>
-References: <20261211065220.590630-1-tapas.rana@oss.qualcomm.com>
+	id 1xbvb7-0000000016u-2hyp;
+	Fri, 11 Dec 2026 08:03:23 +0000
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7092d4bf6;
+	Fri, 11 Dec 2026 16:03:16 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Niklas Cassel <cassel@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH v2 0/3] Support using internal reference clk in SRNS mode
+Date: Fri, 11 Dec 2026 16:03:08 +0800
+Message-Id: <20261211080311.4020096-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:09:05 +0000
+X-HM-Tid: 0aa26420b94a03a4kunm1bf4ae87219cc6
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08fVk5NGkoaTElMSh5NS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=VmFx53p4yagS9lO/jYatjAjZ9EbpZ+Vh12irl9hIFYXbNQr8o+29UHpI8WNOZOsdTEOHwErKURF5ANIRFUD6pRGROs/ZTaV28H+Cy/bTv66Fu1ufClOmTwoGwefOxSW1y6siydYu2+e+eZyzzoLBHS4Z4f9fEb/JDmZxBWyJvfA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=6PFDCA7+MNb1EGZaZt1wzEvguJ6DMr5xfhYUbCHQA5U=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261211_000322_242933_8C1C6E38 
+X-CRM114-Status: UNSURE (   8.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,61 +74,51 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0hpZ2hdIHBoeTogcWNvbTogZXVzYjJf
-cmVwZWF0ZXJfaW5pdCgpIHJlLWVuYWJsZXMgaG9zdCBDTS5MeCBtb2RlIG9uCiAgZGV2aWNlIHJl
-c3VtZQotLQoKY29tbWl0IDUzNzYyZDkzOThlMzVjYTQ2YTQyMWQyNDA1ZDUyMzNlMGE4ZWQ3ZjQK
-QXV0aG9yOiBUYXBhcyBSYW5hIDx0YXBhcy5yYW5hQG9zcy5xdWFsY29tbS5jb20+CgpwaHk6IHFj
-b206IGV1c2IyLXJlcGVhdGVyOiByZXNldCB0aGUgcmVwZWF0ZXIgYW5kIHByb2dyYW0gaG9zdCBD
-TS5MeCBhdCBpbml0CgpUaGlzIGNvbW1pdCB0b2dnbGVzIEVVU0IyX0VOX0NUTDEgaW4gZXVzYjJf
-cmVwZWF0ZXJfaW5pdCgpIHRvIHJlc2V0IHRoZQpyZXBlYXRlciwgcHJvZ3JhbXMgdGhlIGhvc3Qt
-bW9kZSBDTS5MeCBjbG9jay1mb3JjaW5nIHJlZ2lzdGVycyBkdXJpbmcgaW5pdCwKYW5kIGV4dGVu
-ZHMgdGhlIFJQVFJfT0sgcG9sbCB0aW1lb3V0IHRvIDEwMDAgdXMuCgo+IGRpZmYgLS1naXQgYS9k
-cml2ZXJzL3BoeS9xdWFsY29tbS9waHktcWNvbS1ldXNiMi1yZXBlYXRlci5jIGIvZHJpdmVycy9w
-aHkvcXVhbGNvbW0vcGh5LXFjb20tZXVzYjItcmVwZWF0ZXIuYwo+IGluZGV4IDYwN2I1YTVhMTcx
-M2UuLmZkZTA1OTUyOTkxNWQgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9waHkvcXVhbGNvbW0vcGh5
-LXFjb20tZXVzYjItcmVwZWF0ZXIuYwo+ICsrKyBiL2RyaXZlcnMvcGh5L3F1YWxjb21tL3BoeS1x
-Y29tLWV1c2IyLXJlcGVhdGVyLmMKClsgLi4uIF0KCj4gQEAgLTE1Myw4ICsxNTQsMjYgQEAgc3Rh
-dGljIGludCBldXNiMl9yZXBlYXRlcl9pbml0KHN0cnVjdCBwaHkgKnBoeSkKClsgLi4uIF0KCj4g
-KwkvKgo+ICsJICogQ00uTHggaXMgcHJvaGliaXRlZCBvbmNlIHRoZSByZXBlYXRlciBoYXMgZW50
-ZXJlZCBhbiBMeCBzdGF0ZSwgc28gdGhlCj4gKwkgKiBob3N0LW1vZGUgQ00uTHggcHJvZ3JhbW1p
-bmcgbXVzdCBiZSBhcHBsaWVkIGJlZm9yZSB0aGUgUEhZIGFuZAo+ICsJICogY29udHJvbGxlciBj
-b21lIHVwLiBzZXRfbW9kZSgpIHJ1bnMgb25seSBhZnRlciB4SENJIGhhcyBwb3dlcmVkIHRoZQo+
-ICsJICogcG9ydCwgd2hpY2ggaXMgdG9vIGxhdGUgZm9yIGEgZGV2aWNlIGF0dGFjaGVkIGF0IGJv
-b3Q7Cj4gKwkgKiBzZXRfbW9kZShERVZJQ0UpIGNsZWFycyBpdCBhZ2Fpbi4KPiArCSAqLwo+ICsJ
-cmVnbWFwX3dyaXRlKHJlZ21hcCwgRVVTQjJfRk9SQ0VfVkFMXzUsIFZfQ0xLXzE5UDJNX0VOKTsK
-PiArCXJlZ21hcF93cml0ZShyZWdtYXAsIEVVU0IyX0ZPUkNFX0VOXzUsIEZfQ0xLXzE5UDJNX0VO
-KTsKCltTZXZlcml0eTogSGlnaF0KRG9lcyB3cml0aW5nIEVVU0IyX0ZPUkNFX1ZBTF81IGFuZCBF
-VVNCMl9GT1JDRV9FTl81IHVuY29uZGl0aW9uYWxseSBoZXJlCnJlLWVuYWJsZSB0aGUgaG9zdC1t
-b2RlIENNLkx4IHdvcmthcm91bmQgYWZ0ZXIgYSBwZXJpcGhlcmFsLW1vZGUKc3VzcGVuZC9yZXN1
-bWUgY3ljbGU/CgpJbiBkd2MzIHBlcmlwaGVyYWwgbW9kZSwgZHdjM19zdXNwZW5kX2NvbW1vbigp
-IHRlYXJzIGRvd24gdGhlIFBIWSB2aWEKZHdjM19jb3JlX2V4aXQoKSAtPiBwaHlfZXhpdCgpLCBh
-bmQgZHdjM19yZXN1bWVfY29tbW9uKCkgcmUtaW5pdGlhbGl6ZXMgaXQKdmlhIGR3YzNfY29yZV9p
-bml0X2Zvcl9yZXN1bWUoKSAtPiBkd2MzX3BoeV9pbml0KCkgLT4gZXVzYjJfcmVwZWF0ZXJfaW5p
-dCgpCndpdGhvdXQgY2FsbGluZyBwaHlfc2V0X21vZGUoLi4uLCBQSFlfTU9ERV9VU0JfREVWSUNF
-KSBhZnRlcndhcmQuCgpUaGF0IGxlYXZlcyB0aGUgMTkuMiBNSHogY2xvY2stZm9yY2luZyB3b3Jr
-YXJvdW5kIGxhdGNoZWQgb24gZm9yIHRoZSByZXN0IG9mCnRoZSBkZXZpY2Ugc2Vzc2lvbiwgcHJl
-dmVudGluZyBjbG9jayBnYXRpbmcgYW5kIGNvbnRyYWRpY3RpbmcgdGhlCmRldmljZS1tb2RlIHJl
-cXVpcmVtZW50IGluIGV1c2IyX3JlcGVhdGVyX3NldF9tb2RlKCkuCgpTaW5jZSBwaHlfc2V0X21v
-ZGVfZXh0KCkgYWxyZWFkeSByZWNvcmRzIHRoZSBhY3RpdmUgbW9kZSBpbiBwaHktPmF0dHJzLm1v
-ZGUKdW5kZXIgcGh5LT5tdXRleCwgZXVzYjJfcmVwZWF0ZXJfaW5pdCgpIGNvdWxkIHNraXAgdGhl
-c2Ugd3JpdGVzIHdoZW4KcGh5LT5hdHRycy5tb2RlID09IFBIWV9NT0RFX1VTQl9ERVZJQ0UuCgpT
-ZXBhcmF0ZWx5LCBydW50aW1lIGRldmljZS10by1ob3N0IHJvbGUgc3dpdGNoZXMgaW4gX19kd2Mz
-X3NldF9tb2RlKCkgY2FsbApkd2MzX2hvc3RfaW5pdCgpIGJlZm9yZSBwaHlfc2V0X21vZGUoLi4u
-LCBQSFlfTU9ERV9VU0JfSE9TVCkgd2l0aG91dApyZS1ydW5uaW5nIHBoeV9pbml0KCksIHNvIHBy
-b2dyYW1taW5nIENNLkx4IGluIGluaXQgZG9lcyBub3QgY292ZXIgdGhhdCBwYXRoLgoKLS0gClNh
-c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIx
-MTA2NTIyMC41OTA2MzAtMS10YXBhcy5yYW5hQG9zcy5xdWFsY29tbS5jb20/cGFydD0xCgotLSAK
-bGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRw
-czovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
+
+On RK3588 a PCIe3 PHY port takes its reference clock either from the
+external ref_pad_clk or from the internal ref_alt_clk derived from PPLL.
+In separate-reference-clock (SRNS) mode, allow a port to select the
+internal ref_alt_clk instead of the external pad clock.
+
+Patch 1 adds the per-port DT properties and lets the RK3588 PHY take the
+PHY0/PHY1 ref_alt_clk gate clocks.  Patch 2 programs ref_use_pad per port
+and rejects an internal-refclk request when the port's two lanes are not
+both in SRNS mode.  Patch 3 describes the ref_alt_clk gates in the rk3588
+DTS and drops PPLL to 100 MHz, the clock they feed.
+
+
+Changes in v2:
+- disallow the internal-refclk properties on rk3568
+- require the five ref_alt clocks when an internal refclk is requested
+- program ref_use_pad for both ports unconditionally
+- reject internal refclk only when the port lanes are not both SRNS, on RK3588
+
+Shawn Lin (3):
+  dt-bindings: phy: rockchip: pcie3: add per-port internal refclk
+  phy: rockchip: snps-pcie3: support per-port internal refclk
+  arm64: dts: rockchip: rk3588: add PCIe3 PHY ref_alt clocks
+
+ .../bindings/phy/rockchip,pcie3-phy.yaml      | 44 +++++++++++++++--
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi |  2 +-
+ .../arm64/boot/dts/rockchip/rk3588-extra.dtsi |  7 ++-
+ .../phy/rockchip/phy-rockchip-snps-pcie3.c    | 48 +++++++++++++++++++
+ 4 files changed, 94 insertions(+), 7 deletions(-)
+
+-- 
+2.25.1
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
