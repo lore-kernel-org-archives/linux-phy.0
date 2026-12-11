@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56428606D959
-	for <linux-phy@archiver.kernel.org>; Fri, 11 Dec 2026 12:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B9E60A263A
+	for <linux-phy@archiver.kernel.org>; Fri, 11 Dec 2026 12:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZRqI7xyd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e9jo3gmv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fA5H2gs7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ehYPiZdr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YBDCTYTJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aStoYk6o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,91 +15,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=naytiwt3VHgeIZ3T/TiTlWfyAs11XE2SnMdPfV2nJcs=; b=ZRqI7xydF8kjGJ3K0+5ZP9fryB
-	/pxcHr1Q2M644vtudQdhvO3O/WSzzUH7vX7EII+eiwc/aESaQ3f3yWsOo5+kLqVPXwAIh7dCMD8Cm
-	91pHvsaBnqDot0YN2mt4YJ5FF9y2f2MqvNA+eS3W4TAduabvIMC+VSJfcOnfdo5ZBwlRz+WafxLeK
-	c2CirU5gvWXQheGBkhk4e4e/Mty+sBco1bJizD2CRJRmqTiloI5vTkWtHW8ZO2b9ec4XWWNS76j0r
-	pLJMXfcceBWK1+QUzKildpK+tNt2BvD+4WRXT9aGgM9b69eGUhH6BfMVKWBredT8ty9fUPGyEB4pg
-	tbz6BREg==;
+	bh=fz2lSEGnm4do/DR+2uZra+TTQ7D7XQg/wjL8JGjsloM=; b=ehYPiZdrd+5/mwRMXKJgZ0/pyi
+	NXnFJw0L9m+5+LjlraI3QXRlzxNjkmuCYda3pyr1fZFIuaAOSd3G+dGkRhFaobdsD19CALkt7PU7P
+	WKY9LT20TKHDv//yCCXMGRMmiglA6SWjrS7h3un0IsGvPAq8fbTd5H17f/C2cKpQG5KPSDHF+LYct
+	4uQGywmeN69c65z13PnJtAZ9XifGWey91GsALQXON08gYJYT1BjbJF12/OmoKJcOQLUK4lUjdYO0c
+	I/dsvUbXsAO+Uu5hJoE7WqrCgtmIluUyyNw0pyh7QI3fvVGQyZGyVmX3HDowgo747IAvZEhw/WVti
+	OEIV5yxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzrk-00000000hoJ-0JXN;
-	Fri, 11 Dec 2026 12:36:48 +0000
+	id 1xbzrs-00000000hst-0eLo;
+	Fri, 11 Dec 2026 12:36:56 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbzri-00000000hne-1GMm
+	id 1xbzrp-00000000hqa-1XCZ
 	for linux-phy@lists.infradead.org;
-	Fri, 11 Dec 2026 12:36:47 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pFun3882356
-	for <linux-phy@lists.infradead.org>; Fri, 11 Dec 2026 12:36:46 GMT
+	Fri, 11 Dec 2026 12:36:54 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pWno3406030
+	for <linux-phy@lists.infradead.org>; Fri, 11 Dec 2026 12:36:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	loAHnSCLkDXTcsUK7GgfEoWMWQ3mRt8DaTp+0IsUwgE=; b=e9jo3gmv61amWZXa
-	KMU6LnavWDeoXv/m0D/OJRi3nBfEzBoMSN5Sk9S//8/ovPNXq6m8wb8+C4G4uG04
-	lVXetgAYqXSm8OdeKNhzzWleAdNadNKXEuP1bCpkRNSWwhdX3iG7mu/TE919v8Pj
-	8oDgH+RH6HKu9aN74RqcIhvS1SjePMCGpNg0HhUUpmSEJg++kVRbj5WyzxqUdPVS
-	2w7vFRkVEsAWCHGZ/ltZkC6nmp0MOzv0hTbSMwcn2ycVdhXiDjejWh/BWYpv9ijq
-	SawgYT7eUWF9HmqjpxFMJ7z9m2BpAFYRosD8QDAKVfTA1wF9vXgvSCMVRvfZu3Nu
-	pd/ofg==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv1a3w-1
+	5Lk6DBn+LwdW/gr05u4ynhoK0dXIMALOHhG1E+Wg1iI=; b=YBDCTYTJMLIblhJh
+	OZkEFSQCTAyLJ1UZAOex3FIcYeAHI6XBf8uplVwY8lHEMIDjvHzbLm0HG3kf9gah
+	MYYBalOIDyB8L+Q/aQ/L9AX958sGfkfOrwmQTb0elb+ji7ZEkHY7x1fWFe21GDtJ
+	UulhQcdtPeIjj8lN6OiTkTN29FGBTHJ92yxW6FnTtoPsmIgahCgpuZ9Q7nihEJY4
+	O0qM3wuVCFBWjbt0eOEuHQCUDRIZfudOrv8f/ZGhyo97Ihhf1MjOUFK9ZwpKGUm8
+	kucCkSh3ePkGQGk0rIdSdfUZRCOHE2kSV9wrcMLYTEQ8C85lcSrgfoElymd9AL3s
+	iXI0bA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg5xbagjp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Fri, 11 Dec 2026 12:36:45 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f398eed127so12244355ad.1
-        for <linux-phy@lists.infradead.org>; Fri, 11 Dec 2026 04:36:45 -0800 (PST)
+	for <linux-phy@lists.infradead.org>; Fri, 11 Dec 2026 12:36:52 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f02c63901aso9387925ad.3
+        for <linux-phy@lists.infradead.org>; Fri, 11 Dec 2026 04:36:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796992605; x=1797597405; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1796992612; x=1797597412; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=loAHnSCLkDXTcsUK7GgfEoWMWQ3mRt8DaTp+0IsUwgE=;
-        b=fA5H2gs7vVnnxEeThlZMhaRS1C4Zgplierio/QNLyti85l5z/rW27NlC7DToUgTf9k
-         WAzTeuLzY4Ckl7bQ1xykBvunZ3w4/VTmpwcWnsYcg4ZpRaU6mhD2EqfAPk+CerdTYuB1
-         eAhP600kJ0sLozSr0YQ4WpIAAwkUCxYa9KEqJ4BaP+GLUp0GRLbdczLgEPSbm9GU3UXI
-         viFoz8xDQrGDUTpwVNDfQzIWWdio/0TfjFDZTY48VyVQQudgWmeUnqG8qtxuu5t3YTBi
-         XulNoqLgTG1aBUMk1ZItw6tijVaFwJ6VjQW8O81IPYXEuphENS6mNiQnpi3Pb9ZJdgkX
-         4Qhg==
+        bh=5Lk6DBn+LwdW/gr05u4ynhoK0dXIMALOHhG1E+Wg1iI=;
+        b=aStoYk6oX0Y+CjCMyp4VOnY7I+nskINALeOIoNcChlR+uRbCk+YwQ1cSjchh+Paaa8
+         cWh8t9Tqx62xAQ9H2rxeBgjrx8l2gFMXM7lZ1bblLc9MVMlRBEyyo4x35tbUcXrAW980
+         3zdH4abEGUQNNdcjQ76CHcCEYdhaRdPHyud1BAssyCVrzRTxmeV8tX7e/oSUboA9yYWW
+         KdDEoBTFyIZHB6vGQemk+fYgVtKXG7FI5+aXP1IIP2o0BJsri28U3xW6ksSs6b9CpgRI
+         1GHuqlYH8X9p5ifjy58iVQ0ELLzhnCuEb2KInk5MLWH2fcOlfhm2kyx/LdssmbsHF8Hs
+         3fvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796992605; x=1797597405;
+        d=1e100.net; s=20260707; t=1796992612; x=1797597412;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=loAHnSCLkDXTcsUK7GgfEoWMWQ3mRt8DaTp+0IsUwgE=;
-        b=ajOAFILPQ757GF/qY6krZZFq07wWj7K8e4HtDeU5rG4NTUPlMTCJfGvteen5rgqhfE
-         bB89WpCYBGEglWpwg37d2gJ22x6Q2SlJoTzOCk/0Ni/bEOb/4MdTlzbA2K/X9/8U/4bL
-         FGQks+Qy7E2psmGkUL8At/HeRmpOdYhf90+RvY55rGNopSiN5ESUk0StmTru/op4C+Ge
-         YnxXFeyRdXrOml7/vSpUMpz/AnJN+NTkh4wsjsjO9/65fDniYu1xZupYSDPk8+arHZRQ
-         gc6Cbw5w8BA9GxtUblFFQRF3mW9WoWB0CO4lZntE+4ZVTMjjrt5GH1cqUIEZ8dHpPxVu
-         uH7g==
-X-Forwarded-Encrypted: i=1; AL+hErHYqymS0hCiQxbCkk3eME2M3AKXqx1FIffrAKv+W4Zo33sKry6dXl3v7VEK9eeKAM3l10cQUlNkA2o=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGgOhqneagdqnEl/B9Een3NmQ0MbC725UDBqVdymd8WW2FnfkX/
-	0VlLrDci2FUmO5Z+oSxFsvT/VpPMdouy4iIAfjNwohJTFhG94VLFY+13nR9UBIpc/zARoTSJr1O
-	NeZsOSb++/StYj285Lfjv8R8ksvpS+cNddHVVHDd2OJkyO+xFn7FLwxDTVj7VtHmk+uWv
-X-Gm-Gg: AZFdTZfRzwoMM+I/nmiaIzvMXw+2ny5MermcpxatfRhY8+HWhk/YgFv/YbJ4hO/pi82
-	lZIxxh18TWCQMieM2+VNFKQaI8p91tXq9gF+/h/bBvVvos7euwtXTWfVKIeu05XjlekkaMeFN3p
-	zi2A6PRFHgZcedT/dGV0Zt140vt17aSDs8UCumKNCpYLTsUktpl+yX6qykUuG94kY09ge0buA4v
-	ZzDdWo12aIvxOb5hYfZOzkZ7PlDaGGGvhgush4EW+opX2DdYYOnfC1olmOCWqDiPTYu7nrWD/GZ
-	Ng6GyUvB5ZAWtV3LpDepYvcgUONQzSJyq5b9UNpAc7bpFIT9wGWEwF231du0s6nbZV+/yn1seq4
-	I8nrG/s5i0AW8wHbDpZXEsNxIqhTFlQqBpb9QeSdt29o6zlaepcg221JQosr2c+Ny5bmLThN0px
-	+DggEz
-X-Received: by 2002:a17:903:324d:b0:2e9:8505:5471 with SMTP id d9443c01a7336-2f47b58acecmr28959775ad.7.1796992605181;
-        Fri, 11 Dec 2026 04:36:45 -0800 (PST)
-X-Received: by 2002:a17:903:324d:b0:2e9:8505:5471 with SMTP id d9443c01a7336-2f47b58acecmr28959385ad.7.1796992604782;
-        Fri, 11 Dec 2026 04:36:44 -0800 (PST)
+        bh=5Lk6DBn+LwdW/gr05u4ynhoK0dXIMALOHhG1E+Wg1iI=;
+        b=sy3e2ljh2nMDzVfHLCc4uPeY2oPzOzxrwcolr0DpLCNqyTcXDyu2o3kNUPRjK8nEV7
+         MrVQ44y5rISLnP5IcdQ6GmVSqBs6fU430r85IEOktn36EIMjfUonoH6OuRGF+WFBnJ5A
+         qW6A8FvMnMmE1J+SxrL502ejRVzRaP7p1mW+tFVVFysI+r3JFweuEu5i1xjmU+YIwGYx
+         wray+rqpJOzOWIlvmM5yVBZiUEy0qf0mh6py2kZCeDgUAdM2dLBjZYgTOdVmbIwfmi2d
+         Z3pTzyKxKLEu6yNZdRN5SS4ILXm1mivBfKzL+Xxc9HPU/R2/LTaXKHt/ps0y4btvjbhu
+         /fuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjHcQV4n8SneJM2k39Y/X7jwLvrLH9tZQE9+oVIp+tJreiNyUi8oWLDl2R274Gh4YPvIkwoybmuNQ=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHnRYAyicrxlSe+OvdNXz3pAEfKUeyuj+EMURKoewHOAm2l+wIF
+	4uHUwj10qhx+LshsWrgjnvnE5ZiW9y1XtBs+6Prpft1HcjRKCruwVQUTUSqZ0XPHFIIW+ToTPIp
+	VmtxrRG1dwsSq3Pt6/oeNmdfNev200ABmiXA2tw64ah84S/U6smTY3A8+jRsquP4Okrtw
+X-Gm-Gg: AZFdTZdKUCL37ThrDiSBHvf/c82Vq2xaOEZB4fujZ4IinrS7m3Y/FvLQ6jGdRmohikM
+	1V6cjrHDtACFW/DkXNTuXOP5vWu8yuhIMgLy9LB7KcUlEcZoQ1Vdn8z/YolrcrdWneUv/mhe+F6
+	5AR1c/0QrXwm0JVJGYDEL01TdBPWOu38JpPWTH+OpHIwOGaVMxR1l3oLme2K6sOS0LuujnkGaKx
+	bLE54LU4GsA5dJZmcobvM/r3fvY0U9rdkw0GJxdc7sE2NgwBqYqrjxEyUZamEmUBqrR41mWRVoJ
+	AA4XZKSP20n6IQq4foSBROLiXBUdYF1bT3N7saN/uqzudjiJGEos2eIlbqUYD5HkLfB2ovobAt+
+	5zeguiteTl+iio9JahVmQwXXreS/PqICpS4aDq+mCd8PPjVbsIpb5IpXdflbgLTa+XFPREvYs6O
+	wApRVK
+X-Received: by 2002:a17:903:36d0:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f47bb30074mr24796295ad.25.1796992611884;
+        Fri, 11 Dec 2026 04:36:51 -0800 (PST)
+X-Received: by 2002:a17:903:36d0:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f47bb30074mr24795955ad.25.1796992611387;
+        Fri, 11 Dec 2026 04:36:51 -0800 (PST)
 Received: from hu-nihalkum-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm16976125ad.75.2026.12.11.04.36.38
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm16976125ad.75.2026.12.11.04.36.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:36:44 -0800 (PST)
+        Fri, 11 Dec 2026 04:36:50 -0800 (PST)
 From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 18:06:22 +0530
-Subject: [PATCH v7 2/3] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add Hawi
- and Maili compatibles
+Date: Fri, 11 Dec 2026 18:06:23 +0530
+Subject: [PATCH v7 3/3] phy: qcom-mipi-csi2: Add Hawi support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261211-hawi-maili-camss-v7-2-708d817d7e59@oss.qualcomm.com>
+Message-Id: <20261211-hawi-maili-camss-v7-3-708d817d7e59@oss.qualcomm.com>
 References: <20261211-hawi-maili-camss-v7-0-708d817d7e59@oss.qualcomm.com>
 In-Reply-To: <20261211-hawi-maili-camss-v7-0-708d817d7e59@oss.qualcomm.com>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
@@ -117,48 +116,45 @@ Cc: Suresh Vankadara <svankada@qti.qualcomm.com>,
         devicetree@vger.kernel.org, linux-phy@lists.infradead.org,
         linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
         Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796992585; l=1496;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796992585; l=12317;
  i=nihal.gupta@oss.qualcomm.com; s=20260608; h=from:subject:message-id;
- bh=cI1FVSWBk8T+I+ZVzLNGH3xNE8shXPZ8fi/s8oK1KtE=;
- b=UnbJKE7756dItPX2gFYDu77ZIzFZEFxC+KLKc9300xKb0F6fXv/tRLnw3my07hpDafHx4scaX
- +WgZSBEpXYKDjv8q4iuTiU/eUQn+GKKIHvc+TeqARDdpoPe7Jlq8fiQ
+ bh=jHq2KpsqYBLNCFgbhZTb2/gwt5rV6hwDQqVEBaOoqc4=;
+ b=csVI1wJJd3nRUhVnFRqSB69uxOOKYi9Bg7JD0hTwI1M+pLpoNvEamZhxeRnCRof0VlFXnwFbi
+ 0zLeglqIm39BlmJDyB3carENUpw3TXjA3cOmbk4Na7F8FoYpAWecvrm
 X-Developer-Key: i=nihal.gupta@oss.qualcomm.com; a=ed25519;
  pk=DIbyFMNwqU/iMvU/0pCQp2wmRVgtHFBT3PcSu+A+Ncw=
-X-Proofpoint-GUID: WswI4eNq5mmDFD84JyRCcreIwW1IIVfR
-X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1bee5d cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: h30QFSE-a2qo0fF5LQy-mrcsPvBdtAd2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MCBTYWx0ZWRfX4at/JBOS27vU
+ r2kDOQ2tuTlnTi6Z4ujlH5ASyGL+cx8YpxZbrded8cqA2ypUSmkCoFm1Z3afx31DZUpa3n9N0ou
+ 1AZWkK9WKn7w9+aY+Ugqhg1LwtW9A7fmclhmW0JSqPG0TGWMQgJrCor+izi5Mt0WsKQHV04gsKH
+ 0G7y4mAF5BnZUUayZYzvfdA20Cvq0s5y/PEgJEutXmh/0gupWhCt2P/VBI8Rg1dRT/hM9t4fXFO
+ H121xyJubkNri6Jn2C1wCiWjY9jWCV4GgPIjiGIzVB9jECLjTxlNxJyZeV8JcfDyJJbEyb4FHR8
+ iJwXzNXf387XE/ZYnlx41C95t7CqnHJGRFDscO+3kjVKZ9a6Ndo0NN/1Rwv+k6fkHr18G0dh7Cf
+ LXoNmK8XQL8LQME05dAhJwD5DfgAE8fzYKMMjf5MuAbWLDDgDBmWgDfDsaGcHv35Hj83GyZ3XwL
+ 3a1i8X0wjhx9vGoGnzw==
+X-Proofpoint-GUID: h30QFSE-a2qo0fF5LQy-mrcsPvBdtAd2
+X-Authority-Analysis: v=2.4 cv=LLPz05W9 c=1 sm=1 tr=0 ts=6b1bee64 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=Qbo-v1IXpRF52dvEqNcA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MCBTYWx0ZWRfX/Yd/ESw+yXeq
- OdECEu81laidbL+jl05Ba3ncx9RauGXTx4a2cOwJUN7R6Bhq9M4Dx+w2siEpAqqgDg6/atL4NHA
- btvXHcpN6TKCqtmnI+pljaC9SF2epk5TcGYeG99tSwSOD2yEMlG6VuRmKhPQ4SKWQSxpG5dj/++
- +QadsAgmWckTP04O8JTOj80opcfWlewTWzUex59xid6YYYco8uJI+v9DijADF+5FvNcLmu8WZlF
- S59sTwgHmBWS87gZ/InjgM12DCRYuwqRJ3tMOaidaPZJ9Es7x8BP2QFPl0ynaji/mTTA/jeOR7e
- 6nmo67JkcYuNS2hveDK12LnjJLa7sHI1TxMybXPR6EtkIXe65o7YnPk+U45j88Ss2Qxfp9HSMq1
- /oJPGHjFQlVb6S2Lffx3MeiNVS9kh8dH5sTjJoiXqpGtp3AbUjMIkvlRXIpLZfbDJ8/uBKAhGgk
- PAwosWBo9V78NUq5K9A==
-X-Proofpoint-ORIG-GUID: WswI4eNq5mmDFD84JyRCcreIwW1IIVfR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MCBTYWx0ZWRfX0Y2iUVao781p
- qo38yZuWjiJXOZwifm2gKMomNwYkPQbDupM1+I9f0516skKzz5Pb+HlzEJA4vbNkYOMcslHd0o7
- 4VdgF/9T7Ag3YpQ/bSOBuPlk8eErjU4=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=vXeXF_wiGkNwswUzYdgA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MCBTYWx0ZWRfXxlUSbr2geTBU
+ 3con/nmj8gbPiBI3/oOsRM95CCVu4PXYdYBbYvp2booXCBAWR1VELYBtKhtILrPxtK+IGWBQlVH
+ Xx0HXa7udHWrAgkBeAmJtdWrwRkJotA=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110050
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110050
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_043646_349457_9A6ECF3E 
-X-CRM114-Status: UNSURE (   9.59  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261211_043653_449245_8A6EDDB2 
+X-CRM114-Status: GOOD (  13.04  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -179,41 +175,209 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hawi and Maili integrate the same CSIPHY IP as Kaanapali with an
-identical register interface. Add qcom,hawi-csi2-phy and
-qcom,maili-csi2-phy falling back to qcom,hawi-csi2-phy.
+From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 
-Co-developed-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+Add support for the Hawi 2nm CSI-2 D-PHY.
+
+Reuse the Kaanapali lane table and adjust the data-lane CTRL0 value
+from 0x8e to 0x8c for Hawi-specific tuning. This prevents potential
+stream stalls and SMMU faults.
+
 Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c | 135 +++++++++++++++++++++
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c     |   1 +
+ drivers/phy/qualcomm/phy-qcom-mipi-csi2.h          |   2 +
+ 3 files changed, 138 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml
-index 1f1e2a4993b2aff9a1519640bc4e04ca98fa4baa..6ed28e4466ed7ccc14aadea4f290c194431be1ab 100644
---- a/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml
-@@ -17,10 +17,16 @@ description:
- properties:
-   compatible:
-     oneOf:
--      - const: qcom,x1e80100-csi2-phy
-+      - enum:
-+          - qcom,hawi-csi2-phy
-+          - qcom,x1e80100-csi2-phy
-       - items:
-           - const: qcom,glymur-csi2-phy
-           - const: qcom,x1e80100-csi2-phy
-+      - items:
-+          - enum:
-+              - qcom,maili-csi2-phy
-+          - const: qcom,hawi-csi2-phy
+diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
+index 966d79c98f9b21e1a235b8397c4c84b25d869427..50803abb6b35427a355e2f092fa54d7d2b0af8e2 100644
+--- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
++++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
+@@ -161,6 +161,125 @@ mipi_csi2phy_lane_regs lane_regs_x1e80100[] = {
+ 	{.reg_addr = 0x0c64, .reg_data = 0x7f, .param_type = CSIPHY_SKEW_CAL},
+ };
  
-   reg:
-     maxItems: 1
++static const struct mipi_csi2phy_lane_regs lane_regs_hawi_dphy[] = {
++	/* Power up lanes in 2ph mode. */
++	{ .reg_addr = 0x101c, .reg_data = 0x7a, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x1018, .reg_data = 0x01, .param_type = CSIPHY_DEFAULT_PARAMS },
++
++	{ .reg_addr = 0x0094, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x00a0, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0090, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0098, .reg_data = 0x08, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0094, .reg_data = 0x07, .delay_us = 1,
++	  .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0030, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0000, .reg_data = 0x8c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0038, .reg_data = 0xfe, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x002c, .reg_data = 0x01, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0034, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x001c, .reg_data = 0x0a, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0014, .reg_data = 0x60, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x003c, .reg_data = 0xb8, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0004, .reg_data = 0x0c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0020, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0008, .reg_data = 0x10, .param_type = CSIPHY_SETTLE_CNT_LOWER_BYTE },
++	{ .reg_addr = 0x0010, .reg_data = 0x52, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0094, .reg_data = 0xd7, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x005c, .reg_data = 0x00, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0060, .reg_data = 0xbd, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0064, .reg_data = 0x7f, .param_type = CSIPHY_SKEW_CAL },
++
++	{ .reg_addr = 0x0e94, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0ea0, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e90, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e98, .reg_data = 0x08, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e94, .reg_data = 0x07, .delay_us = 1,
++	  .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e30, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e28, .reg_data = 0x04, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e00, .reg_data = 0x80, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e0c, .reg_data = 0xff, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e38, .reg_data = 0x1f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e2c, .reg_data = 0x01, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e34, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e1c, .reg_data = 0x0a, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e14, .reg_data = 0x60, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e3c, .reg_data = 0xb8, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e04, .reg_data = 0x0c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e20, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0e08, .reg_data = 0x10, .param_type = CSIPHY_SETTLE_CNT_LOWER_BYTE },
++	{ .reg_addr = 0x0e10, .reg_data = 0x52, .param_type = CSIPHY_DEFAULT_PARAMS },
++
++	{ .reg_addr = 0x0494, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x04a0, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0490, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0498, .reg_data = 0x08, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0494, .reg_data = 0x07, .delay_us = 1,
++	  .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0430, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0400, .reg_data = 0x8c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0438, .reg_data = 0xfe, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x042c, .reg_data = 0x01, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0434, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x041c, .reg_data = 0x0a, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0414, .reg_data = 0x60, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x043c, .reg_data = 0xb8, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0404, .reg_data = 0x0c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0420, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0408, .reg_data = 0x10, .param_type = CSIPHY_SETTLE_CNT_LOWER_BYTE },
++	{ .reg_addr = 0x0410, .reg_data = 0x52, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0494, .reg_data = 0xd7, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x045c, .reg_data = 0x00, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0460, .reg_data = 0xbd, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0464, .reg_data = 0x7f, .param_type = CSIPHY_SKEW_CAL },
++
++	{ .reg_addr = 0x0894, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x08a0, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0890, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0898, .reg_data = 0x08, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0894, .reg_data = 0x07, .delay_us = 1,
++	  .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0830, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0800, .reg_data = 0x8c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0838, .reg_data = 0xfe, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x082c, .reg_data = 0x01, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0834, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x081c, .reg_data = 0x0a, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0814, .reg_data = 0x60, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x083c, .reg_data = 0xb8, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0804, .reg_data = 0x0c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0820, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0808, .reg_data = 0x10, .param_type = CSIPHY_SETTLE_CNT_LOWER_BYTE },
++	{ .reg_addr = 0x0810, .reg_data = 0x52, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0894, .reg_data = 0xd7, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x085c, .reg_data = 0x00, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0860, .reg_data = 0xbd, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0864, .reg_data = 0x7f, .param_type = CSIPHY_SKEW_CAL },
++
++	{ .reg_addr = 0x0c94, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0ca0, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c90, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c98, .reg_data = 0x08, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c94, .reg_data = 0x07, .delay_us = 1,
++	  .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c30, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c00, .reg_data = 0x8c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c38, .reg_data = 0xfe, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c2c, .reg_data = 0x01, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c34, .reg_data = 0x0f, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c1c, .reg_data = 0x0a, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c14, .reg_data = 0x60, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c3c, .reg_data = 0xb8, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c04, .reg_data = 0x0c, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c20, .reg_data = 0x00, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c08, .reg_data = 0x10, .param_type = CSIPHY_SETTLE_CNT_LOWER_BYTE },
++	{ .reg_addr = 0x0c10, .reg_data = 0x52, .param_type = CSIPHY_DEFAULT_PARAMS },
++	{ .reg_addr = 0x0c94, .reg_data = 0xd7, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0c5c, .reg_data = 0x00, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0c60, .reg_data = 0xbd, .param_type = CSIPHY_SKEW_CAL },
++	{ .reg_addr = 0x0c64, .reg_data = 0x7f, .param_type = CSIPHY_SKEW_CAL },
++};
++
+ static inline const struct mipi_csi2phy_device_regs *
+ csi2phy_dev_to_regs(struct mipi_csi2phy_device *csi2phy)
+ {
+@@ -369,6 +488,22 @@ static struct mipi_csi2_genpd x1e_genpds[] = {
+ 	{ .name = "mx", .scaled = true },
+ };
+ 
++const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_2nm_hawi = {
++	.ops = &phy_qcom_mipi_csi2_ops_3ph_1_0,
++	.reg_info = {
++		.init_seq = lane_regs_hawi_dphy,
++		.lane_array_size = ARRAY_SIZE(lane_regs_hawi_dphy),
++		.common_regs_offset = 0x1000,
++		.common_status_offset = 0x138,
++	},
++	.supply_names = (const char **)x1e_supplies,
++	.num_supplies = ARRAY_SIZE(x1e_supplies),
++	.clk_names = (const char **)x1e_clks,
++	.num_clk = ARRAY_SIZE(x1e_clks),
++	.genpds = x1e_genpds,
++	.num_genpds = ARRAY_SIZE(x1e_genpds),
++};
++
+ const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_4nm_x1e = {
+ 	.ops = &phy_qcom_mipi_csi2_ops_3ph_1_0,
+ 	.reg_info = {
+diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
+index c0a4fa20eaf0c87f6c18b35e625f5ba1769c94e7..b77ad3caee38c3582d2936bb05574c8c74343579 100644
+--- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
++++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.c
+@@ -443,6 +443,7 @@ static int phy_qcom_mipi_csi2_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id phy_qcom_mipi_csi2_of_match_table[] = {
++	{ .compatible	= "qcom,hawi-csi2-phy", .data = &mipi_csi2_dphy_2nm_hawi },
+ 	{ .compatible	= "qcom,x1e80100-csi2-phy", .data = &mipi_csi2_dphy_4nm_x1e },
+ 	{ }
+ };
+diff --git a/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h b/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h
+index 7e55ae00737047f2d0384728a9c98780851eec05..31478d33ff106043e19e680cdc8ce809966fc8a9 100644
+--- a/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h
++++ b/drivers/phy/qualcomm/phy-qcom-mipi-csi2.h
+@@ -51,6 +51,7 @@ struct mipi_csi2phy_device_regs {
+ 	const struct mipi_csi2phy_lane_regs *init_seq;
+ 	const int lane_array_size;
+ 	const u32 common_regs_offset;
++	const u32 common_status_offset;
+ };
+ 
+ struct mipi_csi2_genpd {
+@@ -92,6 +93,7 @@ struct mipi_csi2phy_device {
+ 	u32 hw_version;
+ };
+ 
++extern const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_2nm_hawi;
+ extern const struct mipi_csi2phy_soc_cfg mipi_csi2_dphy_4nm_x1e;
+ 
+ #endif /* __PHY_QCOM_MIPI_CSI2_H__ */
 
 -- 
 2.34.1
