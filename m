@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B96606A31A
-	for <linux-phy@archiver.kernel.org>; Fri, 11 Dec 2026 14:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1C2606A33E
+	for <linux-phy@archiver.kernel.org>; Fri, 11 Dec 2026 14:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZnZ48JYd;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=MWpqXoAr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qkh0VYEh;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EYNi+OYY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,68 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9Yc4jdKiuUCY1LgKSezTODiRqxrP69IvijTLbBqdh5w=; b=ZnZ48JYdU2VMB62tr2VU1wbxZG
-	n3r+hHphLczKKOJayqtsn4nl6W+GWfAxLHmEaWJgYP2CXyY9/JkU8z2fwbsRLg8xzTYLTxyfV5BNn
-	HPEdAv9Nw7J65+vZu08Oe0cJTCWFTtfwDLboOkONFhJNP0bUFonR7k6JbabAdnosFqF+PJ0/gcRT3
-	BrSos4wxXeJ6T/MWqADVK3j3rHTlTji6lVHUcuwMBXz/udjsJM94w52ZIb3pWLyUN1UgGsyJIzNtQ
-	4n9TUyVeUORzsWWxBRhSJJoDKz8o5elayUcS07tozGPtDCL91S6ENJiFtQcpgpKdLneok+sjwHyaQ
-	x1y03qhA==;
+	bh=HZ7VU161dnIneMfE3zpv/GDroc1RqngHFFkR+EXt+qA=; b=Qkh0VYEhoKfbIWauXHFRRV/ZiS
+	a3mHFGHMk9fCM9tYNas+dIylz/q8vnnotzC9UqNl6Djh/+ght2e/FzDDObA/odjg+tByOcRJ62sWe
+	WlbiJwQlyanGjPhpPpDBYdwM6+SfjaQ/Ivxogx8HsCRIymNbcweTdRctQgoNeV6e4Xb4G6wrkG2J5
+	7Nmb+JkbINqwJRRYg/N1UAaubIhSXjrHhV0gdaguFxfZee+h8qkRfkLSTGxbDYi3587iwWWXPJilE
+	d+RKvn98zpSoDmZ1hcr0Hh2UdFrZBQ3lmIeBHZeD6iAQJbKNljYbnbnf9mBUxnbF6aJBQlBV7H7im
+	une+F7PA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1Ao-00000000uWM-4BBK;
-	Fri, 11 Dec 2026 14:00:35 +0000
+	id 1xc1DS-00000000udH-25VD;
+	Fri, 11 Dec 2026 14:03:18 +0000
 Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc1Al-00000000uVA-0nqL
+	id 1xc1DP-00000000ucq-1AVk
 	for linux-phy@lists.infradead.org;
-	Fri, 11 Dec 2026 14:00:33 +0000
+	Fri, 11 Dec 2026 14:03:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=/a2m
-	mvJVxSy09YWWWDTqf3Jx/6c8vwGjPzYruo5bLsA=; b=MWpqXoArSEW3O7Oqub4/
-	GY136QcAWlRxSt02D6qXx1M71708/WvT1rRmWfuUjX46OuwVxGwd+uZwxtyg1Jo2
-	vITiCf6F1d5RkEQlIbik6dkJS9oL76drqxp8rPMejWTU9dkTs8Q68fooYO2vw9W7
-	aLCHZUE3Yacym65D6jxmX4CLBztBhJmeOM+IiPdWLcOIcwM2Z/ihYdsqFsRObQ1V
-	4aNnR9pO2+hFvQnkz0lE5SzEQ5W4xveONVRsGEBEpU6IADNcwv+DW2A10bq8sA6c
-	7JOD0BFDMcKOHoeAOKyobm4NHDHTApsFEybthoPnjmdXW4nzbxJh65cSVnzESjA2
-	+g==
-Received: (qmail 1426652 invoked from network); 11 Dec 2026 15:00:26 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 15:00:26 +0100
-X-UD-Smtp-Session: l3s3148p1@L9MvHVxiTtkujnvP
-Date: Fri, 11 Dec 2026 15:00:26 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=W3a9
+	V2V9X8o9PamLCGRVNg58pk5MfSJh+GBtgZ19lHg=; b=EYNi+OYY4qGCwLOerNau
+	Ul4ljd5E0rWN22RS2XlaMrOPe3pIOtvNdsxfxL9iEX3XviSMreVnwK1O511u4Fcq
+	nYhuB5fscr+tksdBB75B6kFK51tVfRd2mOaAkADP4So2YjdAbPUEMof8q/A4mjYn
+	9U5T3YOQS5nqxGjAk7YCtp4W6QdsoF2/E/Uee5/bo+9l4Lf9evlEI71vbO7horPR
+	IAQsltnQfFqkNx5FL40mgUa3wryyLsmtSS0gy71tZV0aFJYue5/QcexAADneveYB
+	PFiB53h1by1WT0aSh+OzuBBHR31iLIJ/K0iCT30hyvyqw9Z75xgf9w9FwjVcSrVU
+	zQ==
+Received: (qmail 1428653 invoked from network); 11 Dec 2026 15:03:12 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 15:03:12 +0100
+X-UD-Smtp-Session: l3s3148p1@K7MXJ1xixL0ujnvP
+Date: Fri, 11 Dec 2026 15:03:12 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: mail@andrewgigena.dev
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Vinod Koul <vkoul@kernel.org>,
+	Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Suresh Vankadara <svankada@qti.qualcomm.com>,
+	Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+	linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 1/7] dt-bindings: i2c: qcom-cci: Document SM8150
+Subject: Re: [PATCH v7 1/3] dt-bindings: i2c: qcom,i2c-cci: Add Hawi
  compatible
-Message-ID: <axwB-pBD4J7OCslM@shikoro>
-References: <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
- <20261106-sm8150-v7.4-rc1-camss-v3-1-0103e8a0bbcd@andrewgigena.dev>
+Message-ID: <axwCoJDG7T8aLs_q@shikoro>
+References: <20261211-hawi-maili-camss-v7-0-708d817d7e59@oss.qualcomm.com>
+ <20261211-hawi-maili-camss-v7-1-708d817d7e59@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261106-sm8150-v7.4-rc1-camss-v3-1-0103e8a0bbcd@andrewgigena.dev>
+In-Reply-To: <20261211-hawi-maili-camss-v7-1-708d817d7e59@oss.qualcomm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_060031_518187_DDE30CED 
-X-CRM114-Status: UNSURE (   6.61  )
+X-CRM114-CacheID: sfid-20261211_060315_629538_12C466A7 
+X-CRM114-Status: UNSURE (   6.13  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -97,15 +94,18 @@ X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 06:35:33PM +0000, Andrew Gigena via B4 Relay wrote:
-> From: Andrew Gigena <mail@andrewgigena.dev>
+On Fri, Dec 11, 2026 at 06:06:21PM +0530, Nihal Kumar Gupta wrote:
+> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 > 
-> Add qcom,sm8150-cci as a CCI v2 compatible, with qcom,msm8996-cci as
-> the fallback.
+> Document the Camera Control Interface (CCI) compatible for the Qualcomm
+> Hawi platform. Like other recent platforms it requires two clocks, so
+> add it to the corresponding clocks constraint as well.
 > 
-> Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 
 Applied to my for-andi branch, thanks!
 
