@@ -2,88 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46721606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1A4606A339
 	for <linux-phy@archiver.kernel.org>; Sat, 12 Dec 2026 08:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fHgRSEEm;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReDLqapc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ksDwsI5U;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lt+kNU86
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yWK5+fqrEdZMiFSxYqbfNjc71/W0uaEURaBnN3T86MQ=; b=fHgRSEEmAn6gC3hLDd4ZqaRDKP
-	Xpw7RkzU5f7J1ALFswh3EU5N/UTrktOcAlXGrSYHYDMEcoxouqDq4cJUSAIGVD8EeX3xBuw4pZMjE
-	QUyPYSojRwzLhYIZate03A2m7wW/hUyIvzhS/McEpVkeD4UHRwe2tJ9AdwuDhKVNxKMngX+3eDiC+
-	aoI1yjY3pDHjeKNCKEBW1fle9PBck9pftJ+6lfMyE6O6ovEVZ7wLVlt9NI6zZ4mlXrQrP0EILXaQX
-	+wF9SmSiC+9U2Sceu82rJmusQx0ffOPKWgcilDUR2ltGUagt70a78GE9Rx9HgEwFCOfew0J6JC+HR
-	OQryK6Iw==;
+	bh=eIsnHtxt2eeknvz0ISgf6d3/+nQzSAEi0gVepT0lADA=; b=ksDwsI5UZdlFrVrBGTYUPcxgVD
+	L2tixgmTlVrBrRxghzNyM4e3uikVQbISJ+MPIcy8XwQ57R38EMblY6oHFq12HYXMgSA5BKMQQuD4f
+	CKiZCdiP7QsWysHUuxyxBuad1x1woO/CpbZsvL4xTFsB2tVJdnSDri/Z5Znve3ZYWxu3A7ClWk5mV
+	J+Y4u8JjWQkrr8lIBG26tqTzIALDxMbfFJ289uL3Lll6//s0aSlR+kbLUsrAg+mG3A99H/8bdhvyz
+	ILAhZLkZss4WYF4ahXoeEiLPmVS+M+BkiJGkzKNxoOw83oHRKL2mQxwlbGMBIlpdzQOFJwC/juneX
+	m5Fb9l+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIKn-00000002ftP-3mWu;
-	Sat, 12 Dec 2026 08:20:01 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcIKo-00000002fu0-01iq;
+	Sat, 12 Dec 2026 08:20:02 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIKf-00000002fnt-3zYG;
+	id 1xcIKf-00000002fnw-3Ov2;
 	Sat, 12 Dec 2026 08:19:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0975B6134E;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C98341346;
 	Sat, 12 Dec 2026 08:19:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797063592;
-	b=BUmgfZcEZ68Cwwh0Y8FSah/fmbUybuTe6n5EvlWGgVxikofalRJOnkbLVHXhtXHbtB/K
-	 DL3GA2M7VEe6oi+1+KwflWI5eNz+nVm5SiQeHoTe+Ift9JOctx1u++uozGsFP+RJDmCtp
-	 RxvECOi7Y73sPxG3e69/yhLUC/TOsw8OQMY0czIRvJ+GTr24FjCnbgd358HsSbRziWV73
-	 VjZ+u9Gr/GpzH6e55TjCKLyuRK9/TeZ5OsmLLEtyJ9yDv1/oQnpc5f6LRZY2Bl6yUnIzE
-	 PTDVK+7KtPTthxmlTK3lNJhwOO3go00ocbLvxbTFlKWO/1vZyIAx2us7xyNT8NndUBw==
+	t=1797063593;
+	b=2yr9kp91Lv7J9qQAZ7RZ4LTLqQozhzaX+Ub1U+vwFxaGv/IHiqZbSdFzUS6yezCbiRUg
+	 NtkbgfMYsiGnX6LAH40O6Vrw3Fm50gAtRW5WzIXQ4ueeLjD1Ie79zsfhoH136QKi6JI38
+	 OLuvx8qR18U9uREKTbAZf5JNWZhfj2eVZd28eULlxQpRfHN/U2GN1C7AfoiG51UNERkwX
+	 Ldbs4FHXJVn77UpVsDAonlt6IIRfD65/VSrtOYVQEkirFqiDhVKbiBWTiUFdbKQE/CNfn
+	 JPbhcJjXngHLN7s0j3vod4tSzVxo6zogzwK285F3cPRJ6/o4GvUb9y1HygelesW0DEA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797063592;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WgIPpn6cb52ejDq+/dMazlB6NFQJOc+Eq7u5NZ21au8=;
-	b=LVcx1mVJN4dGxUVVYEwb/EsfOo98fwXl/Fy47EpWmnusvBMhs6l5hDmUw9s6W9hk7Azv
-	 RtkXl59fFcgB3to4va2+cHVf+D67P+htMF03Fk0Hgb4f6t2YyZnBc33ybSgRNngWNNhoR
-	 G+6m/WxzOUI5pkYx/LYSiMwlT+OyG7uaD1q6O1a+d2xr1wXcnee2HyZmrKenaheKfmMXo
-	 nuK/WfZGobwCXzI/w1Stc+Jms0i28WZXyDUH41kL+Vxp2sj00NkDGWrEprDxrmMcqyumw
-	 TFa0pmByrvLG/TV4cECI9i//63cqFtq6WdcrNa5a9XAoLwcuMa8rS3rwadEzs7ub6Tg==
+	c=relaxed/relaxed; t=1797063593;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wEKVDdtj1LClrY15sej6dIZfubuhOVT0QJMaA7EP3/I=;
+	b=L8uiMmtvurHP8uSd4iWDw9yJ6Hw+SoJ50F5kwG0BWjSITX5NDYG35jz7CA8xPl2szwDF
+	 whA3dYps7eaZR0ryLHIuaBbLWrogJ9XxGY7hqo07wx1OLW1iCfVHGRMEq6N15MaJvkLbd
+	 lm9wSjGP/VhJU7t8xtNt5pmGVqI6dt31JjBg9I5841aqr9EZ5vYmlKGeEithBDycmU5WL
+	 opJFDsOMFPRPt/latk3qJcbil8IrIlIBOyGc4oiCl3EsSqAu+f5uEfPzRnWlPfwv1+yV6
+	 EFEc/pNI5mbeUsecdSnuVNr9x++4PugZNmJS5sh6+E94rh0Ewf8g3dAapeTqcbfWLVw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 60A391F00936;
-	Sat, 12 Dec 2026 08:19:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 099D41F01565;
+	Sat, 12 Dec 2026 08:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797063592;
-	bh=WgIPpn6cb52ejDq+/dMazlB6NFQJOc+Eq7u5NZ21au8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ReDLqapc/oMFpmLG2a14vqynvXvgBV8q3JuKkiwVwOCd8PVte3HfqFy228JKf6ZnY
-	 cXV4XELsLHetZUYOppmgqVDU2KxwPkrhxnYIBwTaxGgYPTEEAnKK0RY5XlKHxfQd7y
-	 jwwrzoO+rzDH1tPSEFV/e+okbrsnWRrnJgBongIw0NviYKAeJCddi/L7ubn2mHzWdx
-	 ToAwnIRfmnXtrw0BVZ9Q9AhdOPY4vFYl0oJLJH9OvjuxmHYHiNSNAsx7sID3mAhCoD
-	 pEfZhXwhLjN5Sjs1XWyAUJHvZmPmbNKfsyTDSUFQMMd8ouwGZL6s/1B130yZh4cCfD
-	 H3aE7q9PzfL4g==
+	s=k20260515; t=1797063593;
+	bh=wEKVDdtj1LClrY15sej6dIZfubuhOVT0QJMaA7EP3/I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lt+kNU8648xmxWHjv9f+Qng3Lklii7MsBFmX0kZdnUKQncl70+jYUOb0S2vsO/qd0
+	 /PF5SYvTBBHzmzymBIVPJhUQze1Wq75zLJheS594CPSDKKyLDSUnSgQ6/6yF7Seq61
+	 ZrwloFKWqHr1xPtSWUdAo7UGFHAYMPS7jdz9C9fgDqURSVOQXdOASOcU++0XPMILj+
+	 tgQwjFONeKRIoDLCUTquZ5YE7I4/5viDGRRWZcfutgUchmisrTqcwxvb8R7CfMPSR7
+	 o+XUrv5QNL5Vvb6JAfg+sRnpTBnrV8k2H7kERJrcD6p/KL7HtnzuIRfiQgZI4m9YAy
+	 N8qFfW9/SM60w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B367F52D3B;
-	Sat, 12 Dec 2026 08:19:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8667752D43;
+	Sat, 12 Dec 2026 08:19:51 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v5 0/7] PCI: cortina: Add CS7542 PCIe host and PHY support
-Date: Sat, 12 Dec 2026 11:19:48 +0300
-Message-Id: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
+Date: Sat, 12 Dec 2026 11:19:51 +0300
+Subject: [PATCH v5 3/7] dt-bindings: phy: Describe CS7542 Snow Bush SerDes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QzW7CMAwA4FdBPpPJcZM05cR7TDs0jguZoEUNq
- zahvvtSdoCBtqN/Psv2BbKMSTJsVhcYZUo5DX0J7HoFp1G69Hmtvb79xPkjvAufSwagZPYpn4f
- x64onvfQBITmtqVLBKM61NaROnERNWqEyHMUS6mjQbHfHNh1eeDjCMnyi/zkV3lnftA1HDNI98
- uqe10+8Kjygq31t2brYPnJz44T2iZvCXUSNOpDX4dfyc/G8b/udqBSXz/x1A5GRyjbsXeNhnr8
- BIag+8XsBAAA=
-X-Change-ID: 20261123-b4-cs7542-pcie-224e359c8698
+Message-Id: <20261212-b4-cs7542-pcie-v5-3-896fa694d6f6@gmail.com>
+References: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
+In-Reply-To: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
@@ -96,11 +92,11 @@ Cc: Jingoo Han <jingoohan1@gmail.com>,
  linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797063589; l=3476;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797063589; l=2439;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=KwmdSAJDVvrsM8MVtugb5lRSTNbPmZ8H7rtaY9fQaUo=;
- b=CVRW66iAc/kNNIiUtNQGPOuIeHZ4TFIxI9bkQC19vLx0wklrJBTDFw9o34qw3wrXnB2sJi8DU
- JX0MxFQkxtoCVunv/vHRzr0Dd27NlnzuxLu+cSQP0uwAaOX4E3IsFpp
+ bh=XyvoRMv9jrNAirimtsrVz4HGlvaTuSSQbPK+rnU+Rg4=;
+ b=A0+Q0P/+/JOceo9ZPq2dZLZVQy4rSf3Z2E9m/BZnfz77dRKaD1Yb7RcCkerIswhHglzd4ax7q
+ Crw0H/Y0M8UDjHZjbAPN5kPiQAyzMvlvtQX+OBWuxpH1mCfG8TM1d3u
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -119,83 +115,100 @@ Reply-To: filipp.dunsky@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the Snow Bush SerDes PHY and the DesignWare PCIe
-host driver used on the Securifi Almond+. The first two patches
-export the common MSI dispatcher and let a host explicitly reuse a
-live link when registering a new Root Port bus.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-On this board both Wi-Fi cards share PERST# with the USB controller
-on the third port. Retraining a Wi-Fi link on host rebind can leave
-the card inaccessible. Resetting all three endpoints also disrupts
-USB storage. The new host driver keeps the two Wi-Fi links active
-when their buses are removed. A rebind recreates the windows and
-interrupt domains and checks for a live link before scanning.
+Describe three Snow Bush lanes, their shared status bank, global reset
+controls and reference clock. The lane block is shared by PCIe and
+SATA.
 
-Changes in v5
-- Limit the binding to one Root Port and reject extra properties.
-- Make the examples independent of local clock and reset headers.
-- Use the reset framework for the shared endpoint reset.
-- Mask the application sources before requesting the parent IRQ.
-  Synchronize dispatch before releasing the MSI domain and free the
-  parent IRQ before disposing of the INTx mappings.
-- Use level handling for INTx and leave disabled assertions latched
-  until the child can service them.
-- Reject nonzero Root Port devfn values and arm Link Down after
-  initial training.
-
-The series applies to v7.4-rc6 without board DTS changes. The test
-kernel also included local clock and reset providers. The reduced
-clock v7 series does not supply the three PCIe gates. Their parents
-are still under investigation, so board enablement remains separate.
-
-ARM builds and DT binding checks passed. In a RAM boot on Almond+
-I unbound and rebound the two Wi-Fi hosts individually and then
-removed both before binding them in turn. Both radios scanned again.
-All twelve passive scans on ath9k saw networks and INTx activity.
-The xHCI controller on PCIe2 stayed bound throughout 167 direct reads
-with matching checksums and continuing MSI activity.
-
-OpenAI Codex helped review the v4 feedback, draft the driver and
-binding changes, prepare this message and run the board tests.
-
-Link to v4: https://lore.kernel.org/all/20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com/
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (7):
-      PCI: dwc: Export the multiplexed MSI interrupt handler
-      PCI: dwc: Allow a host to reuse a configured link
-      dt-bindings: phy: Describe CS7542 Snow Bush SerDes
-      phy: Add CS7542 PCIe SerDes support
-      dt-bindings: PCI: Describe the CS7542 host controller
-      PCI: cs7542: Add CS7542 PCIe host support
-      MAINTAINERS: Add CS7542 PCIe support
+ .../bindings/phy/cortina,cs7542-serdes.yaml        | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
- .../bindings/pci/cortina,cs7542-pcie.yaml          |  165 +++
- .../bindings/phy/cortina,cs7542-serdes.yaml        |   67 ++
- MAINTAINERS                                        |   10 +
- drivers/pci/controller/dwc/Kconfig                 |   12 +
- drivers/pci/controller/dwc/Makefile                |    1 +
- drivers/pci/controller/dwc/pcie-cs7542.c           | 1098 ++++++++++++++++++++
- drivers/pci/controller/dwc/pcie-designware-host.c  |   27 +-
- drivers/pci/controller/dwc/pcie-designware.h       |    2 +
- drivers/phy/Kconfig                                |   11 +
- drivers/phy/Makefile                               |    2 +
- drivers/phy/phy-cs7542-pcie.c                      |  237 +++++
- 11 files changed, 1624 insertions(+), 8 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261123-b4-cs7542-pcie-224e359c8698
+diff --git a/Documentation/devicetree/bindings/phy/cortina,cs7542-serdes.yaml b/Documentation/devicetree/bindings/phy/cortina,cs7542-serdes.yaml
+new file mode 100644
+index 000000000000..9f7a828ebae3
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/cortina,cs7542-serdes.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/cortina,cs7542-serdes.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 Snow Bush SerDes
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description: |
++  Three Snow Bush SerDes lanes shared by the PCIe and SATA controllers.
++  The PHY specifier is the lane number, 0 through 2. The status resource
++  contains the shared PHY status registers, with a stride of 0x80 bytes
++  per lane.
++
++properties:
++  compatible:
++    const: cortina,cs7542-serdes
++
++  reg:
++    items:
++      - description: Lane 0 programming registers
++      - description: Lane 1 programming registers
++      - description: Lane 2 programming registers
++      - description: Shared PHY status registers
++
++  reg-names:
++    items:
++      - const: phy0
++      - const: phy1
++      - const: phy2
++      - const: status
++
++  clocks:
++    maxItems: 1
++    description: SerDes reference clock
++
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon providing lane reset and mode selection
++
++  "#phy-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - cortina,global-syscon
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    phy@f00a1000 {
++        compatible = "cortina,cs7542-serdes";
++        reg = <0xf00a1000 0x400>, <0xf00a5000 0x400>,
++              <0xf00a9000 0x400>, <0xf00a0e00 0x180>;
++        reg-names = "phy0", "phy1", "phy2", "status";
++        clocks = <&ref24>;
++        cortina,global-syscon = <&global>;
++        #phy-cells = <1>;
++    };
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
 
