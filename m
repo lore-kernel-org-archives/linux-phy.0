@@ -2,84 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B082606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46721606A330
 	for <linux-phy@archiver.kernel.org>; Sat, 12 Dec 2026 08:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RzGArSlp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xfdhdsn+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fHgRSEEm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReDLqapc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6JOW+yXXzA3UeQ5bLpLxSpOrf6L+kcGjQX+Jn6PvxWo=; b=RzGArSlpBKUaAeMCT3tiAXB8eH
-	fTqIBp39QO1Hd15TQmPovMXz3ZTk0nkNGxZKins/nE+NULTiyU9FOA1BxGzI2X0GTZU7EeJzKSUP4
-	t4WkxPbyBmvPIRPz7o4oB6PGnvdyRZ0SbZ5oLzxFyqwBlHkbOMVy9MDb8+USVf4zNRBL51QSNQmcM
-	u0zuuXYDMycNVLXJpxMpxFVOq7QOGU9Jzt+E+K3ATsfI2qOJAgnRh3obPCF4XM4GLDFcWgL7VRExw
-	+5yVuDpkA/QUqE+b2McHcQs0ts8UtYnZ+VmZHRbEKxlmze3G44RoOetmFRFQ9QA4/IDSApVfFtEaG
-	LDMHgxUw==;
+	bh=yWK5+fqrEdZMiFSxYqbfNjc71/W0uaEURaBnN3T86MQ=; b=fHgRSEEmAn6gC3hLDd4ZqaRDKP
+	Xpw7RkzU5f7J1ALFswh3EU5N/UTrktOcAlXGrSYHYDMEcoxouqDq4cJUSAIGVD8EeX3xBuw4pZMjE
+	QUyPYSojRwzLhYIZate03A2m7wW/hUyIvzhS/McEpVkeD4UHRwe2tJ9AdwuDhKVNxKMngX+3eDiC+
+	aoI1yjY3pDHjeKNCKEBW1fle9PBck9pftJ+6lfMyE6O6ovEVZ7wLVlt9NI6zZ4mlXrQrP0EILXaQX
+	+wF9SmSiC+9U2Sceu82rJmusQx0ffOPKWgcilDUR2ltGUagt70a78GE9Rx9HgEwFCOfew0J6JC+HR
+	OQryK6Iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIKn-00000002fst-2uuR;
+	id 1xcIKn-00000002ftP-3mWu;
 	Sat, 12 Dec 2026 08:20:01 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcIKf-00000002fnv-3zcA;
+	id 1xcIKf-00000002fnt-3zYG;
 	Sat, 12 Dec 2026 08:19:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3932E60E4C;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0975B6134E;
 	Sat, 12 Dec 2026 08:19:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797063593;
-	b=A7udBm2kLJogIYTsoaQI60AZ0J+AZQFbpT9PFY89Vcfqt5ifx5907/twTyVxzk0sQ6fo
-	 +pg7ROqHzWU7AWFe6zDKQvhywbrHAOfD6L2FaveKuWhsR61GZ/G2+PaSweWRsjVvsozSf
-	 U5aEFL9zJ48nFaTUJvHfpLVyvgqWWydG+s9nOFMi609gpndYI21D7reTCc90oD+8hKKG1
-	 gKoRCHAxJgiY4jEi6DC5Ni0QrQQD2gx2t6uttPI19lc6ijZrbYyhohla3vKQ6gmKsf1TX
-	 4ze1ZVr1H82eWgK7SW3uNQ3gz9lHx6Osx3aTGviicPVEE/rrHm9cRMW/D56g9fCuWug==
+	t=1797063592;
+	b=BUmgfZcEZ68Cwwh0Y8FSah/fmbUybuTe6n5EvlWGgVxikofalRJOnkbLVHXhtXHbtB/K
+	 DL3GA2M7VEe6oi+1+KwflWI5eNz+nVm5SiQeHoTe+Ift9JOctx1u++uozGsFP+RJDmCtp
+	 RxvECOi7Y73sPxG3e69/yhLUC/TOsw8OQMY0czIRvJ+GTr24FjCnbgd358HsSbRziWV73
+	 VjZ+u9Gr/GpzH6e55TjCKLyuRK9/TeZ5OsmLLEtyJ9yDv1/oQnpc5f6LRZY2Bl6yUnIzE
+	 PTDVK+7KtPTthxmlTK3lNJhwOO3go00ocbLvxbTFlKWO/1vZyIAx2us7xyNT8NndUBw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797063593;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SiefS1ELokiey6gVzyQez82YzRRax5RKEXG5OJzUZZQ=;
-	b=MM+ozTjM6EmKzIJHKEC1f264CjNY3sFtuugxoD1CdFgCIQ4D4ALVhI9KDk1IvxRW7Gpm
-	 rg3XHbIIFZqNNUleYTReYi9ZylHjx6HpkTbbEBPjmbieKr2lVpPbAJpDWl9vrjMqgOV8S
-	 pq/mnNzFjpCbk92QfjsVdzaG+YOEjI5q/uR2Ig0ieJ6ClhT2w4wpFBHpLqnpXR4NxwYj6
-	 50VwGpUa3j/gWZNPga1gBeYlKNjuBczhAF3EgPRbQWdxD+tDePVrIcMZX3CyhvDj6WxgT
-	 1q0Lv3C4zFCGdDJNX36ki29yCJIR5Q1/Pq+10aGcUfmQaprtmtNqdQRixIN4qMJX20A==
+	c=relaxed/relaxed; t=1797063592;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WgIPpn6cb52ejDq+/dMazlB6NFQJOc+Eq7u5NZ21au8=;
+	b=LVcx1mVJN4dGxUVVYEwb/EsfOo98fwXl/Fy47EpWmnusvBMhs6l5hDmUw9s6W9hk7Azv
+	 RtkXl59fFcgB3to4va2+cHVf+D67P+htMF03Fk0Hgb4f6t2YyZnBc33ybSgRNngWNNhoR
+	 G+6m/WxzOUI5pkYx/LYSiMwlT+OyG7uaD1q6O1a+d2xr1wXcnee2HyZmrKenaheKfmMXo
+	 nuK/WfZGobwCXzI/w1Stc+Jms0i28WZXyDUH41kL+Vxp2sj00NkDGWrEprDxrmMcqyumw
+	 TFa0pmByrvLG/TV4cECI9i//63cqFtq6WdcrNa5a9XAoLwcuMa8rS3rwadEzs7ub6Tg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C0DAE1F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id 60A391F00936;
 	Sat, 12 Dec 2026 08:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797063593;
-	bh=SiefS1ELokiey6gVzyQez82YzRRax5RKEXG5OJzUZZQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Xfdhdsn+dkgfwa5a04nZE6loEne9Kvdk9Wbv4ixQ5sdOmFCICWV0oy26NVmsabwS5
-	 4gZz48nQHHnyV1vEBDr1KFXtBeA8axq+6zqcIV6h/fDPxNndZfoVPZQnTUyHjwr/4s
-	 nc/MdWLLgl/Nb++tVbOYyu1ds/fgxGA56c45mydEZeMlybnzBJXQpWahN4h0FQ2lSz
-	 IpFlqnaIfy33HlY2jMYe7U6Evs8r5BfBJ8BNmQFWrg8zUXDReTlnD3gRTsh8Sj51uf
-	 +t184hXkY0BOAgNIJTwTBDqKEPSHc0vyA5/7Iqhe0kJdXfCsmi90+MyeRsKWl8lWFH
-	 mlHq8kqVPTx0Q==
+	s=k20260515; t=1797063592;
+	bh=WgIPpn6cb52ejDq+/dMazlB6NFQJOc+Eq7u5NZ21au8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ReDLqapc/oMFpmLG2a14vqynvXvgBV8q3JuKkiwVwOCd8PVte3HfqFy228JKf6ZnY
+	 cXV4XELsLHetZUYOppmgqVDU2KxwPkrhxnYIBwTaxGgYPTEEAnKK0RY5XlKHxfQd7y
+	 jwwrzoO+rzDH1tPSEFV/e+okbrsnWRrnJgBongIw0NviYKAeJCddi/L7ubn2mHzWdx
+	 ToAwnIRfmnXtrw0BVZ9Q9AhdOPY4vFYl0oJLJH9OvjuxmHYHiNSNAsx7sID3mAhCoD
+	 pEfZhXwhLjN5Sjs1XWyAUJHvZmPmbNKfsyTDSUFQMMd8ouwGZL6s/1B130yZh4cCfD
+	 H3aE7q9PzfL4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B3A152D3F;
-	Sat, 12 Dec 2026 08:19:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B367F52D3B;
+	Sat, 12 Dec 2026 08:19:50 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 11:19:50 +0300
-Subject: [PATCH v5 2/7] PCI: dwc: Allow a host to reuse a configured link
+Subject: [PATCH v5 0/7] PCI: cortina: Add CS7542 PCIe host and PHY support
+Date: Sat, 12 Dec 2026 11:19:48 +0300
+Message-Id: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261212-b4-cs7542-pcie-v5-2-896fa694d6f6@gmail.com>
-References: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
-In-Reply-To: <20261212-b4-cs7542-pcie-v5-0-896fa694d6f6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QzW7CMAwA4FdBPpPJcZM05cR7TDs0jguZoEUNq
+ zahvvtSdoCBtqN/Psv2BbKMSTJsVhcYZUo5DX0J7HoFp1G69Hmtvb79xPkjvAufSwagZPYpn4f
+ x64onvfQBITmtqVLBKM61NaROnERNWqEyHMUS6mjQbHfHNh1eeDjCMnyi/zkV3lnftA1HDNI98
+ uqe10+8Kjygq31t2brYPnJz44T2iZvCXUSNOpDX4dfyc/G8b/udqBSXz/x1A5GRyjbsXeNhnr8
+ BIag+8XsBAAA=
+X-Change-ID: 20261123-b4-cs7542-pcie-224e359c8698
 To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
@@ -92,11 +96,11 @@ Cc: Jingoo Han <jingoohan1@gmail.com>,
  linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797063589; l=3472;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797063589; l=3476;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=94agvtKvSEfQXa+XUMgtzv1W79mAf+uFe09ngsc0EHg=;
- b=99zBuusNcoDnjp3MoKujNBENVFLQN7bulJsLlXRAskA06xha3G9AQtKiHahdj6lZdEOgzJvnh
- Jfl6DumyAFKCjL7QmAx8Ig85LKz4JPOnroZhSJ3++J1Suaf66tdvZwg
+ bh=KwmdSAJDVvrsM8MVtugb5lRSTNbPmZ8H7rtaY9fQaUo=;
+ b=CVRW66iAc/kNNIiUtNQGPOuIeHZ4TFIxI9bkQC19vLx0wklrJBTDFw9o34qw3wrXnB2sJi8DU
+ JX0MxFQkxtoCVunv/vHRzr0Dd27NlnzuxLu+cSQP0uwAaOX4E3IsFpp
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -115,112 +119,83 @@ Reply-To: filipp.dunsky@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+This series adds the Snow Bush SerDes PHY and the DesignWare PCIe
+host driver used on the Securifi Almond+. The first two patches
+export the common MSI dispatcher and let a host explicitly reuse a
+live link when registering a new Root Port bus.
 
-A Root Port can outlive its software bus when the endpoint shares a
-reset with devices on other controllers. Reprogramming the width and
-speed or retraining that link can leave the endpoint inaccessible.
+On this board both Wi-Fi cards share PERST# with the USB controller
+on the third port. Retraining a Wi-Fi link on host rebind can leave
+the card inaccessible. Resetting all three endpoints also disrupts
+USB storage. The new host driver keeps the two Wi-Fi links active
+when their buses are removed. A rebind recreates the windows and
+interrupt domains and checks for a live link before scanning.
 
-Let host drivers explicitly opt in to keeping the existing link
-settings while rebuilding windows and interrupt routing. Require the
-link to be up before scanning. Keep the usual training and timeout
-policy for all other hosts.
+Changes in v5
+- Limit the binding to one Root Port and reject extra properties.
+- Make the examples independent of local clock and reset headers.
+- Use the reset framework for the shared endpoint reset.
+- Mask the application sources before requesting the parent IRQ.
+  Synchronize dispatch before releasing the MSI domain and free the
+  parent IRQ before disposing of the INTx mappings.
+- Use level handling for INTx and leave disabled assertions latched
+  until the child can service them.
+- Reject nonzero Root Port devfn values and arm Link Down after
+  initial training.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+The series applies to v7.4-rc6 without board DTS changes. The test
+kernel also included local clock and reset providers. The reduced
+clock v7 series does not supply the three PCIe gates. Their parents
+are still under investigation, so board enablement remains separate.
+
+ARM builds and DT binding checks passed. In a RAM boot on Almond+
+I unbound and rebound the two Wi-Fi hosts individually and then
+removed both before binding them in turn. Both radios scanned again.
+All twelve passive scans on ath9k saw networks and INTx activity.
+The xHCI controller on PCIe2 stayed bound throughout 167 direct reads
+with matching checksums and continuing MSI activity.
+
+OpenAI Codex helped review the v4 feedback, draft the driver and
+binding changes, prepare this message and run the board tests.
+
+Link to v4: https://lore.kernel.org/all/20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com/
+
 ---
- drivers/pci/controller/dwc/pcie-designware-host.c | 26 ++++++++++++++++-------
- drivers/pci/controller/dwc/pcie-designware.h      |  2 ++
- 2 files changed, 20 insertions(+), 8 deletions(-)
+Fil Dunsky (7):
+      PCI: dwc: Export the multiplexed MSI interrupt handler
+      PCI: dwc: Allow a host to reuse a configured link
+      dt-bindings: phy: Describe CS7542 Snow Bush SerDes
+      phy: Add CS7542 PCIe SerDes support
+      dt-bindings: PCI: Describe the CS7542 host controller
+      PCI: cs7542: Add CS7542 PCIe host support
+      MAINTAINERS: Add CS7542 PCIe support
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index 1d076bb62783..00ae5215f493 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -656,17 +656,23 @@ int dw_pcie_host_init(struct dw_pcie_rp *pp)
- 		goto err_remove_edma;
- 
- 	if (!dw_pcie_link_up(pci)) {
-+		if (pp->link_preconfigured) {
-+			ret = -ENOLINK;
-+			goto err_remove_edma;
-+		}
-+
- 		ret = dw_pcie_start_link(pci);
- 		if (ret)
- 			goto err_remove_edma;
- 	}
- 
- 	/*
--	 * Only fail on timeout error. Other errors indicate the device may
--	 * become available later, so continue without failing.
-+	 * Normally only fail on timeout. Other errors indicate the device may
-+	 * become available later, so continue without failing. A retained
-+	 * link must already be up before scanning the bus.
- 	 */
- 	ret = dw_pcie_wait_for_link(pci);
--	if (ret == -ETIMEDOUT)
-+	if (ret == -ETIMEDOUT || (ret && pp->link_preconfigured))
- 		goto err_stop_link;
- 
- 	ret = pci_host_probe(bridge);
-@@ -1133,7 +1139,8 @@ int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
- 	 */
- 	dw_pcie_dbi_ro_wr_en(pci);
- 
--	dw_pcie_setup(pci);
-+	if (!pp->link_preconfigured)
-+		dw_pcie_setup(pci);
- 
- 	dw_pcie_msi_init(pp);
- 
-@@ -1162,7 +1169,8 @@ int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
- 
- 	dw_pcie_hide_unsupported_l1ss(pci);
- 
--	dw_pcie_config_presets(pp);
-+	if (!pp->link_preconfigured)
-+		dw_pcie_config_presets(pp);
- 	/*
- 	 * If the platform provides its own child bus config accesses, it means
- 	 * the platform uses its own address translation component rather than
-@@ -1179,9 +1187,11 @@ int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
- 	/* Program correct class for RC */
- 	dw_pcie_writew_dbi(pci, PCI_CLASS_DEVICE, PCI_CLASS_BRIDGE_PCI);
- 
--	val = dw_pcie_readl_dbi(pci, LINK_WIDTH_SPEED_CTRL);
--	val |= SPEED_CHANGE;
--	dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val);
-+	if (!pp->link_preconfigured) {
-+		val = dw_pcie_readl_dbi(pci, LINK_WIDTH_SPEED_CTRL);
-+		val |= SPEED_CHANGE;
-+		dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val);
-+	}
- 
- 	dw_pcie_dbi_ro_wr_dis(pci);
- 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index 6d788aa00011..279787049e37 100644
---- a/drivers/pci/controller/dwc/pcie-designware.h
-+++ b/drivers/pci/controller/dwc/pcie-designware.h
-@@ -443,6 +443,8 @@ struct dw_pcie_rp {
- 	bool			use_imsi_rx:1;
- 	bool			keep_rp_msi_en:1;
- 	bool			cfg0_io_shared:1;
-+	/* Register a host on a live link without reprogramming link settings. */
-+	bool			link_preconfigured:1;
- 	u64			cfg0_base;
- 	void __iomem		*va_cfg0_base;
- 	u32			cfg0_size;
+ .../bindings/pci/cortina,cs7542-pcie.yaml          |  165 +++
+ .../bindings/phy/cortina,cs7542-serdes.yaml        |   67 ++
+ MAINTAINERS                                        |   10 +
+ drivers/pci/controller/dwc/Kconfig                 |   12 +
+ drivers/pci/controller/dwc/Makefile                |    1 +
+ drivers/pci/controller/dwc/pcie-cs7542.c           | 1098 ++++++++++++++++++++
+ drivers/pci/controller/dwc/pcie-designware-host.c  |   27 +-
+ drivers/pci/controller/dwc/pcie-designware.h       |    2 +
+ drivers/phy/Kconfig                                |   11 +
+ drivers/phy/Makefile                               |    2 +
+ drivers/phy/phy-cs7542-pcie.c                      |  237 +++++
+ 11 files changed, 1624 insertions(+), 8 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261123-b4-cs7542-pcie-224e359c8698
 
--- 
-2.53.0
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
 
