@@ -2,77 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCBF606A335
-	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 01:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55506606A33F
+	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 08:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xfuOwOGe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=dItjRQcI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PuwEWeT3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHKm72Dg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cu/DgVOJvDEnQBui7y0GFSqIoRFr+EATOcgMzM+fOoQ=; b=xfuOwOGehsj7wAcRt9YmfvL4Ch
-	4Q7wZnrxe7EFtVuo9iuLP5cijvEQptgCTbnAjTHfCY7jwxA8Gmg5Dq4rQN6he0SV4rr9OX82qgZBJ
-	fX2CsnVswu3j4n/PdT/0lroDWY43vhTLMP6sPirhXimJaqPkFm1wixgN8hV/ZCcTpshpYBnU/o0TL
-	au81XRKSHviYGOIBrDiJUtOUT6l972d2kdkxdnxkSHrU8Qrj1WRe2QhaiytG+g12HD2i0ZQFQR1bi
-	DBF1pRwmV5ThVdz2HazG5Kc1kHbYfCEKdx12mSzpEFCEAoE1yfbh2uLdKnnulvTzbT/+fCVyCc/xI
-	94uKDgLQ==;
+	bh=G545Lpr/M8K9zdTTCM49tVhqfEHKO6mgjbEaJyyL4nM=; b=PuwEWeT30gRZNjuXmbMvusFv0L
+	hPHcrK0e9qzTnL1ZKuqcKz0Sm5zpIRibL9X571gMtadDmQd9dSdoSB1SQcbRkVuUDh9OHHWUgQbUQ
+	pYWzcDmSv3BSsxoVTvMdEOhWsIjkguav1Y/s7732TLgnWoPG6IhiJhb0P3IsTJmdIjiMFKaX7jA5O
+	T0ZAxb7wKFmdINhjhTVzGRg2xyjRBOms0VlizXwTyFgRfI3zXwJzI40VZCMXmBs31H/9pIGnpSvuv
+	Ke8JK3cxBnFedEg1cV7D9G963dy7xUFUJMaasi4zfB1iugYcrB56K01Pyd8xWGjACb7ykso6vuBW3
+	qjN6CkGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYQi-00000003q6U-0rqM;
-	Sun, 13 Dec 2026 01:31:12 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xcf48-00000004E5S-2kbR;
+	Sun, 13 Dec 2026 08:36:20 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcYQf-00000003q4N-0Bmi;
-	Sun, 13 Dec 2026 01:31:10 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 9A7F04036F;
-	Sun, 13 Dec 2026 12:30:58 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797125458;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1TNtJsxe3YKwjVvd/ZNNOnZTBaZe7gacr+iC+USSCps=;
-	b=dItjRQcIRVG1wmgXpROz7OVUyA8XM082mShOMi0HHNwkjVP3hIrvF0l+ifCo3P0fjRXrMJ
-	KPj1PHCHwGT7iA7vNEfFH1KLIBDXbJZ/n+rnBYz8pGlmUNOD1lbJMPe4t2qvwHVwmda/W5
-	428AgfaONDeok2DeZ6TtuSrH2TZ4ldBYn44KX5vA65AdFt4zOsoN57EFLVClXPp8+zOSuF
-	E7G/m+7LG0Je7yC/Oe/CLgi1ROH0klj2vfS9Z2xNvYQCNdq+JjL7dCuF3EvoPAYb0bN24G
-	Tk4unVw60/QhnRBDnEztjyeokl6Z/W9jbHXZty3PJQhk37bLHI2oBBTinyj8Ig==
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/3] phy: sun4i-usb: A733 USB PHY binding and OTG bus clock
-Date: Sun, 13 Dec 2026 12:30:58 +1100
-Message-ID: <20261213013058.3204404-1-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
+	id 1xcf1y-00000004AsR-10VV;
+	Sun, 13 Dec 2026 08:34:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 01C3344FEF;
+	Sun, 13 Dec 2026 08:34:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797150845;
+	b=Wl1aR52q+hJi8HbtsOS/0zDtiFGxYqIZXXYdy98FcTmc8fosUPjYyKxHne1SBYMrZYGN
+	 neDNFzyTKfb6z/HTVFFqPbHwnrJtIPFzfu0GMhr54RUoM+svFYDP0QrxIAedGTMkB1Xgd
+	 gCZBj7GiFdgqAPP6fEU3SDMGwkEBlO/AnBLNhYiw2AQ/HsuwzrVIv4n0E4xWhlhcJKTpo
+	 Tm5/Lf6cioR17/8DPNFM3tq3x9iq+ES/sl325Ep8sxK0GLZbFCeRQJU/5EH7wHPU+iwbp
+	 n502Y4Z620p4z/CpymOCnM3t8quQhOTE5N57+/B52jPn+6b/RTvAghsaDvsZ9If/JOA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797150845;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cCGhaPV0k5HZrUysb54ixxYc3t+IjQpFuEWOiR/u/bM=;
+	b=1cwe0WdUMD+78Q2fkg3a4okZkJvyYqAwCGYUMiXGP8uCr3Sxgk53OPlWwhL05MtU5jup
+	 mp8wEc87gtTbh79LdcroK53jJxwGiTuOF3y8o+oE6QbIaWssG6zP5Kzj1Iz2LDvoA6ypD
+	 O6sYxEQDkivFs5YyRQftFy/CekioZ2Zf/2XH1Q4J6eJcj66t5o6yW1Q/EgY5mtzNswvCL
+	 5l6wKjVIiM37N9fs0tmyG5mDaEfua2gsmjSL4K9DV5OMtvhYTtloQOEBhX9GvVmTuFehm
+	 kNGIJWJLwrA9jdS9xkLzMn+U+kn0xsa1wB7Vi9A2j4ED8uPn+L6TlZYpUlirD6CQhCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 289E31F01D62;
+	Sun, 13 Dec 2026 08:34:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150845;
+	bh=cCGhaPV0k5HZrUysb54ixxYc3t+IjQpFuEWOiR/u/bM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aHKm72Dg/cA0PsjavOzfbjVEoQHjmknXk4sEO9ieqN6rBrNf7/8cdxjK6DcXZ1u+g
+	 hcI6Jn+pMmTP+ybtQ3lfft7clH2QF6ZT9oH/B5WVwhpmWK4oq/8kWKVC61W83y9vET
+	 bQWc/m7hMGrpo1bweYKYn8bmacfBCVaJVtUJ8uXDFi6SW/Inj51kRF6gKP2wInTHpK
+	 O3O3syLMdvk2HAvUuOB1bApJ0NLyxKyEPj5SIpK0Y2HJYhs65QHWERcjh3LRtSaQr3
+	 wPTPwLkDOoAQJrTKgZznNuF5v2YGIpY5S1IH43jw33cM86Hf5sd+pk4qQnVR6rp1aQ
+	 HZpwXNqnv45lQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1A255331B;
+	Sun, 13 Dec 2026 08:34:04 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:04:03 +0530
+Subject: [PATCH 1/7] dt-bindings: usb: mediatek: Add MT6983 xHCI and MTU3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_173109_550028_16C7DF23 
-X-CRM114-Status: GOOD (  14.22  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261213-aries-usb-v1-1-6760cea7bdb0@yahoo.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+In-Reply-To: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150842; l=1513;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=H6clEg9XG42N1NK3gOqAccC3gh3Z7aVdJ9JyR39g09g=;
+ b=lZSVJJnFtpZ7UHvFDkSSJA9zV6LUU02ZDY3VhnktlVXjuSxLrUp/qoKFad9s2hu7yE8FYFbjK
+ 24dgxHDGWcjAn0ueaXPElT4GljKkuDvGLEmcTEdZqz9IBzq26IDFF1W
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,61 +112,58 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Reply-To: venkat.yadlapati@yahoo.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_MSGID_YAHOO,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 08:25:54 -0300, Vinicius Pedrosa wrote:
-> The A733 PHY0 control registers are behind CLK_BUS_OTG. Alastair
-> confirmed that accesses to those registers require the gate to be
-> enabled. Following Rob's review [1], patch 1 requires a third "bus"
-> clock for the A733 compatible. Patch 3 enables that clock for PHY0
-> from phy_init to phy_exit.
->
-> In v3 the A733 compatible kept the D1 fallback. Krzysztof asked [3]
-> whether the device works correctly when bound by the D1 compatible. It
-> doesn't reliably: the A733 shares the D1 register layout, but I saw
-> intermittent USB1 enumeration failures with the D1 reset/SIDDQ order,
-> and PHY0 needs the OTG bus gate to reach its control registers. v4
-> drops the fallback. Patches 2 and 3 are unchanged from v3.
->
-> I tested USB1 on a Cubie A7Z using two lab kernel configurations,
-> alternating six warm boots of each. The previous configuration was
-> the stable lab kernel, which uses the D1 PHY setup with a local SIDDQ
-> fix and local PHY tuning. It is not the v2 series as posted, so it
-> isn't evidence about the unmodified D1 code. The new one used the A733
-> configuration with the v3 driver changes, adapted to the lab kernel.
-> The onboard AIC8800 enumerated at 480 Mbps in all 12 boots, and
-> bus-otg remained disabled. No cold boots were performed.
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Hi Vinicius,
+Add the compatibles of the MT6983 (Dimensity 9000) USB controller, which
+uses the generic MediaTek xHCI and MTU3 fallbacks.
 
-I tested this v4 series on an Xunlong OrangePi 4 Pro (USB1 host, no
-clk_ignore_unused, standalone "allwinner,sun60i-a733-usb-phy" with the
-three clocks) on top of next-20261209:
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+ Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml | 1 +
+ Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml     | 1 +
+ 2 files changed, 2 insertions(+)
 
-- Both the onboard USB 2.0 hub (1a40:0101) and a SanDisk Ultra Fit flash
-  drive (0781:5583) enumerate at 480 Mbps.
-- clk_summary shows bus-otg claimed by 4100400.phy ("bus") with
-  enable_cnt = 0 while only PHY1 is active.
-- 15 consecutive ehci1/ohci1 unbind/rebind cycles (exercising PHY exit
-  and siddq_before_reset init) all re-enumerated both devices at 480
-  Mbps with zero errors.
-- Sequential 64 MiB reads from the flash drive ran at 31.9 MiB/s with
-  zero errors.
-
-Tested-by: Alastair D'Silva <alastair@d-silva.org>
-
-Cheers,
+diff --git a/Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml b/Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml
+index 231e6f35a986..3a534e1603c2 100644
+--- a/Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml
++++ b/Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml
+@@ -25,6 +25,7 @@ properties:
+       - enum:
+           - mediatek,mt2701-xhci
+           - mediatek,mt2712-xhci
++          - mediatek,mt6983-xhci
+           - mediatek,mt7622-xhci
+           - mediatek,mt7623-xhci
+           - mediatek,mt7629-xhci
+diff --git a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
+index bfcf13acede0..a2e2f427e228 100644
+--- a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
++++ b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
+@@ -23,6 +23,7 @@ properties:
+       - enum:
+           - mediatek,mt2712-mtu3
+           - mediatek,mt6595-mtu3
++          - mediatek,mt6983-mtu3
+           - mediatek,mt8173-mtu3
+           - mediatek,mt8183-mtu3
+           - mediatek,mt8186-mtu3
 
 -- 
-Alastair D'Silva
+2.56.1
+
+
 
 -- 
 linux-phy mailing list
