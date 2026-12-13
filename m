@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F40606A682
-	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 11:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6740760A2610
+	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 11:25:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h0MikYuQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gx5gXz+j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=llUoyzvgiaUu0jcaAEzNX8iiy/6ScZO/EuWUonv6gQI=; b=h0MikYuQSUvvfY1JBvIfwjZStY
-	TJEbIVtyvvxfHx/1OFA79heuUamrstibXtJdu8JKOwZoRAdt3Mg2wewClwEcy//h2XiK1rkpLVd9j
-	WqyGnXfblTiMna8BKKewsHGhopw8DoKzVNRISYoNYNxxdBYWdTHGgFak2NE1hWPZEsQZ50Gn/P48G
-	4623I0OaetwtCBpgv8yLFg8qzSIZDpV5U2bnpv5r3STYMbpwEW8tLwOIsFjPoInSv2pEtxU8ms1NI
-	ezRd6lNOCMKXK2tR5FeRKrxe+NnfJqgR2kX0fR52sWzKT+iua/jU+AhmlCgWP+ebGc+JWdp/RW2O7
-	6DDmLlvg==;
+	bh=2uVqfWU1N5sN+VfZCj7sUQhT3NOz1qKlvfot5FdWVgA=; b=gx5gXz+jdBuYtyGWm9NiNYsXMz
+	w0SxzuNIrD4BjBwsUgWY3KOSlt9gC+qhxLvYLfPkiJXlwtLelN+6aB3E5cJxHu6NBNDlm3kENb2ns
+	8s/loMRz8Ff9ihOuggOcXyHTWHOo/2keo66ehIIXL9ldKlOTIZj4uD9k/2CpfMJmy3ezTkMGxg31k
+	AnS86Jd7Nhke6OQH6TTXRdAOd6126v2Nq2ZJjRXiZI1aVB6r4BHxIr+8EKT44KYe8VcRxUbW84Umz
+	Rp5mHTUU6nQhAQnpevTZ+2jsh28FamdPAk+0FfZpu0MzkAZcz8ysfWwPbnMUrk7AWAP7aSIuvI6X/
+	2cHbP3ww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchhe-00000004gZk-2wGf;
-	Sun, 13 Dec 2026 11:25:18 +0000
-Received: from mail-wr1-f43.google.com ([209.85.221.43])
+	id 1xchhk-00000004giw-08TB;
+	Sun, 13 Dec 2026 11:25:24 +0000
+Received: from mail-wr1-f52.google.com ([209.85.221.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchhZ-00000004gRe-2abi
+	id 1xchha-00000004gRi-0IuP
 	for linux-phy@lists.infradead.org;
 	Sun, 13 Dec 2026 11:25:16 +0000
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490d59c3edaso1377444f8f.1
-        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 03:25:12 -0800 (PST)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso1772021f8f.1
+        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 03:25:13 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161111; x=1797765911;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BxRgZWhwHsxiDo6fL2qQK6YO25bSXa0cq+1/gpXK8NA=;
-        b=1YlwriG7t0Yz4Wr5YXkEjh4MpnxKToYECuZLkt8XximIa2U1iopkjdYlj7q7swdECt
-         dMa/xEJyzOC1PMFdd1LPaKKEILP+vlkkT+FhhpL3+VhPyF8/JN9WtFYgLBkr0EkiC0KA
-         6hLVx691S55oqyMtrwjMZTir0ADf39ijpGWHz8Dyg1iNrORVIHZcpIDCTVa8Q7dyihdg
-         rnXyv6+ieMB619Zi4lAVME5MQMl4kb/6UaXmGNAiuvaGO1uOjCaIn+c5LDYYW+TqXBDu
-         6vH/nu+VgG6KSyjtwBQBzzvZWNc6BYLLNm5U3L3VOPljt+v3loH6i9LtL6TypJhIgAyw
-         qCVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHj8eDXERc4RETMR2PKfqTbbM+jzzBqnJVUTSBFgSTliQFzIcMCpBM0DQl/V8xqchTxCz1rm/ECNi4=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEJcHRn/XFv8WE/4aO2A7UmkFIargrIvQ61Ga6ulmGwrcV3uwHd
-	Oq/xLOamr2rbJoYAeT5YRKZcT0C1GIJNtiekVuev5cARdOt80CY+brap
-X-Gm-Gg: AZFdTZfBHfiTutX51pE6HYZxumYZ8jRGsJb/S4zIruSi5tG06l+GG7oSA2mNtoj2OfA
-	9Wr7iATmdEdONFVXrSxS+PGO9ganyg6YLnDs2M2m71hU9dA2uPtDNb9sr+ddY2Sk8LgM/XP1A8l
-	XKE7S17GHp74nvFy3JnM0JQvZ1HlgUO8BneBh0Ilic14hHlnEb7oISJgi6BYj8WVgboWh6xwxGE
-	s8MYRfDWtrVUIMlIjr5t1d0mNyWrz8elEUEAbLvcn6au7YCArX/xtmXzfqkhUEwwdgkIDmo5XpA
-	N5DAgTdS1oIPub0KsTNVI8pq56gJdoSGU4BtwQy2Bgbtpf5NYyKC2YL1/ML5LAzPB4ZMLwElbTM
-	6uI/zd7mr2G5nIS00PM8odSeVhp2sj1JbtUQND5dB5PzooA88U5XTJhz8qTQAcTSWhO8vxE7Zc7
-	xZmV+KrEw/t85+gXqQufSrqqV3tPQcI1WW4UvuhLHglTj+oeMpYVMmtPVS9P8zdAASMGGedAfB6
-	Q8rXUZxviWV/Vviw3wCGQi1DL53mmd8XLe5G9n+ikkjlBBMBrwJ49oHB4/LLZQpyL4g21vBc0wj
-	u9cH0RR4h8pa7/SYzeVM3W/MD8L0kde9Z34whOr3CwUHsn7PxPPScJylS/4GdsC2ZDS0PJvKBdk
-	OLL3uaEF2TQsSov4APR3P/thI
-X-Received: by 2002:a05:6000:2912:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4e4b73e0eacmr8002000f8f.24.1797161111340;
-        Sun, 13 Dec 2026 03:25:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797161112; x=1797765912;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nGIeRZpY7Ph8f2PfZhuxV+fR7VSIHUelo4zIKWG4gOQ=;
+        b=WDF46OLYic+tPRYy9EOgICp3u6E23VFsQlmRK4b+deD3OTuyjYgDnCtmWe7oSYIVVJ
+         BKB/R5Y6XdK19zRiVabOwx6TBybPXS+pNo9RmiluOcSaJi4OMYE0X5yyrOVTnuMHrRxY
+         nYJcgn9W7tMag4hzUjFVaZmrevD/9hqqvF7+6ZBQO6XS2R0Tz/DWmHvhYy6sAxB8whoy
+         dVy/SqXhN+IYqw4ZR4YxeulGQlCqWkxnamvqQV8EP5jb0QiMIT3mvZxMnq/Ng2KbDZiX
+         o3hd2iQqrpgMIYwNVENG5TCzPrtj8m1PSCbjOjCLUaYZX6AgyBpnL9rOXIcqEY7mqH1w
+         BBSw==
+X-Forwarded-Encrypted: i=1; AL+hErHKrca7SMI3bgBWwVKyt8970oDG1EjylaNnMzSuSMa4kSt648uJzaliLh2zD/zuS6llr+IusWL2hqM=@lists.infradead.org
+X-Gm-Message-State: AB4q+uF6ttEl4c3P4Y65Ots8l0ID8HpW94JpgePK+wtLmleBLTUmHvpa
+	KqlXMzGkQcp/MioeXC9o1JUhOFpRpJoDGf7qqSdVs0WtCDJMlcyWfUfV
+X-Gm-Gg: AZFdTZdQMn/L4HNa4HCPbrd7IHjZiPQbnYzpcmu+JyVLmCg3PM55ZNuZlY+OKG2Xy90
+	NvOmEiuhREF5DeHcG+FKO8BV21hP7Uag4lMQtTmBezx1SdxNYa6OmLDc/nmmRg307LE8eMBRkOJ
+	jHbGuGm9vj6TspYicMvjBFAX87v5As9olKoyDhvzTQnSVe8x3/pCC9XTMagX3eS582qxBfS5Cu9
+	qOflXN4WlY0KdnS8bLi61T738rFQJ97u7PjMNQj+tFuCS7J9nVL5R9kubK1M6PPfFXjOisnwUG5
+	uij9qldiB1sUaR2OY0voL/ndcPFnLsHRW44gUN7kn09EwF/NocM5C6esDJJk4tHuB5loNT+KF8o
+	c4FtAve8zUANdyzc0sWhp0YzVGopcIw7ptuqYJgnnM0KrfPndf3UhpnFJNPad5TDiqGCgnthVJY
+	R4afkxjUyZuNocn9HgIuUZ+IVNOuTPSYm1b6LkhdNZntwrFq6Rr2ZHa0tKnE8cYiYDbZXbLjlKn
+	9kzXX9AB0EIvAev8F7iOo3rh+ZiiCZORojXSMysAX0p4GgJ+wXv9R/zZR0hZ3RD/IA9b/IasNHC
+	uPvrpRYJF1zm0YgyHNrikNUkNCyxIXJLptHgv7TSVEuXic+XPabBRv+TN1qgzSjTY5quyjgtrTK
+	kZ6ngD5D1QcRXahyfyPO9IhjA
+X-Received: by 2002:a05:6000:2006:b0:48e:6419:ddf2 with SMTP id ffacd0b85a97d-4e5582402bcmr5342098f8f.17.1797161112129;
+        Sun, 13 Dec 2026 03:25:12 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:25:10 -0800 (PST)
+        Sun, 13 Dec 2026 03:25:11 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -82,15 +82,18 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 00/10] Add USB support for the Amlogic T7
-Date: Sun, 13 Dec 2026 11:24:59 +0000
-Message-ID: <20261213112510.961141-1-tanure@linux.com>
+Subject: [PATCH v3 01/10] dt-bindings: phy: amlogic,g12a-usb2-phy: add the T7 compatible
+Date: Sun, 13 Dec 2026 11:25:00 +0000
+Message-ID: <20261213112510.961141-2-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
+References: <20261213112510.961141-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_032513_692631_59394877 
-X-CRM114-Status: GOOD (  24.41  )
+X-CRM114-CacheID: sfid-20261213_032514_165632_C9913709 
+X-CRM114-Status: UNSURE (   9.88  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,130 +107,104 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Amlogic T7 (A311D2) has the G12A USB 2 PHY, the G12A USB3 + PCIe
-combo PHY, and two Corigine dual-role USB controllers. In the host role
-each controller is a plain xHCI. This series adds the host role for both
-controllers, both USB 2 PHYs and the USB 3 lane of the combo PHY, and
-enables the three USB ports of the Khadas VIM4.
+The Amlogic T7 carries the G12A USB 2 PHY with different tuning values,
+so it needs its own compatible.
 
-Patches by tree:
- - phy: 1, 2 (USB 2 PHY), 7, 8 (USB3 + PCIe combo PHY)
- - usb: 3, 4 (controller binding, xhci-plat)
- - clk: 9 (PCIe PLL rate table)
- - amlogic: 5, 6, 10 (device tree)
+On the T7 each port also has a small block of control registers that
+take the port out of reset and select host mode. They are per port and
+sit outside the PHY register range, so the T7 PHY takes them as a second
+register range.
 
-Without patch 9, the assigned-clock-rates of patch 10 fails when the
-bootloader left the PCIe PLL running at another rate. The USB 3 port
-works either way, because enabling the PLL already gives 100MHz.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ .../bindings/phy/amlogic,g12a-usb2-phy.yaml   | 53 ++++++++++++++-----
+ 1 file changed, 40 insertions(+), 13 deletions(-)
 
-The series is based on next-20261211. Patches 1 and 2 build on the S4
-support in the phy tree ("phy: amlogic: meson-g12a-usb2: add S4
-support"); the T7 PHY is close to the S4 one. Patch 6 only has context
-from the VIM4 thermal changes in the amlogic tree.
-
-Notes for review:
- - Each USB 2 port has a small block of control registers (power-on
-   reset, host mode, PHY ready) at 0xfe03a000 + 0x20 * port. The vendor
-   driver handles them in its PHY driver, and so does this series: they
-   are the second register range of each USB 2 PHY node. The USB 3
-   registers of the same block (0xfe03a080) are the second range of the
-   combo PHY node. No range is shared between nodes.
- - The controllers can also be USB devices. Mainline has no driver for
-   the Corigine device controller, so only the host role is supported.
-   The binding already includes usb-drd.yaml and the board sets
-   dr_mode = "host", so device mode can be added later without changing
-   existing device trees.
- - The controllers report 64-bit addressing but use only the lower 32
-   bits (patch 4, XHCI_NO_64BIT_SUPPORT, as on R-Car).
- - A warm reboot left the USB 2 PHY stuck; a reset pulse does not clear
-   it, holding the reset does (patch 2). The combo PHY gets the same
-   treatment (patch 8).
- - Patch 4 sets XHCI_RESET_ON_RESUME because the USB power domain can
-   be switched off in system suspend. Suspend is not tested on the
-   VIM4.
- - Patch 8 sets bits 18:17 of combo PHY register 0x18 to 2, as the
-   vendor driver does. Neither the vendor code nor the datasheet names
-   this field.
-
-Tested v3 on the Khadas VIM4 on next-20261211 (plus the pending VIM4
-ethernet device tree patches):
- - USB 3.0 socket: SuperSpeed, 195-208 MB/s read (O_DIRECT) from a USB 3
-   flash drive, plugged in while running
- - USB 2.0 socket (on-board hub): keyboard and mouse receiver
- - USB-C port, host role through a powered hub: card reader (45 MB/s
-   read), flash drive, network adapter detected; devices plugged in
-   while running
- - reads on both controllers at the same time
- - unbinding and binding both host controllers, and a warm reboot
- - no interrupts while idle without devices, no errors in the log
-
-Tested on the Khadas VIM4 (v2): on next-20261130 without clk_ignore_unused,
-also after unbinding and binding the host controller; on next-20261127
-after warm reboots; and on v7.4-rc4 after a cold boot:
- - USB 3.0 socket: SuperSpeed, 99-110 MB/s read from a USB 3 flash drive
- - USB 2.0 socket (on-board hub): 44 MB/s read with the same drive
- - USB-C port, host role through a powered hub: flash drive (41 MB/s),
-   network adapter (287/343 Mbit/s with iperf3), card reader
- - hot plug; no errors in the log
-
-Changes since v2:
- - patch 2: sleep instead of busy-waiting while the PHY is held in
-   reset (Sashiko)
- - patch 4: add XHCI_RESET_ON_RESUME (Sashiko)
- - patch 5: the controller interrupts are level high, as on the other
-   Amlogic SoCs and in the vendor S4 tree; same in the binding example
-   of patch 3 (Sashiko)
- - new patch 9: rate table for the T7 PCIe PLL, so the 100MHz
-   assigned-clock-rates of patch 10 no longer fails (Sashiko)
- - Reviewed-by from Neil on patches 2, 4, 5, 6, 8 and 10. Neil's tags on
-   2, 4 and 5 and Rob's tag on 3 are kept with the small changes above
- - rebased on next-20261211
- - not changed: xhci-plat does not check dr_mode (Sashiko). Only the
-   host role is supported, see the notes above
-
-Changes since v1:
- - patch 3: clocks before interrupts, and power-domains right after
-   interrupts, in properties, required and the example (Rob, Sashiko)
- - patch 5: the controller node properties follow the same order
- - Reviewed-by from Rob on patches 1, 3 and 7
- - rebased on next-20261208
-
-v2: https://lore.kernel.org/all/20261212103055.170862-1-tanure@linux.com/
-v1: https://lore.kernel.org/all/20261129092810.146043-1-tanure@linux.com/
-
-Lucas Tanure (10):
-  dt-bindings: phy: amlogic,g12a-usb2-phy: add the T7 compatible
-  phy: amlogic: phy-meson-g12a-usb2: add T7 support
-  dt-bindings: usb: add the Amlogic T7 USB controller
-  usb: host: xhci-plat: add Amlogic T7 support
-  arm64: dts: amlogic: t7: add the USB controllers
-  arm64: dts: amlogic: khadas-vim4: enable the USB ports
-  dt-bindings: phy: amlogic,g12a-usb3-pcie-phy: add the T7 compatible
-  phy: amlogic: phy-meson-g12a-usb3-pcie: add T7 support
-  clk: meson: t7: add a rate table to the PCIe PLL
-  arm64: dts: amlogic: t7: add the USB3 PHY
-
- .../bindings/phy/amlogic,g12a-usb2-phy.yaml   |  53 ++++++---
- .../phy/amlogic,g12a-usb3-pcie-phy.yaml       |  46 +++++++-
- .../bindings/usb/amlogic,t7-usb.yaml          |  78 +++++++++++++
- .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts |  14 +++
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi   |  63 ++++++++++
- drivers/clk/meson/t7-pll.c                    |   7 ++
- drivers/phy/amlogic/phy-meson-g12a-usb2.c     |  95 +++++++++++++--
- .../phy/amlogic/phy-meson-g12a-usb3-pcie.c    | 108 +++++++++++++++++-
- drivers/usb/host/xhci-plat.c                  |   7 ++
- 9 files changed, 439 insertions(+), 32 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
+index 54058d2e6053..d80821ab8eab 100644
+--- a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
+@@ -16,9 +16,13 @@ properties:
+       - amlogic,g12a-usb2-phy
+       - amlogic,a1-usb2-phy
+       - amlogic,s4-usb2-phy
++      - amlogic,t7-usb2-phy
+ 
+   reg:
+-    maxItems: 1
++    minItems: 1
++    items:
++      - description: PHY registers
++      - description: port control registers
+ 
+   clocks:
+     maxItems: 1
+@@ -54,18 +58,31 @@ required:
+   - reset-names
+   - "#phy-cells"
+ 
+-if:
+-  properties:
+-    compatible:
+-      enum:
+-        - amlogic,meson-a1-usb-ctrl
+-
+-then:
+-  properties:
+-    power-domains:
+-      maxItems: 1
+-  required:
+-    - power-domains
++allOf:
++  - if:
++      properties:
++        compatible:
++          enum:
++            - amlogic,meson-a1-usb-ctrl
++    then:
++      properties:
++        power-domains:
++          maxItems: 1
++      required:
++        - power-domains
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: amlogic,t7-usb2-phy
++    then:
++      properties:
++        reg:
++          minItems: 2
++    else:
++      properties:
++        reg:
++          maxItems: 1
+ 
+ additionalProperties: false
+ 
+@@ -80,3 +97,13 @@ examples:
+           reset-names = "phy";
+           #phy-cells = <0>;
+     };
++  - |
++    phy@3c000 {
++          compatible = "amlogic,t7-usb2-phy";
++          reg = <0x3c000 0x2000>, <0x3a000 0x20>;
++          clocks = <&xtal>;
++          clock-names = "xtal";
++          resets = <&phy_reset>;
++          reset-names = "phy";
++          #phy-cells = <0>;
++    };
 -- 
 2.56.1
 
