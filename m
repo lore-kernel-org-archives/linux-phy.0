@@ -2,60 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B06606A31D
-	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 09:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D444606A6B0
+	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 10:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3xdeQJJu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=vroDD5Dk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teEEQ2o4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:From:To:Date:Reply-To:Content-ID:Content-Description:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tLeIijEyWdLjVSjFXB8Mqy4GZBw1EelzAP3Dz3YhWXs=; b=3xdeQJJuTtnY49bZjEb3udsUUu
-	VLrP9XZiuVLjDd+ER5IBRnYBdY9oMNkQFM0jRqlZTuEYo6Tdibm3cs9+rBaCvXzKlnSMWi7T4XqpK
-	pD8qBhKW0rQhWq8sMIlGrtYkuIlo352e8bP3RRuj18raoDvgSJarHKHLyJpZQAKgHYi/LyYuU3KR+
-	sAsFhQWAEZlSxX3GJT5vLRh/eEzUDQOn5KvUYNXClcdPJzsMfQefgNQ5j60aseDK/1jry0bHlvCwd
-	7lwrxI327Ro92z8w4A55+1Md2wNQvdNdi3h1BZmgmmKlGTJt410EBdCeparb3sAo7Zq1vzsR1X3nt
-	DeJqvN5A==;
+	bh=+WfABd/FHUsQLydDFz/ZflmdnhGqLHBpwl0wJSZGHfo=; b=teEEQ2o4sEK6PsGQp4bDVhAEMg
+	/guS0SFxc/eyffJZs7GsmgV/EwDK/vX3nqj20qr+ZArU1tQ3TRhv9HAP0yXuZPyARPKA6n7RAC1Ns
+	SvqcX5UORdGZoDt+m+HCAbSjqLbCxu8PClRZJaJU9AC8gMyOXmQ+7eHbvEdyZLesEHXbFVRKRz3/g
+	mjCaLykDW6VHbU9iAAFehWsP6N6bP4Yty4jENYIbugNyI+9hwXYYQfmIPj/GS9H+bDqBHa6z9qvgU
+	o9nBG3P6eCz8eY1E7798UVwPyCdrjL4eVtIMuOoAxd8Mvxcscg/lB8Z+I09Y5tGpk+G3NhBnc8Q6Q
+	snBLw9iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgAJ-00000004Thw-0o1r;
-	Sun, 13 Dec 2026 09:46:47 +0000
-Received: from mail-244116.protonmail.ch ([109.224.244.116])
+	id 1xcgRa-00000004VOb-0YQR;
+	Sun, 13 Dec 2026 10:04:38 +0000
+Received: from mail-wm1-f50.google.com ([209.85.128.50])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgAE-00000004TgI-1oRG;
-	Sun, 13 Dec 2026 09:46:44 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797155199; x=1797414399;
-	bh=tm9sfNNpu0xEKPanyatIp5YHzUBzwxpL3y7NWUJz7m4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=vroDD5DkTOqa9x7wj60mW99BmfjEKDHXfRVb+Px/EMxHfj/R1Kpu7ts2KX6tjgKfW
-	 HoGy4sS+lSZ7AnQeFW815k7+FCJU5qJDrXFAOgB4tiKOde03Hfxcqu0nhz0VMUjrLF
-	 0NaxVU02ja43Mfcjf2elLqEzxXA1DKvWqKeIhT9AuLdhazTaqwJ3f4lyPQj+jMvNhp
-	 fUb94sET3yJxh+Cmbv78iNgG4rOtNKfTijn4E6ho3Q/1IzU35+925+cXrF1XrpW/MJ
-	 gADnBfvInL8uuIAm+lNZvBRpCMUIuRF0Uh1kc2fZCedMPJMg3jfRGcwwCXZUo1ZcMt
-	 r5Hcp4BuDCmpg==
-Date: Sun, 13 Dec 2026 09:46:37 +0000
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
-Message-ID: <RDnDzSZWplWoK-RyYBxJEM9XYj-i3yAu0ZioNHkhs9HLIjRsM7hKfwvSdxr_NkfTWh_1LsREY2VwbUcNbbDSYZNpKWZ4wyFkd-cxgdnOCj0=@protonmail.com>
-In-Reply-To: <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
-References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com> <20261213093327.1123580-1-venkat.yadlapati@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ab4122db166aa537fd51aa4025d5cdce43484faf
+	id 1xcgRR-00000004VB7-2j92
+	for linux-phy@lists.infradead.org;
+	Sun, 13 Dec 2026 10:04:31 +0000
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc28257948so20861315e9.3
+        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 02:04:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797156268; x=1797761068;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8Vv3oRhl54y3SgAY0u9sCOhPzhyrqZq5hWLJRPe8cNU=;
+        b=ZxUXtfQaLwMpElp26Xdy+WDTABLRLhrP8GiDgRKe6unJkIbUGTTPrPNvY+t3YFEJiv
+         ZHyzu0XdtBd6c+d8lDAVp/mGAZJCpuOP4q1hCYwiog2QrrzgJ432/dKkrQVKoNz5aW5c
+         6yJrXJ/7XEmK12rZGa07OnAjAkRuthD7ed39O914Y5Ab6xObyxYGsg5E8sBEpuWzCr/p
+         nxmfdihWntn3YY1bGDEqai32odht+64egR9wAG/V3fKL3r4bcAClwI79/+VsJ+ZCsX5N
+         xHmUbuv/U5Em3k0cpcfk4Rj47bmqz/uLcz1kedmG1rnHMMv4XUxajS3rqT6hxJ+ZaHIz
+         k3bg==
+X-Forwarded-Encrypted: i=1; AL+hErEbEyKxFhVonvbraL1d/+wAJZA9FY8KRO/M0KNf9ZkR+TxkN3E+gunXfd1ogrUbm+1BkrAF9tb2/aY=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9/Ll5GrPelgpH0DSxso35Y0tpgYCriToayQmQ9/bxww6BbV+5n
+	5rONTSHFczWGyTz1ZieeJeDbP9ZN9JRbWhgOg1Lt2dnVqpDJGZfIdxHS
+X-Gm-Gg: AZFdTZe7OcUo/glX0RzAlYWrT/bhM6Xklu7O/ATbMXrGpVI+4iur215G++SZCH94VeO
+	poV6X3IkQSYc7RgxjxTJiRKF1asYSRdKs7Yfmv6GqhWVkFFH6s7AWH4fM6Aa3qRP/0Ymood9llb
+	XbpUlju6wjXx/Qw07RlhtpZDMXW0wRU21X17z8QJUvg+Dqr9twjzHFzwIMV4d37gaMGTdFFIoIC
+	d+MmQvU4MdjxqRD7ptpaj+vDQRen129wCeLPq5lbVjC0cvUrPiSMfT/nMLcEmFLK6Ay95jt0dqi
+	3xSiHkkKFFpL9NjR0xAK43SMf0unYThOtKHOwIkk4ClYlhMRfkMmbffBR1438DM4O9KnYOSRvTe
+	YK9onPxuVmS7C6/QxXs3X9nE8UroX2MpcIXXYzO6p+p4O0Odb5vTAAoJRwDQMNrLpqAO91tjzHC
+	D6d0rsjCGZa97XvcrSCInvmx0rFnwTUpAOb51oHuuPt2Ms3PDYMj5049ycFKJ5dNsm3P6TTY0jT
+	YuKs5D1tDPEHdaAYk1RJIUxPbO4PZ37jGlCF0puE7IkWSDqiZ7soye//Ha1NJihhJCZfamEdJAr
+	xLEacdWBg/wA6Qd9Vgy+f5VNZxfFFCixL1Ik/nlemt7T0Thxziua7YmO6T8HYiHK0kTFeXmFcey
+	PMdAdhPlFx65Ai0zwcU90qWh4RyPj2NWHsq6cUak/GobsIA==
+X-Received: by 2002:a05:600c:870c:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bc350790a1mr65584685e9.32.1797156267737;
+        Sun, 13 Dec 2026 02:04:27 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:04:27 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Lee Jones <lee@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Jianxin Pan <jianxin.pan@amlogic.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [RFC PATCH 02/22] dt-bindings: mfd: syscon: add the Amlogic T7 system and power controllers
+Date: Sun, 13 Dec 2026 10:04:01 +0000
+Message-ID: <20261213100421.907799-3-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
+References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_014642_617702_E9ED0989 
-X-CRM114-Status: GOOD (  18.01  )
-X-Spam-Score: -3.6 (---)
+X-CRM114-CacheID: sfid-20261213_020429_722346_7C978ABF 
+X-CRM114-Status: GOOD (  10.08  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,55 +116,43 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, December 13th, 2026 at 11:33 AM, Venkat Yadlapati <venkat.yadlapati@yahoo.com> wrote:
+On the Amlogic T7, two small register blocks hold bits that several
+drivers need. The system controller holds the secure enable of the VPU
+video encoders. The power controller holds the memory power-down bits
+of the power domains, which the secure firmware does not switch.
 
-> Hi Roman,
-> 
-> On Sun, Dec 13, 2026 at 09:17 UTC, Roman Vivchar wrote:
-> > This is the wrong layer to handle this. Nearly every mediatek mobile SoC
-> > since early mt67xx (and even some mt65xx!) has this exact issue, including
-> > many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
-> > properly.
-> >
-> > This should be handled at the PHY level instead. Take a look at the T-PHY
-> > draft [1] and check if XSPHY has similar way to force role.
-> 
-> Thanks, that makes sense. I followed the MediaTek downstream driver,
-> which forces VBUS in the MTU3 device MAC (U3D_MISC_CTRL) for this, but
-> I agree a fix in the PHY would cover the MUSB SoCs as well.
-> 
-> The XS-PHY has the same U2PHYDTM1 register as the T-PHY (the driver
-> already uses its FORCE_IDDIG and RG_VBUSVALID/AVALID bits), so I'll try
-> your approach there: force VBUSVALID/AVALID/BVALID and clear SESSEND
-> when the role switch sets the PHY to device or host mode, and let the
-> OTG mode drop the forced values when the Type-C controller reports no
-> attachment. If the device MAC then sees the session end by itself, most
-> of the MTU3 changes in this patch should go away.
-> 
-> Is your T-PHY patch going to be posted soon?
+With no binding for these blocks, a driver that needs one of the bits
+has to map the whole block itself, and two drivers then own the same
+registers. Document both blocks as syscon devices.
 
-We're mostly busy with mt6797 right now, where I can't test role
-switching due to lack of an OTG cable. I'd rather not send more
-mt6768 changes until at least initial DT support is merged.
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ Documentation/devicetree/bindings/mfd/syscon.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> I'd like the XS-PHY change
-> to follow the same scheme (a per-SoC flag in the platform data rather
-> than a DT property), and to point at it in v2.
+diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
+index c8bf46035913..5b811d0fd832 100644
+--- a/Documentation/devicetree/bindings/mfd/syscon.yaml
++++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
+@@ -41,6 +41,8 @@ properties:
+               - amlogic,meson8b-analog-top
+               - amlogic,meson8-pmu
+               - amlogic,meson8b-pmu
++              - amlogic,t7-pwrctrl
++              - amlogic,t7-sysctrl
+               - apm,merlin-poweroff-mailbox
+               - apm,mustang-poweroff-mailbox
+               - apm,xgene-csw
+-- 
+2.56.1
 
-I'm still not sure if it should be per-SoC or DT properly. On mt6595
-VBUS/ID pins are physically present, but as far as I remember, from
-mt67xx onwards they were completely removed. Your pinctrl driver
-should tell if you have physical pins.
-
-Best regards,
-Roman
 
 -- 
 linux-phy mailing list
