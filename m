@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB0A606A327
-	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 11:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD54606A31D
+	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 11:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bGb2Ky6H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k6WuHbUe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pRR5hsm825ICH3QqOk6S9/corIVklh2sthPOSsQnEHw=; b=bGb2Ky6H0oXB2Euffe29R1I44N
-	XlByQM2Ib8jwRcH2vgNXLTJzUiNeDij5y073hWdb5397MuBvMIrOg4AJ2HddsxxGFO5Sb8VK8JRyO
-	OTR3Fu+m1zgXSVcF2BMN3Tw+0G5ztWbuMfs+UnOzFvk/ee5s3D1o99d0iZSDQ3+FiUJ2Pt9Z5YdkW
-	bOzxnaJ7Z+VnqAwN/mo1R3YxZEnuwaQVg2Ywcwe24K8eI9MQYbraEN8O6y0HTFXnMlJf8bdJbT5cd
-	LhOSpa4wif3PugPmIuJH3MXvCTm/yLmT2Ee8Ryf4VKCKqNxDAq6yjX7pnt3GB/gHwCxJKAmIYbtA7
-	0fVpuJ9Q==;
+	bh=Fjc2upBP1dUeEBIXiSsnc2oXzPCJ87QGjhhMbg1xc6s=; b=k6WuHbUe4VWO9Cp5Mnruyg9x8R
+	L7JHD53/aRi2QyK52KQyc07iwplVrYrrvJoMpMPeYZyIytbWY6QT2BuOUtW06MGXDji7x6Bgz/x78
+	kXwqj0KmQoavfKMQDCfFo6qR0R4dya0Epgx7bqZa5BSx+ebAhx8XzlQLO9AbXwzCm9QVetUzrXAGw
+	g8WwS+D7pf/hFXD8mLSKYdaphVDxIORa/9DLxHjIArck0xDZr3Tzp62rcWvb3A9OUC2FSZMOioT6S
+	2JRp5fW/nLCmlKEyTbcVXYWjfaAMapY/VdWVw+y/evMXWIxYp2fKFts8Uo/ttQxqPI8vdMuG0ZVYh
+	0tA8jVaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchiF-00000004hNa-3rBc;
-	Sun, 13 Dec 2026 11:25:55 +0000
-Received: from mail-wr1-f53.google.com ([209.85.221.53])
+	id 1xchiX-00000004hg6-1rhI;
+	Sun, 13 Dec 2026 11:26:13 +0000
+Received: from mail-wm1-f43.google.com ([209.85.128.43])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchhg-00000004gbe-3XSc
+	id 1xchhi-00000004gf7-1eT1
 	for linux-phy@lists.infradead.org;
-	Sun, 13 Dec 2026 11:25:23 +0000
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491846221ffso1570395f8f.3
-        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 03:25:20 -0800 (PST)
+	Sun, 13 Dec 2026 11:25:24 +0000
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2ca6bc6eso12524755e9.0
+        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 03:25:21 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161119; x=1797765919;
+        d=1e100.net; s=20260707; t=1797161120; x=1797765920;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QejjYcu5OHLFF9Kd3g5XtIaMErZGUBVF7h/gqY0ikCE=;
-        b=v1cb3JRQJkNdaa6LtDhCkEhUDJOIKdhu3KO7AwFfDVkok2vF8W9zIcaNw0KnP59STR
-         +2qcFNHAM0qCormjiBUBSvp3FaJZ5pEOGiCZ6xMLB5XS+rOaq5nYN2/ab1ZgZP2JfdHL
-         DbsR99VpGGprdZQiCLTKgoEV5qJJ1tN0NQpL+DcrZaTXX8Wh/VzkE0undeEgOyDCpcPv
-         kLXQvNWRzPI55nxgI65jKhbM1FDJkl4+ZsMmkIHydqmN0PrwFpD88vfJIxvUuytbRxbV
-         0RusgLZIpc1758fvuQj6mS7zrtj+i4lEc/XEvUF+MnRPD4oIlOv1zqvMjAmRbAwYlUsQ
-         S2aQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgfWfq0wAp4xUBx/pbEX2a+3XSVhRyJp0Fr1TxvJf3iA8rK1gynpC9oNYDVJMvAf/TR5gKTpPWqNk=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGcGe/MMhIoaNGEWY9B+ttWdAxB6zl4lsI5+GD8xNI0gDeYCbo0
-	j//YzyqpucOPtqFegYCcZ2C8+o0dhp+gqNzpecus43WHlwSps90fyF+I
-X-Gm-Gg: AZFdTZcnSyWGjxHed7MmMVj/IcfJQvg+UIqGMbFKC9YXR5Ql2bbNgQJ2Oy02F30tneh
-	7WXA9UK2ToamNfGbPlruDyKIgj6wM3DyzB1pHBupN9rnmIp+d2l7EmMO+kf4rdFU74aNWpgyU59
-	mbNXBTjQv+ru/h0K9SdinEyxU13nOoJYXcAejSzrILKymQ+lGwIL0Kf0IkwAmfJj5a36XO/ZmYV
-	xMxR7paPFKdkcqfhzY/BTNjPyK9ClvEoaQxPX/czlYPapa23pf1pOHGKp+nqYdgjSmnRQBpYoQ1
-	wCh7r0vD0LvmXdG1r1qv+QTv24enub/9I/tPR51hHnbRj1bA753ntKQDmCyJqt979Stnaju3a/A
-	Tf24h2DlRFW8qoYmUnoMcur8l4Ryy2MPazVepco/09atFsqu0yTGrK/ETr2Zd9EJvTxbokZHFka
-	YBUV27Xm7sDWyhkjFG0HyhxbR+OM9nVH9u5dajTnWlvSHPn1lmuDIsMwWzJ7tQ0+KRvOhZlgwxI
-	Xarvi6Krqp+bdEsgvzx3nrrFWWROd1SI/IA7/MKesntxKBHN5BZE5bT9t9vjjwCugBQB+lKYglC
-	sf6dJwV9MyOFlUz1d6/u4q7Kh2UeUOl10tqHBfwkssdH7sIewyG7mepoJI5fiDT4UHGXl6KYvGE
-	4J8Rn2PqT3mulROrF/WQ0lJOB
-X-Received: by 2002:a05:6000:2506:b0:48d:ff71:dd87 with SMTP id ffacd0b85a97d-4e4e54927a9mr7485079f8f.17.1797161118869;
-        Sun, 13 Dec 2026 03:25:18 -0800 (PST)
+        bh=aHbE1qEEDOEl0UDcDlz095XZ5fVnAN95pJMqZ28fl+U=;
+        b=o9YxqlxdASyjwCWdcPu0Q+ucp0wPSrKo6R5q47rVwnSR9nbEU1yxx3fDZzG4Cub1Ta
+         wDqhILNedaR5fHk2RLcg6+b1sUB5Rwq+OGbntTh5IMsnx/f4QzMWz3O+1RqL1rjrHSHD
+         vDH6wWydw6Jf0Y0J4WPxQb92NFa4m231F1DYOCh9uMJG470QUvrfYLk+6IAUE1ixH0lr
+         7YflTEySEBiXi1ULuD0A/cVwn6qLGaC7udjHT1leN9IgB4oFR4Xa0KFc6XkiqUlTTG+q
+         f6/1eCOI3OVCIFPBrrL5F7kdAO8hELro2/mbw/zjO2ux0d/HLa8ZQCAbRodWgva/UeRB
+         zSgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWl3Zu3fZV2g6i/GrU7WC6SFNz4jxsZZ1a8i/81M1gKCt1j3xKSXJxvVUhjNL2s4I7/QdnoH5SVQ0=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+JzIZc2DTSMYZv6cIO4lGggv/WM9zGIa7Wm4WDrtK/X29XGird
+	qehjB9cq6fE6rRNwOybLPyp8nuVb9J4vR9mXemvImSiTpQ5kP/CpltSr
+X-Gm-Gg: AZFdTZf/2T8JUW6QEd26YQFAyUiHNXnrcyvgioMTFEHXM+rF6iTf6W8T7ypH5zOtiv/
+	N/jGaZ7D9IOP4gz41f+6EqU4104aSRKVbmHGxy4OoOifBd2fZo39dPs2eWd8NE/IRYemK6XEps1
+	GfooWF45l/LWYDTO3skesDUimTsipiVp37WXBuTLTAo7jBlWiyhl7pYO5cOyeBMPUWTWXcEvKrE
+	hu5ed1a0EpSW3siZ4x+gAbJtsoSifBB7HiLfcqmerXwsTqHiOLWndZhO5QoHZapG3YtQjowpjj0
+	Vs1IP8YsDKy0Ssy8v38xEOEbvg9oqvZpkPwTX+vCljBFDfgqVpWDbeCjCZ5oZl9cKalYL0xi104
+	QtEilqAcnq7lhAYE0SQxQGWu5j7GU9KuJFkn8A75+AyavJMjNwlR+g/ZUEWv7zJNAwRL6A/fMpj
+	1VDVdJKm+vKeYBUTtvPSPmRzoxAPHqMZhWaBmk5AHSPi9j5BSDSd+vsuttOdtn8u3zMQ9Fbce44
+	GrFd20T5QXYTy6FgOvXo2t/9B51UirKoPc5FcVQ49yP57nHyuVa6K/bGm3TqHrcZB9Gp6ONizTA
+	If5WsXXgIBzuyXj9KhuIJ66ZJ6Jloq0ROU0PcDNUC+0TVLbk5/CzDP/WYnjT+ZeRU1snM/Hcvyl
+	J0Ai7M1c10PPLSSqZZWb0O6yc
+X-Received: by 2002:a05:600c:294c:b0:4bc:283b:f4ab with SMTP id 5b1f17b1804b1-4bc3199afc5mr66405825e9.18.1797161120394;
+        Sun, 13 Dec 2026 03:25:20 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:25:18 -0800 (PST)
+        Sun, 13 Dec 2026 03:25:20 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -82,17 +82,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 09/10] clk: meson: t7: add a rate table to the PCIe PLL
-Date: Sun, 13 Dec 2026 11:25:08 +0000
-Message-ID: <20261213112510.961141-10-tanure@linux.com>
+Subject: [PATCH v3 10/10] arm64: dts: amlogic: t7: add the USB3 PHY
+Date: Sun, 13 Dec 2026 11:25:09 +0000
+Message-ID: <20261213112510.961141-11-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
 References: <20261213112510.961141-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_032520_984403_5C383DAF 
-X-CRM114-Status: GOOD (  13.10  )
+X-CRM114-CacheID: sfid-20261213_032522_480526_8720DD77 
+X-CRM114-Status: GOOD (  10.28  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,46 +113,63 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PCIe PLL of the Amlogic T7 has no list of the rates it supports,
-so every request to set its rate, or the rate of a clock below it,
-fails. A device tree that asks for the 100MHz PCIe reference clock
-with assigned-clock-rates gets an error in the boot log when the
-bootloader left the PLL at another rate. When the PLL is off at boot,
-the request is ignored without a message.
+The first USB controller of the Amlogic T7 has a USB 3 port, but its
+PHY is not described. USB 3 devices on that port connect only at high
+speed, and the SuperSpeed root hub stays empty.
 
-The PLL runs at a single setting, written when it is enabled.
-Describe that setting, as the G12A PCIe PLL does.
+The PHY is the USB3 + PCIe combo PHY, used here in USB 3 mode. It runs
+from the 100MHz PCIe reference clock.
 
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/clk/meson/t7-pll.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
-index 0a622f45fa36..029bde5d13ee 100644
---- a/drivers/clk/meson/t7-pll.c
-+++ b/drivers/clk/meson/t7-pll.c
-@@ -312,6 +312,12 @@ static const struct reg_sequence t7_pcie_pll_init_regs[] = {
- 	{ .reg = PCIEPLL_CTRL2,	.def = 0x00001000 }
- };
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+index 5e82e736db5c..32e41c14b3ae 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+@@ -4,6 +4,7 @@
+  */
  
-+/* Keep a single entry table for recalc/round_rate() ops */
-+static const struct pll_params_table t7_pcie_pll_table[] = {
-+	PLL_PARAMS(200, 1),
-+	{0, 0},
-+};
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/phy/phy.h>
+ #include <dt-bindings/power/amlogic,t7-pwrc.h>
+ #include "amlogic-t7-reset.h"
+ #include <dt-bindings/clock/amlogic,t7-scmi.h>
+@@ -267,8 +268,8 @@ usb0: usb@fde00000 {
+ 			interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+ 			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
+ 			resets = <&reset RESET_USB>, <&reset RESET_U3DRD>;
+-			phys = <&usb2_phy0>;
+-			phy-names = "usb2-phy";
++			phys = <&usb2_phy0>, <&usb3_pcie_phy PHY_TYPE_USB3>;
++			phy-names = "usb2-phy", "usb3-phy";
+ 			usb2-lpm-disable;
+ 			status = "disabled";
+ 		};
+@@ -672,6 +673,20 @@ usb2_phy1: phy@3e000 {
+ 				#phy-cells = <0>;
+ 			};
+ 
++			usb3_pcie_phy: phy@62000 {
++				compatible = "amlogic,t7-usb3-pcie-phy";
++				reg = <0x0 0x62000 0x0 0x2000>,
++				      <0x0 0x3a080 0x0 0x20>;
++				clocks = <&pcie CLKID_PCIE_PLL>;
++				clock-names = "ref_clk";
++				resets = <&reset RESET_PCIE1_PHY>,
++					 <&reset RESET_PCIE1_APB>;
++				reset-names = "phy", "apb";
++				assigned-clocks = <&pcie CLKID_PCIE_PLL>;
++				assigned-clock-rates = <100000000>;
++				#phy-cells = <1>;
++			};
 +
- static struct clk_regmap t7_pcie_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -339,6 +345,7 @@ static struct clk_regmap t7_pcie_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
-+		.table = t7_pcie_pll_table,
- 		.init_regs = t7_pcie_pll_init_regs,
- 		.init_count = ARRAY_SIZE(t7_pcie_pll_init_regs),
- 	},
+ 			uart_a: serial@78000 {
+ 				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
+ 				reg = <0x0 0x78000 0x0 0x18>;
 -- 
 2.56.1
 
