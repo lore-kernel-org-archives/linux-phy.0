@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA3B606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9FF606A331
 	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 11:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yYVR04ab
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ELdalbMY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,52 +13,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=A7MawQZSImXl0dGx3iwj2GmJgVA6ITnwSHABprwAAOI=; b=yYVR04abVpAouDHYeZUck07gY0
-	zcPJlXDDnvfEQmiN8bLpDm4A7skdbUrIrTnCOxG1J/F5ujXgq0gpa39bctlsfA8ie5b1iXFHIx3f5
-	TRHsM3dpfIQw4G07B6NKV1mCFH2/cikDqoyY9Q5u+RbC7oN5EZZ7diFiMhbCMhwZx/TOpRo3BnioD
-	3UMPAqZ8u4YJKYo7SUNdr3HoOgfRwxryAL6STk0/c6ukf0Jn5klMOqK7S9YG0ZtCsW3QwNuyMznr7
-	nNCuJ3pHpoCwdM3baxMFimSseK//Oy9k/+4vEklYCNcWlK8YpMg//6nk+9S6PGXBapO40EL8JImLI
-	eNTea1wA==;
+	bh=fQKRSIT52OB7YOa90TZzG65DbhQrfMHCEvI6Gcv+9KY=; b=ELdalbMY4g8UtwR1V96LOaPFFL
+	owRzO1TE+fCrsuXfQN7tw1RiJE83twA3zY73eol/S8RKxn5FCU6+iQnSQ5CWd0E+QW9zKM5NKo9us
+	zF4IjSUQE0M9Tm15yyHxZHJUnH0aAL7hHLBAQf3w49tsBuSoEcKvw+IsuVJLn3etUEVYReqhp4Oa7
+	YzTFtkEIKibmEjY60uruWE91YPrnFMtBLlPNip5Mar8yUpvFqR1GnaNPxN2c01PSBE+GuVmQc1yYr
+	zlItrPk2u91c4fsKo9U/1laeeHPi6UoGPpHqkmvLYjEjkJIE8PeZEnaYS+qPjNFHY0TShjqAvxrN0
+	XJRHSFWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchht-00000004gz2-2Cbe;
+	id 1xchht-00000004gzH-2brr;
 	Sun, 13 Dec 2026 11:25:33 +0000
-Received: from mail-wr1-f47.google.com ([209.85.221.47])
+Received: from mail-wr1-f52.google.com ([209.85.221.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xchhd-00000004gUy-1lGz
+	id 1xchhd-00000004gWb-49E2
 	for linux-phy@lists.infradead.org;
 	Sun, 13 Dec 2026 11:25:20 +0000
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1826831f8f.0
-        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 03:25:16 -0800 (PST)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1301724f8f.1
+        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 03:25:17 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161115; x=1797765915;
+        d=1e100.net; s=20260707; t=1797161116; x=1797765916;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aeiWt67KCHaUurb6f+ON85q/VdcBMSjUOfZKu4u0K6Y=;
-        b=nLHT+yMSMxCLDuloY1YrfEsBE8blLb/ZzyAYNQZoKdC5hIL+GIX9l2bdFEJqNZiB9D
-         34ic/nsGB933ZS70KbEIYKZFNOE9YRPNKyAeZ6hP8mFKv9VjYDjBnuNsKGcwFEMsvADf
-         t3t2XooijBvDw2NDuwQQQlGjPPZWP76NhaxRtZPPVcWjVCJhA42iUvw5ZfBlTPVwOq19
-         yYp1VfEgpEybiix0OR5A/GtLdW1JOo7GEHRXNkaVEGvCxufnm2TjusnZLrG3i2TsAccn
-         q0qRng1n+7Qj9Ac8vcFl59yMVmx8gS0fKx3vUMtG0b9P4/LjVlz3EQ2rcVAGhawMbdrf
-         HPlA==
-X-Forwarded-Encrypted: i=1; AL+hErEZY2L6BE6LQoM4EH5Ab/YswpsDNHVVTQUrFzlhUwmwhMvmeX/8Oh/GRC3rhTzuDH8lu9rONYwAK2M=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGXYFIpsLDFZ4JcF33x6FOeGkTxjv+2q1CtndWwdQ2mKWq+Mn6j
-	iJLdGPFqwOvaFxhJQuzFYT6cOxRBqm6KSQTQqRaur5yJuEmPKcMj27uE
-X-Gm-Gg: AZFdTZfiTauUBXHfvodovyMrNW/BMaqJ95KyCcAuh/uj8RPhwqxX4rl3LNPZnYYOXpf
-	N6kqaRFKBTBjnKQWAOVyOw+4NFhPg4UyKM3CGBMkBb2pOP9NfoGaWaE1xDE+pQl03vmm1Qup3zF
-	puHSZ3rNVhTZCHitJ5OVl2kyrEjTmqav6Hrj6D/AP4Sv91ip8geim/SKSHD1cxOVy5BqeUWyGf1
-	+Vwd81kIjntDZxw/RqOVjOxPwSsMS3hr0X/+8wIKqyUBRVdwGOIk0sFAxacK0nxurXq5ffqAftk
-	uugOX3KBIK4x3bmnEgoJqx4Q9T4fjRTK299aC8YpZ/Cjmn68RaJDf+MhzrWidVEIDmtMT89Fkk3
-	yZFvikUgZk23pm2PQsdFT6y0ixJEnL7NPJ9y6zQKidqrdoN0lnppYzPr3fGRtLGMbMvWoVlAsd6
-	mkTdOAlma1ZiTeLD8RIZ2ANBrTiQQTk+aIRmvwtcJtQixZxCWMPWaWLU/1h49ZSuI2mInGMq8w9
-	NuH+Po/JV3Q5JVJlkPWitzXmS8IYcU5veORyPE9j7x2qFNAkRgBZRivhYeRQcCfFBWvAw4+vhmK
-	1f8wgKeWBX+NCBDKtRQktHlEd+VwMjHsDujXQVCL1QZVOYGH1WUxf2uzWzk6MVp/og6RM6eJqD/
-	Tst3quXAHOizYGMG5v+fQiUv+
-X-Received: by 2002:a05:6000:288c:b0:48e:2bdc:5e5e with SMTP id ffacd0b85a97d-4e5587fe349mr5543175f8f.29.1797161115413;
-        Sun, 13 Dec 2026 03:25:15 -0800 (PST)
+        bh=vXvClA53BsHS52Mp+MFIac8a2/eddMfA5VWCEb/IIq0=;
+        b=fL8PllLcoBg6LtzrAPtkLNGJU86AMijaNDqPZlfz/hSW3IAn3ICCSVKjS0qPKWqVfK
+         g97oY/XIjpb7VQj/uGD/VBLroWso5wnXyg0U/pw3ESA1XWyc1JAHoOuTdJzwcBSRww28
+         NUjB8rK/omUsWhAfIbIOjgtzXhaa2U3d0rtS7+H5T32RKdTujtYRmfTkEBHWRNL6HGQS
+         ZOUAiTcteHyAPCWyo6mjxj2O5ugYv5xLu5iKacrny8xfCDLWnH+cfYAQ+XrnY/6t5GhY
+         H7xm5jDie9WONWaN/cZlGjkJWYa8lyk+XdfPMtLGCu9Fe1MbTvxNvs5tC7PheDm0Kh1f
+         tIHg==
+X-Forwarded-Encrypted: i=1; AL+hErFLZIeIsBr1wKoltwsbMc+9c5p9Y3TfXBpLQ+WoU3TD7wrEOT1bwLNUZodxKmmlni3HrXaevtPfsP8=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGJUl7WrzcG5G27+sOUgCbvaejYLjfeJJxoUjjI6vn9WAU9/9lp
+	SbiZNF7GOB4CorZL1LEFod1OqvqcwKxgmsmBHSZpJURstG8pXmqC4Lom
+X-Gm-Gg: AZFdTZc/eWbhahAtK4+jfAHlV/JAolSE8Tzb0M2L/80CtY8FP+CYi1WKoKDLt1GdBIY
+	R2eoF5YUprHqnj/aemCC9wHFDiz+1GISF+gmpWhIRjM+7ywzYyDQq9kJYl25XJzs1pnO07ma9MS
+	JizJbLzok9orqhF/duu39wNRtlYdD/CUhFBaYRXMDYLxF6Jx0iyuMQVWYFOU0e/qQprO7Uvje3H
+	f0YbnN0bMGs6E1OwTAaR492HMAHvWrDkGEf33CV4JzOYcCIwOO1qBTTMSFeRuSXrmsPF0pT3ngM
+	XoRfmgzxj1hwYKc6Ql7NuqDqkaDXuUQL3yB3kRswny/JP7PgrYj4BpFEYAK4JILmcVGfuC3JLbR
+	Q9/3rL5wOW+lszGHT1ZpdlLQ/I8vmQcrByMygL9QYB255yNNNh7PAwfer/fM46pU9fgVJqE4wA0
+	b4j/FYO8hm2TNFlfd87bgcdYwhoCtTMCTluWTnUAes4wAvKCPDRxD1Vgn02afd6J0fhA77cIPf+
+	wSyZIcIjyjviUUUamIt0LtAKsqTLaWfz0Hms2SP7KLi4CsOeVBRyE70eUR1N/WHFVRHZCvxYzrA
+	a8VMefNHYHbSEtxJISbrD+v5oResughEYPBQoDUsQLEFmSZ/cqYIX0OknSbhQYMNujXwQkaCr39
+	kA1BRZKl0NW4SvdIqs+VF7ajX
+X-Received: by 2002:a05:6000:290c:b0:4dc:c684:7e4c with SMTP id ffacd0b85a97d-4e4e81936femr6224660f8f.45.1797161116273;
+        Sun, 13 Dec 2026 03:25:16 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093d2sm3651464f8f.14.2026.12.13.03.25.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 13 Dec 2026 03:25:15 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
@@ -82,17 +82,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 05/10] arm64: dts: amlogic: t7: add the USB controllers
-Date: Sun, 13 Dec 2026 11:25:04 +0000
-Message-ID: <20261213112510.961141-6-tanure@linux.com>
+Subject: [PATCH v3 06/10] arm64: dts: amlogic: khadas-vim4: enable the USB ports
+Date: Sun, 13 Dec 2026 11:25:05 +0000
+Message-ID: <20261213112510.961141-7-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213112510.961141-1-tanure@linux.com>
 References: <20261213112510.961141-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_032517_563060_70BD0161 
-X-CRM114-Status: GOOD (  10.09  )
+X-CRM114-CacheID: sfid-20261213_032518_074843_9C6AAA0E 
+X-CRM114-Status: GOOD (  10.67  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,86 +113,47 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The two USB controllers of the Amlogic T7 and the USB 2 PHYs of their
-ports are not described, so no T7 board can use USB.
+None of the USB ports of the Khadas VIM4 work. The USB controllers are
+not enabled on this board, and the switch that feeds 5V to the two
+type-A sockets is never turned on, so a plugged device gets no power.
 
-The USB 3 PHY of usb0 is not described yet, so it runs at USB 2.0
-speed; usb1 has no USB 3 port. USB 2 link power management stays off,
-as in the vendor kernel. The nodes stay disabled because the board
-decides which ports are wired and how they are powered.
+The type-A sockets are on usb0 (USB 2 PHY 0), behind an on-board hub,
+and can only be host. The USB-C port is usb1 (USB 2 PHY 1). It can also
+be a device, which is not supported yet. The board takes its power from
+that port and does not supply 5V on it, so a device there needs a
+powered hub.
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 48 +++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts  | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..5e82e736db5c 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -247,6 +247,32 @@ soc {
- 		#size-cells = <2>;
- 		ranges;
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 91f81f7949bf..31868a1b4d4f 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -475,6 +475,20 @@ &uart_a {
+ 	clock-names = "xtal", "pclk", "baud";
+ };
  
-+		usb1: usb@fdd00000 {
-+			compatible = "amlogic,t7-usb";
-+			reg = <0x0 0xfdd00000 0x0 0x8000>;
-+			clocks = <&clkc_periphs CLKID_SYS_USB>;
-+			interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
-+			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
-+			resets = <&reset RESET_USB>, <&reset RESET_U2DRD>;
-+			phys = <&usb2_phy1>;
-+			phy-names = "usb2-phy";
-+			usb2-lpm-disable;
-+			status = "disabled";
-+		};
++&usb0 {
++	dr_mode = "host";
++	status = "okay";
++};
 +
-+		usb0: usb@fde00000 {
-+			compatible = "amlogic,t7-usb";
-+			reg = <0x0 0xfde00000 0x0 0x8000>;
-+			clocks = <&clkc_periphs CLKID_SYS_USB>;
-+			interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
-+			power-domains = <&pwrc PWRC_T7_USB_COMB_ID>;
-+			resets = <&reset RESET_USB>, <&reset RESET_U3DRD>;
-+			phys = <&usb2_phy0>;
-+			phy-names = "usb2-phy";
-+			usb2-lpm-disable;
-+			status = "disabled";
-+		};
++&usb1 {
++	dr_mode = "host";
++	status = "okay";
++};
 +
- 		gic: interrupt-controller@fff01000 {
- 			compatible = "arm,gic-400";
- 			#interrupt-cells = <3>;
-@@ -624,6 +650,28 @@ gpio_intc: interrupt-controller@4080 {
- 					<10 11 12 13 14 15 16 17 18 19 20 21>;
- 			};
- 
-+			usb2_phy0: phy@3c000 {
-+				compatible = "amlogic,t7-usb2-phy";
-+				reg = <0x0 0x3c000 0x0 0x2000>,
-+				      <0x0 0x3a000 0x0 0x20>;
-+				clocks = <&xtal>;
-+				clock-names = "xtal";
-+				resets = <&reset RESET_U2PHY20>;
-+				reset-names = "phy";
-+				#phy-cells = <0>;
-+			};
++&usb2_phy0 {
++	phy-supply = <&vcc5v0_usb>;
++};
 +
-+			usb2_phy1: phy@3e000 {
-+				compatible = "amlogic,t7-usb2-phy";
-+				reg = <0x0 0x3e000 0x0 0x2000>,
-+				      <0x0 0x3a020 0x0 0x20>;
-+				clocks = <&xtal>;
-+				clock-names = "xtal";
-+				resets = <&reset RESET_U2PHY21>;
-+				reset-names = "phy";
-+				#phy-cells = <0>;
-+			};
-+
- 			uart_a: serial@78000 {
- 				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
- 				reg = <0x0 0x78000 0x0 0x18>;
+ &vpu_thermal {
+ 	trips {
+ 		vpu_active: vpu-active {
 -- 
 2.56.1
 
