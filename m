@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA05606A68A
-	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F1B606A6B8
+	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 10:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2ikn6nQ0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HZDr7n2W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PPK/3rWT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ptXTfShG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,69 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6ufyIf2AzysXDNdGDkhyuM1gH2VPvheorFw/KinXMIg=; b=2ikn6nQ0vn7s8HmOPuW+GT+pg5
-	fMvx6X1XB6nC5cw/aYPC3PHfeTi1RoiFxyeWggior3l79hNiqODetAFm3g75EJ6Kx+cOjE4dDQ7zY
-	Vpj8TucnwQwxHO1XAEV6L50oPCSezfBexwKAEVt8832FgcNwFh5hPpgQhZCU4DRJVTSjwhzTG/1me
-	VZwvNvVvP1lLjIWu1jUNcAxpqlJWEO93lBfJTIzS8fuSmuUO1TTaLU+03UQ6KgXnch85P6ZqAAx6+
-	Begi+2Ii1ufuEKINUTrluwpzve22S2DJr3mcRVXOVbgIDYmM2nrFjAm+QzfDw+zkmPAUypIs5Z5ys
-	17yZvfRw==;
+	bh=ZdBM0YLfByAzgHSw1wV79dj9WpMFgFH3qHwu9bmGTmE=; b=PPK/3rWTDs1tz3QpnBoU0qMR5R
+	hRO9uurWfWVo0l4d+hHuixJeK86+TylKdO3ANum24UZsoEdXQ5yQ31f67B2Q0aMDoXAnMPOsc9bQT
+	53WroUj13N/nQ3pXml2Iaj/exkVIcZsMg0xQzeM10Gx2N3hBIZDO06uLyO511JeBPtO7VdW7LMBaA
+	+0bykG928D4hGtjMab+hIemoOY51pIIpb/GwoiHBJgJvQ5KdmK83tWMfibNYG7wYFWaRk0GEaSjDH
+	ToR/l1EVbzADOnV5o59x2+LYLNPQfpohmE+UYL/TDegqWt5rGUOjosndfvkDuk6Bd2w4Otrcrafn8
+	Gb/OUXCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgSr-00000004XXl-1odq;
-	Sun, 13 Dec 2026 10:05:57 +0000
+	id 1xcgT9-00000004Xrb-2e7k;
+	Sun, 13 Dec 2026 10:06:15 +0000
 Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRq-00000004Vq9-18YV
+	id 1xcgRv-00000004VtI-0FYC
 	for linux-phy@bombadil.infradead.org;
-	Sun, 13 Dec 2026 10:04:55 +0000
+	Sun, 13 Dec 2026 10:04:59 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=beXxR+TeVVpqhj0mFjzs1hzEovZ+wbnD4xpD7KIAeoE=; b=HZDr7n2W7DCLv4GG+Y9HLOuMLu
-	4AvyIZhSWEWD+ugkDpStLZr4OjGJZp4+lXWSrx1zYdh9YAqBDgT/mJNoGcBelJ/B1FjfqT3sbDI2y
-	euLqeucVkeBC/TmGd9jZ3WNw9ynEX74KpJLlLc1kkN5air4Gwg0KTAKnQPfzunLhcXtjX3cEpn9AN
-	+tJLAiawbbUo/IJ5aYY0Bq9ztsS2zcRAhV2IRNXSpyZkGkU8SB/2J9H82hXQT0oSTLAFO66CaIU94
-	QpNtmEJSYyVmK24H03JvPh41vy0TbpsM6jPO46G/em9/kZBfuChSbzWhl7OX/8wqq1niChBsADtbr
-	+1EkfnIg==;
-Received: from mail-wm1-f47.google.com ([209.85.128.47])
+	bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=; b=ptXTfShGf6AZt3Y0PyUthUR3HZ
+	2Qfs8V8hA+7APSI974A1s0NAX7R/OM3VLTAJHsZgnMBw1GsKfIrCGrIkf77YSWMov3qon4pVUfwu7
+	21aoBduUCTfmggE2b5zGtfYjRxdxLK3p0ijLjHt/svtcZPxZ9IeIa00qBRksuIODTkqexKY4Ii7eq
+	NFHklHJ27Kesy9IyAIO9dfsf22XXcOdDsOLe52nQ0EBBIRGpxvJZ9nlyN1Nkf2FuT6rvsyyuhstHu
+	zQojaYhl2AinGtn6HH/jZU0uutP/UZXAnvvgZNihskomM42oKifSKXSASjNdyUBzSP86Sgpz00igt
+	k35xBI6Q==;
+Received: from mail-wm1-f48.google.com ([209.85.128.48])
 	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRl-00000001VOP-0DBf
+	id 1xcgRm-00000001VQD-1Q2O
 	for linux-phy@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:51 +0000
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so23298725e9.2
-        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 02:04:49 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:54 +0000
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so27727205e9.1
+        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 02:04:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156288; x=1797761088;
+        d=1e100.net; s=20260707; t=1797156289; x=1797761089;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=beXxR+TeVVpqhj0mFjzs1hzEovZ+wbnD4xpD7KIAeoE=;
-        b=aa8eL8iaAOvq6TCXBUbiBhOuX6Hyojbu3rCG3Zl9xUbHgqjOX+Ni9ow9aWeizvXS3d
-         Ak7qtOvqrJidXd8rocwR9+WlhjQng6V1W1ov9h1Rmrc1POF7z7v37FbjX/vurR9UDO6S
-         hR56DwVDkGpfylBJO6pQieDARkprSWlT52jn2/8xAbmJbCLoDjanqZnDacTCFhaL2Cxy
-         JwqmVv6ySrN/cwsBzEUGpewPfD12atwwVa7bCp3Dg3VAhtIe8jiElXk1JyhCLI8diRhr
-         GpBVy4HRt+qSMl5DNqnG3Heus/gZsvpDUZ0B4FGgAgBBS5+nNvc5+PavK/cKHqbKjDON
-         jM2A==
-X-Forwarded-Encrypted: i=1; AL+hErHusyZsp50IRfDyxOhrTVh4vyvzMaGJ5aQQaruhBFiRyXrYd8LUdfwgWDYic8Xu2ZrT2WHPPvewv2A=@lists.infradead.org
-X-Gm-Message-State: APuU4Z94BSQ2fpyp1qgNSYJtUp2rv7SLWZcjYIg1Emh7wRf2jLJXcU6b
-	tD0ak+Nrc1G5njKndWwH0nbXa9NFgOw1jMyrBwYHw51BwK1H7+rPhqr3
-X-Gm-Gg: AZFdTZd09jiYsrChS7uY7HVRWKk9hAadb1W+VrcW6ethTtfMo3uQ5GAZ2y7C5Wthach
-	m/14/7tYrpZgBxjofuQCWP+dXR8gK2/Tri0IoI2fGWrIied6HTbWlxreUc23AmozQMoP8iIqDBv
-	q4F/yKcTuHSl9bDyzzsMJJmy/PUcBm8czb5TqYTaUu1bzIvZR/k8OiRrugr29Lwo3lcxOKHluat
-	RVfV3DGbJKKXutoL0ZWzkI5Bpp0sprTkF5aH2OlmqqNbQsE2jJ2IHM9y6PZx1AYcqXCtRj2HVuN
-	X/3hXDLgKKhjZDme/ur/DiEVyaRGXKJphS9pXrcmc6U0Bv9VZFtJIktBo7yRFZ0K0M8U/o89BkD
-	0kb2yF5gRA42kwN44pHtiDIbdXc8sEnQN9Oi7c1ZG/RVZ/pGq+KISGMsbi1D89VuMYqlIv6Sftz
-	WJO2+nqvCeMf9CAhy0XDN6RvIHiuiEN1q0SycNogMyyNXsFMEAP+cGUqRlLU1lhkKCh0wrHTixO
-	tTy7rAKfGLWYTePnaRPg1SsCik5DPIAXTl1iPQ52/ov5+wnJFZbut96T3bLHOD+4kDWGaXigIam
-	AIDPDj8fiF1xSluBa7S4qOsvHpdU3VPltjGh1DLQR8nyBcb5+20Elf37UWkHXBYnMtNkUKQw9hP
-	ZhQtUm7ozhXwISBSodFmiVGitpLwU2vyOdQUX2cDgvbJpUw==
-X-Received: by 2002:a05:600c:a07:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bc368bb958mr58561895e9.28.1797156287958;
-        Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+        bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
+        b=GcP00xjjzPjzxmAPE3gv/jtv3D0VXCnTz/5rXwWGGMak6aBSTgPGDWro5rc86a6Lij
+         zlO6btd7g9ClD0+SkP10krzQQ/LbegIc8Lujb7ukpFVIJ1Y0ulzjjo3molN3XDdJgPAV
+         q9lTiICp3J94uH20TTpkqmW/N+bgPkYQbZGwd8a/evY7GHgZ0gfxb4doM/1SKYHEPFNu
+         aWJSPNd3Z765ii5a8yA4PnbrP6H0tAEOQ6mss03f1FEEeAbTvTohs4WBPoVh3lrMeAs+
+         55uAae2pqFkXulZXDO6G8jFvJMJqNDMaDIx9d/eHp039yQUmiV6kfAgNJueMr//FqIns
+         1ukg==
+X-Forwarded-Encrypted: i=1; AL+hErE8EbFeoNBxXcE1mGLnAutw7WZ+DUoRxgdShz19Jy33hwOl72fseu76DU8DsHkYyu+uyeeQ9ZqYL4M=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Hx7wK9euHRBv29WxZZfMi9yiMskVPNKdBY5ZcSb4zfpkhd8mN
+	DQbaym1sBNt6fWJdR+MA+BBdvK2HG9oQPGz3ff14p5yUcO90PUtszOk4
+X-Gm-Gg: AZFdTZdfdtydrVyctMpBeCZ/o3e7QByeSWh73Rt209YMkm+U2dCKi+/D9J6jdeB1htV
+	fGfVFPvfTWafXJ33zhOGnZpdzg9PPk8R8mANqwpyw96O8mNTmnb0xm79Zb+0qWGxV7BK62h8y4L
+	v6QrUa5GLWmPwRfvaIUERWeTh5iUm66ssG0bF21uYsBoA87j8y2au64ogUp11s6mwc/SpZXjKmh
+	2aYvtE+d8hvIj/7VeZD/G2E+UZGxp69Wwtxnsew+0lfrjPD4+R1ZnD9lSbC3IvmJIF0NGMnbS0j
+	qYK8lBgW7mSXlpvL547vItWbh6lGNKL2Ail5smiByPUGTWOdfaWTK26nSLIV1ldAIjgVVKPqOIS
+	QAeh/IFI/wMWixBljWGqZnuPjvI2Q0Clpls9U5yR4uF1Yzz/JvTSbbMuKgrjso0h8naneIMtpyE
+	vW75ngo29h5Kk5J2hXzFwXHgMpFLQBs6e7IZHCjSGCBkUrPgLHJ5JbFLBH627gBbpZnG2AZTq2b
+	zIVwaBLyvvBpEa2arfklZmTREhJSiFZmLmRvSXfXoDSpdOUX2m13Xeeiu8LUQLtmGuqCIjMGyuV
+	dxNBoLj1sPgcqTsuMJqMasPyh8OZg/RC0tB+J6UbMRtBUAY7O/rdtakc9X3j54fXolrGc6iE/Nx
+	8f94mJACx1CAXXVl2ES9urN4/Dy49zPRm14wmNYV2FljkNQ==
+X-Received: by 2002:a05:600c:470d:b0:4bc:2b82:cf2c with SMTP id 5b1f17b1804b1-4bc368c8ddcmr55293805e9.28.1797156289052;
+        Sun, 13 Dec 2026 02:04:49 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:47 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:48 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -108,17 +108,17 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 21/22] arm64: dts: amlogic: t7: add the Mali GPU
-Date: Sun, 13 Dec 2026 10:04:20 +0000
-Message-ID: <20261213100421.907799-22-tanure@linux.com>
+Subject: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+Date: Sun, 13 Dec 2026 10:04:21 +0000
+Message-ID: <20261213100421.907799-23-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_100449_140017_E5595BEE 
-X-CRM114-Status: UNSURE (   9.06  )
+X-CRM114-CacheID: sfid-20261213_100450_445289_9650803E 
+X-CRM114-Status: UNSURE (   7.71  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -140,109 +140,29 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Mali-G52 GPU, its OPP table and a GPU cooling map.
-
-As on the G12B, the GPU is cache coherent. Without dma-coherent, it
-reads stale data and its jobs fault.
-
-All OPPs keep the 860 mV set by the bootloader, as the vendor kernel
-never changes this supply. 285 MHz is left out, because switching to
-its fclk_div7 parent caused an SError.
+Enable the Mali GPU and give it its supply.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 64 +++++++++++++++++++++
- 1 file changed, 64 insertions(+)
+ .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index 43c4a2f5ab94..89561a07616f 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -242,6 +242,35 @@ scmi_clk: protocol@14 {
- 		};
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 7409f3b51d89..f69a3158c4d6 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -299,6 +299,11 @@ map {
  	};
+ };
  
-+	gpu_opp_table: opp-table-gpu {
-+		compatible = "operating-points-v2";
++&mali {
++	mali-supply = <&vdd_gpu>;
++	status = "okay";
++};
 +
-+		opp-249999996 {
-+			opp-hz = /bits/ 64 <249999996>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-399999994 {
-+			opp-hz = /bits/ 64 <399999994>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-499999992 {
-+			opp-hz = /bits/ 64 <499999992>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-666666656 {
-+			opp-hz = /bits/ 64 <666666656>;
-+			opp-microvolt = <860000>;
-+		};
-+
-+		opp-799999987 {
-+			opp-hz = /bits/ 64 <799999987>;
-+			opp-microvolt = <860000>;
-+		};
-+	};
-+
- 	soc {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
-@@ -921,6 +950,33 @@ hevc_tsensor: temperature-sensor@9a000 {
- 				#thermal-sensor-cells = <0>;
- 				amlogic,secure-monitor = <&sm 5>;
- 			};
-+
-+			mali: gpu@400000 {
-+				compatible = "amlogic,t7-mali",
-+					     "amlogic,meson-g12a-mali",
-+					     "arm,mali-bifrost";
-+				reg = <0x0 0x400000 0x0 0x40000>;
-+				interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH>;
-+				interrupt-names = "job", "mmu", "gpu";
-+				clocks = <&clkc_periphs CLKID_MALI>,
-+					 <&clkc_periphs CLKID_SYS_MALI>;
-+				clock-names = "gpu", "bus";
-+				assigned-clocks = <&clkc_periphs CLKID_MALI_0_SEL>,
-+						  <&clkc_periphs CLKID_MALI_0>,
-+						  <&clkc_periphs CLKID_MALI>;
-+				assigned-clock-parents = <&scmi_clk CLKID_FCLK_DIV2P5>,
-+							 <0>,
-+							 <&clkc_periphs CLKID_MALI_0>;
-+				assigned-clock-rates = <0>, <800000000>, <0>;
-+				resets = <&reset RESET_MALI_CAPB3>, <&reset RESET_MALI>;
-+				power-domains = <&pwrc PWRC_T7_MALI_TOP_ID>;
-+				operating-points-v2 = <&gpu_opp_table>;
-+				#cooling-cells = <2>;
-+				dma-coherent;
-+				status = "disabled";
-+			};
- 		};
- 
- 		vpu_hdmi: display@ff000000 {
-@@ -1135,6 +1191,14 @@ gpu_critical: gpu-critical {
- 					type = "critical";
- 				};
- 			};
-+
-+			cooling-maps {
-+				map-gpu {
-+					trip = <&gpu_passive>;
-+					cooling-device =
-+						<&mali THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
- 		};
- 
- 		hevc_thermal: hevc-thermal {
+ &gpu_thermal {
+ 	trips {
+ 		gpu_active: gpu-active {
 -- 
 2.56.1
 
