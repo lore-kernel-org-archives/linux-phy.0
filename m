@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1527A606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B2A606A6A2
 	for <linux-phy@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uwzy5Jyl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qrXqXYNg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NWVH6aVCm3RGPy3GOaKAa2AJTQhMivpu0Ef+eIeHUbY=; b=uwzy5JyluH6UtAMxAqy+0CAYbp
-	wYvno+I1VVWwJtQuTXkPo3xqmP+XtxAJz9J92ocu60H3MShON3mWCuFVIMU4ZtedKeRA2UOEZ+ZgR
-	1uv24fsZShZiaCQDvtCa32XtyrcULKsRfSuj1mTWSgejVhUQ0Ur5hqFF3uKq/FDP+5ULnEZDTSHg3
-	S9PVXGRcla90f7xilYbRKlZENkqjHu6eawx2DTYtw0k9TK9SjizusZeUHNSqeLuTws/miGMsv0lKk
-	JL9viVWOOhdQe5Dmcqw+QkMdlwZElTT1PQcVLd+i73AIeVUr7+0fxCn2vHaV3kT4QMPHWGYcDcj71
-	JQrFSrpg==;
+	bh=w6LHqkttKUxaeh8mn5w0dW77VymtBcAwHc4ITN8/hQ8=; b=qrXqXYNgwToZQumvFUX23HOB5z
+	Wz8zNbCmG5YWs21AOn0/WZtQPkbeHhaAbrzkVKEqW1PkaPHJMGi5O+9ZvsWDiLUF03jS7qvNNVnQM
+	4Bus4K+bFNoX2EIdmD8YeDdQZUYcwqvY7vkY6kU0xphR32W2PHUYR5NeXVezjm5cGqfTYHtgXd1zD
+	CA2myGAbs09ZNNui+KW++ktt0XoGKn81BTXoWfslikN9UrDzLDLZGA+5An2fgy+R5iRcl3rgkK1s3
+	Vea9ta4hRGo3WTJYRKPuwQT5L2d5qurObh6dPMZQ7uG9HbhP2XI+e249H4bNDlygczT+ktK0sBkRY
+	54zXyooA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgSC-00000004WIs-2wqR;
-	Sun, 13 Dec 2026 10:05:16 +0000
-Received: from mail-wm1-f49.google.com ([209.85.128.49])
+	id 1xcgSD-00000004WJF-01hk;
+	Sun, 13 Dec 2026 10:05:17 +0000
+Received: from mail-wm1-f51.google.com ([209.85.128.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRY-00000004VJ2-02j6
+	id 1xcgRY-00000004VKo-3zGr
 	for linux-phy@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:37 +0000
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso5764725e9.2
-        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 02:04:35 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:38 +0000
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so18236495e9.0
+        for <linux-phy@lists.infradead.org>; Sun, 13 Dec 2026 02:04:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156274; x=1797761074;
+        d=1e100.net; s=20260707; t=1797156275; x=1797761075;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g2sQ2Wm8A2FYTNE4lFSgE7wT/WUZMC7czp4JwlBS9/k=;
-        b=v8+M2iS3lfQENvGnHBhDwqFfsAYLv5aisHe5Y6NBC3SWnsthcIpAyKCaq/8WmAzWHU
-         rMDBpmkLQaxhD9MdymYPLh5KQ/waWpAylP8mI0c00opjvYs4zpyIk2i6rdZTvMuzFFbZ
-         cXfosCkDigS4BpHq+g62OGwLWW/vM9OrqL0usvrkD3JXST4XtHx+WzTeH25mwwlp8vCJ
-         KAvX8lgkqf88ZEABN5D3zzApmAN+5P3suEUjlHDB1rrxCAtYSO8BhQ1LO25W1ljz+FO4
-         ZvQdtdJvyQkFkKOttd03BK0Zt/T3Q+GTVYNsFiHot6fmvYK9ejhPEHLYLCB1/R/LWt3Z
-         eEqA==
-X-Forwarded-Encrypted: i=1; AL+hErHhgHNSnxRxatxgrrMZXQUCjlTJT1RqOKikrFOD/KesCXr0bg9IDPwaaGJUWJCWZPeHrFp0gANiGUw=@lists.infradead.org
-X-Gm-Message-State: APuU4Z90iIZ0IcMiQ77tu6zD224nOlMstVeL2BcfJ6yWUK/IZ1Bvd+n0
-	hplnweeVMdCMEyHRrwQLBmptvk5J5hvm0oKamoXDiTEhc6xHVCSn4lQE
-X-Gm-Gg: AZFdTZeKsqYnhMmAnPkh+ikvUXEAAxghSVguz+1o+Q5Jph7Xv5+yVLvdnXz1HkncBDA
-	hIjd9l4oGJ+UIGLykflePmenorflVHvxjaOxcWmukRjSWnWeOblo8XXQHYXYTEi2nO9ZkFaUL0Y
-	uJFNkVF17pM9d9SKUxocJQTUIbsoDXnPlxt6SHG1P8BtnBpiJHWysp7/9OIBWZhJTcY+dsgvLvP
-	4Mzioa3ty5BhV7L5JUqMNlqI4DGOkPBH651Qn0qyl4MHQUqt3q7FXoBDu5etfcSTI3uuhqUYhWL
-	RVMDA+kQM0wHQk5bPjvFy8F6cLJNoOaHK/kCnB6DUc/pjjHvuB1JNKYSBNZFHcgtolAexZ2HZCi
-	anBg5BdA0il3BxSihs+WgrKJFDYdvvAZTDrfKspsOUxRjSsOpArZH9TQ3H4MsFzmH6GWGEwrUf7
-	8vTw6CkAGnmkrYN1jaAOMNV9T4inZwzSdLqgKGC41D8nMqCtghgQf+prMBjTm20Of45eK7buoUN
-	GgcwGurgn70GODU28AZQDylmjKcYt43ilFzOQGFM/LGCE/laODAhzrdzDwZRGJ4evnDqMrlmF62
-	E6xmL19P4QP4ScuaGYlMP9NDgRFSgLZ80DQHXOBkTvST7KT2Jesej18zeJGXzbG1sbZ86v8wM0h
-	VhlolrX7uVmCFEiJ8bJCcj+u9
-X-Received: by 2002:a05:600c:4504:b0:4b7:6b96:e431 with SMTP id 5b1f17b1804b1-4bc34d6d8famr66628665e9.28.1797156274110;
-        Sun, 13 Dec 2026 02:04:34 -0800 (PST)
+        bh=4IvKpcfKmtvk6CEz3iECrAnTBq8g+e7/CCfE4s018CQ=;
+        b=Ev83OQ79pyIx0Q1D3Rd0LlnT9a7n5+SNpTCDQqilQnEZoeA9m9DqdgeC3uat57ewx4
+         0bE04FL2q1RaTCMGZWZio40nLGn2YkJ7yejZd2CfeQ9OmXxWMnWu2yT7cvzfaLbmGstr
+         yvnK+m/RRWhBKlO7sztMffCJ+JVky0rIpv0gW0hHnXXXadYcLqHilbZkqhVDcWLDbtkC
+         zNfYZODuKOS+8hjIcZEFcqHxYVi7XasVg4yWGvyNip2kFID4/Glk7Bjq303OcbOaeUiD
+         TAhrIksD3aqYCgpl3akpMxcr27ymzoK/J6DDm14jh9Rsupyvx3kCUkxopUj9IXuzg2Pb
+         XHkg==
+X-Forwarded-Encrypted: i=1; AL+hErGMJi3BMrOqJ0MWGYbceF3zm6VXpgIrd7xUynZNL0+3+uhr+gyaTKTBVwfKuz8B3Qk9sLushWPDyvs=@lists.infradead.org
+X-Gm-Message-State: APuU4Z8d4grKPitdB0wih3rXEJa+97scuh0PNQR5GtHSaORIJ87uTqSS
+	GIZqGmEEa9SHM90Ktis7/bLxx0V7i5fU2ZwWe73CkohCZKdjPotqfBAUcFEqCL7K
+X-Gm-Gg: AZFdTZeR4pRW5aEuJx4z9KYLLZBP3scpEiRElMg7Rt1hkqfLvQRoeSTy7UaM0ETB2TQ
+	HHwXqj5mkQXL8wtyPlQaKaYpb0kkFXCuALzR+Y6jFXZkJ26VaasQCMhMs6H1yqtVzXL2RPH9rju
+	tRj8xFhcvMEkI/fzGOz4zAn8ttcpy2N41C5X6eTVjXDS+AbkssDrlL9Wrb3cfiGGhu/TP3BdZ6U
+	ylIkMxfomTGgcqUiZ3HlotLH7kg7WzoLjk5RfbzUEHMvRw7aPf4GWPoUbg9VNJKO+fcfQceqEIY
+	CQGzS7m3KSdpG68jCz4Aogn66UXWjdjqek5mz52/pAVfpX8AcPwyLmKqKFUehlaf5Hsu3c95nBb
+	ofFUQpxGSUEIERSNx8N7fhtyToo52eCf8rGDPWTmDt/EpjBQBr0YzOkYHw0KSbdagGS2z5SL4+A
+	MIeSRSEq1+t+dZzDtIBBgRGfu7cqbAEYjsfC/3zO4YjXpwb9QGgbk7ayxgeuyiL21+T6vs8cR90
+	3W/CPCy0waVF2weLhTpyJS0qzzzSOJA0flIUDix7kdbmpNm5UdAg08trb3cxrbCLTQwVUiP3wCU
+	wF/iRe6huYYlEsxwnNpsMMpkgN3/QpnsyOUgStQsG+NmrG5gA1Gj+lL3Tz7D3xj8PwCBqbghabJ
+	DsD/jyGBYpnCZ2gfi9V3vy26BL32QInQK6v3yQzZDTB9RSQ==
+X-Received: by 2002:a05:600c:350c:b0:4bb:6a5a:7839 with SMTP id 5b1f17b1804b1-4bc368cb0f6mr56027425e9.34.1797156275197;
+        Sun, 13 Dec 2026 02:04:35 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:33 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:34 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -92,17 +92,17 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 08/22] clk: meson: pll: allow a delay between enable and reset release
-Date: Sun, 13 Dec 2026 10:04:07 +0000
-Message-ID: <20261213100421.907799-9-tanure@linux.com>
+Subject: [RFC PATCH 09/22] clk: meson: t7: fix the HDMI PLL
+Date: Sun, 13 Dec 2026 10:04:08 +0000
+Message-ID: <20261213100421.907799-10-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020436_108685_AD7C888E 
-X-CRM114-Status: GOOD (  12.19  )
+X-CRM114-CacheID: sfid-20261213_020437_121772_D7BB25C6 
+X-CRM114-Status: GOOD (  14.96  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,46 +123,142 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some PLLs only lock when their reset stays held for a short time after
-the enable bit is set. The common PLL code sets the enable bit and
-releases the reset at once, so such a PLL does not lock and enabling it
-fails.
+The T7 HDMI PLL description is wrong, so the PLL does not lock, or runs
+at a wrong rate:
 
-Let a PLL ask for a delay between the two steps. PLLs that do not ask
-for one work as before.
+- the multiplier field has 8 bits, not 9, so the rate search picks a
+  pre-divider that does not lock;
+- the fractional part of the multiplier is missing;
+- the output divider is two 2-bit dividers. The third one divides only
+  by 2 or 4, and the HDMI PHY clock comes before it;
+- the PLL locks only with its reset held for 50 us after the enable.
 
+The new init values (CTRL3/5 from the vendor U-Boot, CTRL4/6 from
+meson-drm) lock on a VIM4 up to 165 MHz. A PLL left running by the
+bootloader keeps its settings, so the boot picture stays.
+
+Fixes: 140f074c3127 ("clk: meson: t7: add support for the T7 SoC PLL clock")
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/clk/meson/clk-pll.c | 3 +++
- drivers/clk/meson/clk-pll.h | 1 +
- 2 files changed, 4 insertions(+)
+ drivers/clk/meson/t7-pll.c | 52 +++++++++++++++++++++++++++++++-------
+ 1 file changed, 43 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-index 29b5222983df..05b056f27a8f 100644
---- a/drivers/clk/meson/clk-pll.c
-+++ b/drivers/clk/meson/clk-pll.c
-@@ -391,6 +391,9 @@ static int meson_clk_pll_enable(struct clk_hw *hw)
- 	/* Enable the pll */
- 	meson_parm_write(clk->map, &pll->en, 1);
- 
-+	if (pll->rst_delay_us)
-+		udelay(pll->rst_delay_us);
-+
- 	/* Take the pll out reset */
- 	meson_clk_pll_reset(clk, pll, false);
- 
-diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
-index 8384b75ae38d..1c2954345b0e 100644
---- a/drivers/clk/meson/clk-pll.h
-+++ b/drivers/clk/meson/clk-pll.h
-@@ -45,6 +45,7 @@ struct meson_clk_pll_data {
- 	const struct pll_params_table *table;
- 	const struct pll_mult_range *range;
- 	unsigned int frac_max;
-+	unsigned int rst_delay_us;
- 	u8 flags;
+diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
+index 0a622f45fa36..5d668282cc13 100644
+--- a/drivers/clk/meson/t7-pll.c
++++ b/drivers/clk/meson/t7-pll.c
+@@ -625,12 +625,13 @@ static struct clk_regmap t7_mpll3 = {
  };
  
+ static const struct reg_sequence t7_hdmi_init_regs[] = {
++	{ .reg = HDMIPLL_CTRL0, .def = 0x0b100400 },
+ 	{ .reg = HDMIPLL_CTRL1, .def = 0x00000000 },
+ 	{ .reg = HDMIPLL_CTRL2, .def = 0x00000000 },
+-	{ .reg = HDMIPLL_CTRL3, .def = 0x6a28dc00 },
+-	{ .reg = HDMIPLL_CTRL4, .def = 0x65771290 },
+-	{ .reg = HDMIPLL_CTRL5, .def = 0x39272000 },
+-	{ .reg = HDMIPLL_CTRL6, .def = 0x56540000 }
++	{ .reg = HDMIPLL_CTRL3, .def = 0x6a685c00 },
++	{ .reg = HDMIPLL_CTRL4, .def = 0x33771290 },
++	{ .reg = HDMIPLL_CTRL5, .def = 0x3927200a },
++	{ .reg = HDMIPLL_CTRL6, .def = 0x55540000 }
+ };
+ 
+ static struct clk_regmap t7_hdmi_pll_dco = {
+@@ -643,13 +644,18 @@ static struct clk_regmap t7_hdmi_pll_dco = {
+ 		.m = {
+ 			.reg_off = HDMIPLL_CTRL0,
+ 			.shift   = 0,
+-			.width   = 9,
++			.width   = 8,
+ 		},
+ 		.n = {
+ 			.reg_off = HDMIPLL_CTRL0,
+ 			.shift   = 10,
+ 			.width   = 5,
+ 		},
++		.frac = {
++			.reg_off = HDMIPLL_CTRL1,
++			.shift   = 0,
++			.width   = 17,
++		},
+ 		.l = {
+ 			.reg_off = HDMIPLL_CTRL0,
+ 			.shift   = 31,
+@@ -663,6 +669,8 @@ static struct clk_regmap t7_hdmi_pll_dco = {
+ 		.range = &t7_media_pll_mult_range,
+ 		.init_regs = t7_hdmi_init_regs,
+ 		.init_count = ARRAY_SIZE(t7_hdmi_init_regs),
++		.rst_delay_us = 50,
++		.flags = CLK_MESON_PLL_NOINIT_ENABLED,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_dco",
+@@ -678,8 +686,8 @@ static struct clk_regmap t7_hdmi_pll_od = {
+ 	.data = &(struct clk_regmap_div_data){
+ 		.offset = HDMIPLL_CTRL0,
+ 		.shift = 16,
+-		.width = 4,
+-		.flags = CLK_DIVIDER_POWER_OF_TWO,
++		.width = 2,
++		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_od",
+@@ -692,18 +700,43 @@ static struct clk_regmap t7_hdmi_pll_od = {
+ 	},
+ };
+ 
++static struct clk_regmap t7_hdmi_pll_od2 = {
++	.data = &(struct clk_regmap_div_data){
++		.offset = HDMIPLL_CTRL0,
++		.shift = 18,
++		.width = 2,
++		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
++	},
++	.hw.init = &(struct clk_init_data){
++		.name = "hdmi_pll_od2",
++		.ops = &clk_regmap_divider_ops,
++		.parent_hws = (const struct clk_hw *[]) {
++			&t7_hdmi_pll_od.hw
++		},
++		.num_parents = 1,
++		.flags = CLK_SET_RATE_PARENT,
++	},
++};
++
++static const struct clk_div_table t7_hdmi_pll_od3_table[] = {
++	{ .val = 1, .div = 2 },
++	{ .val = 2, .div = 4 },
++	{ }
++};
++
+ static struct clk_regmap t7_hdmi_pll = {
+ 	.data = &(struct clk_regmap_div_data){
+ 		.offset = HDMIPLL_CTRL0,
+ 		.shift = 20,
+ 		.width = 2,
+-		.flags = CLK_DIVIDER_POWER_OF_TWO,
++		.table = t7_hdmi_pll_od3_table,
++		.flags = CLK_DIVIDER_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll",
+ 		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+-			&t7_hdmi_pll_od.hw
++			&t7_hdmi_pll_od2.hw
+ 		},
+ 		.num_parents = 1,
+ 		.flags = CLK_SET_RATE_PARENT,
+@@ -976,6 +1009,7 @@ static struct clk_hw *t7_hdmi_hw_clks[] = {
+ 	[CLKID_HDMI_PLL_DCO]		= &t7_hdmi_pll_dco.hw,
+ 	[CLKID_HDMI_PLL_OD]		= &t7_hdmi_pll_od.hw,
+ 	[CLKID_HDMI_PLL]		= &t7_hdmi_pll.hw,
++	[CLKID_HDMI_PLL_OD2]		= &t7_hdmi_pll_od2.hw,
+ };
+ 
+ static struct clk_hw *t7_mclk_hw_clks[] = {
 -- 
 2.56.1
 
