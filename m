@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FF0606A32E
-	for <linux-phy@archiver.kernel.org>; Mon, 14 Dec 2026 10:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A7A606A331
+	for <linux-phy@archiver.kernel.org>; Mon, 14 Dec 2026 10:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=au5dUtR5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceW57iPB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jG9ZS+XP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWqGvAkd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,61 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2yUVP6V8ZqmTrIBgFBvS/aZZqjijNInKrpmWDdQOTaA=; b=au5dUtR5oCPR+n3wpjColqbR48
-	Iv9VaDFQM17hkMnmvuuIxWu+Sre5foVszWDkQazda3Q24MwhN18NN47V7WDYltfF0L1EfEGMgl1QF
-	lBf+Vs1OBNFU9bZeoLnO+qFUS1YHfI0FfdORW1eAEM+F79m0wSicC+Qk4lF7kJi0wwbwUOzSi/QDJ
-	FXE3P7lPKMo0rHxPlWcGx9o5qaNxmLp6Mc6R2hXZeb2mcz5crw/VNyVla0UBzTmlFl5q0a6LiBgZJ
-	MkS981lteGxigPElCBN3LfGSNu+1p7Vk9llLy7hKkjFra1DpAkyp+vlBCrVIsQ+UzGhU9Ak3jsdOG
-	6JhwwmEg==;
+	bh=nlXAKFmdcISEl95cTLdKdykHJFwKP2+XVeugq15MVaA=; b=jG9ZS+XPccClH5hvKJi8/EbHv5
+	rBD0htxC8iNzhYz7AOZiu6nKHXi5KosCT4jNROp29Mo09OpWJqj3P8rcLYDUtPORwEMqqbY+aBekh
+	fBphGIXXQzeodR1s7LbsOqreIwP7qyzsBPzO/NkjyqNGOIABSEwJ9y4wRnGFf2lnoZwEEVkopLCHK
+	EnhDu8QK4tXmvUHWFVrp9yP7xgIKrp7GCfA/bLRIB8x0cBzdRvBRaHIhK0dD8CZN1C96k2XqKc7I4
+	+YHaJXXr9VpZvA8Coetyj+dfzAz2pyEWklLWHNFpEX/aKe9/caJIzLZsW+71TJk1RB+lV8Lcp3Pdt
+	9GSZx/Ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3H8-000000076F0-1loO;
-	Mon, 14 Dec 2026 10:27:22 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xd3Lo-000000076tu-0ryq;
+	Mon, 14 Dec 2026 10:32:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3H6-000000076EY-1p8B
-	for linux-phy@lists.infradead.org;
-	Mon, 14 Dec 2026 10:27:20 +0000
+	id 1xd3Ln-000000076tP-1Hro;
+	Mon, 14 Dec 2026 10:32:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8CCF460D31;
-	Mon, 14 Dec 2026 10:27:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D9D1F01563;
-	Mon, 14 Dec 2026 10:27:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6834E60D31;
+	Mon, 14 Dec 2026 10:32:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF521F00936;
+	Mon, 14 Dec 2026 10:32:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244038;
-	bh=neR8R1dQjZdS/mLFIV23vUpMSHwbXKDFnVB5EqTJQLo=;
+	s=k20260515; t=1797244330;
+	bh=yfxlMNsiMvdXv4gb4UpR5IDojILl/gETDuRSHavf78o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ceW57iPBojgxtVa8QA9n+63RCtBFO+ahWEot5f/2d30FJUlQJLyOS8OUuYPOAluLL
-	 +lBxP7pCyRfkUV48FN6rPEWjpEj8uCjP/LzNL9IGU2NCPr0tRxyVSqAgFpvimiQPiP
-	 NjvCbk5r4U0mE9cITvJ7RH72ZKgUHvzWWNRPcEwIlyApPH1BUpfAolJL81hAQW80cB
-	 jS4bd9Z+eDqdLySd956G0AttKcmqyzNU29FgeqLk+GsoJeGgD3ctT+9YmdAFXT0iUK
-	 D/bt1/XtJiPgwcewFBiiKF39UMnO2vsBogVZtnLHGOimUW3Ut3pSgI2Bc1H1ltPKr3
-	 HVRQoxp51AUaA==
-Date: Mon, 14 Dec 2026 11:27:15 +0100
+	b=MWqGvAkd+hKImVqMYIW03nQcVa7+m4uli9zSl7ByGRtC3/NaICtd5Uj9xc2dz5POj
+	 BkqFnxb4nEhdmI3jOsGJMtVzJv7OG0mNWkcBslJOLuQl9tj1UjHNp2uH//0JlzwFxz
+	 hkAlJs+8zrLmScttxZoYrnmaUG1SayGwWct7dxWTCk3uZp95slI9JrkFvTGJ+4EXE+
+	 gRnMAaqNVCvRQHi5K/X/fn8EiXRRUEFdJOP/ySVx6jWN7f+Cph3M65aoJYkU66ekBT
+	 8pzQ8xKUgSXCp7r8abrUoZ9KKXB0fHGNPXjmwdeJUYJMoznELg/UT3yX+kL8pM5gVN
+	 mixNyaR4Wvzsw==
+Date: Mon, 14 Dec 2026 11:32:06 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
 	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Kuogee Hsieh <quic_khsieh@quicinc.com>, 
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>, Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>, 
-	Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org
-Subject: Re: [PATCH v5 04/10] dt-bindings: display/msm: Document Nord MDSS
-Message-ID: <20261214-humorous-hairy-albatross-dfdaa3@quoll>
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
- <20261211-nord-drv-dt-v5-4-e33a86730caa@oss.qualcomm.com>
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Alastair D'Silva <alastair@d-silva.org>, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] dt-bindings: phy: document Allwinner A733 USB-2.0
+ PHY
+Message-ID: <20261214-vivacious-glaring-ladybug-6877c2@quoll>
+References: <20261210112557.36960-1-vinicius.eduardo.pedrosa@gmail.com>
+ <20261210112557.36960-2-vinicius.eduardo.pedrosa@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261211-nord-drv-dt-v5-4-e33a86730caa@oss.qualcomm.com>
+In-Reply-To: <20261210112557.36960-2-vinicius.eduardo.pedrosa@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,18 +81,25 @@ X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 04:23:48PM +0530, Nabige Aala wrote:
-> From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+On Thu, Dec 10, 2026 at 08:25:55AM -0300, Vinicius Pedrosa wrote:
+> The Allwinner A733 USB 2.0 PHY shares the register layout of the D1
+> PHY, but intermittent USB1 enumeration failures were observed on a
+> Cubie A7Z with the D1 SIDDQ/reset ordering. The A733 also requires
+> the OTG bus gate to be enabled for PHY0 register accesses.
 > 
-> Nord has a new MDSS 12.1 revision with DPU 1499A and two independent,
-> DP-only display interface controllers (no DSI), which no existing
-> schema describes. Add a dedicated qcom,nord-mdss binding to document.
+> Use an A733-specific compatible without a D1 fallback.
 > 
-> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+> The PHY control registers (phy_ctrl) are in the USB0 (OTG) register
+> block. With the OTG bus gate off they read as zero and writes are
+> dropped. Add that gate as a third, "bus" clock, required on the A733.
+> The other SoCs keep their two clocks.
+> 
+> Co-developed-by: Alastair D'Silva <alastair@d-silva.org>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 > ---
->  .../bindings/display/msm/qcom,nord-mdss.yaml       | 409 +++++++++++++++++++++
->  1 file changed, 409 insertions(+)
+>  .../phy/allwinner,sun50i-a64-usb-phy.yaml     | 24 +++++++++++++++++++
+>  1 file changed, 24 insertions(+)
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
