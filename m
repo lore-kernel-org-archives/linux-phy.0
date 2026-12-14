@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73F3606A339
-	for <linux-phy@archiver.kernel.org>; Mon, 14 Dec 2026 13:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E80A606A32D
+	for <linux-phy@archiver.kernel.org>; Mon, 14 Dec 2026 13:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y1/+MFHS;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hBhSqA0X;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Brxgc7vU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LIFE8AWX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C+EGLfwk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U/GYy9BH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,90 +15,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hNJftowLycP9DBaD1z9S2aDXtt9eQk20+IBcl78IHM8=; b=y1/+MFHSMN0jLDK6GuVF3VhG3H
-	TcmIeNxRA/IX1kSx7BTO14G3LEynPVfOxgDFg7Qk5+FRKjBqoovxsaY1a+PP5i1N0nLQqhxyEJUee
-	J7I1D69tGX3qQG4XC2Hz77wTzuqdub+IMwXNgaiFTbuXKA06XRo/NFRL2hl1JgZwA4sFlsWQbVZvM
-	LLfJnlqsitYW1e4yebBW3AvTkN3/RrPsSPGCSD2eu8qp6sel1QWugXJFfoaY8/Sf3w41hkktsg9cw
-	FE4N63AZ2pNgMdftl8xIhSsf2cFrkNgcgLvmDHKi9LGn9KJE4xf/Ecg7WVmz5RfPPoZ7NbWVuSa/X
-	EGpM4H6Q==;
+	bh=yn0/aiutowbJI3qt3ugKhhwnzgxW8eAz/aP6HachZYk=; b=LIFE8AWXgYJAu72nDl9NhEhl8R
+	sJhYN8LFs3fylWiaNYYy6rwTXNB6aSbSNb0QQJZg4s2udZHJUK+duZ1nwRaPoocs8t+Yr828DEwvQ
+	LaNx+kcy1z9icyZFPDZ/nPpT9MN+2fU6xHtUiqD66fc+XlkUibNIyW/IkNu+LfXsYSlPz9jCRJtYA
+	W3D9L3pVAJNkfY6e38xQy9qghp/jrdWz25Th+rjSsSCq6NBwk+k3DVV96qdHFqbPgWVpABXexbtzI
+	SQ0GrHi7sOoLcx2MSt2m9u9fZc56W//Sv4jeJ0gA10AwT2LIyofH7lNbCSxCVp4vo3P48t9z1DGk4
+	/WvRw5zg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6HP-00000007hfx-1yYp;
-	Mon, 14 Dec 2026 13:39:51 +0000
+	id 1xd6IV-00000007hrG-3zhK;
+	Mon, 14 Dec 2026 13:40:59 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6HM-00000007hfL-2hZM
+	id 1xd6IS-00000007hqp-2wMw
 	for linux-phy@lists.infradead.org;
-	Mon, 14 Dec 2026 13:39:49 +0000
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHJ7L1995007
-	for <linux-phy@lists.infradead.org>; Mon, 14 Dec 2026 13:39:48 GMT
+	Mon, 14 Dec 2026 13:40:58 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHJ7H1079065
+	for <linux-phy@lists.infradead.org>; Mon, 14 Dec 2026 13:40:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Mj0PwxT3mKQqV9WGs2BFzJgwmsFy182J9kFuopYR2+g=; b=hBhSqA0XIWXY2KHd
-	R/Yt0mhzbF8sf3mDWoFMDZvHhy9TBsbustk00gCLjsAb+syDdG9rSwjWP+pbhu/C
-	ns58hhul/b2f0fpE4/c3I78aKtQ/BMmVxzRPeAexiiBLbjUUEESfFRMhYSKPJEUy
-	FTUXpy/si1qr7Zkwl9i0LLpxTZXH+G2SPLwifX5+3p49H+1KuJtiPey81fuiO+Om
-	pIaeKkqfnuqnnCOX5TAe4zAr2+ULO8foKp5VPTWGgzwPRJBsW02BjlxdhnumQcNR
-	DaeMfRw7xPOz0MVLyZ7qbFUwo7XINoYzkM++mSpmmVDZwcJnMdULRXXQg5dGmyCm
-	1z8Zow==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw175s-1
+	1tyeR0JJNa8TK/A0+MuNZgDbaa4TU4RjavFnr8iMNEw=; b=C+EGLfwkaY1eu+CU
+	nFn8S0ayNtuAJ26+zWrf/nMZIso01n8yyVi58papGzBgPmTSOl8p9TefdKmg9nmx
+	o6913hsYbRTq5b3v64iWuYR7mtCUlys4e5ivhV1B5EwLNQf+tNVzVOXtnhMY7coP
+	NBGuBDaUo6PpEUXC0zKp7KCUXDdHJetz3TP9rULtYl67KoCe2An6W3gAY2NeIggc
+	4B3FuuOX+DIOTtwVp3sMudPGYv9guWumYKPnzYP3PgcxOyEV8wAPT7/my5jEumTs
+	kDDJzDSWvjqLFNWJ6zAIGzOB2ccHaOkQP3qfpZ/0PYYbhFXp3pi2sg6Evn2lNLRo
+	zy1pSg==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8grh1n-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Mon, 14 Dec 2026 13:39:48 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5476f5bd009so13165741cf.3
-        for <linux-phy@lists.infradead.org>; Mon, 14 Dec 2026 05:39:47 -0800 (PST)
+	for <linux-phy@lists.infradead.org>; Mon, 14 Dec 2026 13:40:56 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-990758837bdso43582241.1
+        for <linux-phy@lists.infradead.org>; Mon, 14 Dec 2026 05:40:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797255587; x=1797860387; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797255655; x=1797860455; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Mj0PwxT3mKQqV9WGs2BFzJgwmsFy182J9kFuopYR2+g=;
-        b=Brxgc7vUNTWS4wF41rqY1e6j8zi3ntLRm/GYDqUCAI6jECYt22ZkBCtK1yeVufqWoQ
-         fz+2EE8LkSlUO0ubtSZyeO1lwTgoiWwDVVQoAcK96yFNbOwL4AKtW1ORwSsZaOZAvgnW
-         kbcAOGYR8N4aupaQpSI9TCT2iSfFY3zv6LkMoxhAZsqLGMsCrAVcU61kn/kDgqYQCluJ
-         hPwQk1YSuDDTgNCQzYgsFh5OhrXqJBlTPEIcu6UZYUhDAf5aqAs4bKtFgYA0YQmU3qVD
-         6H/4f/MpmbdYI8DBjvioIoog8wOtNDjIs4kR/WUtPNzy5IE8YcagZpzF0OINeLWvrioP
-         qPVA==
+        bh=1tyeR0JJNa8TK/A0+MuNZgDbaa4TU4RjavFnr8iMNEw=;
+        b=U/GYy9BHEDelJ2ABNIqqGyISbctfmYZc5F1isGxbZPBUcDx7kOsO7DmyIss6/DWOza
+         ngYNK7SZLhiOY+SRtjARvCAR13noVaNrRa6t7VLxfh13STFoozmXJiolB6gyzmbLH0zQ
+         Qa8glzht7xuJJzK4++eUgWM1YuvZ5b0VNm89RBWenRYl3o6+9Kd6f8rq3OM7fhy/j2DE
+         fTLjtjl+ZuQ8NG3mATsX5Y2wCdxV+idRwUE0boGYqWtDoSyCUeYmVzB2zJEldVL/CT34
+         rCIzEs6uHVOZRNajvJm9DNeje8a0hpAcOFDcyGGrc78r+99PRxAzRXUU6/6ixuze/M5M
+         XVyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797255587; x=1797860387;
+        d=1e100.net; s=20260707; t=1797255655; x=1797860455;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Mj0PwxT3mKQqV9WGs2BFzJgwmsFy182J9kFuopYR2+g=;
-        b=1t2NGSzhtUauAD101d9uPK4xTn1P0LdtGm/wranUXPX6N5j4iWFwuhzV3KAuY0N2d4
-         timobBFeEI0b4uL2jW4SfXj5CMQHKguqWp2Rpu7Eh5T1EmdfAPIDpUSiU2xMSIDxXr5X
-         cs6dLjF8AqsGkxVn7l3KX+B/p0wO/4bmZcR4d+6qts//M5wObzw228iHOcLPOmFbc0XC
-         pr5Bph1umCfR3Eg1FoiY7qeet5tniZ0j5snpSuh33HOgccbW/ueO6O0BCqlUBsrqg3Xi
-         AjO//+6AJmmCnDP3QxCg9Vtpkzwzz7/H+F/UjMvwY1hbTdYf9oO0H7zwUErPpZiSU4RA
-         gJTg==
-X-Forwarded-Encrypted: i=1; AL+hErGuN8UazqeYq220BIKbugp+h87hGMJ7dlPo9eD9SgN3X3qRsuYq4aRsq8AtDiWk4OmR9tv5Zu56hao=@lists.infradead.org
-X-Gm-Message-State: APuU4Z++l80ilX6A3p7l0ufFQ+J9/rz51qcYHrCwrnSTkU667L9uBBBs
-	ZpcTneI44WLJjWZJxA8F8Ij+XnSnbX0tizG+tENADZRrlQ0QFnyVx9Eccu6MiTmVGFw5er3enhA
-	aESPepaOHTgXoeKST2mTxyoT4ML0ZpuhC5pBnI4izxBF+WxPohmzP23mZ52sfjys+OsEJ
-X-Gm-Gg: AZFdTZdOAkQoost/BCvZz/FfnIqzWJcaaekzBti4mkZl+3gFUt3BHlhGnf9i0g2fa2c
-	d4uFnGA8zcxudCVxnBT+VbpLbDE9b8XA5kt9NKA8rwBnhacSAhjoj6UtSZkmZ8D45gdaWov8l1/
-	BJTZsZpisGRpPrymIx7GRXYi5mUqlu1slo2fPOtiad4zrvXxBhu9iO9T3Y6UU8kw0ws+zsU7h6p
-	d8Z86I9a0PBzjRm1ISce6KQvQCJrg13GnjcN5fzDqct8LhTNYmFPFPm6SjWci2x1c+EIcltvhMq
-	i+wJX+PqSIgRgs4XDzGC1erQiMaT25+uJBpILwRY9jBeDwM+sZ8B76Ja/50heVWqcFIqyiv30Or
-	kqYVGTLKinY8Z8htHQRm99cUGgDaEjlO5mk6OuM7DahfMj8iR/4T6ToqRYAReGP0oBynCzRk=
-X-Received: by 2002:a05:622a:a982:20b0:55c:c4:1f20 with SMTP id d75a77b69052e-55e9fd0e90bmr176523501cf.4.1797255586943;
-        Mon, 14 Dec 2026 05:39:46 -0800 (PST)
-X-Received: by 2002:a05:622a:a982:20b0:55c:c4:1f20 with SMTP id d75a77b69052e-55e9fd0e90bmr176522691cf.4.1797255586191;
-        Mon, 14 Dec 2026 05:39:46 -0800 (PST)
+        bh=1tyeR0JJNa8TK/A0+MuNZgDbaa4TU4RjavFnr8iMNEw=;
+        b=TmYPTB1oyKez6qG8tuFeef+pRbEceBBh3wXZG6MEYrL5+BZG50sT9qY+YTziY8hFey
+         9UlrP62Fe+B1Ws4sShvkPSdNDIk+rYvYtpJTlKHyHWhQG090ZHRCBqUtG4CAEa9p5nAp
+         ox2a/vi4NmYRsfzwMvanxwF38/za9YxdPkoCUm9Phxm8bHfiY+oppN76t+IJLyeXl7Qm
+         UY0A8ThooavwReDfArk+g+WXGb1yZBLjvTI1FtrB95JYmVwyIIrNl6LwrlRI/EV4hShY
+         J/NUPdSJLzaAARc8ySx4oHb2VfCT4ssUvWlDYJcIZ1DBEbEiXeYDJokjMFo7MoAYZscA
+         q5+g==
+X-Forwarded-Encrypted: i=1; AL+hErGbjvKZ4klgKgoGAD4fPgxkwdphS3RYlmGfAP80hG8sqa35E5/by+jSN1mRYlaB6nf8uJ+dawC3KkE=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEtiHZulH2aoTQf/h0Olw+Z1ZreRR+ZVt7BH/oQXUAxfIrjHQ+f
+	GZGRlQxsa2V1r1Zgp8gLESR5jEQA4Tkw3r4bC1En1aektQcYVoR/JMnZu/4wB9PD0lX9gIzro55
+	XZ5ib6UT/K+789BuGazS0RuK/4yYt2l96XuFuLDB+o2cGdGt+XSEzYQ6//FDx9I2DvGpp
+X-Gm-Gg: AZFdTZe6nd3ClSHhi8+a+05MuYDToKCuG5DzyGnEcSehDZCD+IptTZ/jI5mR3tRKlkf
+	9DoSqnvYV/km096kO04X1SYIz8PtU326eCafzQBiowCgl7yc/Ucnw7LxS9cQFETFBlCSouK7pdp
+	GgqtAdd8YyMCRTrzblF5RZR7RNnnRtXB6JlWhWCm0qa1gNaRqt5HkJ/7vmmXP3w1B8mhmZ8w06o
+	8qawpxzzLtVvgpzyJETWUVqsi9wo8Rm7pwO1jutpgZ4NN4/YeO9VWxP5Kv86h3WR7a8fuNFMAQs
+	n5u2NIIL192yDCUI3odrzPySnCQRXmxcxDDrQwG4g33kjgN+v7NxBtjNruIM1M6w4St65MbWg3h
+	cB1eDb1jOXqhEGs7gtHsDqjGpwbd/1j7hVwQfF9zgxj8G9lvNH31ICtoMeuV5ww1x/bkWtO8=
+X-Received: by 2002:a05:6123:5d8:20b0:5f0:4838:5641 with SMTP id 71dfb90a1353d-5f17c83eb2emr3181437e0c.1.1797255655081;
+        Mon, 14 Dec 2026 05:40:55 -0800 (PST)
+X-Received: by 2002:a05:6123:5d8:20b0:5f0:4838:5641 with SMTP id 71dfb90a1353d-5f17c83eb2emr3181387e0c.1.1797255654542;
+        Mon, 14 Dec 2026 05:40:54 -0800 (PST)
 Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40acb9e0csm2054431a12.5.2026.12.14.05.39.42
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017f864asm178409466b.65.2026.12.14.05.40.50
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 05:39:45 -0800 (PST)
-Message-ID: <02a962d3-717a-4ad8-90d7-ab4422de9f11@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 14:39:41 +0100
+        Mon, 14 Dec 2026 05:40:53 -0800 (PST)
+Message-ID: <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 14:40:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/8] drm/msm/hdmi: Add support for PM OPP table
+Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
 To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
         Rob Clark <robin.clark@oss.qualcomm.com>,
         Dmitry Baryshkov
@@ -122,40 +122,40 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-phy@lists.infradead.org,
         linux-kernel@vger.kernel.org
 References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-4-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
 Content-Language: en-US
 From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-4-844fad3d958d@oss.qualcomm.com>
-X-Proofpoint-GUID: 0yOifHQKhmIHhu7TsXa45HxwFHa3HeX1
-X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b1ff1a4 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+In-Reply-To: <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NCBTYWx0ZWRfX6dltT53fa0zj
+ 5dGmbhlBgbLsJ18HHvgzuabgJw0HW8OGNBJB99QW6LBsVjnAAwCFb0M/Yj8aSnBA51CLewuN1Qs
+ ubP11jQUfJl2QzQ0KdtMxdeHCGzqoV+SQTurCB+M8lYh//Nu94KZysL+uglAxwJ7kUpimMH6AjQ
+ GkqTWX9FMirFeZe8I8dHyrPNBWYP+JObv9SOIpNa0ScGTmP639tM4HuXo7I6Iqu6R9PyhMELwVz
+ /JiIMxW/W7n7f6jPVMqtEmSBxL/EnVYgs9xRClV/ZC7MgDBxoZdjuXCfcBmYNP3B/o4rFKNdFOL
+ R+oDH8S2zX3x5k7kTE0gzIUX5+wN29wUufKk1WEJN5U2bijk57vy5FJg8O76HuFu/f8woUVPmhZ
+ B32tyRY7zwQCqaFqV6CEP/yDHmFuSvY4AeUQeMo8koQ0TjKBN5ZrOgd84kvkemAy4DFEqK4Fe0r
+ z7DhkgArcPN9OOLgMHQ==
+X-Proofpoint-GUID: mMmYuHOwBhvyNWbw2TJ6RDUTPYypKlGk
+X-Proofpoint-ORIG-GUID: mMmYuHOwBhvyNWbw2TJ6RDUTPYypKlGk
+X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b1ff1e8 cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=ILMF8DMdDITuNzN3PyAA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: 0yOifHQKhmIHhu7TsXa45HxwFHa3HeX1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MyBTYWx0ZWRfX7iuxXqQ9XWwj
- FjjSymVbWYduQSYYjmbVF3zxXW+vapKHzf507GIzz2esWZn9VfD9LuicN8XzkLq/+Gx8z873eKq
- bKE/bC5nUHh+6EedVqGnjtiQyrLcl6f4o/ddUwyHUv8FyzBBJy+P9+R2UE3ROp6NCNbZLvwppsZ
- ln+wfhCPVN1dtfGAlwPsE1SW1UrMRepz44nY4T1Rv1vkdp9SmoQR2+WzQhT/yVOmTfowbPMgl07
- GwZMczWLGfCpg1sPqtrVBcQPSbQ/v9RIJwXScaiMo9RM29tBOdte0Q8mRa/c+yTigWc7uVuPU7Q
- cC03PQjZR1pIgtVUgXtCmxDezmq3fwQ7UIH41XE65Gb3JS18SihDhbn9hYGyRfR/Y1u0MMtPNGa
- nsx8DE95aAK6MZbgSUIjvqEWhFGj3WhnHmSQC7DIDADX62GrTRsDnQ8f9DRrsSH288H2dx0gzLu
- QakYMsqBXIIxnfQ0X3w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MyBTYWx0ZWRfX5gL8gTEQ50ic
- kc7g2O6CY/wir2iNGmOf29XYLhJyQiccg+HUcOZRUGE4WJ2UZWWlg/KDlSDo+RDoDmLoRmlQWV7
- vt6QkGodXPL+yG04EeydweAWcy15dHs=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=lDNFIr9-XEEE9IdrTwoA:9 a=QEXdDO2ut3YA:10
+ a=TOPH6uDL9cOC6tEoww4z:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NCBTYWx0ZWRfX1C1axdfQ7s19
+ nsIUPIYgWlX9WvPYO2wdniHVAvsqKNMIejmDXrKAPI/49asfJGPFi5I5evvjWXnXkDtHi9S0yZY
+ gnRdsCmxGN/j9gJ3X302etTLcF5wJQk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
- impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140053
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140054
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_053948_703202_8BD9A9DE 
-X-CRM114-Status: GOOD (  20.61  )
+X-CRM114-CacheID: sfid-20261214_054056_760748_073F9E17 
+X-CRM114-Status: GOOD (  11.80  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -178,65 +178,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/7/26 6:00 AM, Krzysztof Kozlowski wrote:
-> Allow scaling the domain rails with PM OPP, which uses the pixclock
-> ("extp").  This allows proper votes depending on requested HDMI pixel
-> rate.
+> Qualcomm Eliza SoC with DPU v12.4 comes with HDMI on INTF_11 with
+> additional INTR registers.  The device clocks look different comparing
+> to last variant of HDMI from MSM8998.
 > 
 > Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > ---
->  drivers/gpu/drm/msm/hdmi/hdmi.c        | 12 ++++++++++++
->  drivers/gpu/drm/msm/hdmi/hdmi_bridge.c | 10 +++++++---
->  2 files changed, 19 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.c b/drivers/gpu/drm/msm/hdmi/hdmi.c
-> index 6c41d064b440..ca3966b17a53 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi.c
-> @@ -366,6 +366,18 @@ static int msm_hdmi_dev_probe(struct platform_device *pdev)
->  		goto err_put_bridge;
->  	}
->  
-> +	if (hdmi->extp_clk) {
-> +		ret = devm_pm_opp_set_clkname(dev, "extp");
-> +		if (ret)
-> +			goto err_put_bridge;
-> +	}
-> +
-> +	ret = devm_pm_opp_of_add_table(dev);
-> +	if (ret && ret != -ENODEV) {
-> +		dev_err_probe(dev, ret, "invalid OPP table in device tree\n");
-
-ret =
 
 [...]
 
-> @@ -30,9 +31,10 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
->  
->  	if (hdmi->extp_clk) {
->  		DBG("pixclock: %lu", hdmi->pixclock);
-> -		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
-> +
-> +		ret = dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
->  		if (ret)
-> -			DRM_DEV_ERROR(dev->dev, "failed to set extp clk rate: %d\n", ret);
-> +			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
 
-If this fails, we shouldn't continue
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
+> @@ -206,6 +206,21 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
+>  		MDP_INTF_REV_7xxx_INTR_EN(8),
+>  		MDP_INTF_REV_7xxx_INTR_STATUS(8)
+>  	},
+> +	[MDP_INTF9_INTR] = {
+> +		MDP_INTF_REV_7xxx_INTR_CLEAR(9),
+> +		MDP_INTF_REV_7xxx_INTR_EN(9),
+> +		MDP_INTF_REV_7xxx_INTR_STATUS(9)
+> +	},
+> +	[MDP_INTF10_INTR] = {
+> +		MDP_INTF_REV_7xxx_INTR_CLEAR(10),
+> +		MDP_INTF_REV_7xxx_INTR_EN(10),
+> +		MDP_INTF_REV_7xxx_INTR_STATUS(10)
+> +	},
+> +	[MDP_INTF11_INTR] = {
+> +		MDP_INTF_REV_7xxx_INTR_CLEAR(11),
+> +		MDP_INTF_REV_7xxx_INTR_EN(11),
+> +		MDP_INTF_REV_7xxx_INTR_STATUS(11)
+> +	},
 
->  
->  		ret = clk_prepare_enable(hdmi->extp_clk);
->  		if (ret) {
-> @@ -62,8 +64,10 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
->  	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
->  	struct hdmi *hdmi = hdmi_bridge->hdmi;
->  
-> -	if (hdmi->extp_clk)
-> +	if (hdmi->extp_clk) {
->  		clk_disable_unprepare(hdmi->extp_clk);
-> +		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
-> +	}
-
-Can we keep the clock lifetimes bound to the runtime pm state?
+cf. https://lore.kernel.org/linux-arm-msm/112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com/
 
 Konrad
 
