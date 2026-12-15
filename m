@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7C4606A682
-	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 13:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB10B60A261A
+	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 13:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2oy1OFeQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoyxGsXW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r5PytZIm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/Un+qd4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7ukvgplTRLh6Xs9UEvamqICJugHvLJqnVZuBTXG0hMk=; b=2oy1OFeQQMU7lu6eTWnrSClqiv
-	yacBMPS/ruu9Z2B5RpnZ34XGzyghHGI/q260RjTXyp/1H17dfwkgNXWW9Py8ptG7UGALCv70BI+ag
-	TmyfM9nrCvr6Kjrc5RgRbP/Zr69Ff+X/xtu8F+2V47WHdmK9FP79jX93v82gkjz7bbcljx7RX6L0L
-	bFLwwXRPO5NqQ5QfI2/T2veMqgxeIuRlQ+Dt3JBJt3jpt3EY4/zVLC2SpX2Dz2ZX7gcw3w1MlkjBZ
-	u5BPpjtvodt2I8OARJpUFdNyhUgxHFMBNE8sN31iCEIsRDA2CTOhltdxQWcJsh7r0EvaCCy6mwy1m
-	35Q636/g==;
+	bh=lc/v4YMfjUiEj1EU4QPb36ptETuEP3BJsffCewFO9EE=; b=r5PytZImArNL2o3dI5p6NKz854
+	35Q0aHthRUaO1p+YOGXNE73gMxgsPcbHwf4+TwwtJIRj0cKBEu546XJqIU0mScX/k+jdfEtA5JQa/
+	UiQdieXbDFtrpjw6ge0uNTtNUXQ5qUE377etreRzLSFdSNXHrE3jbznIgvvOaDX17k+PbYV4772hw
+	i6T1Rsp0qtbfPPURHCMsNWujtIMMAsTnQmymrvozWbMhKBSXdlkVQ0E7C3joV+3b/F55If60mZXn2
+	m1qpnC5TmSY/eItWaXLiDIqG+p8Pry/rKXZ9OvahNZauacAqJ87g4SO4AngGmlBRm8m4LtGh3Y8im
+	FowM6LvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZD-0000000AdRz-4A9s;
-	Tue, 15 Dec 2026 13:27:43 +0000
+	id 1xdSZg-0000000AdoV-1C0P;
+	Tue, 15 Dec 2026 13:28:12 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdSZC-0000000AdQI-0ZIc;
-	Tue, 15 Dec 2026 13:27:42 +0000
+	id 1xdSZT-0000000Addx-1ZOZ;
+	Tue, 15 Dec 2026 13:27:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 98A654004D;
-	Tue, 15 Dec 2026 13:27:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4C7DD1F01567;
-	Tue, 15 Dec 2026 13:27:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 2281044DF6;
+	Tue, 15 Dec 2026 13:27:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C90141F00936;
+	Tue, 15 Dec 2026 13:27:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341261;
-	bh=IiUI/Lh9z8Gye/0SSFx7OBec3KN17sglqbxRnKDk+t0=;
+	s=k20260515; t=1797341279;
+	bh=kH0WTpiF2h7YXcH+L6OnavMULzgnqoXFAuYAIzhpvjk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eoyxGsXWqpvd/ClE4JjHP6oJ1mNxdnHbu0/B+4yT8K0SELOaUSmVKxdStY4wHv+Xn
-	 HLrPSRXIKKgYyxMm3bM++vDGDqlp7KPljWvA6YtzzkTbbEg9GRbBtSVVsjnyNF2i6r
-	 aKiR8kjSWAOvbIZqEtCk7wMREIsgrMHO+5vcMwX5zTxtXzZ/QNqR9vgagNWl+fGcJq
-	 VUWxEx18/Eaj5iUqH0184wyrOFMoKDNe2PtQgZ/moQ/X/RU9gfICnQQ5n4UWRSxOxh
-	 X3iWoyrTvfTdkbDJBoJZ81SaWhAEMR7bZm93J/tJ8ep1aBhSR6SIS/ZXCBY2km8EwS
-	 81qbr3EHSd6Jg==
-Date: Tue, 15 Dec 2026 14:27:37 +0100
+	b=i/Un+qd4ijuH9ajLdWWuxunmBnUuJka/nzjmzEd3y/9Dh/y/E/06mP3929W/oJ58e
+	 fvUFtQFJshrGLuaOMGcArnZdiOXre1Txdcg6DNgtRgvLqD0PU2BGO7/0fgxqpPBIZ8
+	 CeYEWb78+aJ4ZHK5H3W0f8KtAN2lH0l257JVSRxWhd04FbETbQn8/4TdMy713deEV/
+	 77dmslMz8YNeoJrjmP0YWe3Qh/ExITtMiGfyr9m11Yk0xuaUkqSBYGGMwMIDheCzZY
+	 XmJK05lPPJoMfxpiD49EshGig1G4rhhn/tD+wkJTX9rtBveLbOgq4t3mC0tXflk4Di
+	 PrEKxKq/ttIog==
+Date: Tue, 15 Dec 2026 14:27:55 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -66,14 +66,15 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
 	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 09/22] dt-bindings: crypto: qcom,prng: document Camano
-Message-ID: <l3wgxodckppaul6n3bijinsvto5xezdqhpacxhfs2s3bz4g2qz@xrw47vrfwsqu>
+Subject: Re: [PATCH v2 07/22] dt-bindings: nvmem: qfprom: Add Camano
+ compatible
+Message-ID: <xts3flfbcvxo5dlfaywb2rmvlg4nzi42xpkjpk5xm5mst7zg74@merprs574orf>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-7-05cf157bf454@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-7-05cf157bf454@inferno0230.in>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,8 +94,8 @@ X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 11:06:27AM +0000, Aditya Choudhury wrote:
-> Document Camano SoC compatible for the True Random Number Generator.
+On Mon, Dec 14, 2026 at 11:06:25AM +0000, Aditya Choudhury wrote:
+> Document compatible string for the QFPROM on Camano platform.
 > 
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
