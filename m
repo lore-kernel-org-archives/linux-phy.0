@@ -2,50 +2,51 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340DB606A32E
-	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 18:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C52B606A336
+	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 18:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gZ9SlRS9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=vs7MicMM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wevF5FSQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=BQ6qccjm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sg/pohMvVpgDpakh0LX79C/nc7ECuLs8X/anxg/OlJE=; b=gZ9SlRS9Hg37aSDwpF1y6wmqnL
-	dCGK1EAKaUK4ktdAk8Vqt8O2oU+0GGm1RhYW29Dg2CbJLk1keNwvhIw+fQj4A2nVA/ud2gXOpeZgu
-	Ls9yXDDWxzgEIMRRPXGDdwtw06xzt8Hs24Bgq6AoYQKoBYZ2UK8XnqwnJ96GqnEGPiCIK01oSztH9
-	YLY3+JD1hlX3sx2ocVlezNdKeNqzAPm8iD2qPQ0u18m3du7iFOg+3y17uNItg550tQ5kvBNNEi1is
-	d5ZfTdT+JBn7iq7kwYKycPIa4Hnub/W1ruUXj3QjLFnPGNZKj8YTexyhilaAavbKElZQ/algDwDsm
-	gFf+qu+w==;
+	bh=BwyqaeIM4Z61sTKSQGyAjhEiQhl1TT2Qq/4+oHuY7nQ=; b=wevF5FSQ2dtA1lvVgSwv0lGdNK
+	4bzP2m2xJnE/0+ir9CD0W24+42Q96q/Hxw6PxOb7ys2CeEYLSEa+2dWIjgPpXRUI77JSTwBHJzHgd
+	8XwEJYLL0QF0MyxbspPYuUIOt1Hb+vSNEorZil1V6mKlpDDXvYU4wzCPTdgu8lkYkTQ3vV5dEi3uW
+	Am7vj7lprtZKSC9uGjfL2MjlIEuvF7Vb9sH3rDjRg5JhRNIKaxPXWm+He2V0Hw0X8hozGkmm/+RGV
+	WXwa3VDgJosFfZp/pYPR3YIku/q4BRxtpl1Bac7160WjYHOoPP1nAtjsVRah1NwokERlmgRn6wTRE
+	BINdjLQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdXYs-0000000BOqQ-3HHg;
-	Tue, 15 Dec 2026 18:47:42 +0000
-Received: from mout-p-103.mailbox.org ([2001:67c:2050:0:465::103])
+	id 1xdXYv-0000000BOrr-3gux;
+	Tue, 15 Dec 2026 18:47:45 +0000
+Received: from mout-p-102.mailbox.org ([80.241.56.152])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdXYp-0000000BOpR-44Me
+	id 1xdXYr-0000000BOpb-1AFA
 	for linux-phy@lists.infradead.org;
-	Tue, 15 Dec 2026 18:47:41 +0000
+	Tue, 15 Dec 2026 18:47:42 +0000
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jpmJ42T2BzKmCt;
-	Tue, 15 Dec 2026 19:47:32 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpmJ73hpFzKqWR;
+	Tue, 15 Dec 2026 19:47:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797360452;
+	t=1797360455;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/vXWVHKO65jCXZHnLf4dxlCqwn8qoMwSej/pttkFWNo=;
-	b=vs7MicMM83Y4Ey9i/4iUKqBSMRen29tM6dOrtSSl3KR74uCFHMbxs7kgrIH0oKf3OokEJw
-	aWFJ1EJcoToydU9V15+TyuXwfnvVqUMGteUUomRjN2nWuuo03XGkGvceRL3A/LvVDuR+mT
-	iNo7G7YDHaTqgVL/Z1fQ/EBbKiN5CBQPFwsWe9RLiu+ABGRgOkHxCQRgFWSEAFfbjMvs8V
-	cpaKk4rnSFQzRGs6JAgq4B8I7MxzT+rsFB9MWhkvnAfU5H9x7pYMnDy2uSb5wifuwBB68Y
-	lJNl95g3jCVhpvRdKBWSLMFjEYtM+L4Dwc2/G8YqdCYs65chLMjuGh34p0SllQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7BKiAQ5bcWE2bAGTKwN44ohFmQtMWklTD1VCc6bavlI=;
+	b=BQ6qccjm2PxaNjkyW3ckBF59GoWbJD2T5JbVG2rbvsmaUJUJkFjwLMP2ChfRHLjlHt6V04
+	0trM70TRchEWjKtclBulTfvPn0lQ8jNDwizrWbwW3hzg3YurfeAW4lFsBzIoOrkOLy3xRL
+	TOhPeyD0VanbeJ1aQ7o2Gc/oohT8D+UNDPu2ZpTwgzT45T8lR26ZjszUn7MiWAk0JrpRnQ
+	J4EJ/ICfJMdQQhtBU2LwKYn2lj087uhBLjHpJn1zr4nz4MnO1qDnFyKIJ8O44IHtl4EJlq
+	vq6ZmtKQ/HNtW9IbJIl2JjJyad3n5T5hdDCEqnG2zAWadYBngv2hdSSEmk6FIw==
 From: Marek Vasut <marek.vasut+renesas@mailbox.org>
 To: linux-phy@lists.infradead.org
 Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
@@ -69,18 +70,19 @@ Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v4 0/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
-Date: Tue, 15 Dec 2026 19:46:20 +0100
-Message-ID: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+Subject: [PATCH v4 1/3] dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car X5H
+Date: Tue, 15 Dec 2026 19:46:21 +0100
+Message-ID: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-ID: ede63a09e3eb27127ed
-X-MBO-RS-META: 9k8bjy85zzc15n7j6si3ynk3frywxq9m
+X-MBO-RS-ID: 998c1f1d07fc9c4a861
+X-MBO-RS-META: 1c47gitzb515iujf99m1pkjjzyh9bsow
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_104740_160792_2BF35691 
-X-CRM114-Status: UNSURE (   8.66  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_104741_472541_76258AA6 
+X-CRM114-Status: GOOD (  16.66  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,34 +96,20 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
+Document Renesas Multi-Protocol PHY present in R-Car X5H (R8A78000) SoC.
+This is a multiplexing PHY block with inputs from five IPs, and outputs
+to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+The inputs can be multiplexed to the four IO blocks as needed.
 
-Marek Vasut (2):
-  dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car
-    X5H
-  phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
-
-Thanh Quan (1):
-  phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
-
- .../bindings/phy/renesas,rcar-gen5-mpphy.yaml |  150 +++
- Documentation/driver-api/phy/index.rst        |    1 +
- .../phy/renesas-rcar-gen5-mpphy-firmware.rst  |   33 +
- drivers/phy/renesas/Kconfig                   |    8 +
- drivers/phy/renesas/Makefile                  |    1 +
- drivers/phy/renesas/phy-rcar-gen5-mpphy.c     | 1057 +++++++++++++++++
- 6 files changed, 1250 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
- create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
- create mode 100644 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 ---
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Biju Das <biju.das.jz@bp.renesas.com>
@@ -144,7 +132,180 @@ Cc: devicetree@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: linux-phy@lists.infradead.org
 Cc: linux-renesas-soc@vger.kernel.org
+---
+V2: - Clarify clocks, power-domains, resets, which part of the PHY they control
+    - Drop no longer necessary renesas,num-lanes, the lane count for the PHY
+      purposes could be inferred from the PHY mode
+    - Increase #phy-cells to 2, to discern lanes in ethernet mode
+V3: - Reorder phy-cells below reg
+    - Add description: to phy-cells
+    - Switch renesas,phy-type to uint32-matrix, document and constraint its fields
+    - Expand renesas,external-ref-clock description and add constraints
+    - Expand renesas,output-repeat-ref-clock description and add constraints
+V4: - Rename and reorder power domains and resets
+    - Describe two clock, the module stop is now handled via power domains
+    - Update example to match hardware
+---
+ .../bindings/phy/renesas,rcar-gen5-mpphy.yaml | 150 ++++++++++++++++++
+ 1 file changed, 150 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
 
+diff --git a/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+new file mode 100644
+index 0000000000000..a4927dbf8d121
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+@@ -0,0 +1,150 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/renesas,rcar-gen5-mpphy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Renesas R-Car Generation 5 Multi-Protocol PHY
++
++maintainers:
++  - Marek Vasut <marek.vasut+renesas@mailbox.org>
++  - Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
++
++properties:
++  compatible:
++    items:
++      - const: renesas,r8a78000-mpphy   # R-Car X5H MPPHY
++      - const: renesas,rcar-gen5-mpphy  # R-Car Gen5 MPPHY
++
++  reg:
++    maxItems: 1
++
++  '#phy-cells':
++    const: 2
++    description:
++      The first cell is the PHY ID within the MP-PHY, the second cell is the lane
++      within the PHY (applicable only to Ethernet).
++
++  clocks:
++    items:
++      - description: Bus clock
++      - description: USB suspend clock
++
++  clock-names:
++    items:
++      - const: bus
++      - const: usbssp
++
++  power-domains:
++    items:
++      - description: MPPHY common part power domain
++      - description: PHY0 power domain
++      - description: PHY1 power domain
++      - description: PHY2 power domain
++      - description: PHY3 power domain
++
++  power-domain-names:
++    items:
++      - const: core
++      - const: mpphy0
++      - const: mpphy1
++      - const: mpphy2
++      - const: mpphy3
++
++  resets:
++    items:
++      - description: MPPHY common part module reset
++      - description: PHY0 reset, and if Ethernet mode also XPCS 0-1 reset
++      - description: PHY1 reset, and if Ethernet mode also XPCS 2-3 reset
++      - description: PHY2 reset, and if Ethernet mode also XPCS 4-5 reset
++      - description: PHY3 reset, and if Ethernet mode also XPCS 6-7 reset
++
++  reset-names:
++    items:
++      - const: core
++      - const: mpphy0
++      - const: mpphy1
++      - const: mpphy2
++      - const: mpphy3
++
++  renesas,phy-type:
++    description: PHY multiplexing configuration for each PHY within the MP-PHY.
++    $ref: /schemas/types.yaml#/definitions/uint32-matrix
++    minItems: 4
++    maxItems: 4
++    items:
++      items:
++        - description: PHY mode (PCIe, USB, Ethernet)
++          enum: [2, 4, 7]
++        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet 0..3)
++          minimum: 0
++          maximum: 3
++
++  renesas,external-ref-clock:
++    description: |
++      PHY external reference clock select for each PHY within the MP-PHY.
++      In case PHYn clock input is supplied from external pad, set position
++      n to 1. In case PHYn clock input is supplied from repeated PHY(n+1)
++      clock inside the MP-PHY, set position n to 0.
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 4
++    maxItems: 4
++    items:
++      enum: [0, 1]
++
++  renesas,output-repeat-ref-clock:
++    description: |
++      PHY repeat reference clock select for each PHY within the MP-PHY.
++      In case PHYn clock input is tied to ground, and PHYn clock should
++      be supplied from repeated PHY(n+1) clock inside the MP-PHY, then
++      set position (n+1) to 1 make PHY(n+1) repeat clock toward PHYn
++      inside the MP-PHY.
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 4
++    maxItems: 4
++    items:
++      enum: [0, 1]
++
++required:
++  - compatible
++  - reg
++  - '#phy-cells'
++  - clocks
++  - clock-names
++  - power-domains
++  - power-domain-names
++  - resets
++  - reset-names
++  - renesas,phy-type
++  - renesas,external-ref-clock
++  - renesas,output-repeat-ref-clock
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/renesas,r8a78000-cpg.h>
++    #include <dt-bindings/power/renesas,r8a78000-mdlc.h>
++    #include <dt-bindings/phy/phy.h>
++
++    phy@c9a00000 {
++        compatible = "renesas,r8a78000-mpphy", "renesas,rcar-gen5-mpphy";
++        reg = <0xc9a00000 0x100000>;
++        #phy-cells = <2>;
++
++        clocks = <&cpg R8A78000_CPG_S0D8_HSCN_PCI4>,
++                 <&cpg R8A78000_CPG_USBSSPCLK_HSCN_PCI4>;
++        clock-names = "bus", "usbssp";
++        power-domains = <&mdlc_hscn R8A78000_MDLC_PD_APL 0x68>,
++                        <&mdlc_hscn 3 0x64>, <&mdlc_hscn 4 0x65>,
++                        <&mdlc_hscn 5 0x66>, <&mdlc_hscn 6 0x67>;
++        power-domain-names = "core", "mpphy0", "mpphy1", "mpphy2", "mpphy3";
++        resets = <&mdlc_hscn 0x68>, <&mdlc_hscn 0x64>, <&mdlc_hscn 0x65>,
++                 <&mdlc_hscn 0x66>, <&mdlc_hscn 0x67>;
++        reset-names = "core", "mpphy0", "mpphy1", "mpphy2", "mpphy3";
++
++        renesas,phy-type = <PHY_TYPE_PCIE 0>, <PHY_TYPE_PCIE 0>,
++                           <PHY_TYPE_XPCS 2>, <PHY_TYPE_USB3 1>;
++        renesas,external-ref-clock = <1 1 1 1>;
++        renesas,output-repeat-ref-clock = <0 0 0 0>;
++    };
 -- 
 2.53.0
 
