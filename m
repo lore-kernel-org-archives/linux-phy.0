@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F67B606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F8C606A680
 	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 23:00:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yMeA1DHR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UI+BNA68
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D1OF2VKDAiUrtJP3W49/hbMRfeAegAkcTzwCuFk/+s8=; b=yMeA1DHRlGLW+86XGRSCcTMERR
-	RoNDwAqK7FLilihAMkVKz59UCgzeWp4gjW6abYHfT+EAEvvdKGFVHHO2H1rxhw9ZHyMLzciQS9E44
-	ftN4qoUJlMjP/bZYcYuGkENHtZyx5EEMbVZkoEcsjRuB9E9t1IWmwjJ6D2yTwiPnXjx9pV1WOJ1KU
-	So7/qk20AMvzieSXMFyEPaez9bKqTCsEVkzGex2W3vqEFYsIAdX3m8ePjbEsfdxd3sbnlISGYJXI1
-	AIFRkegBDDz0EsnYqmHkuQJB4xlbgFbkCGhTi8DSMy+e+muOyjrlgUF41b0Y/jwc1VwlM52UEkM1K
-	fqj6h6Ew==;
+	bh=91BLmEZH2G4gFH8ePEoJrJyr4UD8YpfFMDKJUjT5e8Q=; b=UI+BNA68LWzjg/44+eLtL20rN+
+	a1l33FpIOjhj25h8DWpLKyu2/fRhE1DiK8BqYzuCwoFKRLit59SauHFGe2W7S4Axa3D+eE35pt7rV
+	BQJ2ZF1UO/5ciD1hpcnAxZH77iBIkTdS9wVsxRdI7pET4uB8+rq8qE5gDYntQSR+MftrbDYpo1Og7
+	ozQ8+94F9c8pOL3+NZ/pRjZ5nO7AFECZQf9hhg8BUyAZo27B9cw5npj1pUGl/oVjNBmO0SdKnbNjN
+	ez0+WGUktqobhET0XO+EizFtUBFA5ISgkjN73AmAjmjbizwxtZYyTZp3TBTZwYlFhq56ZA4/S9b6/
+	t/LfkJFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbVn-0000000Bn0q-0Ksm;
+	id 1xdbVn-0000000Bn1P-1DPD;
 	Tue, 15 Dec 2026 23:00:47 +0000
-Received: from mail-wm1-f43.google.com ([209.85.128.43])
+Received: from mail-wm1-f52.google.com ([209.85.128.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbVi-0000000BmxJ-3a4Z
+	id 1xdbVl-0000000Bmy5-0tyB
 	for linux-phy@lists.infradead.org;
-	Tue, 15 Dec 2026 23:00:45 +0000
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso11790405e9.0
-        for <linux-phy@lists.infradead.org>; Tue, 15 Dec 2026 15:00:42 -0800 (PST)
+	Tue, 15 Dec 2026 23:00:46 +0000
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so9827515e9.2
+        for <linux-phy@lists.infradead.org>; Tue, 15 Dec 2026 15:00:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375641; x=1797980441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B7rpA7njQKURl44FQQwpfathblfyZgfxFzYH4IMuW3Q=;
-        b=h5u8Cs6J9ujn3EABMW3cIxbJzCYv4i4gG7hsa1BmiF/XeJP2f4IB+RpeXpMApIYsU2
-         Nn7F99J+I1nvWaP88xbjeOOgaShygRx+ojAogz3DX5TG0Cpc03cZxagStFlgknVI8u6F
-         /V6VFRHSYTG5WN4SsBqG8/vXlJHvwZDQ8u0f/Uj/+/O0K3XGeHbiYW0pdQvCx1XX6gUW
-         6BmgUC2FjvhWgCrDYXQXbzBAJAclutjF5pupKFVLj1tqDCzDW/Tk6swc1bQ5hlc4YO/O
-         6RyE2Dw6fCk03OGyPHr1Za+FzSOb/uNPuyZq7CzNDrIqKQXEzqNpRn+dArtNmfXtTHhM
-         5skw==
-X-Forwarded-Encrypted: i=1; AL+hErEeaXntTRxyKE7IxHthrSbcYYiybWpoT8NjyEEAIKAfN0wFwl8HY364Ya0dhb1fwXok0R11IwJ7yGg=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGqGb6ThN8WfmY4dVVENQ9IsGZmVUIG077ps6nUkQxMFaOlOwBN
-	/78KUe2LAZqynFInHvQBU9dMMOOCQL0g/lRxqKBz+q1GdMg9qnNRqfkS
-X-Gm-Gg: AZFdTZc2TQhtgVW+H7j5FbbRYM8ugwyFvAEecY+8lbjLVkKI7m6ak7iTAEAE060utT8
-	NXyc5djDtFyp6vABuYf4KLGAdixhnIpO6/+hYuWoAkZj8pKnGzvKavcVi+Rd69beM7hKGa0gTbd
-	WI1WS3oOf6cKY/6KHyxnCox8k19WtlgQj7rZRFuF2q2e5163GCic8YMSfKkY/jUPHb9BiBURV3H
-	6rU4EUJNeOD3XUOa78wb5lwQYElrt6POczkL/E3sTsMZuyGLSsm9NgzDghsPS8hDITZWwSebWXD
-	WQ9mCw64DSFQaS3k+jgkIMKn359VL34DP2une5d+CkHosUTm8QI3OSqs3CWFfdRqeBVPLYJzLcI
-	rFDWS/doVFB3xrB9JLCNaM8EVLbgKyNFBwWqIsKNoei7V/eylgtqtIr1P/dvi4OuXn85Y0mCiYs
-	P1bEMUXAA3/8HduWE7AbdC1TKz+Abj9Uh6iogvn5TY9f7hCagWEOUH6FwM57JixqQxlioq6LheP
-	xu5VfhvOpmP5eabNGFTfOZ3ieVpT+DBVHPPTnrxuplOAvePPmPjFML1HFteDp/x4jNU3I6e0rAS
-	SI35E3XUoKRs8bo6CfhKzeKCg8HYREM8wNCOsSgIJxQsm1AGcO23AP43jkbq3SQttvab53XV27W
-	pS0SNAY+hmEeQHWK8uIs29vZs
-X-Received: by 2002:a05:600c:628c:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bd936c957dmr7782205e9.28.1797375640813;
-        Tue, 15 Dec 2026 15:00:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797375643; x=1797980443;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S0H3bACtMkLRgFPlcOi/cMxnTD1/eHJ/sZ+tYZseQRE=;
+        b=uS64o5RIO6/1eMk4DVjgYrZ0unwBlYidpUPFwJgjsJMRk3HnEOzAWctURmWfqczE+V
+         vlNQqAPCXw4cYklQM+uAUgwNGjMcVT8KUcyGNvYwfauBeGpKj1pDm0ptHa8p9PBplsh7
+         aHzUHv1PFOV1mABCdAf0z++r3bZKvfggxafpD89xcHJiHrggMw6SAYbE8rT4pupbgTZR
+         4szrggBv2Q1/ygtrew1Yg8krjR8yiIiVXhs53rpk+CZwxZB2tt8DMyce7wHXmV21FH1J
+         +Mq5DQZQ3u5TvTKnqVPt5ERDb2xH2kKG3kaHWOQBLQM0XzapakHqjM8UXm+SdU/dzzIZ
+         i0jA==
+X-Forwarded-Encrypted: i=1; AL+hErEcJ2r2viGyprFoVUh4EmmugpAhMt3+nAU9NwuWhlO+/ZxCHmR3wSpioa/LkeF7TtlpLISXhOhjPM8=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHNuFmeXyeaFfhEH7e9Fbe7lDhEjX05PZRQzCTK972mguSRNHng
+	l/3NqFASIUFupFO0NCcKRFffaWicq6peOwPed1SDuFsEtZ9Tp4g5BjT4
+X-Gm-Gg: AZFdTZepBppWJCtmd9R+N9GJE/rAtsolXETqrCuB+L0xqn0ud4Py3EQR2jm1q0CzWSa
+	MOthwcfEB0CtMj9y4mqpSD5fhFuXVxs23xy+Lv7K5xyeu33D1x0K6hg6Y2ZoQyj14MzMprIamRc
+	DVppk7Xujf+aPyY2vwU5wKv+9sKKPsKuuUBJLoQdslfFQV+bAx+IXEWfHWjGdgvVpZ9iWmXr6gj
+	/39JfT22FgfXnJ6S5EvLx5KqYxXH15n3aLF4qmPPoC/UiVj0KNPv/KS+2q3D+bjHdoQygC2B9AL
+	d7sW0aq5djUa12z0zgvIlZl2zqNzc3948Zi0d8rOLSn8GedkswFlsw/+GDPcgls5o+Zidd8DUNW
+	tCRUePU4eCYN4FYsG4KbLwUGyiatDnyAfYyV6qIcwcigU5kwBLRCbpI80G/+X7ZlPOlJTB7RgYt
+	NvbMfD/ISGwALzgJoO/KBuPoOg8gdXRwMwrnl2HBkuKEtuXADgUDkTzEqSeQ9O2w1JZCQQUf/Qt
+	tOkjTlp3jenit0YDk4QICRwwJdTVWlkccU/1ZlUAwJjCcXbSsVsaCSYr6Li2oPo9cEt9kMVU6R2
+	EGRG/tEz2YkBm/jwA6p86fIBnRz4v8PxLEBa7brKuwvbmwX8tRLRrZCr2DLLOgD3AcZkFvSC/xA
+	7QUN4TCt70TFiDn4hp7aIyx+a
+X-Received: by 2002:a05:600c:c4a7:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bd936d1796mr8378385e9.28.1797375643299;
+        Tue, 15 Dec 2026 15:00:43 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:00:40 -0800 (PST)
+        Tue, 15 Dec 2026 15:00:42 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -85,15 +85,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 0/7] PCI: meson: add PCIe support for the Amlogic T7
-Date: Tue, 15 Dec 2026 23:00:30 +0000
-Message-ID: <20261215230037.460215-1-tanure@linux.com>
+Subject: [PATCH 1/7] clk: meson: t7: keep the memory controller APB clock running
+Date: Tue, 15 Dec 2026 23:00:31 +0000
+Message-ID: <20261215230037.460215-2-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215230037.460215-1-tanure@linux.com>
+References: <20261215230037.460215-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_150043_541580_5642E9CC 
-X-CRM114-Status: GOOD (  18.89  )
+X-CRM114-CacheID: sfid-20261215_150045_269667_5617BB40 
+X-CRM114-Status: GOOD (  11.83  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,90 +109,51 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This adds the PCIe 2.0 x1 controller A of the Amlogic T7 and its PHY,
-and enables the M.2 M-key slot of the Khadas VIM4.
+The secure firmware accesses the memory controller registers through
+this clock, for example when it opens a DMA window for PCIe.
 
-The T7 PHY has the AXG registers but no separate analog PHY, so the
-AXG PHY driver now treats the analog PHY as optional. The controller
-is the AXG one, with one T7 difference: the memory controller drops
-all DMA from PCIe devices by default. An NVMe drive enumerates, but
-its first command times out, because the data it writes never
-reaches memory. The secure firmware can open a window for PCIe DMA
-over one region below 4 GiB. The driver opens it over a restricted
-DMA pool from the device tree at probe and closes it on remove, so
-all device DMA is bounced through that pool.
+No Linux driver claims the clock, so it is switched off at the end of
+boot. The next firmware call that touches the memory controller then
+hangs the whole board.
 
-Patch 1 is needed for this: the firmware reaches the memory controller
-through its APB clock, which no Linux driver claims. Once it is
-switched off at the end of boot, the firmware call hangs the board.
+Make the gate read-only, as the S7 driver already does.
 
-Open questions:
- - The window is opened with raw SMC calls (0xb200e023 and
-   0xb200e024), not through the meson_sm firmware driver. I am not
-   sure which way is preferred.
- - Legacy INTx interrupts get lost, so the driver relies on MSI.
+Fixes: fab4d651b592 ("clk: meson: t7: add t7 clock peripherals controller driver")
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ drivers/clk/meson/t7-peripherals.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Patch 5 conflicts with Igor Velkov's "PCI: meson: Add system
-suspend/resume support" v2 [1], which moves the PHY power-on and reset
-from probe into the host .init callback and removes the err_phy label.
-On top of that series the resolution is to keep both new includes and
-return directly when opening the DMA window fails:
-
-	if (device_get_match_data(dev)) {
-		ret = meson_pcie_t7_open_dma_window(dev);
-		if (ret)
-			return ret;
-	}
-
-I can rebase on that series if it lands first.
-
-Tested on the Khadas VIM4 with a Samsung SM951 NVMe SSD on the Khadas
-M2X board, at Gen2 x1: the drive and its partitions show up at boot.
-With Igor's v2 on top, system suspend with pm_test=platform also works:
-genpd switches the T7 PCIE domain off, and after resume the link trains
-again and the first 64 MiB of the drive read back with the same SHA-1.
-The DMA window survives the domain power cycle, so no T7 resume step is
-needed. Suspend prints "Timeout waiting for L2 entry! LTSSM: 0x14"
-(the link stays in L1); I reported that on Igor's thread.
-
-linux-next does not boot on the T7 as is: since 5b07c36129e7
-("firmware: arm: scmi: Add centralized detection of truncated
-replies") every SCMI clock fails, and the SD and eMMC hosts then fail
-to probe. The tests above ran with that check reduced to a warning.
-This is unrelated to the series; reported here:
-https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-
-Patches by tree: clk 1, phy 2-3, PCI 4-5, Amlogic 6-7.
-
-[1] https://lore.kernel.org/r/20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv
-
-Lucas Tanure (7):
-  clk: meson: t7: keep the memory controller APB clock running
-  dt-bindings: phy: amlogic,meson-axg-pcie: add T7
-  phy: amlogic: phy-meson-axg-pcie: add T7 support
-  dt-bindings: PCI: amlogic,axg-pcie: add T7
-  PCI: meson: add T7 support
-  arm64: dts: amlogic: t7: add the PCIe A controller
-  arm64: dts: amlogic: t7: khadas-vim4: enable the M.2 slot
-
- .../bindings/pci/amlogic,axg-pcie.yaml        | 19 +++++++
- .../bindings/phy/amlogic,meson-axg-pcie.yaml  | 21 ++++++--
- .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 17 +++++++
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi   | 39 +++++++++++++++
- drivers/clk/meson/t7-peripherals.c            |  5 +-
- drivers/pci/controller/dwc/pci-meson.c        | 50 +++++++++++++++++++
- drivers/phy/amlogic/phy-meson-axg-pcie.c      |  5 +-
- 7 files changed, 151 insertions(+), 5 deletions(-)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/drivers/clk/meson/t7-peripherals.c b/drivers/clk/meson/t7-peripherals.c
+index 2f429ea86796..eccda4e188f8 100644
+--- a/drivers/clk/meson/t7-peripherals.c
++++ b/drivers/clk/meson/t7-peripherals.c
+@@ -934,6 +934,9 @@ static const struct clk_parent_data t7_sys_pclk_parents = { .fw_name = "sys" };
+ #define T7_SYS_PCLK(_name, _reg, _bit, _flags) \
+ 	MESON_PCLK(t7_##_name, _reg, _bit, &t7_sys_pclk_parents, _flags)
+ 
++#define T7_SYS_PCLK_RO(_name, _reg, _bit) \
++	MESON_PCLK_RO(t7_##_name, _reg, _bit, &t7_sys_pclk_parents, 0)
++
+ static T7_SYS_PCLK(sys_ddr,		SYS_CLK_EN0_REG0, 0,	0);
+ static T7_SYS_PCLK(sys_dos,		SYS_CLK_EN0_REG0, 1,	0);
+ static T7_SYS_PCLK(sys_mipi_dsi_a,	SYS_CLK_EN0_REG0, 2,	0);
+@@ -995,7 +998,7 @@ static T7_SYS_PCLK(sys_i2c_m_f,		SYS_CLK_EN0_REG2, 3,	0);
+ static T7_SYS_PCLK(sys_hdmitx_apb,	SYS_CLK_EN0_REG2, 4,	0);
+ static T7_SYS_PCLK(sys_i2c_s_a,		SYS_CLK_EN0_REG2, 5,	0);
+ static T7_SYS_PCLK(sys_hdmirx_pclk,	SYS_CLK_EN0_REG2, 8,	0);
+-static T7_SYS_PCLK(sys_mmc_apb,		SYS_CLK_EN0_REG2, 11,	0);
++static T7_SYS_PCLK_RO(sys_mmc_apb,	SYS_CLK_EN0_REG2, 11);
+ static T7_SYS_PCLK(sys_mipi_isp_pclk,	SYS_CLK_EN0_REG2, 17,	0);
+ static T7_SYS_PCLK(sys_rsa,		SYS_CLK_EN0_REG2, 18,	0);
+ static T7_SYS_PCLK(sys_pclk_sys_apb,	SYS_CLK_EN0_REG2, 19,	0);
 -- 
 2.56.1
 
