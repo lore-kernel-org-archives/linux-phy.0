@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1826E606A321
-	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 02:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1597A606A321
+	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 02:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vrN7nbNj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cld0bBC8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,71 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nrwHMI6uUSyIw/m+FvpH4WzSufsVOQJtloHpyaVG8hg=; b=vrN7nbNjzjJB6lth56hLTOZQl3
-	9nXEJLlUiXksMZvSbn0YgTYavYeHI8WMIgC28EojeR1Mw0XwuOWD75p7IYjmufNkrDULKHVvun4cp
-	EQh/XnU6k8Te6kFsw49IcuX+4jaOdTQX+nEWEpkl6On7EiMo2xmoaWJ0TUP2XPM44pXM8pTGRKcqG
-	BpOUG9CCct81W2ZkPkfKLdwu6v1b1cYEvqI0VimOdF6BmCJ2r5+sUyQlDyLdKhCG5K4E+lCQBDFDY
-	J2PkSBbNunCXcWUO3si1aBMVlpDxKV5JMqxNkvtb4NO4HUp0vbnhMZ+RKgODemNalMDaNZoX0fpsD
-	Qen8/nDw==;
+	bh=db6n80wGQomBbD5h9zRO8xKCj1sGTrHEjrCOCanbdAA=; b=Cld0bBC8OBJybB41uRiXl8skHm
+	VellfAYkFXWitui50odCDJhhrPAZV6obI+jOQk8Yry0zgXe075hY4ZWQof6TYdymsaEA2MKRXcnV0
+	BqLh76S2efpId8ZRZ0lQDnQNqNOCU/91XY5bZpVbLZuvShEI5T7MwHszCr4zgMZ/irAEN/t4zPrz0
+	HuKh6/X6A9Ydbeu84y4niuO0auNx+LGsyxRcQLvqPtr9rbVsag9soxDlGFvIM/c+Mwqa0ZL52IZkh
+	aHVDip6xWOBpa9ZeNInCsSSM4fImNsORWh3zTRWbUAHZee17fzNVfVC1R6r0dwXxunq8OTE+rAXJ+
+	Sj2O3ePg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIT8-00000009Swj-1VNt;
-	Tue, 15 Dec 2026 02:40:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdIZo-00000009ThD-47IN;
+	Tue, 15 Dec 2026 02:47:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIT6-00000009Sw2-1Cz8;
-	Tue, 15 Dec 2026 02:40:44 +0000
+	id 1xdIZo-00000009Tgl-03ck;
+	Tue, 15 Dec 2026 02:47:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B3761411B9;
-	Tue, 15 Dec 2026 02:40:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178611F00936;
-	Tue, 15 Dec 2026 02:40:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2F34960924;
+	Tue, 15 Dec 2026 02:47:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35C41F00936;
+	Tue, 15 Dec 2026 02:47:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302443;
-	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	s=k20260515; t=1797302858;
+	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oab9JFCtN/Fz2CLd/GTzn+p8mrkMy0VinC1ZIVi68j9th/Jw2w3GdyC5UD00/v6QG
-	 tvWyxpgpA6gmVZtzCP2jR460WI94AsHfiC4lDkVTGWNk5EOK9sDItUP11eyZnw9oPP
-	 Y5o8n4z7wFptVYmYJv0Z5G2wCQnfZeyCkZowous68uZJrPCQGuPA/doQ0CewFNbWDr
-	 4bWyoY2/zYkX7cVppNmcNHnHemqj2xqMYJ3/0cYjzzJY12o3No45hs5cWEUBc4g4/8
-	 lMWC8lItV7MWuzGNjUMRnfL9pNITlZ76ptGWbcDhTC3ILnpI1/D1Woypl71ZDpNZHh
-	 ObWMlM/7qy1VQ==
-Message-ID: <5687de4f-1c89-41be-a533-19208490f09d@kernel.org>
-Date: Tue, 15 Dec 2026 03:40:28 +0100
+	b=OpM2WifJjzmLlZiLIgCV3/9431uU2ScWXepUpHNIQr6VGd2C3lA9u9WhinZnKqOmV
+	 T0iUlIEwO82+2xYKKKBlTavxu6uXBlegBIsJjVLhHZZVlBuQ8Ivf3t3J2R6i/nA6Cm
+	 BsZNEuWKKTOUMBa1bZiaxdKOvuPm56vUsdnROTXcZnX9lf6BlHTiA1/SnaquH3dRs6
+	 sOfiJaM0RCux3DzIyola1kFVwkLXgUowZTwVQx4ViUJ92vMyPCTQiNh7uIy1O2Hq7T
+	 sDVNBsri2AMdjtpsh1Fgh+aXqWflyf215G2KSUOiiwhbDsiJ4sN4FLhIqrP/kQmroX
+	 rJhc9w8NE+XVw==
+Message-ID: <df0ddc64-45d5-4de2-90bc-d8a66bfb742f@kernel.org>
+Date: Tue, 15 Dec 2026 03:47:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
- and the OnePlus Nord CE 4
-To: Aditya Choudhury <mail@inferno0230.in>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+Subject: Re: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
+ driver
+To: Lucas Tanure <tanure@linux.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
- <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ <conor+dt@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
+ Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
  Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
- linux-mmc@vger.kernel.org
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
+ Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261213100421.907799-1-tanure@linux.com>
+ <20261213100421.907799-20-tanure@linux.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -124,7 +116,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261213100421.907799-20-tanure@linux.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,28 +129,29 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/2026 12:06, Aditya Choudhury wrote:
-> Changes in v2:
-> - Send the SoC ID together with the SoC support, as Krzysztof asked.
-> - Use the Camano codename, as Konrad asked.
-> - Drop the qcom,ids.h patch. New SoC IDs go in
->   include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
->   socinfo patch adds the define there.
-> - Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
->   changed. Please take another look. Konrad's Reviewed-by was on the
->   qcom,ids.h patch, which is gone.
-> - Add the bindings, the SoC dtsi and the board dts.
+On 13/12/2026 11:04, Lucas Tanure wrote:
+> Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
 
-Please do not remove the link to previous version. It was added
-automatically on purpose.
+"Amlogic Meson T7 VPU" or something similar. You are adding to
+kernel-wide defconfig, so be explicit which products are you enabling
+here. I have no clue what is T7 and whether I should search for it in
+Qualcomm (and commit msg is not enough).
 
+> modules, for the HDMI output of the Khadas VIM4.
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  arch/arm64/configs/defconfig | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 Best regards,
 Krzysztof
 
