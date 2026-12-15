@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACED606A31F
-	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 04:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83634606A324
+	for <linux-phy@archiver.kernel.org>; Tue, 15 Dec 2026 04:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IV7UHy8I;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8FEWzVV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gcXull6b;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDzpIwVK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,40 +14,40 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fyXcQqksepq8ctAg1jPzdsLkYpcL3kJF5jmgYo9e0BE=; b=IV7UHy8I0zH75kTGRvdxHoYJw9
-	NTLFq+AN1p3BBVv5D/g9Z/3aP2/89rkNKBRIloD82Qkg4Y70K9O0llbTpH9a/mLmofXkldxBAOlUs
-	nuz3sa/FY4izD2bc0qJ6e2gyCMwyRRcvniH7hx/COiNVd96yiWEuIktZrslt6cRtz8NVOpDl1wG/c
-	Fkil2ubn7aSB1nPqZANp6P3E5KCFs2Nutl93MEEjMrd3/ULAXC9bVv0eZegeMzXR9QecFI8ApdnYz
-	qvae4K6+l+v46JSntQ6g/3LE6VbJUYuNhDeZjJIOin7U+2ivcjOsqZgI4tCQWzacWdyamy3ERjaB/
-	3wfQaAqg==;
+	bh=j86TB0PAaZjnGXwygns/f59ndrPb0WyiCahAnO0n5uM=; b=gcXull6bwSl1ki/znHpFYcxt/N
+	FJ7R9GjRopalp+Ouk7/0hgmRo50OYsUkfmUJzxHS2k1OUAfm8TO/cj/kIaJ2iiKISMOnTwTwsH9VZ
+	+q6bNEeHpBafOq25bHQeyUGx6D9aA4cpDwJydnKbAP71DxqVSUKkXja07fQRhe7Wjs1xeq3WIPBxm
+	yUfty64YIHNPfjQGFTQ8rfiQgvxO6inCc1+p/ouikiugsVNAv/eXMKAskHmBv8zTnuEWd26Gu9HAt
+	D1MIHTY59zTwYoA4Q7C5eSlrhF9L7XO78CMRLZMeh47dQ/tG3VOewYRIDNjbCiZOhR9X2Ndr3JHoS
+	V7/a2XiA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKMY-00000009c3C-0tGK;
-	Tue, 15 Dec 2026 04:42:06 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdKNL-00000009c4T-1Xpu;
+	Tue, 15 Dec 2026 04:42:55 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdKMW-00000009c34-0aeI
+	id 1xdKNK-00000009c4N-1gAL
 	for linux-phy@lists.infradead.org;
-	Tue, 15 Dec 2026 04:42:04 +0000
+	Tue, 15 Dec 2026 04:42:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4541E60D5D;
-	Tue, 15 Dec 2026 04:42:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 567321F00936;
-	Tue, 15 Dec 2026 04:42:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7C17A611EB;
+	Tue, 15 Dec 2026 04:42:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E35B1F00936;
+	Tue, 15 Dec 2026 04:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309723;
-	bh=kbjtC9bcN3ij9vfMTgidiOU9Za+bT7bpav9MfB+HrRM=;
+	s=k20260515; t=1797309773;
+	bh=SLv6hxbO1mBZEhOljgcbF8acaMpxj7zhsW78q8bPMgI=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=i8FEWzVVwhBWyKsoYGpNUI+F8CeVecQsaI7za0KqLv0FBeE2snKMPe1MaQ1uBXdUW
-	 pRKx6CSzD8/eKyWd7lqyV4gF5Z0pAoqPK2bEL9JS5khsf766mbwi+TWshIfK/066XS
-	 Lr8QvHuQ4oYOLhc4w74yJEGHmzLzGiKv4qsI0sJFQtNwSobHWQ6WiQlmOEd8e48ReE
-	 JAOvLEkGBhVnwKLkL6XPEQyTd7TNxDFv8yGIOBDcsPonzV11OSSgorM4v+GcntIgmn
-	 MX6pjOkmz1K1lmbi4Kt/IYQoJj19VuXKR7Ww4JN20jTqQ7MdGXqb/Oyj0bQtxm/ahR
-	 JzGgKhNDnmugg==
+	b=bDzpIwVKRdvf2qtXff+0lhRRCLyw1B7/SnOroR7pjHxn5+jDiq7wbCkg0gO7dBDbO
+	 uxAoPdWqRUMCIfT5yd1xhYbgzvJh1e0dgcCVGqGFchvdq7M9ZiudMUXdTdZvjrv+UV
+	 ji1voLm6EiQOmej5B8Cx49Pj9e7MWdNQYpEK0yig6umJj1jJPLrlXtigKxihs1si+n
+	 DenVzr+4JzPOVkm+SHYCCUmRJY5+K6HNJUASqkS54m7Vn/dXQYlDD4jqeuIbZZZ+I4
+	 JFDqNxOQSxPm//A6YZcbOP7yuPyfOhtv46y4hQXdxUApqwoYB7ZsXDQlQ23jm8JxO5
+	 ZcWlTcnh9YCIQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH 1/2] dt-bindings: phy: qcom,snps-eusb2-phy: document
- the Seca eUSB2 PHY
+Subject: Re: [PATCH 2/2] dt-bindings: phy: qcom,sc8280xp-qmp-usb43dp-phy:
+ document the Seca QMP PHY
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: Vinod Koul <vkoul@kernel.org>, 
@@ -57,11 +57,11 @@ Cc: Vinod Koul <vkoul@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-seca-usb-phy-v1-1-a99213b370b0@oss.qualcomm.com>
+In-Reply-To: <20261214-seca-usb-phy-v1-2-a99213b370b0@oss.qualcomm.com>
 References: <20261214-seca-usb-phy-v1-0-a99213b370b0@oss.qualcomm.com>
- <20261214-seca-usb-phy-v1-1-a99213b370b0@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 05:41:59 +0100
-Message-Id: <179730971924.23258.10325061754995244010.b4-reply@b4>
+ <20261214-seca-usb-phy-v1-2-a99213b370b0@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 05:42:50 +0100
+Message-Id: <179730977007.23258.4536194946025345536.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,16 +83,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-14 16:44 +0100, Bartosz Golaszewski wrote:
-> Document the eUSB2 PHY on Seca. It's compatible with the one on SM8550.
-> 
-> Like on Nord, Seca has three eUSB2 PHYs but only two QUSB2PHY block
-> resets: the HS-only USB20 tile is reset through the controller's own
-> USB20_PRIM_BCR, so its PHY has no reset to describe.
+> The USB3/DP combo PHY on Seca is compatible with the one on Nord.
+> Document it with the Nord compatible as fallback.
 > 
 > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > ---
->  Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  .../devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml        | 4 ++++
+>  1 file changed, 4 insertions(+)
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
