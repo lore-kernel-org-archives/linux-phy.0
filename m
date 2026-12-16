@@ -2,76 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06558606A322
-	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 10:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F1D6606A684
+	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 10:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RyJuSk6P;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=m+kkEUaj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d1+Xr073;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OrJgq/IX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=j99k92BSB8RBtxt6XCzOPvnh+95lMKghZP7DurmNlm0=; b=RyJuSk6PivkxaQx8gZTaqI1Lu/
-	e25Sz6+VxgVfQOGeNsU7CDXAvP3rUrk7b/jEDKAWUnddYu2xLpi3WRoj0L864s3FqDQSAr8y6ksuX
-	JsJrGSOcjJ4hh1C5QnHde49+QeVS7AMt36czpO5id3Zt4DxSQJ0jL6gZy1jrzgC73kKZ5pxcF9qJu
-	0ChbVMtUdaw8t4KVBBkcABh7LBh41P3oxCzzKCD4sX8ERSt5mDp5FgM5nCxeHU3GN7gl8CHouOQNY
-	kBUXeOb/iU++2XwBLrrhHAsNrP0Wz7QG6/IU/P4GVV+fSDt7IpUSkl2jNl/hLxOkVDV4oBclcnVKh
-	Z2dGeg3g==;
+	bh=5i7c+oCTuI7+vlFKs1YJd6finrV9OxDIzTfJh8j8Fzg=; b=d1+Xr073YRfgGPNM35z9OucyGL
+	5SpEBkra1Ulodq1g6MHA9U2AVd3sUen9eZtDe90UEPUtGWEPZc+eW2NhPjbaHqpXoGssJSKJOQo5P
+	H9Hd+tOcHAJP8IlThue4M3dOTbd98sAm8vz6+mhDvHZJmzL6/NYqznx4LGdkXw/LmTEQmi4qi7QDu
+	BJMB5XUbkhVzwTAVg3qmzGRFq4Ky38ysm5qOipdV0UylUkAtZy4Trhw2AjWhc1hLouDbgKyUbSMsC
+	8yNbMcQoQP4q5+VORLoaR3UZd+/LYL/6iWWd0A5zdOksVRkuTnRTbcyPqmFMJ8roZk1Ko3UUXC4D9
+	DIkJ8tWQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmJZ-0000000DOlP-32aC;
-	Wed, 16 Dec 2026 10:32:53 +0000
-Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+	id 1xdmJb-0000000DOmR-3OHT;
+	Wed, 16 Dec 2026 10:32:55 +0000
+Received: from mail-ed1-x52d.google.com ([2a00:1450:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdmJX-0000000DOje-0uPj
+	id 1xdmJZ-0000000DOky-2yFn
 	for linux-phy@lists.infradead.org;
-	Wed, 16 Dec 2026 10:32:52 +0000
-Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so2020064a12.0
-        for <linux-phy@lists.infradead.org>; Wed, 16 Dec 2026 02:32:50 -0800 (PST)
+	Wed, 16 Dec 2026 10:32:55 +0000
+Received: by mail-ed1-x52d.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so2028689a12.1
+        for <linux-phy@lists.infradead.org>; Wed, 16 Dec 2026 02:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797417169; x=1798021969; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/qNWvEM2PeOqUQG/PSBvDf3EJpwUACx9FtG7AKQSsv8=;
-        b=m+kkEUajYanMfkRxF5s1vZ76/5KhGjom65AgtwWjtFm7pU4memDeP0UJbu8/ooXRLT
-         RW2b7gTDkkg2TpXUuiKrg7qDFS+XTo/vzKfLs/h/T+IUyjIkhitOneTaDxkg1cRU4FDh
-         zqdMF24ksvHkRI8QPr6ibAHsAsf0vqyMgcNi6Ye6D13WwpdlJCE0hxjQkcdiuVPuuqqM
-         jt1pDoBW6HKeKAMOtzGn/hex08X7rVQUM4mZulYgpDAI1wktt5FrHKkCqYH7GcngLGNQ
-         pXzfFoeH9Zgt21EjRAF48kvaBytdT6drhHeq8OtpGhPG9G6FfJRaS6qOcWwtEiDAhFxG
-         cYCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417169; x=1798021969;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797417171; x=1798021971; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/qNWvEM2PeOqUQG/PSBvDf3EJpwUACx9FtG7AKQSsv8=;
-        b=wCKy1E6s2WewFQX9ARDpsqioXKDNoTK6JauRIlyHc3+zPdfno9pkEbR/vB0nrjcC3O
-         /uK6x2uKxo3LdveD/K0VqDYJ6qTwzj0AHFIAiQSPOgt0OVYlLKngwFHoZvlxqSg7g5G6
-         mcOauJYId9ASYLb72XvQYVe9dQzlCMl5To+IPrJ8tWk26lnlDyrjl4hbD2G1NX06CJRk
-         km68uKriBORtwqivSgXLX5B5PLI5GIL2G2JSqZAO3HZ1A8tyVmWV/eB9oC2DvsrqQfHD
-         Y6uU8G/EkPz518elkO8TUmkS0nizBjnowqPbUPr50nvKc1NBYyiNMdqLuNu6i9bf7PoL
-         COYA==
-X-Forwarded-Encrypted: i=1; AL+hErE+svpmNRRN+kvgAD02E/A5ioueedHoHmWF70LNkskqwqUAjwckq6fxlQvj7wEW/abj7JhVlCmiPsc=@lists.infradead.org
-X-Gm-Message-State: AB4q+uExz2mO+hWIwZmGQfB+41AW3KgMaXPp7hmym4S2FpcmjFZAEWJy
-	xJrIw6lhJ2pmm1DtCQ4RaGu9aUmDQyqIjgjl39JHmNTzeyjjpiE9yNwdHgAxqJNL+Kk=
-X-Gm-Gg: AZFdTZdPSGlNDsRPagiLqztcc+DuQIxygOz1PLHLDWFCGNF/3myG77eR05Oq5VRxTvZ
-	TM+eXiGpBeVLUb8a6+49cvQd7vcsxqJm2GLUuhajnVD53TstBp3U/uN0wMcUnWqowZ4/+jvUiV8
-	/95b0sY7+xhiiFauY6PTImFq5ZJwJqth+WzG9hU15ByP27mjlhbxwEn60PYgiEF93ue5Fp0/pYS
-	wzE1ePd2gU8yNpke+sTjBcRpVc0iVKYpqWBwWb3IfR1islr+zDjK2dnSCrF70PrGj/YebEQIp8u
-	B6q46s/gzJOXMng7dgvGEygHQrJ7pLCpawjDeJKs1Sc8Mt2XEctObQpctJaAnzq5fMaSR3UOe0a
-	ejW/sIYKRljblfn45pybwG5fgvbez9oWrQVOiq/Pr0AHdEzjqZxUe1kXJ7CSkilm+u/hW79m8y0
-	Uad6VXorFv24WFQSBn5UpJEgCZ+qNbTckzW9vkDebmkEOtBKtDdZNA4KE4gWPcuDiC2PccKLcN1
-	Urhw56QofVD2PPWUDjxrFyA/XpO6ugpbcPkDFrg99KEcpDRr2rn8xtDX2WsRC5EGmOAGH05fo/A
-	uljLtT6X/zc3JK4USfMSEjCYCTOvJ+qU0y9zMw==
-X-Received: by 2002:a05:6402:3646:b0:6c9:11c2:3baa with SMTP id 4fb4d7f45d1cf-6c9616da309mr1148114a12.23.1797417167654;
-        Wed, 16 Dec 2026 02:32:47 -0800 (PST)
+        bh=dLx8TwNDN35rKn2XcP1/n/a4R/kSwC1sC3EZHE25ODg=;
+        b=OrJgq/IXekUSdHEXX+gCGJ1uH5xhuDkjvgbDmWUylYhSlL4FPXadKqvJKlVfYoexoS
+         zrpn40NLV4mZnQ/SGVoZMSEhIOD07/Y50I38186WMC2QVR5n+4vN3HsHmHYTt9v2DVqD
+         ATVQQoeiT3W/AUwJNMmveIC4NZX3WG+T4Bm6qIdMocJ1wVAtAYnhzHZld+Ps57HmLM4R
+         nriTfyOuTPo2Ki7Hb59obX0g9PE0LQXFPHSbimmDAI38L7etpo8LadCjZZ5GLXIE3Pmi
+         la1F4ujRkZsnMqsoSkmC4s89Bm9H1Kg3Aoeea/CTgJ8lGFXAe3x+tHg/O0LfaUgsNAKs
+         AzMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417171; x=1798021971;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dLx8TwNDN35rKn2XcP1/n/a4R/kSwC1sC3EZHE25ODg=;
+        b=c4Ha6BOqFx61ILkXBxx82opysUb99xIIlxZpmbFQmJKCK7t1ih6vt+4cMifV40m5K6
+         0V46fFx6ub2wMIA24Bu4d365WT0jvBWvC7R9GSVAmbeqF99vcEz9QRip2KEC1eK31n5W
+         vy2BwXw0lXSe6Hx9ZHyKgr9vvRO8DYbuFlW0sPj0T9Yi/MAjwQw7y+FDaPYOm7Oz/DRu
+         vh/7eB6KgByGxjVqDnqp3PnTO+r2v3ZpDofLiQ6UUFafrt9THiJ1EZaWTNFIVS5pJY/I
+         9A/o3D+DxjS/giDTRamH9Iwf2NDQGgjCkNhF27ihCEfGEtyysuCfdF2tWRCea19XnkGV
+         YZJw==
+X-Forwarded-Encrypted: i=1; AL+hErGPmvq9TfLNhoISHw3Ovb69SjjC41chdUraTSDRNOhB4J9oxmfm6DbzDWpEuEwk7ZTa+MAtyhFU2qM=@lists.infradead.org
+X-Gm-Message-State: AB4q+uE0vjE/XJTJO7gbUlCusikry4HQsFQdFp3l8PGWxjmntXa61Q+p
+	SCFRCeNH807r1Bc4Wzz/UGpp1AQ7UEwC0fQecHez1/rOkM6lipWMZG5zIKO9aUOoBLU=
+X-Gm-Gg: AZFdTZdEACxdOATlVdHSyPpsRSPZMwe5cSatynEdhGDiPOVL5dN3Dt2JYMy592Rn/l9
+	gLm+Tz8mQHqZMj6+9QWW6dvteUqYSG0bmh8WD1yhxEtMaBd0eDQdcTyTivNmoAhRdsBTSygwIbW
+	5flvP/K4KBeW+hSZZ4QsBbSIcv4qC2JJ1gfvvqn1EY4+OZ6/XfZ7tmKgRs/CSqiJZM6JPfh4X/C
+	QkS86pYUetouj+y1uZSSLRvJ9tl23kcGLrjPdDNfPv8BQxO8MvxjitAfLccg6HusarmzRH8LYZm
+	ioaS9pFYmfxQ0SQ7dyUiuXDwFb1CpI3eqkj+enMmDoyunSfIW2r6gTPGgKBcAHDvMsXQNXu+vDn
+	XDjF0r8L9TzFBUILWI0mWvz6RPxb+LtlPlyZbqDG2SrvIhzo7FCejKxYWyAY0u7feRADxYFnlU8
+	pVeHAclqwMrCeL+61xCDwvnnbFozi1g8IUWEDHfDfbh8weOh9k4Vniey5zKPL0Tc4jF2ee4DoyL
+	3b4nIySOvtyFFfZHgpIISgh2AYGwYoqkLEdsJ3ytEyQ2Qk1FlFFPGwz8erFh5a2jJ+6SNuyJQp6
+	Xq6TTSnlpg0U2Orgx+RR7kbGHXIEsc3CPyfb/w==
+X-Received: by 2002:a05:6402:13cd:b0:6bc:703f:63d3 with SMTP id 4fb4d7f45d1cf-6c95af41628mr1171385a12.0.1797417171137;
+        Wed, 16 Dec 2026 02:32:51 -0800 (PST)
 Received: from zephyr.guest.lc ([169.40.129.30])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm1607006a12.17.2026.12.16.02.32.44
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm1607006a12.17.2026.12.16.02.32.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:32:46 -0800 (PST)
+        Wed, 16 Dec 2026 02:32:50 -0800 (PST)
 From: Roman Linev <admin@mswin.me>
 To: andersson@kernel.org,
 	konradybcio@kernel.org
@@ -100,15 +101,18 @@ Cc: abelvesa@kernel.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch
-Subject: [PATCH v3 0/3] arm64: dts: qcom: sc8180x: Correct the DSI PHY revision
-Date: Wed, 16 Dec 2026 13:32:40 +0300
-Message-ID: <20261216103243.345527-1-admin@mswin.me>
+Subject: [PATCH v3 1/3] dt-bindings: phy: qcom,dsi-phy-7nm: Add SC8180X
+Date: Wed, 16 Dec 2026 13:32:41 +0300
+Message-ID: <20261216103243.345527-2-admin@mswin.me>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216103243.345527-1-admin@mswin.me>
+References: <20261216103243.345527-1-admin@mswin.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_023251_325901_B1C47C44 
-X-CRM114-Status: GOOD (  12.82  )
+X-CRM114-CacheID: sfid-20261216_023253_794905_90A5DB64 
+X-CRM114-Status: UNSURE (   8.00  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,70 +126,47 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the Huawei MateBook E Go LTE (gaokun2), both DSI hosts bound and
-the CRTC was active, but the panel showed noise. The downstream
-SDMshrike device tree describes both PHYs as v4.0. Switching from the
-v4.1 settings to the SM8150 v4.0 settings restored readable output.
+SC8180X has two 7 nm DSI PHYs. The downstream SDMshrike device tree
+identifies both as v4.0, the same revision as on SM8150. Using the
+SM8150 PHY configuration restored readable output on the Huawei
+MateBook E Go LTE.
 
-I know of no working SC8180X DSI user of the old compatible. The two
-in-tree boards, Qualcomm Primus and Lenovo Flex 5G, use eDP and leave
-both DSI PHYs disabled. The series does not change driver matching
-for old DTBs. A board using DSI needs an updated DTB to get the fix.
+Document the SC8180X compatible with qcom,dsi-phy-7nm-8150 as its
+fallback.
 
-Patch 1 documents the SC8180X PHY with an SM8150 fallback. Patch 2
-requires the SC8180X compatible in the MDSS binding. Patch 3 updates
-both PHYs without enabling them. Can the series go through the
-Qualcomm tree after PHY, DT and DRM/MSM review?
+Suggested-by: Krzysztof Kozlowski <krzk@kernel.org>
+Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
+Signed-off-by: Roman Linev <admin@mswin.me>
+---
+New in v3. An OpenAI coding assistant compared the PHY descriptions,
+prepared this patch and message, and ran the host checks.
 
-On the tablet, the visual comparison used a local board DT on v7.4-rc3
-at 1600x2560, 60 Hz. A probe-time PLL warning remained. A separate
-boot on linux-qclaptops b46f2b89ca3d confirmed the live DT and active
-DRM mode with the board PHY overrides removed. Both runs used
-qcom,dsi-phy-7nm-8150 alone for the working case.
+ Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-In an arm64 QEMU guest running linux-qclaptops b46f2b89ca3d, the MSM
-driver selected the same v4.0 configuration for both PHYs with the v3
-pair as with the SM8150 compatible alone. This checked matching on
-detached device trees, not PHY programming or panel output. The v3
-pair has not been booted on the tablet.
-
-An OpenAI coding assistant compared the sources and trial records,
-ran the earlier automated follow-up boot, prepared this revision from
-the review comments and ran the QEMU test. Host checks covered both
-bindings and the Primus, Flex 5G and local gaokun2 DTBs.
-
-Changes in v3:
-- Add a PHY binding patch for the SC8180X compatible with an SM8150
-  fallback, as suggested by Krzysztof Kozlowski.
-- Use that pair in the MDSS examples and DTSI. Drop the deprecated
-  alternative and explain the impact on existing DTS users.
-- Link to v2 here rather than threading the series under it.
-
-Changes in v2:
-- Lead with the PHY revision in the DTS commit message and move the
-  tool disclosures below the separators. No diff changes.
-
-v2: https://lore.kernel.org/r/20261215115827.1302369-1-admin@mswin.me
-v1: https://lore.kernel.org/r/20261213102549.870390-1-admin@mswin.me
-
-Roman Linev (3):
-  dt-bindings: phy: qcom,dsi-phy-7nm: Add SC8180X
-  dt-bindings: display/msm: Fix SC8180X DSI PHY selection
-  arm64: dts: qcom: sc8180x: Select the v4.0 DSI PHYs
-
- .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml   | 9 ++++++---
- Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml  | 4 ++++
- arch/arm64/boot/dts/qcom/sc8180x.dtsi                        | 6 ++++--
- 3 files changed, 14 insertions(+), 5 deletions(-)
-
-base-commit: 457855803966543b2fa0d6407e87df50820ec572
+diff --git a/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml b/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
+index f397ba3f..d6358daf 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
+@@ -39,6 +39,10 @@ properties:
+               - qcom,qcs8300-dsi-phy-5nm
+               - qcom,sc8280xp-dsi-phy-5nm
+           - const: qcom,sa8775p-dsi-phy-5nm
++      - items:
++          - enum:
++              - qcom,sc8180x-dsi-phy-7nm
++          - const: qcom,dsi-phy-7nm-8150
+ 
+   reg:
+     items:
 
 -- 
 linux-phy mailing list
