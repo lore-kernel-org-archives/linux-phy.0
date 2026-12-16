@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18505606A6AB
-	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 10:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247C3606A324
+	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 10:06:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NZ/XYurB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bx5iBKt9;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,38 +14,39 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WBul3EXJfGwVJHf9VPOLRy1++allLbTbBlbOdVPHZ8k=; b=NZ/XYurBwz4JkHQkGimt0wDpxi
-	ra8Q4RS9Y6gyjXQJ1Xa9ILh4+L/hxn1A5OimfEVea0v0qy4DWnQsguyfzcdCHJF7+4CroVF4vBMKx
-	T9SpAqlmEw+ApBShctAit1cgIadEQc0qYIW8gV2AJ+iEXmk+6bUpDKpC3fOO4/LPr07GIdg8i9KYH
-	jgD1AFa/B80d0isB24IwAZBq+PKhOgA4XxiXzWiCN9ZpHGQf+tQYV0p6f6T3xmCXNxbpHQtKp8ci+
-	TSNfhHwa1Q/S7Q+44+PkvwciHotI+EjRneOXCP3oqLhB5xcEXLHw93fEq5Z4A+gZp1oWgJ+SX/iRr
-	77Hd3JZg==;
+	bh=pe4I8YA1QXW/7L8jBbRKof1Fdtx5WlYzyMEjk4s0Ehk=; b=Bx5iBKt9FNzNB5S8dOQNC45gQv
+	diKjiaMiV7YdhoZ0jiOrmyYP5Xv03V+B77T5quVK2jyUabj4dXDLLqPx6OWNEp7uSTec9CNH6PysH
+	g6YUCjVwPyk3Le3ex1mfsj/T2KsT/gLWZ7nEzOKu4awOvzWNxOGtF4nv9K4svMpaixUz/ScLOID+a
+	U4wxSKVGJ6ZnS4cbqEes2elrfbJcCyuL/9YID28UG0sM2rQNaWBKuqL6M1iH1vFwXkogMVG1cvARg
+	ThwkB/H0gTwCOcA1QRXE+7bv4EqPn8mCPKTekH47s3pR5lgwBsdIv/hzhp8xXX1uKWD+/mD/YhayN
+	T5Rr98pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlt8-0000000DJQl-2vyz;
-	Wed, 16 Dec 2026 10:05:34 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdltx-0000000DJbY-3iiC;
+	Wed, 16 Dec 2026 10:06:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlt7-0000000DJQY-33n3;
-	Wed, 16 Dec 2026 10:05:33 +0000
+	id 1xdltw-0000000DJb5-3nuj;
+	Wed, 16 Dec 2026 10:06:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2B4A344597;
-	Wed, 16 Dec 2026 10:05:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FAE1F00936;
-	Wed, 16 Dec 2026 10:05:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8E3EC4386B;
+	Wed, 16 Dec 2026 10:06:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446131F01566;
+	Wed, 16 Dec 2026 10:06:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415533;
-	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
+	s=k20260515; t=1797415584;
+	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U7+YCVgN0XvXAixY4+wrHLpBVw5fbhbgHoULr4q5hh8N0DUJh3p37+kSYJ2uQeVzw
-	 7wDCbA1FmPCNtxUhTCab1Ab4f8sAIDEa+lY9MqlTmmIVwQmmfwMyWnf5vS6Cxx5tPb
-	 jop1atzdxOIn85YeY+I3PcoI0nH5Jm2xjCsOnVUIxB5bMTHKVznBXyzh+z5T/iz1gP
-	 Yz4Ie3kDZYWvBO15+MXZKKphNiNBC5wlwBEBjhwc261ph+mvlSNMlntmusdb9dgowF
-	 pobvflCUIjBJ04ydkwGmEX/yWfNxqoMdULp9SVc63pHXYBtKON9sbDkZccWcNV5GUE
-	 iMBFAHjQ29PtA==
+	b=BbznmNczLseBgybZ2+XrkaxOhcA985/qtWcXdSMjptrFYIJ4U1BL6/0kCca6qjmb7
+	 pcO3pp3MXEz1ll1YEJaJgzAzwowcUw23k7IzcI+WeOKE8GnBVLUEv+42ds4zYFSJr9
+	 cMk6lvt8U1+FGEOWEU6bjfsSWxiugHd+a8P+r20qod3t73p2AflV07kxl9EDOylDnu
+	 jMlSDSRz7IstcHi4jJs4VySTCoJaqFcVMDUThWWIivQ5eYRN7YNHw7SegzXBWsc5fQ
+	 +wUAHq+koJFiHvOwmoQ6IxrnScS1m3Ek9Lpy9gE9UN+AXgxb60djo6lgH8xhN4kg0a
+	 bm3XA27wpX/vA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2 01/22] soc: qcom: socinfo: Add SoC ID for SM7550
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -75,11 +76,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
  iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
  linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
  dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:05:29 +0100
-Message-Id: <179741552966.18224.1257184164713787364.b4-reply@b4>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+Date: Wed, 16 Dec 2026 11:06:20 +0100
+Message-Id: <179741558089.18224.8584241042442924455.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,23 +94,22 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
-> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  drivers/soc/qcom/socinfo.c       | 1 +
->  include/linux/soc/qcom/socinfo.h | 1 +
->  2 files changed, 2 insertions(+)
+> Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Here "Nord CE 4" but compatible "benz". Please explain the naming
+reasons here.
+
+With this addressed:
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
