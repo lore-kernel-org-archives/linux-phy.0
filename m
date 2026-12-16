@@ -2,85 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7D6606A324
-	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 04:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2A8606A327
+	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 06:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=47tiCvW3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=BDw6a0j3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SobFn9Hp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrU6Zz2f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Uz61LYYSiOE8x9HxZJSPgeZ4qainysLvkDbwQEEbKMM=; b=47tiCvW3NilxZldHmeupJrH/7t
-	l8n16yIuZ48znxE5GOgoPvFUugMvBwWvlA0CZ26s34HgRLvDM81pS3Q84BSnP+wRPa1FnmpcnP44D
-	Gt6usk84GXYwPWWyMXQ55rwiRDhFmB6verStGX2YRt0+Arc98m7qwouSJCn0pkD6NGEc75zZTqWZ8
-	Gm479zEyeVK87eKnhIGs17qgNpk0mquGWW1WmCyvulazZA/pZv9THIncSSvNx+ss1k8V3l6pSHH7S
-	K3aBDwDTxoAWnEVCyOcHE9Zml2LyGsb0ZDBNJULS5el1ssoqmtE+DeNDRQKuGOLxxBLkk10XF4i5D
-	ug+BbzZg==;
+	bh=an/BnU7fmTIwJ4ncchhOtsrEAe0w1zJV07DDGV+aBz4=; b=SobFn9HpPxSYBLmA9/BtZ2XV6O
+	/AjWUpbUtmuU/p3cylYT+ZIqdkRTddHr7EMw6aB27GoY+n1VWrC0OsF+Sh1R0o8dcqd8O2hrXZA0K
+	dL7ujARntHbjBx4/1GgIuEpZLi8BYb8U4YRA+23KspCI2d0Ylh5zCJwGg/9KCT7WWNraA0dr/Gn6f
+	yrwgCmTEM7Lj9wGYsMJKN+imimuYMfpuUPomcY7at44KE1tWAE7/qHQQuXk+yYMxMsI52i2Ht7RFS
+	HZ11TnyZtXrb0t5acTKWT1P/SasAlXmLh2+MCU9UAs+O1l6AqW8dPYceXLBI5tPDWj1aqx0uqlrUZ
+	OyoVPF+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgwv-0000000CQ0X-1skM;
-	Wed, 16 Dec 2026 04:49:09 +0000
-Received: from mout-p-202.mailbox.org ([80.241.56.172])
+	id 1xdidG-0000000Cj98-166Y;
+	Wed, 16 Dec 2026 06:36:58 +0000
+Received: from mgamail.intel.com ([198.175.65.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdgws-0000000CPxs-0ncw
+	id 1xdidD-0000000Cj8n-2254
 	for linux-phy@lists.infradead.org;
-	Wed, 16 Dec 2026 04:49:07 +0000
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jq1f64bJWzMlrm;
-	Wed, 16 Dec 2026 05:49:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797396542;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=im+Xi/JkAz+Bj1lkrgwg6P4wyvYiL+I8UZGmgsicW7E=;
-	b=BDw6a0j3OccSN9nTSA+n88Ex2zO1Fyz9Me+9oE6azyJSC/QdBvNiNZHkh1NO7a0UFQhHV9
-	iw/KJqpkxxtWS9KcZ9wNAG9F17f5M1aixij+6HMazSVZJhreGCb2lrUdS1e3Fme+0U81mE
-	p+lRKMVJsVxKRQSUiMLvyjT4uD5JFPPBAAjajmlLbS+yZOBJiZZSqFYISIQsQe8IB4dudq
-	Jen1Po+8Avud0nOzr4zbSof8I8y1eR06cQE+TZkX1XE6gU5FcmBIqX7jLBcIOZ6MPzmsQQ
-	eDcZgPmKDopXjzlaGN4Dysa3i6WW8oceNjCss+kO+wU/YfpL4Y+R6qNSX9mfsg==
-Message-ID: <97b33612-e195-4839-8ef0-15c7e06aaca3@mailbox.org>
-Date: Tue, 15 Dec 2026 19:23:39 +0100
+	Wed, 16 Dec 2026 06:36:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797403016; x=1828939016;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=jf6SR7R1RhxGVf0whnHzuiPmG6rD1aFtNYrG8Z4v0dM=;
+  b=LrU6Zz2fHIas2X++7QpRzwpD/704hculoUcceNPJefZrxdk+4P45Sm2I
+   zFPAr93m9MVp2Nhyhq/x/7z4Anlxx/sv2uuf3oTZKoLORSe5FnUkeYdSJ
+   tphbAaV+EdApN7aUFQ8A+PACljC4YfhrVuj94xnDUtyCYdrxEwdgaSgtr
+   yQeuzKyMHB2U1753GfgcDl3//EGQc+CVwYQKlO1libhI9pRYCwJ3F+Ojk
+   hv6WFEoO7kqZbpNS48HoBMBop7xrYOGajR77wagT4aiN/xPrvbQbiwjvx
+   s5givMcL9kSJzBAL44TCjp010is5JnK1FBR65u6PVsb9rkf/1o278PrKK
+   A==;
+X-CSE-ConnectionGUID: mZw+kSjYRIu7QaU8kmuUWw==
+X-CSE-MsgGUID: 1uGFnulARqmr2Xit0DmxjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6431264"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6431264"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 22:36:55 -0800
+X-CSE-ConnectionGUID: Qs5bVpEyQV6ptRXDAGpGCQ==
+X-CSE-MsgGUID: al9lnEmHT5yUopB6rEt3mg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17089987"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa008.jf.intel.com with ESMTP; 15 Dec 2026 22:36:49 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 8337C99; Wed, 16 Dec 2026 07:36:48 +0100 (CET)
+Date: Wed, 16 Dec 2026 07:36:48 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4
+ router driver
+Message-ID: <20261216063648.GH210128@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
+ <20261201083618.GV953667@black.igk.intel.com>
+ <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
- driver for R-Car X5H
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
- Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
- <hai.pham.ud@renesas.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Tam Nguyen <tam.nguyen.xa@renesas.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-References: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
- <20261201002008.413380-2-marek.vasut+renesas@mailbox.org>
- <85a0ab38-1ff8-4fcc-bedf-2ce07caab5e0@app.fastmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <85a0ab38-1ff8-4fcc-bedf-2ce07caab5e0@app.fastmail.com>
-X-MBO-RS-ID: 077446e3e9cc8c43b00
-X-MBO-RS-META: ecguccyp57d1j4t1aotqiahp4qaiz4a7
+Content-Disposition: inline
+In-Reply-To: <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_204906_380682_C57A9AB9 
-X-CRM114-Status: GOOD (  13.05  )
-X-Spam-Score: -1.3 (-)
+X-CRM114-CacheID: sfid-20261215_223655_595945_65268EDE 
+X-CRM114-Status: GOOD (  37.58  )
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,91 +104,114 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 6:09 PM, Geert Uytterhoeven wrote:
+Hi,
 
-[...]
-
->> +static int mp_phy_init_pcie4(struct phy *phy)
->> +{
->> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
->> +
->> +	if (phy->id != 0 && phy->id != 1) {
->> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
->> +		return -EINVAL;
->> +	}
->> +
->> +	switch (priv->num_lanes[phy->id]) {
->> +	case 2:
->> +		if (phy->id == 0) {
->> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
->> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
->> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
->> +		} else {
->> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
->> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
->> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
+On Tue, Dec 15, 2026 at 06:27:32PM +0100, Konrad Dybcio wrote:
+> On 12/1/26 9:36 AM, Mika Westerberg wrote:
+> > Hi,
+> > 
+> > On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
+> >> Introduce a driver for the in-house Qualcomm USB4 router driver.
+> >> It consists of resource enablement, uC firmware loading and
+> >> communication, Type-C infrastructure and power state handling.
+> >>
+> >> Unlike many other implementations, the power state of both the router
+> >> and the native protocol controllers has to be manually coordinated,
+> >> which much of this driver ends up doing.
+> >>
+> >> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> >> ---
 > 
-> "0, 0" and "2, 2" are actually "first, last", with
+> [...]
 > 
->      first = phy->id * priv->num_lanes[phy->id]
->      last = first + priv->num_lanes[phy->id] / 4
 > 
-> right?
+> >> +/* ROUTER_CS registers */
+> >> +#define ROUTER_CS_CS_1			0x4
+> >> +#define ROUTER_CS_CS_5			0x14
+> > 
+> > CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
+> > same perhaps prefix them QCOM_ or so to avoid confusion?
 > 
->> +		}
->> +		break;
->> +	case 4:
->> +		if (phy->id == 0) {
->> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
->> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
+> I know, I know.. The router has >20 register regions, some mixing
+> either backdoor-access or shadow copies of standard registers with
+> proprietary tunables and I tried to make *any* sense out of it.
 > 
-> Same rule for first and last?
-
-Considering the slight differences between the various cases here, I 
-don't think this is worth the extra complexity.
-
->> +			/* No reset pulse here. */
->> +		} else {
->> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
->> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
->> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
+> "router_cs" is the name of the region that houses the spec
+> registers as they are (with the correct r/w semantics etc.)
 > 
-> Same rule for first and last?
+> I named it like this to say "register CS_1 in the ROUTER_CS
+> space" lacking better ideas.
+> 
+> [...]
+> 
+> 
+> >> +/* ROUTER_CONFIG registers */
+> >> +#define ROUTER_CONFIG_CS_6		0x18
+> >> + #define CS_6_ROUTER_READY		BIT(24)
+> >> +#define ROUTER_CONFIG_CS_7		0x1c
+> >> +#define ROUTER_CONFIG_CS_8		0x20
+> > 
+> > Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
+> > datasheet but if you invented them then I suggest rethink the naming so
+> > that it's not that confusing ;-)
+> 
+> "router_config" is the set of proprietary registers housing a
+> couple of backdoors to a subset of the spec registers in
+> router_cs and some impl-specific tunables.
+> 
+> The precise name of this region is ROUTER_CONFIG_PROP, should we
+> go that route? (pun not indended ;))
 
-Same here, this one has a reset pulse for example.
+I would use the datasheet names, so ROUTER_CONFIG_PROP_ or or some
+abreviation that is then easy to match and makes sense to you.
 
->> +		}
->> +		break;
->> +	case 8:
->> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
->> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
->> +		/* No clk settings here. */
->> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
->> +		break;
->> +	default:
->> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
->> +		return -EINVAL;
->> +	}
->> +
->> +	return 0;
->> +}
+> 
+> [...]
+> 
+> >> +	/* The router alone can't differentiate between physical and logical disconnects */
+> >> +	FW_CMD_PHYS_DISCONNECT = 0x6,
+> >> +
+> >> +	FW_CMD_DEPRECATED	= 0x7,
+> > 
+> > This is not used anywhere so drop it (also ditto similar if there are).
+> 
+> This is the only public place where the commands are enumerated,
+> so I thought it would be good to plug the holes. I can drop it
+> if you prefer.
 
-The rest is addressed in V4, thanks !
+Yes, let's drop all the lines that are not used.
 
--- 
-Best regards,
-Marek Vasut
+> [...]
+> 
+> 
+> >> +	/* The uC is either down, or about to be */
+> >> +	if (!qcusb4->uc_online) {
+> >> +		dev_warn_ratelimited(qcusb4->nhi.dev,
+> >> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
+> >> +				     msg, args);
+> > 
+> > Does this happen how often? Is ratelimited needed? Maybe this can be debug
+> > instead or drop completely?
+> 
+> This is mostly a defense against the system being in a messed
+> up state.. I'll drop the ratelimit but keep the warn, as I
+> foresee the PM flows breaking a nonzero amount of times in the
+> future..
+
+Okay.
+
+(While there try to be consistent with the log messages that match the rest
+of the driver).
 
 -- 
 linux-phy mailing list
