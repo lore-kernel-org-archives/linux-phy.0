@@ -2,86 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247C3606A324
-	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 10:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28241606A33F
+	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 10:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bx5iBKt9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vtYuXn01;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pe4I8YA1QXW/7L8jBbRKof1Fdtx5WlYzyMEjk4s0Ehk=; b=Bx5iBKt9FNzNB5S8dOQNC45gQv
-	diKjiaMiV7YdhoZ0jiOrmyYP5Xv03V+B77T5quVK2jyUabj4dXDLLqPx6OWNEp7uSTec9CNH6PysH
-	g6YUCjVwPyk3Le3ex1mfsj/T2KsT/gLWZ7nEzOKu4awOvzWNxOGtF4nv9K4svMpaixUz/ScLOID+a
-	U4wxSKVGJ6ZnS4cbqEes2elrfbJcCyuL/9YID28UG0sM2rQNaWBKuqL6M1iH1vFwXkogMVG1cvARg
-	ThwkB/H0gTwCOcA1QRXE+7bv4EqPn8mCPKTekH47s3pR5lgwBsdIv/hzhp8xXX1uKWD+/mD/YhayN
-	T5Rr98pg==;
+	bh=lUKjsYXZpjSPDr0tpQWGTfQFQ8ub3jpEQmFxuy2HwI4=; b=vtYuXn01biy/yk+6FxfkcK35Cw
+	Xp8on+spn1rwjgb11SlDGrE8MVHoN8gRLJnhtV18J+j3xF5KXnu67PBsHPHM5y2tzL8yZEMAm/U56
+	9hUbX9RwU5ACESuVx5IaG4soT1/9K4bVKD4vS9I+QM1SPHhXRtiljtGAorDtUp+aD4+RgNVcF/w9Y
+	zy/B/hHYcBI7wuSmBo3Rnt+G6GWbD8QSAHPQvosl9MfFUjAHqaGK7I/QTBFnB7xzWhuORKWrYWxyX
+	4GSUZhnPBk/pIiK5FyMeT5NX57JrCRHEyq+Y2G+uHG6rnpbKVtdrfmHWyYO+xN0ilE0ebWPKSIwrH
+	szWkZeDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdltx-0000000DJbY-3iiC;
-	Wed, 16 Dec 2026 10:06:25 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdmF4-0000000DNhi-2xgx;
+	Wed, 16 Dec 2026 10:28:14 +0000
+Received: from sender-of-o51.zoho.in ([103.117.158.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdltw-0000000DJb5-3nuj;
-	Wed, 16 Dec 2026 10:06:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8E3EC4386B;
-	Wed, 16 Dec 2026 10:06:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446131F01566;
-	Wed, 16 Dec 2026 10:06:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415584;
-	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BbznmNczLseBgybZ2+XrkaxOhcA985/qtWcXdSMjptrFYIJ4U1BL6/0kCca6qjmb7
-	 pcO3pp3MXEz1ll1YEJaJgzAzwowcUw23k7IzcI+WeOKE8GnBVLUEv+42ds4zYFSJr9
-	 cMk6lvt8U1+FGEOWEU6bjfsSWxiugHd+a8P+r20qod3t73p2AflV07kxl9EDOylDnu
-	 jMlSDSRz7IstcHi4jJs4VySTCoJaqFcVMDUThWWIivQ5eYRN7YNHw7SegzXBWsc5fQ
-	 +wUAHq+koJFiHvOwmoQ6IxrnScS1m3Ek9Lpy9gE9UN+AXgxb60djo6lgH8xhN4kg0a
-	 bm3XA27wpX/vA==
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	id 1xdmF1-0000000DNem-3pIk;
+	Wed, 16 Dec 2026 10:28:13 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797416847; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=QPqDV+QHuKhCKjVHoHwwCYnK1O2Cr0wRAdD+t6c/MqPpoopxK+/uj+eaQFbbVWKN7iAlI2bJjcypgxYYsvPL1D2QEsS84anIe8QYYrer6TWCANR1R7M2rCvtLrifx7LCpSxgSpQl17FjDgmly+/UfuBGI9x2YCFTPPcc559KLuQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797416847; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; 
+	b=Eyz6X1REu1waZWmTg5qMtEbTSRvbha9AFb6W3URdwpOmZEAUMCtAplYpq/HCjgzPz/9LwjcE98Dl8OgTX21AwodVtQRpRZuJJxFDJTQStwsZ53dIkwn5IHEFY3V1D9uw0um78WW/J2GkW18c9RrgTDkQbUcF3Yh5DNlHbrysudY=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=WChB+XRaOxgANHepwvTGWiVVHykHY+u/59ssII1wqatdzT69VenKh7UYMqJadNSSS2FYMvHcSoIcBgXWjAevWIkdpDbE5B0VsFrsLJbvQqPJhpQrvm+yP8wp8gnlXGopi6eDXEzG5oEYVesdZPY/gFZKNTLiC0LlKou0rgJwBgY=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797416845547667.5044756420624;
+	Wed, 16 Dec 2026 15:57:25 +0530 (IST)
+Date: Wed, 16 Dec 2026 10:27:16 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
 Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
  OnePlus Nord CE 4
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
- dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+Message-ID: <ayJmpthtWoVCUucb@inferno0230.in>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
  <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:06:20 +0100
-Message-Id: <179741558089.18224.8584241042442924455.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+ <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.380.65
+X-ZohoMailClient: External
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_022812_433882_240F2D6D 
+X-CRM114-Status: GOOD (  11.46  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,28 +108,41 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
-> Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
+On Wed, Dec 16, 2026 at 11:06:20AM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> > Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
+> 
+> Here "Nord CE 4" but compatible "benz". Please explain the naming
+> reasons here.
+> 
 
-Here "Nord CE 4" but compatible "benz". Please explain the naming
-reasons here.
+Nord CE 4 is the marketing name, benz is the name OnePlus uses for
+the device in its sources, e.g. its devicetree [1].
 
-With this addressed:
+I'll add this in the commit message in v3.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/7447cf6fa218387da96be52e1592b26f30f4ff93/kernel_platform/qcom/proprietary/devicetree/oplus/Makefile#L17
+
+> With this addressed:
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
 
 Best regards,
-Krzysztof
+Aditya Choudhury
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
 
 -- 
 linux-phy mailing list
