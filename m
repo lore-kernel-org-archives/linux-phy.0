@@ -2,106 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BC1606A68A
-	for <linux-phy@archiver.kernel.org>; Wed, 16 Dec 2026 17:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62071606A680
+	for <linux-phy@archiver.kernel.org>; Thu, 17 Dec 2026 01:31:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gQ/0mt3W;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dYNy/duY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CF0tiGZw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AnuuTIzD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1oG+8nM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dXNrCaotLN+Hwmfx4HsoJwi+440LAQ/MUPScloXpftI=; b=gQ/0mt3Wx3rAUXC/ap2MESBlXl
-	p7svgH/1RlJzJOSfaIR/oFxhzLwMRiaJT6h3xgC583dy5lRIZA4XhtERLx/b7bAvdZoIqzl7tQBuM
-	/tfK3OkqzRSADKI3gOz7pwkWrxLZHiB9K553HTvqiRDTZuyphNyahtkwABNofsPYj9nV4ORr2M4sG
-	MVJWz8phVXgRwbO+t0FNhoH2uaI/KViDyC4QB8Mv81cMXp+ZPpoXlsAaeQ4woUoQ8yueDT2TJUiFY
-	GhOXWOJRFIlBjEsY104RCeTZtqd5lz61YSc7KCqMCUZ+F9wo3z0WLYNX4VHTCqoL9qw/kWWRCCplI
-	vMSi7jSQ==;
+	bh=YpO1AXFH4tT+ESL4QB/Wzo/Ta5B2pcruTHLaKQOA+5Y=; b=AnuuTIzDX8JMXC7cigMLxv3dpL
+	TdQw9IsVu+P+I5RXQrgrum7/o5dofxee88Of+bl0GyTxTHyztQZ6rKLHhcMPb9elzuG1Kzn7HaVMI
+	n+ucjjUgypsESe51Ikf20JT/wqgl5m2lJ6aBf5JmK3CTFjkq1cxmFimDzak0xurXpZbWOGoj/VrTi
+	LGumFEmlcLZLUYUMF78fcQH0BLPmA6tyrhNPv3cKxgb09fGt+JEcyu9uLL2sXPJMWnJPJpZe44DfT
+	kGlUvuXJIzaYAuuTrDurktlQMzyuyTYAKylZCOZmwgNOIttb9AEkND985OVxx6yknATf51xsN80Mo
+	cm25dYzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNp-0000000EXTY-3ODk;
-	Wed, 16 Dec 2026 17:01:41 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xe0LY-0000000FUoK-3pvW;
+	Thu, 17 Dec 2026 01:31:52 +0000
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNo-0000000EXRS-2w0O
-	for linux-phy@bombadil.infradead.org;
-	Wed, 16 Dec 2026 17:01:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Type:Content-Transfer-Encoding
-	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=Qy/pGK8CIk/A7d2YtnRr+44U/3KBmtOgtKtYOp+MMcY=; b=dYNy/duYRDhgUGkx0UD88qvIH0
-	fsqrrgyNd5X1peadC4tisFdXvUZO/EGjEBtSE/YaM4TRWJjSsS51vosRhVpRGE5soUJlQCXaaoUGl
-	ZHQ4UbQ6J1kKLnVzKExl5ydNvqGOyg+c3c1C5l5yrEm9y0NCDKXkJP43MrYu/lMCY6OtcsoeFTydj
-	VAC0KTP30ea2v+iN2UKLLZA7bqzHLQlKbNtyMp5EM+PUzEggrQ6Q81RsmHspl0GqqMvi+tI2m3YCn
-	T0GDLx6z99mqXZA/m3soEjjhzoWf5MyfS5PudV0nGNiJS/GqEz7Ud3/GYHWVgmMtBRMX2hL7JujMK
-	olBRf7pg==;
-Received: from smtpout-03.galae.net ([185.246.85.4])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdsNm-00000006mVt-0GTq
+	id 1xe0LW-0000000FUn1-37La
 	for linux-phy@lists.infradead.org;
-	Wed, 16 Dec 2026 17:01:39 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 5AF724E419EC;
-	Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 21C0E60887;
-	Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA925103C1F9F;
-	Wed, 16 Dec 2026 18:01:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797440493; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Qy/pGK8CIk/A7d2YtnRr+44U/3KBmtOgtKtYOp+MMcY=;
-	b=CF0tiGZwHWkUI9imjcoTJThMw/U1Asl6G/VEKLPB2s/bTIx5407HgD9oxM2P1UbWVUT/P8
-	LJekl/56u8CgKhAEtkTaSeshLXFjtBGe2I8LUTQf8K4+TrThVKNPDXS6X+Yx33W3xA6GZZ
-	oirsPkj+KZYkq9OyN+BDv1pk+d3bpMVvF/2gAzGCOmSryzAdQePtSoHVybQ2wFDrg6yOci
-	kV2OgvtNAGm3ouJrHWuOS+eZkwgS29WA7wGp/2aPbDEqMcx7s9MwcwbMXO1tS9JPsKO63F
-	agsi0LU1EcgaULHDWD3Li7V3n4OASrHMJXM1CBVF7UcCSAQe3X0a+Em9H1eJUQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Milind Parab <mparab@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 12/21] phy: cadence-torrent: store clock and reset handles only
- on success
-Date: Wed, 16 Dec 2026 18:01:19 +0100
-Message-ID: <q4AqVlWFShyPT7omRhD7xg@bootlin.com>
-In-Reply-To: <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
-References: <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <_ao7WgY_SiibppvX0AKGQg@bootlin.com>
- <a8949d00f80fbd3ecce46d83f8b4542b6b497bb6.camel@pengutronix.de>
+	Thu, 17 Dec 2026 01:31:52 +0000
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so1632355e9.2
+        for <linux-phy@lists.infradead.org>; Wed, 16 Dec 2026 17:31:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797471109; x=1798075909; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0yQMOU4GAVUB7M1MvjnuNyDLJRYRRhAWgHiYSr6OITg=;
+        b=m1oG+8nMgxD1+77osVo3IIPwApKV2lT2N7aD7OKPMRdaM1bW0BneByhtyKhfAg4Zue
+         LJ+EBGdBXcOe90vMeab5LJNNjbM9OyxgjrZ+EFq5sbShFNnJJv9oaBSc/fROTwIwtkRS
+         i2nXhgJCJqdRqpSi51y9LhkIxOKyGRjQ5qnmHdrINMDoW1Cqv3uJWBUfMfTTR+29iB7v
+         ttUqXPS64ejCSkw2ie/hlvsdZWruVkpABToImaICJ63jtQd4VwxjHZBtLqgpIEFvOut9
+         +Ngdkami11CXtJeyEVlkWSkCPgCasulK/QRvsC+0vuSaGqEXaiO+i3jpjO2hPfpkS13W
+         ZQEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797471109; x=1798075909;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0yQMOU4GAVUB7M1MvjnuNyDLJRYRRhAWgHiYSr6OITg=;
+        b=sevucLZ+6bjQLZWqLCzHxJzLIT6DryA+ZN1+c6n2wfOlsOwlxF7mArI0DuEAaAQg9d
+         E9T8eA4/4/T+fWYAmygf6B1nKtiE/nuUNn2Z0dXM7IVTG+itHpAfkugo974snEoMu5Zd
+         y4iisIt2ogrROomgvKYbo8Lm3nwqZhD/pvGLGM6oumlk+Fh9TyY4fhQi/F8j0uJRGuJn
+         EnFkXuY6BRTaMhRC1l41XNNJY9AcrzXDZZKFWWyT7NbOHqc1Kg34p09TV9qa6fBxQHKk
+         RJz0DMvHxTq4oO5wBZL5tC+ReawSXzisCOqefR6np20WgfDhrYsy43X5l0F2aUjRqzfI
+         PAHw==
+X-Forwarded-Encrypted: i=1; AL+hErGXRnYmDDAxL+py5v0F+O1DjwzmvMbKDRUxgltvWk+f+xIdfUVhw0tZdFpKUutmWMWJRecQLp67/m4=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHngr7vHumRJ6I5+uvUdHistPj4wQXQdbZgKwyOYOx0J4rMSUGI
+	3+wlpbwwbRBjjhzt4cQI2UEBo1Ks/9j/a1lwhD6lJZs2GuX1h40sa+u7
+X-Gm-Gg: AZFdTZfj5AWZIBN+fp4p3gu6tCKAnNJyXH0Zislb5lSxnZ48roEosiWs+htmqp/1en/
+	J+qZJyGb5XWhDxMU/7pVvfgRGFRJf4s/iNSTmR7qA9UmWbIiAJEk2NAQ4R8Yb5OXUXZ47LAgbei
+	Kfe+0exUyMHRI7/0h3LD6SAeMhSjMeiMfBvcpeo57n7TPuj9xQttetpthTV2iapc9M7nyHZ2D7Q
+	cTHyUa/zniBPicLQGqqK5O9dw3dMok0hkHHxzYpOa5B3RJuwAxY0EYqDEGiESG6wNYSD24KTzMY
+	sVKfAl5fjRWYXDUKDddKyAEC72BBMw5hMxu9ObXcWF0tmPC6UaWRAeJI7Lf/iAnQRaXKuh8srM8
+	1swJgYU6ZTKTY7rY4f97H1YuWsKLox+4mfSBSvBdNlRFZZQYlLESdTcfyiaFXATuZtjvL+A4YTT
+	luCsiLOJUHPCSjzF5oWeMz7OfUn2SXOEawD+LJ6upcIV3/6BAvxlfs8wK7uUKLU7H74zMlbYrIB
+	acPBWtGladgpAotfwlQ/lwojFsViRitjjICKaAxlT6DMpekSWYGeAGzjmmyh6cevWgjW+pnZJle
+	6pTcHhfX20dZmCVNY8+xeQxv3mRhLLEgTY8w1Cf7qudyf82cSWZVZGQdRqaYAK2M+WPYtmBCIjB
+	wGydauE4OWIx7TUyjC0AzWAHPzgzrinN2VFM40T0m4+rrlODO0w==
+X-Received: by 2002:a05:600c:6308:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bd9e0df38dmr4416655e9.31.1797471108750;
+        Wed, 16 Dec 2026 17:31:48 -0800 (PST)
+Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm142621685e9.9.2026.12.16.17.31.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 17:31:48 -0800 (PST)
+From: David Virag <virag.david003@gmail.com>
+Subject: [PATCH v4 0/2] Add USB PHY support to Exynos7885
+Date: Thu, 17 Dec 2026 02:30:31 +0100
+Message-Id: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDsQ05+EXqWIGJ3UKSWVjCkp4
+ t0bdfm9xVtAKDIJ3KsFIn1Z+BMKLqcK+rELT0IeikErfat1bfDNIWWcxh8GyjMaa69tEtdu5ez
+ 8YDujPCmCcpgiec77/dEcluRe1M/bEtb1D++HH6h/AAAA
+X-Change-ID: 20261217-linux-phy-next-7885_usb_phy-3bfd8a70fe0e
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, phone-devel@vger.kernel.org, 
+ David Virag <virag.david003@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Paul Menzel <pmenzel@molgen.mpg.de>, Krzysztof Kozlowski <krzk@kernel.org>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_170137_992689_52C5A73D 
-X-CRM114-Status: GOOD (  24.85  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261216_173150_833522_011470ED 
+X-CRM114-Status: GOOD (  13.11  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,66 +115,64 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVGh1cnNkYXksIERlY2VtYmVyIDEwLCAyMDI2IGF0IDU6MznigK9QTSwgUGhpbGlwcCBaYWJl
-bCB3cm90ZToKPiBPbiBEbywgMjAyNi0xMi0xMCBhdCAxNjozMyArMDEwMCwgQmVuamFtaW4gUm9i
-aW4gd3JvdGU6Cj4gPiBPbiBUaHVyc2RheSwgRGVjZW1iZXIgMTAsIDIwMjYgYXQgNDoyMOKAr1BN
-LCBQaGlsaXBwIFphYmVsIHdyb3RlOgo+ID4gPiBPbiBEbywgMjAyNi0xMi0xMCBhdCAxNTo1NyAr
-MDEwMCwgQmVuamFtaW4gUm9iaW4gd3JvdGU6Cj4gPiA+ID4gUmV0cmlldmUgY2xvY2sgYW5kIHJl
-c2V0IGhhbmRsZXMgaW50byBsb2NhbCB2YXJpYWJsZXMgaW4gdHBfb2ZfZ2V0X2NsaygpCj4gPiA+
-ID4gYW5kIHRwX29mX2dldF9yZXNldCgpLCBhbmQgc3RvcmUgdGhlbSBpbiB0cF9kYXRhIG9ubHkg
-YWZ0ZXIgYSBzdWNjZXNzZnVsCj4gPiA+ID4gbG9va3VwLiBBIGZhaWxlZCBsb29rdXAgdGhlbiBs
-ZWF2ZXMgdGhlIGNvcnJlc3BvbmRpbmcgemVyby1pbml0aWFsaXplZAo+ID4gPiA+IGZpZWxkIE5V
-TEwgaW5zdGVhZCBvZiBzdG9yaW5nIGFuIGVycm9yIHBvaW50ZXIsIHNpbXBsaWZ5aW5nIHN1YnNl
-cXVlbnQKPiA+ID4gPiBlcnJvciBoYW5kbGluZy4KPiA+ID4gPiAKPiA+ID4gPiBObyBmdW5jdGlv
-bmFsIGNoYW5nZSBpbnRlbmRlZC4KPiA+ID4gPiAKPiA+ID4gPiBTaWduZWQtb2ZmLWJ5OiBCZW5q
-YW1pbiBSb2JpbiA8YmVuamFtaW4ucm9iaW5AYm9vdGxpbi5jb20+Cj4gPiA+ID4gLS0tCj4gPiA+
-ID4gIGRyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jIHwgNDIgKysrKysr
-KysrKysrKysrKystLS0tLS0tLS0tLS0tLQo+ID4gPiA+ICAxIGZpbGUgY2hhbmdlZCwgMjMgaW5z
-ZXJ0aW9ucygrKSwgMTkgZGVsZXRpb25zKC0pCj4gPiA+ID4gCj4gPiA+ID4gZGlmZiAtLWdpdCBh
-L2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5LWNhZGVuY2UtdG9ycmVudC5jIGIvZHJpdmVycy9waHkv
-Y2FkZW5jZS9waHktY2FkZW5jZS10b3JyZW50LmMKPiA+ID4gPiBpbmRleCAwNWViZWQ4NmM1ZGIu
-LjYyZmM0N2UxNWRlNyAxMDA2NDQKPiA+ID4gPiAtLS0gYS9kcml2ZXJzL3BoeS9jYWRlbmNlL3Bo
-eS1jYWRlbmNlLXRvcnJlbnQuYwo+ID4gPiA+ICsrKyBiL2RyaXZlcnMvcGh5L2NhZGVuY2UvcGh5
-LWNhZGVuY2UtdG9ycmVudC5jCj4gPiA+ID4gQEAgLTI0MjIsMzggKzI0MjIsNDIgQEAgc3RhdGlj
-IGludCB0cF9jbGtfcmVnaXN0ZXIoc3RydWN0IHRwX2RhdGEgKnRwX2RhdGEpCj4gPiA+ID4gIHN0
-YXRpYyBpbnQgdHBfb2ZfZ2V0X3Jlc2V0KHN0cnVjdCB0cF9kYXRhICp0cF9kYXRhKQo+ID4gPiA+
-ICB7Cj4gPiA+ID4gIAlzdHJ1Y3QgZGV2aWNlICpkZXYgPSB0cF9kYXRhLT5kZXY7Cj4gPiA+ID4g
-KwlzdHJ1Y3QgcmVzZXRfY29udHJvbCAqcnN0Owo+ID4gPiA+ICAKPiA+ID4gPiAtCXRwX2RhdGEt
-PnBoeV9yc3QgPSBkZXZtX3Jlc2V0X2NvbnRyb2xfZ2V0X2V4Y2x1c2l2ZV9ieV9pbmRleChkZXYs
-IDApOwo+ID4gPiA+IC0JaWYgKElTX0VSUih0cF9kYXRhLT5waHlfcnN0KSkgewo+ID4gPiA+IC0J
-CWRldl9lcnIoZGV2LCAiJXM6IGZhaWxlZCB0byBnZXQgcmVzZXRcbiIsCj4gPiA+ID4gLQkJCWRl
-di0+b2Zfbm9kZS0+ZnVsbF9uYW1lKTsKPiA+ID4gPiAtCQlyZXR1cm4gUFRSX0VSUih0cF9kYXRh
-LT5waHlfcnN0KTsKPiA+ID4gPiArCXJzdCA9IGRldm1fcmVzZXRfY29udHJvbF9nZXRfZXhjbHVz
-aXZlX2J5X2luZGV4KGRldiwgMCk7Cj4gPiA+IAo+ID4gPiBJcyB0aGVyZSBhIHJlYXNvbiB0aGlz
-IHJlc2V0IGNvbnRyb2wgaXMgbm90IHJlcXVlc3RlZCBieSBpdHMgbmFtZQo+ID4gPiAidG9ycmVu
-dF9yZXNldCI/Cj4gPiAKPiA+IEhlbGxvLCB5ZXMsIGl0IGlzIHNpbXBseSBmb3IgY29tcGF0aWJp
-bGl0eSByZWFzb25zLiBJbiBtb3N0IGRldmljZQo+ID4gdHJlZXMsIHRoZSByZXNldCBoYXMgbm8g
-bmFtZSBzaW5jZSBpdCBpcyB0aGUgb25seSByZXNldC4gT25seSB0aGUgZGV2aWNlCj4gPiB0cmVl
-cyB3aXRoICJ0b3JyZW50X3Jlc2V0IiBhbmQgInRvcnJlbnRfYXBiIiByZXNldHMgaGF2ZSBuYW1l
-cyBzcGVjaWZpZWQuCj4gCj4gTWFrZXMgc2Vuc2UsIHRoYW5rcy4gQ291bGQgeW91IHJlcGxhY2Ug
-dGhpcyB3aXRoOgo+IAo+IAlyc3QgPSBkZXZtX3Jlc2V0X2NvbnRyb2xfZ2V0X2V4Y2x1c2l2ZShk
-ZXYsIE5VTEwpOwo+IAo+ID8gSXQgbWFwcyB0byB0aGUgc2FtZSBjYWxsOgo+IAo+IAlfX2Rldm1f
-cmVzZXRfY29udHJvbF9nZXQoZGV2LCBOVUxMLCAwLCBSRVNFVF9DT05UUk9MX0VYQ0xVU0lWRSk7
-Cj4gCj4gSSdkIGxpa2UgdG8gcmVtb3ZlIHRoZSBfYnlfaW5kZXgoKSBBUEkgb25jZSBhbGwgdXNl
-cnMgYXJlIG1vdmVkIGF3YXkKPiBmcm9tIGl0LgoKSSBtYXkgaGF2ZSBzcG9rZW4gdG9vIHNvb246
-IEkgd2FzIGNvbnZpbmNlZCB0aGF0IGByZXNldC1uYW1lc2Agd2FzCm9wdGlvbmFsIGluIHRoZSBw
-YXN0LgoKSW4gdjUuMTAsIGNvbW1pdCA0ZmVhYzk0MGVjMTQgKCJkdC1iaW5kaW5nczogcGh5OiBj
-ZG5zLHRvcnJlbnQtcGh5OiBhZGQKcmVzZXQtbmFtZXMiKSBtYWRlIHJlc2V0LW5hbWVzIGEgcmVx
-dWlyZWQgcHJvcGVydHksIGFuZCBldmVyeSBUb3JyZW50IFBIWQpub2RlIGluIHRoZSB1cHN0cmVh
-bSBkZXZpY2UgdHJlZXMsIGFsbCBhZGRlZCBhZnRlciB0aGlzIGNvbW1pdCwgZGVjbGFyZXMKdGhl
-ICJ0b3JyZW50X3Jlc2V0IiByZXNldC4KClNvIEkgd2lsbCBnZXQgdGhlIHJlc2V0IGJ5IG5hbWUg
-aW4gdjQgc2luY2UgaXQgaXMgY2xlYW5lciBhbmQgaXQgaXMgbm90CmdvaW5nIHRvIGJyZWFrIGFu
-eSB1c2VyLgoKLS0gCkJlbmphbWluIFJvYmluLCBCb290bGluCkVtYmVkZGVkIExpbnV4IGFuZCBL
-ZXJuZWwgZW5naW5lZXJpbmcKaHR0cHM6Ly9ib290bGluLmNvbQoKCgoKLS0gCmxpbnV4LXBoeSBt
-YWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5p
-bmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcGh5Cg==
+This set of patches adds support for the USB PHY on the Exynos7885 SoC.
+
+It was split from a set consisting of DWC3, PHY, and DT patches to
+support USB on the Exynos7885 SoC [1].
+
+The Exynos7885 has a DWC3 compatible USB controller and an Exynos USB
+PHY that theoretically supports USB3 SuperSpeed, but is not implemented
+in any known device. The vendor kernel also stubs out USB3 functions, so
+we do not support it.
+
+Changelog is filtered to the changes relevant to the split out changes.
+
+Changes in v2:
+- Use unsigned long for set_ref_clk_rate
+- (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
+  error.
+
+Changes in v3:
+- Add Tested-by and Acked-by tags to phy driver support patch.
+
+Changes in v4:
+- Split out PHY changes to separate patchset
+- Rebase on, and fix compatibility with current linux-phy next tree,
+  and fix typo in commit message as suggested by Paul Menzel
+- Add Tested-by tag
+
+[1] https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.david003@gmail.com/T/
+
+---
+David Virag (2):
+      dt-bindings: phy: samsung,usb3-drd-phy: Add Exynos7885 support
+      phy: exynos5-usbdrd: support Exynos7885 USB PHY
+
+ .../bindings/phy/samsung,usb3-drd-phy.yaml         |  2 ++
+ drivers/phy/samsung/phy-exynos5-usbdrd.c           | 27 ++++++++++++++++++++++
+ include/linux/soc/samsung/exynos-regs-pmu.h        |  3 +++
+ 3 files changed, 32 insertions(+)
+---
+base-commit: 495f98f8dc61da7c5d9ad11ac7d07ee2cd2154cc
+change-id: 20261217-linux-phy-next-7885_usb_phy-3bfd8a70fe0e
+
+Best regards,
+--  
+David Virag <virag.david003@gmail.com>
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
