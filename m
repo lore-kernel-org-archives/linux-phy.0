@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE63A606A336
-	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 13:07:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09214606A695
+	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 13:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jDuQYq+p;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvwSSPuw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DuvMo/cN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0M1gz0Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oV+W+T6pqKcG1B1opc4TYjrh45incFpX5ZGFx20xa9s=; b=jDuQYq+pA1htfFrupoBuwRt9Vm
-	ZvuTGCv0deor6FlO/zCXD8i/0JrqWlp2FzLRoDfteUodmLktJXAOPCAIa9GcsJcB4BgPSGW6zaCSx
-	wAFuevtnQl7L19+1u+FwPxR/Jka/GQ9IUdxHnsYHUPVrfixMfQ7PVLSX/Vse1NKrvlNaLfw6zXi32
-	HURC2SzjtraMBnIu+GDE/cJW019mRIdoxWLbPGtrF3d3PtkvRGOUHQF/LUzhpjrjlsq9B7RHjjvdn
-	ppEELMhzBNUh29hElYJNwPK61B7Q69+IokuG4HJp1neCFdFDvAx01OddvOxyNdN+HIhZUWCXtyZoi
-	h0OmujiA==;
+	bh=uPjEKEqT6YW5zxAITRkPcpY8W/HYvmTc0rxC3OhBMDY=; b=DuvMo/cNMemPchUFlKM4SfGYF3
+	o69BnLO7WX3M7nlBEUJg1VPz/svmv4AN5BLvc5YZ2xngis24qhBgwLeskNjGXGuaUQEPIQoHyZmqN
+	upVls7lzPIZ32SZ9VWjWW0NDArNOI++0G3v0qbXpNNxFhEMuJJI7tGIAWE3A/TZ7TfxepKgEyXvQ/
+	kfpTxySbGCrk+oOfMQDkiwsTAEZA+tyWdny2ZAN97fBRZhUj5Q1Ahu008a397Nh6mEQOcgKs0c3xy
+	0E2GdlaUx4G+5Ppbc4Mo+DxXXw3gvWe2HXYNvVVsAInkgJ8/h75K9xGrAdchN+HcrmHhdcI5BqDGn
+	XdWN8AdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXgD-00000002WOO-2Vq4;
-	Fri, 18 Dec 2026 13:07:25 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeXgr-00000002WfT-3Hmm;
+	Fri, 18 Dec 2026 13:08:05 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXfw-00000002WGZ-2Cvk;
-	Fri, 18 Dec 2026 13:07:09 +0000
+	id 1xeXgf-00000002WaK-0lYA;
+	Fri, 18 Dec 2026 13:07:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id F155B620DF;
-	Fri, 18 Dec 2026 13:07:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7DE2B1F000DD;
-	Fri, 18 Dec 2026 13:07:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id A35B842242;
+	Fri, 18 Dec 2026 13:07:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 58D5E1F000DB;
+	Fri, 18 Dec 2026 13:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599227;
-	bh=N1gycd3AqrZbt827wOWr/DuJjILhIX9OzvQ5mYpfgm8=;
+	s=k20260515; t=1797599272;
+	bh=ZZNZDgadXawPVSvxh6+8LedJdDexm7CFDr6UUTdf3bs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IvwSSPuw3bgLP06I+fuxvXhTzlXlI1WGISkSeRBFKmNmh+QtPdQLEOWHOqDQEh56K
-	 /BbgwCqzmxskiVl4KKMWD8uDIoEfG8x+xeWw9C4KMRrG5uU6GC+YREknyqg5iwC3ka
-	 1UebvfV0kx/8smOmLOpkCsQEHwSW88DxeBWEzNKfO4Uz5FK/fS9qjI9nN1WHEaQnrj
-	 de+7+MqpFS2NlB8nQqO078Sj1bD68zHlQoumVPjk/9qOpxeCm6nW+yo5SAY+JSVaqI
-	 XmXEhxeeqRCqiVdwR26zyn/n/7fh3YAtPtEgAWT7A340GplGKd1fvn7qZPuQ/j90/M
-	 MGF4RM20QJXpA==
-Date: Fri, 18 Dec 2026 14:07:03 +0100
+	b=U0M1gz0Ys+uCPLAKcsLEPPDFsSth3Maa52XLNxfBlsohv+4Bx4H53LBvPVjVu0sIc
+	 eUMt2mPyZK+TCDdOwKFURd5mM7DZiEQp5uQzJRqdAW+XZi+7TGTYc5yxuIN4fcS45p
+	 w64MNdokXO256LZlx5cFIisWXb5C7dX0Z46cxuuQO+jTfZD3MGy2nALwmlCWse3aH5
+	 bndQOo2my9cPsgJBXQsUQlMOOta/ElW61D9dAoP0r1x0Hpr4YKzFqGWsuuSvHkrouz
+	 JxYfJj3WLvXaNgWmRCu3XVN6UOWufbXSjTxBNn82V4NakAG5pAGxqau7jyXX4LJAF+
+	 gzB/3sPWXmNUg==
+Date: Fri, 18 Dec 2026 14:07:48 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -65,16 +65,16 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 09/23] dt-bindings: thermal: qcom-tsens: document the
- Camano Temperature Sensor
-Message-ID: <dheg76nhoq732drucbdgirf7zppkywyiwsjy3mgkujmiyx6akd@j5vn2rvpxemq>
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v3 11/23] dt-bindings: firmware: qcom,scm: document
+ Camano SCM Firmware Interface
+Message-ID: <nztgz7fdi7iijzni7w5srqueibcx2nawjuxk2hh5rp4jranvcl@qqoantga63np>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-9-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-11-33971f121835@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-9-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-11-33971f121835@inferno0230.in>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,10 +94,9 @@ X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 12:25:06PM +0000, Aditya Choudhury wrote:
-> Document the Temperature Sensor (TSENS) on the Camano SoC.
+On Fri, Dec 18, 2026 at 12:25:08PM +0000, Aditya Choudhury wrote:
+> Document the SCM Firmware Interface on the Camano SoC.
 > 
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
 
