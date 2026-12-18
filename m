@@ -2,146 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A24606A32D
-	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 13:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACF5606A32D
+	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 13:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=awbM/H7U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A16wq0wi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RBmQBESl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sBU/6f9Z;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=WoG8UlO+;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hRwRXwxI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4ZQ8PaYHtGNsc90wrBO6bIOcyAFx0hkwJ17xx6LY6QA=; b=awbM/H7U6ymeIwPn6WlxdpOybj
-	8qBxIWnFlnUtjdcTwZ7HxoAkWEupcmSrStSGQV18A6uJR1v/OyxOSmZXj/Z3mn0Udcq4ooTDls7j4
-	WBal+nA0m/ZA2Jb6UlMQAATv2LUqS1Xz1Zwun7SmRcJHdnSd/JMJqIEt64+YIhcV01cP1kl0/06L6
-	gVaHKixbgD+lvSFDbEE4N5fb7tDRtiBoCYh8aLSet5bzF8oHbebhlm/zos43gVpOMCB09GKaOIF1P
-	gqlNwyuZ30wjQ3x6lvtB8duNhNnW3qiNEDejhfvwpgvcw/mTV2r/3lFDuMsWVgz8qyiKMZZpa9Vpk
-	5zl/urdg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Subject:References:In-Reply-To:
+	Message-Id:Cc:To:From:Date:MIME-Version:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=nfz+mwIvd0VGWfaW1FagP+ce2c8lwBztWLNgf5ddD5s=; b=sBU/6f9ZJWdZeSUUyyC6tCgdxT
+	sJpUJ3JZW4PgjHmPEORXBtuLXJxEFBQNc5kcD11LI7iqGxKAXRSvBZMlPn6FhHT50o41HQASyPvQs
+	iSlRKn0ymd5cQLQROKCDFx4TMSt0wY5YZDazI8EwVY0gLV+7adz+M+I2UJOKAGugFJ0fOwo8EQV+s
+	btOr1RZlEvaK/ougn+RBQ6GbLaOGv8knDxf67ACMuYmpkhdDRDvVyIg4pmVzJuS3gYp/BRmU9MN+i
+	u/OT08gRcm3a6dG1mURWxvrw4nbh1TAB0tytnQOQMsQLzk5yjeyYdx5nT2wlo4roLgGj8WG2e6pDb
+	rrVY8unA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXxo-00000002aKX-0T8e;
-	Fri, 18 Dec 2026 13:25:36 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xeYUO-00000002hDm-1jbd;
+	Fri, 18 Dec 2026 13:59:16 +0000
+Received: from flow-a7-smtp.messagingengine.com ([103.168.172.142])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXxk-00000002aH4-3lhj
+	id 1xeYUK-00000002hDS-2EpT
 	for linux-phy@lists.infradead.org;
-	Fri, 18 Dec 2026 13:25:34 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BICbFGj303303
-	for <linux-phy@lists.infradead.org>; Fri, 18 Dec 2026 13:25:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wdqqofH2coHS0cGo6a3b6lvxYBPw+BIxSYKj1mGKtEw=; b=A16wq0wiEDC7yklX
-	CvZCQ4rBL4if0yE+F1KEo0PRUlZY/OVdSkLUog2qk3m+oFr+5TDY1gWbI4LmRPus
-	guB4zry6xSV08ZiAfx+JKumJAcp9mjq4cBI4Yq8+8rcke7oLeRw6khLQ2wZUExx/
-	yBnyWMU56cwVs8xZM1ItOnIM/mf4G7zOwn+06RH4a6VznoEKLbrGfUGmbClxitIZ
-	J+QYYEGemaZV0SawRzNth33KL6OBmmovfmG58XS7QkrutYkY/nqGC2Yta3cbIe0y
-	has4sWvt3A/ZDscH/+Wrc8b2Lgi76WQmwGI8o9s2YKCodrayrx45xagSbsBzDHno
-	cfqu/A==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn50e05we-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Fri, 18 Dec 2026 13:25:32 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so1978515a91.1
-        for <linux-phy@lists.infradead.org>; Fri, 18 Dec 2026 05:25:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797600332; x=1798205132; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wdqqofH2coHS0cGo6a3b6lvxYBPw+BIxSYKj1mGKtEw=;
-        b=RBmQBESl0asu/MLCYE32M3Fge4Idi/ox+YQrj1hZEUn6lhjHcIAsaxX8pEuYIXKF14
-         b4++Pb0/qQbizaK8jcrz4cWY81q6tU5/QtKJ0WKcrEihpLkFE1luFa5lOQwuKYTMLSVU
-         ARSKgFC74hN/V0pNLidO4vqzoJ+TzVpQaNlPo0+rf+LmPMWJkbtWlThDmDDxO+xGg8q6
-         IDU8or58xC802yNAlYC2+J81b7ziGWpkBroi7uamoeU5gqbQv9VnSb3JOnpUn/gCHQsx
-         vLvqrr9fFzd44alsrILvZlaaj89PGmjys/KT7dapDTCe4wF20RenzyFOiS3q//OdmAaJ
-         nXOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600332; x=1798205132;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wdqqofH2coHS0cGo6a3b6lvxYBPw+BIxSYKj1mGKtEw=;
-        b=Es59b258SdT/8/h5q/StDVsLx/quEbYcFAge06yYFZrQoFzkqL3e43Aw/ZOKCGccVG
-         RBnaOfQ7cpQc/3/+57zQJ9/x+pH/axeEO1Rbt5UvcHRslurGQtOqhVEl0HilKXj61J9g
-         xjX8HqMrGYDA0m43hWDVhIRYP326mgTBIUQ3WmmW0jT7kMnlwjWPBIhMfnR+BhgfpjZo
-         rCYfNaWREygYsH8jSWJM+rTjcdIJuSo3IZyHzgp65deWlt6U8zKgA+gYFdDy085a418N
-         Ot29Vni60+DYOYMLg6UdJ5AWjo/CtI6gJVuWge95rLjiXsN5HZ/GhqqvJHqR3dja7nK4
-         Jd1Q==
-X-Gm-Message-State: AB4q+uGwv/NqV+b8n2odbwMx5qSSwf7JtXdomtjXylCZ52Zpxd3WEgPY
-	HISl66fuKQ+qKafvxShTzFZE37UBckC8lRDHVbGJ90vn2JZ78WM9xmI3LarYrTf13yro66bXXDl
-	PXo7vc1f8qrvjTDvmFITXwiTw04zyRbOI1um73dutQxXFRtyUb1V7ceglFriWjNCdGd/9
-X-Gm-Gg: AZFdTZeHBpx/57VjurAz7RvOnRHJ41WrNc/kM+Pgh6OJvrEWsnDdTitrfSFacqpHjdW
-	iOIkjMq9CyylGiqO/U0dNMTGVOaI/DeHMVSUE8mTxN0NljaAK3j9ijEQAKuXXjhpcVau7IKWgnH
-	qGSTkx7Lkz7NEffFYLxq+y2m7i2jcDy6FjqLgt/BuE1QPj2V/waTZFT6ocB+R2b6FhwNTwMR+t+
-	gjEKFgAeIMx+z/gEPo1MXzlHxmYhimygh/OtaHiIoBZaHQXXhoqWpFN22imTY8g+PAQ8+32B2zK
-	JnHjaOnWPtG3gxWtsPLPBoAcMONB5cI9AizDDOJOlX73aJqISVpcOczb0Z03NPOOLIz+OOI3Rr8
-	zrIANlErgARRfI2fRfPs9hh6LW+qp4dlUx1qS67gp844P3W5IUde+5ZKSrkAlXtLdUJhGX479z3
-	/i18z7sOMOJdWG
-X-Received: by 2002:a17:90b:4cca:b0:3b9:732a:576f with SMTP id 98e67ed59e1d1-3b98f67934amr1587542a91.17.1797600331571;
-        Fri, 18 Dec 2026 05:25:31 -0800 (PST)
-X-Received: by 2002:a17:90b:4cca:b0:3b9:732a:576f with SMTP id 98e67ed59e1d1-3b98f67934amr1587523a91.17.1797600331017;
-        Fri, 18 Dec 2026 05:25:31 -0800 (PST)
-Received: from [10.204.78.119] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7ab763bdsm11368665b3a.56.2026.12.18.05.25.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:25:30 -0800 (PST)
-Message-ID: <1b54aa60-2c15-4fa9-8ff3-e58cde3ddc0b@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 18:55:26 +0530
+	Fri, 18 Dec 2026 13:59:15 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 6EC481380492
+	for <linux-phy@lists.infradead.org>; Fri, 18 Dec 2026 08:59:10 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 08:59:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797602344;
+	 x=1797605944; bh=pe2E7FKYFKtM2tuVZzI20xS8ReONT/4KOxC/gCvnZ6E=; b=
+	WoG8UlO+rlqXyjVRCrTJtBJKtrR4G6DGrR5ssE5jLDkgDOEvFMlUP+zogfAQ5H60
+	Cw4aXRB745m2NfsyXZCXMj7W1RAQWUn6uoGwPpoMSm4kydPrnCvlhHRmWjCE/EvR
+	+kww66fHxGm8Q9Je4BC9pwMrhZLNwIzvrT1HeYmkZ1ARhFjX5mUS5Z3m7ax9t+8e
+	AhKECD8gEKe/gZrIYUm8ekwf62XeNA17nZA+hdrcGw1mtLbu9dkLw31RzMVmvbsZ
+	BITjqWBbjGSMe99zHhz9UpAv0iNEPQ/oCKdpXLjdOYbqIXu5xD8Z3RVVvB0Abhlm
+	vxv/NZSPmdf9dOxQSceVIA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797602344; x=
+	1797605944; bh=pe2E7FKYFKtM2tuVZzI20xS8ReONT/4KOxC/gCvnZ6E=; b=h
+	RwRXwxI7oRMFHczfkoA07HygIkN/41jHD37e4XrGPPLOA7AtctowQHRRnpRctd16
+	zs9rSn/mW0m3cr6nLtW3KuTctwqfre6ODs1CN3Uk6fXI5NM+YoPWMQTf6UfreEtr
+	Y44/cIIBSTOjoxWBNsiBcoqZ95K7n+Uosfn+G0GUHpP8EAtchpPXxFv2X8u+saZw
+	5qzCks0E5CZurI4feUmK9xgzsv/lKAA005T6wS+Aj8lSREi2wFr1enKQyV5lBoVb
+	lla5V/kecNgdeQNSuEZGikOU6AS10KOaqjahOxj7NxPgjM7uMXefAbsN7aI2N2om
+	nAcPiUKlMF3uk7Ellfa/Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797602344; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXBoeUBsaXN0cy5pbmZyYWRlYWQub3JnPg==;
+	s=fm1:rsa-sha256:KFu133I8xnRIWZHaLWA+0g1NmiN8BByWfxl/YcKiliyriT6
+	UV3bwHL9SoFJnV7cihizEnW8noNbjgng0Z6/IuSXszgto4KjMeUqclCNg/XFqPoh
+	6F2ufmPdvwjvjLqW1pvl/KnxgDtOMg2IGr/X6kuuNKb66cYiHfKTmEtAyIFbtqc3
+	0kTVaiOFp+O64ibE8xu3weNfID1qTzKwVztfYyhAtsBWp3Rew4wK5qKw5V+XfQp1
+	OaUH+UoHBdC9V+9g7JVTRKRWs6EoK17chApUmE0UyRiRzm7CFs6kiaRF/j2wh6k1
+	ZjZuagDldwLYl/TIepZ7dINO4uyWYZWy5nL3UQg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:mY198tEtXMYLN4B7w/lh/MgY+trc+YopMJro7L3EwIg=:MYrWXyqUzVAVmuQndNaqxGVfbt3aPxp8Q13mIjA3xwU=;
+X-ME-Sender: <xms:IzwlazcusirYq5qA4R3zl56oCjqSe6aBm3aSrrYI1W0KcJCuU4dTKA>
+    <xme:Izwla0DrpWvyizTrcaWEIHCX4ZG-1fRfkXevnsL3UxQyH_gJXwDuAqcLx354GE7i0
+    yDneWJDOLYvEZHLqtoO9jYTaYyxrORLVMzOATIuLScVAkZTjc2vxbE>
+X-ME-Proxy-Cause: dmFkZTEybhSsZE7Hc32uSOU6NeZEw2wEByEkb54HBUHUZZavBcCOaikU1+QejzRdiEiLRS
+    hEy7S3cCqYBPJzD82Y58avTDPMMDEpXuvJV1mti9Q2ne/cfjDkmFOs22PbNCjwDV3Ml3ls
+    yLNVFzdgZxWZPfDDwkcH/iFO7xxQUq6R3Ji6QVbSXWMAVLnf539I/vOMN73fSmyoUPmYHB
+    RjoQmnn6SHyEfUICZ49QFwSmE1ODPXm7hm97A7iCksFeQqogSWgG/zvcYM2LiXGZSZRmPB
+    i4bXE9Tp/PEzmpSnUd7uqUgXL/jFjhnYu+hhNrtvnykdq5sUvszRABgV7EjBwe/iZEkef1
+    B9eGFVuB32OUWhFR3qZMImvW4QsqjxLmwicjGblIDJ8YWIvKbrwZD3UggeLeo3m95SBkzf
+    +L16heLOpJ/QpeRJbXdn6iSSErCx1BeFTl72agLPFmhr65YpW830pOdQFA4eoETIwvbKoT
+    up6CX2lvhdSO97Vhbv2V5bVB90tZB6WXyH9hLVaQHnud5Jw4zYu1OZlQQDOxQpvalAloO1
+    NaPEbzv/wsl1TTv5e9miVTigGBZHEB1Lzlb5LE6GL51C+4kBjYSzMUx7tE2UehWkY4NJ/1
+    A0V+cVyl73CIzTGLujpgek9vQdEEIP/eyVhRaOxUc6he6jIGG7n9+4QUMNaQ
+X-ME-Proxy: <xmx:Jjwla3ZOK8YCOa9QK5FqTRFettxmBy6bszNW6DhUIgf_xroNwo574A>
+    <xmx:Jjwla8uvdMa8XR_ZsspkatWH406w_s3SArO44ADNb2scOIym571aVQ>
+    <xmx:Jjwla2qS-4Sdnx88zDWnaR5AanDKsVGo2qKKG2aWXQtATVgpZ5iHpA>
+    <xmx:Jjwla8QLGIJz0VKft9qZyy9K0J5NE5mmJ6h7ZlRmN3JESR4GTaGZJQ>
+    <xmx:KDwlaxqJnitn027uhKuUDiUduH1_lIDA6mukMaa-VA8IhJKZcGSiokJz>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8B17DF8009C; Fri, 18 Dec 2026 08:58:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 03/10] dt-bindings: display/msm: qcom,sm8650-dpu: Add
- Qualcomm Nord Soc
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org,
-        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
- <20261218-nord-drv-dt-v7-3-4c8863a69d98@oss.qualcomm.com>
- <sashiko-outbox-277762@kernel.org>
-Content-Language: en-GB
-From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-277762@kernel.org>
-X-Authority-Analysis: v=2.4 cv=DbaCOftW c=1 sm=1 tr=0 ts=6b25344c cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=wagSx8mppmel3z3lW08A:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-GUID: Vosl96wPypKKnAipZZjkGs8qoTSqWHq_
-X-Proofpoint-ORIG-GUID: Vosl96wPypKKnAipZZjkGs8qoTSqWHq_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX6IpC0dKItlSx
- WBkcb8zvvpnrDhJ7uEuGurR9/1Cyu+76laTv7+8E9rcFQat5oSnSSGkSxvzl0TYsKtGOJMd3FKA
- B8vlLf6Xseqe67yDTErhfWt55BCF5BEcOnk7WJpePIR/P8KVmvSkkGUBoAXdELNsMceyG2TrziK
- vQFv28D/EN7MZfBRD9zn87cXNVQMQOL50mU8YOaqTijIShg1RJ2ROIZmzyNBo6HKFqscXPINEdg
- UZsxISDr/8pwGS+7utupkovbFJ5IsG7PzDQtEW2+DcADKkVihAccn3N5RevA4jtGL2+lMJh4PNh
- 62MHiOQZkRzFum/Ky9UzYvE6NqG9SpElKlpH4jRoV82eln+tdEJDNqbeP08li0wuLwzBzI9nV//
- siqP3I+hMbJJQYzYQzzURC18SQQt+uqsbXUxMBnis86DWvfEwC3YC6fgCIdnQ1G780kyFSbJjXU
- z1mDVZ11oq8rcc3ffEg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX6iCM6Ceuwnfu
- 0h3Oy+pPF0wXvyCisfTZCjjt6homMthfTGawq02wHml2YZuEe2VSaTQoEKJVb4rFbUFQXEpGRNr
- 0TmLsPY+29ksFJruIlvtcjfU+RZq9fw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 phishscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 spamscore=0 lowpriorityscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180053
+X-ThreadId: Auc8_oVE1qoN
+Date: Fri, 18 Dec 2026 14:58:39 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Thanh Quan" <thanh.quan.xn@renesas.com>,
+ "Phong Hoang" <phong.hoang.wz@renesas.com>,
+ "Hai Pham" <hai.pham.ud@renesas.com>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Rob Herring" <robh@kernel.org>, "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+Message-Id: <793a85ae-d177-45ab-b27a-c9ef174ad8e1@app.fastmail.com>
+In-Reply-To: <20261215184723.332083-3-marek.vasut+renesas@mailbox.org>
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+ <20261215184723.332083-3-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v4 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for
+ R-Car X5H
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_052533_900517_4D90B66E 
-X-CRM114-Status: GOOD (  11.00  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261218_055912_973117_0FB42D97 
+X-CRM114-Status: GOOD (  29.96  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,46 +139,431 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Marek,
 
-On 12/18/2026 6:51 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: display/msm: inaccurate SM8750 DPU interface delta
->    in commit log
-> --
+On Tue, Dec 15, 2026, at 19:46, Marek Vasut wrote:
+> From: Thanh Quan <thanh.quan.xn@renesas.com>
 >
-> commit bce373502b4fdc78ed508e2029c78b12507c0e67
-> Author: Nabige Aala <nabige.aala@oss.qualcomm.com>
+> Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
 >
-> dt-bindings: display/msm: qcom,sm8650-dpu: Add Qualcomm Nord Soc
+> This is a multiplexing PHY block with inputs from five IPs, and outputs
+> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+> The inputs can be multiplexed to the four IO blocks as needed.
 >
-> This commit adds the qcom,nord-dpu compatible string to the SM8650 DPU
-> devicetree binding.
+> The datasheet describes initialization procedure without many information
+> about registers' name/bits. So, this driver does contain a bit of magic
+> to initialize the hardware.
 >
->> Add DPU (v12.1) for Qualcomm Nord SoC which has noticeable
->> differences against SM8750 (v12.0):
->>   - Added additional DSPP blocks
->>   - Added INTF_6-INTF_10 and removed INTF_1,INTF_2 and INTF_5
->>   - Added one more DP
-> [Severity: Low]
-> Is the SM8750 interface comparison accurate?
->
-> sm8750_intf[] in drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
-> only defines INTF_0 through INTF_3, so SM8750 does not have INTF_5 to
-> remove.  Relative to SM8750, the Nord DPU catalog (nord_intf[]) adds
-> INTF_4 as well as INTF_6-INTF_10, and removes only INTF_1 and INTF_2.
-As per the Pakala DPU block diagram, INTF_5 is present.
->
+> Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
+> Co-developed-by: Phong Hoang <phong.hoang.wz@renesas.com>
+> Signed-off-by: Phong Hoang <phong.hoang.wz@renesas.com>
+> Co-developed-by: Hai Pham <hai.pham.ud@renesas.com>
+> Signed-off-by: Hai Pham <hai.pham.ud@renesas.com>
+> Co-developed-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+
+> V4: - Switch multiple signed iterators to unsigned
+>     - Introduce mp_phy_power_on_pcs()
+>     - Rework the driver to use power domains for both core and PHY gating
+>     - Rework the driver to match non-SCMI bindings
+>     - Release each PHY using power domain only when it is initialized
+
+Thanks for the update!
+
+> --- /dev/null
+> +++ b/drivers/phy/renesas/phy-rcar-gen5-mpphy.c
+
+> +struct mp_phy_priv {
+> +	void __iomem *base;
+> +	struct device *dev;
+> +	struct dev_pm_domain_list *pd_list;
+> +	struct reset_control *reset_core;
+> +	struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
+> +	struct clk_bulk_data *clks;
+> +	int num_clks;
+> +	const struct firmware *fw;
+> +	struct regmap *map;
+> +	struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
+> +	u32 num_lanes[MPPHY_NUM_PCIE];
+
+num_lanes is only compared to literal numbers 2, 4, or 8, or divided
+by two to get the number of pairs.
+Perhaps replace it by num_pairs or num_lanepairs?
+
+> +	u32 cmncnt[2];
+> +	u8 sramcnt[MPPHY_NUM_CHANNELS];
+> +};
+
+> +static const struct {
+> +	u8 phy_type[2 * MPPHY_NUM_CHANNELS];
+
+The even values are indeed PHY types.
+The odd values are PHY mode indices, according to the DT bindings.
+So perhaps
+
+    struct {
+            u8 phy_type;
+            u8 mode_idx;
+    } ch[MPPHY_NUM_CHANNELS];
+
+?
+
+> +	u8 num_lanes[MPPHY_NUM_PCIE];
+
+num_pairs?
+
+> +} mp_phy_valid_configs[] = {
+>         /* PHY0,1,2,3: PCIe.0 x8 */
+>         { { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0 }, { 8, 0 } },
+
+> +static int mp_phy_init_dom(struct mp_phy_priv *priv, unsigned int ch)
+> +{
+> +	int ret;
+> +
+> +	ret = pm_runtime_get_sync(priv->dev);
+
+pm_runtime_get_sync() is deprecated, please use
+pm_runtime_resume_and_get() instead (everywhere)
+
+I believe operating on priv->dev, will resume _all_ subdevices, making
+the call on priv->pd_list->pd_devs[ch + 1] below moot?
+
+What you really want is:
+  1. mp_phy_resume() resumes the common part,
+  2. below resumes the active channel.
+
+> +	if (ret < 0) {
+> +		dev_err(priv->dev, "Failed to power on PHY: %pe\n",
+> +			ERR_PTR(ret));
+> +		return ret;
+> +	}
+> +
+> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, MPPHY_PCS0REG5_CH(ch));
+> +
+> +	fsleep(10000);
+> +
+> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[ch + 1]);
+> +	if (ret < 0) {
+> +		dev_err(priv->dev, "Failed to power on domain for channel %d: %pe\n",
+
+channel %u (everywhere)
+
+> +			ch, ERR_PTR(ret));
+> +		goto err_phy;
+> +	}
+> +
+> +	fsleep(10000);
+> +
+> +	ret = reset_control_reset(priv->reset_phy[ch].rstc);
+> +	if (ret) {
+> +		dev_err(priv->dev, "Failed to toggle reset for channel %d: %pe\n",
+> +			ch, ERR_PTR(ret));
+> +		goto err_rst;
+> +	}
+> +
+> +	fsleep(10000);
+> +
+> +	return 0;
+> +
+> +err_rst:
+> +	pm_runtime_put_sync(priv->pd_list->pd_devs[ch + 1]);
+
+Why not pm_runtime_put() (everywhere)?
+
+> +err_phy:
+> +	regmap_set_bits(priv->map, MPPHY_PCS0REG5, MPPHY_PCS0REG5_CH(ch));
+> +	pm_runtime_put_sync(priv->dev);
+> +	return ret;
+> +}
+> +
+> +static void mp_phy_exit_dom(struct mp_phy_priv *priv, unsigned int ch)
+> +{
+> +	int ret;
+> +
+> +	ret = reset_control_assert(priv->reset_phy[ch].rstc);
+> +	if (ret)
+> +		dev_err(priv->dev, "Failed to assert reset for channel %d: %pe\n",
+> +			ch, ERR_PTR(ret));
+> +
+> +	pm_runtime_put_sync(priv->pd_list->pd_devs[ch + 1]);
+> +
+> +	regmap_set_bits(priv->map, MPPHY_PCS0REG5, MPPHY_PCS0REG5_CH(ch));
+> +
+> +	pm_runtime_put_sync(priv->dev);
+> +}
+> +
+> +static int mp_phy_init_ethernet(struct phy *phy)
+
+Move between mp_phy_init_pcie4() and mp_phy_init_usb() below to follow
+the flow?
+
+> +{
+
+> +static int mp_phy_init_pcie4_ch_dom(struct mp_phy_priv *priv,
+> +				    unsigned int ch_first, unsigned int ch_last)
+> +{
+> +	int ch, ret;
+
+unsigned int ch
+
+> +
+> +	for (ch = ch_first; ch <= ch_last; ch++) {
+> +		ret = mp_phy_init_dom(priv, ch);
+> +		if (ret)
+> +			goto err_pd;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_pd:
+> +	for (; ch >= ch_last; ch--)
+
+This only ever cleans up the last one, iff you get that far.
+
+while (ch-- > ch_first)
+
+> +		mp_phy_exit_dom(priv, ch);
+> +
+> +	return ret;
+> +}
+> +
+> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv,
+> +				     unsigned int ch_first, unsigned int ch_last,
+> +				     const u32 cntxt2, const u32 txreq)
+> +{
+> +	int ch;
+> +
+> +	for (ch = ch_first; ch <= ch_last; ch++) {
+
+unsigned int ch
+
+> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
+> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
+> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
+> +	}
+> +}
+
+> +static void mp_phy_exit_pcie4_ch_dom(struct mp_phy_priv *priv,
+> +				     unsigned int ch_first, unsigned int ch_last)
+> +{
+> +	int ch;
+> +
+> +	for (ch = ch_first; ch <= ch_last; ch++)
+
+Reverse order for tear down?
+
+for (unsigned int ch = ch_last; ch >= ch_first; ch--)
+
+> +		mp_phy_exit_dom(priv, ch);
+> +}
+> +
+> +static int mp_phy_exit_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +
+> +	if (phy->id != 0 && phy->id != 1) {
+> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
+> +		return -EINVAL;
+
+This cannot happen, as mp_phy_init_pcie4() has validated the
+configuration before.
+
+> +	}
+> +
+> +	switch (priv->num_lanes[phy->id]) {
+> +	case 2:
+> +		if (phy->id == 0)
+> +			mp_phy_exit_pcie4_ch_dom(priv, 0, 0);
+> +		else
+> +			mp_phy_exit_pcie4_ch_dom(priv, 2, 2);
+> +		break;
+> +	case 4:
+> +		if (phy->id == 0)
+> +			mp_phy_exit_pcie4_ch_dom(priv, 0, 1);
+> +		else
+> +			mp_phy_exit_pcie4_ch_dom(priv, 2, 3);
+> +		break;
+> +	case 8:
+> +		mp_phy_exit_pcie4_ch_dom(priv, 0, 3);
+> +		break;
+> +	default:
+> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
+> +		return -EINVAL;
+
+Likewise.
+
+> +	}
+
+So basically all cases boil down to:
+
+    unsigned int basepair = phy->id * 2;
+    unsigned int npairs = priv->num_lanes[phy->id] / 2;
+    mp_phy_exit_pcie4_ch_dom(priv, basepair, basepair + npairs - 1);
+
+Dunno if "pair" or "dom" is more readable.
+The "- 1" could be handled in the various loops if helper functions
+like mp_phy_init_pcie4_ch_dom() would take basepair and npairs directly,
+i.e. (simplified):
+
+    static int mp_phy_init_pcie4_ch_dom(struct mp_phy_priv *priv,
+                                        unsigned int base, unsigned int n)
+    {
+            for (ch = base; ch < base + n; ch++)
+                    ret = mp_phy_init_dom(priv, ch);
+    }
+
+I think this would make the code more readable, as passing base and
+length is more common in Linux than passing first and last (inclusive).
+
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_power_on_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	unsigned int id;
+> +	u32 status;
+> +	int ret;
+> +
+> +	if (phy->id != 0 && phy->id != 1) {
+> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (priv->num_lanes[phy->id] != 2 && priv->num_lanes[phy->id] != 4 &&
+> +	    priv->num_lanes[phy->id] != 8) {
+> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+
+All of this was validated before in mp_phy_init_pcie4()?
+
+> +static int mp_phy_power_on_usb(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	int ret;
+> +
+> +	if (phy->id != 2 && phy->id != 3) {
+> +		dev_err(priv->dev, "Invalid PHY ID for USB 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+
+Validated before in mp_phy_init_usb()?
+
+> +static int mp_phy_resume(struct device *dev)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	int i, ret;
+> +
+> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[0]);
+> +	if (ret < 0) {
+> +		dev_err(dev, "Failed to enable PHY core clock\n");
+
+Failed to power on PHY core
+
+> +		return ret;
+> +	}
+> +
+> +	ret = reset_control_reset(priv->reset_core);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to deassert PHY core reset\n");
+> +		goto err_reset;
+> +	}
+> +
+> +	/* Reload configuration */
+> +	regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
+> +	regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
+> +
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+
+unsigned int i
+
+> +		regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+> +		regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
+> +
+> +		if (priv->chan[i].phy_type == PHY_TYPE_XPCS) {
+> +			regmap_write(priv->map, MPPHY_PCS0CFGOVRD4(i), 0xff0ff);
+> +			regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
+> +		}
+> +
+> +		regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+> +	}
+> +
+> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
+> +
+> +	return 0;
+> +
+> +err_reset:
+> +	pm_runtime_put_sync(priv->pd_list->pd_devs[0]);
+> +
+> +	return ret;
+> +}
+
+> +static int mp_phy_parse_dt(struct platform_device *pdev, struct 
+> mp_phy_priv *priv)
+> +{
+> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
+> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
+> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
+> +	struct device *dev = &pdev->dev;
+> +	int i, ret;
+
+unsigned int i
+
+[...]
+
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+> +		priv->chan[i].initialized = false;
+> +		priv->chan[i].phy_type = phy_type[2 * i];
+> +
+> +		switch (priv->chan[i].phy_type) {
+> +		case PHY_TYPE_PCIE:
+> +			priv->sramcnt[i] = 0x3;
+> +			if (phy_type[(2 * i) + 1] == 0)	/* Channel 0 */
+
+So anything non-zero is treated the same?
+Then what is the meaning of the various non-zero values?
+
+> +				priv->cmncnt[0] |= 0x0 << (i * 8);
+> +			else				/* Channel 1 */
+> +				priv->cmncnt[0] |= 0x2 << (i * 8);
+> +			break;
+> +		case PHY_TYPE_XPCS:
+> +			priv->sramcnt[i] = 0x0;
+> +			priv->cmncnt[0] |= 0x1 << (i * 8);
+> +			break;
+> +		case PHY_TYPE_USB3:
+> +			priv->sramcnt[i] = 0x9;
+> +			priv->cmncnt[0] |= 0x3 << (i * 8);
+> +			break;
+> +		default:	/* Cannot be reached. */
+> +			return -EINVAL;
+> +		}
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
 
 -- 
 linux-phy mailing list
