@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA73606A332
-	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 08:30:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DBD606A32F
+	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 08:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WiDkaFYf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+TROMdX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2vBAhcaV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqICUtLp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,56 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Bxe98kGVYclG+ifwttvjcr3wHI7tQ3EpyJxiCqmmq4E=; b=WiDkaFYfkBoRO5jD4/7u3d3PnW
-	8fbbX4viejtAHBZuqF/ODnXAJ8l9UdnLtOlHwQkeAa1Cf1x9BhlrC+LEAejL/iwpkUiNajnbxlLHs
-	psb9B30MgUX2Lvobs2CvcSX1gXimlWDtiVN1POKaL6xVW1HteL0d00+JLKh2WjbggT++j9onXVmow
-	3T8ipoSW1lAugdW7ekknxQVev3xf4HbvHyrIxyBRC8SyezwicHqm/6EdTmkwMdVsLLt3MiUBK1pF/
-	JH6U0OAzE5XeClJYhG7RnPcDA6UlRi3vzIdzS4F0MJ0JBBelpbO3fVMScQ0g8x4StqaspzLZaAZ7/
-	Oyl4H5UA==;
+	bh=xg5ztQbPSTSVyhxKfaZFx1gStuNqvUltWIzy9gpB+GE=; b=2vBAhcaVQvHtoJ7Xbef/Blte7c
+	r6Hv7mSokiVYjMMnkkkYeHWXnCzZFgFfF8qJWZznH6lozeHzZ+zaU/sMe8OqsQv19peJkVttY4w2d
+	yIS+EZgVGs0pimO5WpYCYACRVcGoEWECVMtCUb+9r0Uii3n7SoyIh6Gq/U5bYy42SdX1X6r1lBQsi
+	qKT5T7YHs0Syl3805FNPnqJJW5oHeQuf7LxZRltJPscOe/Fk6/yQUcNddtSlnGc58yCn6qtN3GqyT
+	BxRNQdXDsXqcjQZwsyDoz6NjpCqxYuuMCjqLlfqOGnddRj723TmkLsTrWT4HRgmKojO8fZJv0NaUh
+	ruzKZuuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTMe-00000001cFf-0XZN;
-	Fri, 18 Dec 2026 08:30:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeTMp-00000001cME-27hQ;
+	Fri, 18 Dec 2026 08:31:07 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTMb-00000001cEf-3KPI;
-	Fri, 18 Dec 2026 08:30:53 +0000
+	id 1xeTMc-00000001cEx-3itq;
+	Fri, 18 Dec 2026 08:30:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4313B43564;
+	by tor.source.kernel.org (Postfix) with ESMTP id 6D5096225B;
 	Fri, 18 Dec 2026 08:30:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CC51F000DA;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435411F000D9;
 	Fri, 18 Dec 2026 08:30:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797582653;
-	bh=GAlyV/Teh3TLyCI49l3Jy0KGwNwcs294ExmfYga9Igo=;
+	bh=ZiPXAHjO0Der07hAQ0SLAYTvLdsr1Hr7jd9LzYR8i64=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C+TROMdXR9EfC2mWucfe4DraoBfQ8AjSjVYlpqYsPGAx3V8KgdEaXLn0I3bgoKiB3
-	 iYizzZGuZDKVO/IWopYJ67ZHmVd1CQD8DfaR4XVZh8Bur0V1Mm0SO5c7tUtRbHuOsQ
-	 XLAy89PkOWQSXudY2sAAOk91J1VQMgQHU9OibdHo2owbM8hkCn6D3Y1yTsW95ZKICO
-	 ggLkVS54LWOIKD6OZuLbJOZkacVz9thOJ8se4jDux/w7hU7n05BoVAyuhyuSYlYjqc
-	 fvKCcYVRLOlmPenQ1rHwZSKZG0Vicrt0xlScLsJ/ZTk9feXcyTlXMozsJXjzzuY7B0
-	 bY8f8DKHAtLIA==
+	b=RqICUtLpHML3TnEBZqdgN4x42M6bpl014mqt/AdDTHDlLmryk5p/FtOrDD1yLZ7TK
+	 pu+H1DYziPWmIbRz8kuXjK0gZIj3VkqB38wHOjCIIMw3jIIsQ2exuQZ0ZYD3kRJC6g
+	 w10Qz3aVOHkUEzPIX3HKlzGL9b1bFo43tIGLEl4TBFoYOjgD1qOMDcozedvGcZ/kkL
+	 /hxn8C8u+NkkM+XyOchg0gTwG/bGCXvQ5xRJm0OjAneJLZutN2t2cEunfpvUL/a6U4
+	 NrSGtFi/sH16TBgMAtn3SI/BCkt9EXV4nNr4mIoeDlAxcAVgRNItWlYw52OdPMSCHE
+	 B3zWXh6XWSSUg==
 Date: Fri, 18 Dec 2026 09:30:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>, linux-usb@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Vinod Koul <vkoul@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-phy@lists.infradead.org, Matthias Brugger <matthias.bgg@gmail.com>, 
-	phone-devel@vger.kernel.org, Neill Kapron <nkapron@google.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-mediatek@lists.infradead.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v2 1/5] dt-bindings: usb: mediatek: Add MT6983 xHCI and
- MTU3
-Message-ID: <20261218-elated-watchful-seahorse-412cdd@quoll>
+Cc: Conor Dooley <conor+dt@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Neill Kapron <nkapron@google.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Vinod Koul <vkoul@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, 
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-phy@lists.infradead.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, phone-devel@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH v2 2/5] dt-bindings: phy: mediatek,xsphy: Add MT6983
+Message-ID: <20261218-dramatic-orange-manticore-abcdc6@quoll>
 References: <20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com>
- <20261213-aries-usb-v2-1-0ed499698d2f@yahoo.com>
+ <20261213-aries-usb-v2-2-0ed499698d2f@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-usb-v2-1-0ed499698d2f@yahoo.com>
+In-Reply-To: <20261213-aries-usb-v2-2-0ed499698d2f@yahoo.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,15 +83,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sun, 13 Dec 2026 22:20:47 +0530, Venkat Yadlapati wrote:
-> Add the compatibles of the MT6983 (Dimensity 9000) USB controller, which
-> uses the generic MediaTek xHCI and MTU3 fallbacks.
+On Sun, 13 Dec 2026 22:20:48 +0530, Venkat Yadlapati wrote:
+> Add the compatible of the MT6983 (Dimensity 9000) XS-PHY, which uses the
+> generic mediatek,xsphy fallback.
 > 
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
->  Documentation/devicetree/bindings/usb/mediatek,mtk-xhci.yaml | 1 +
->  Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml     | 1 +
->  2 files changed, 2 insertions(+)
+>  Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
