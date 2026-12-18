@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64770606A6B3
-	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 08:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96951606A33F
+	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 08:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h+hCWfLD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SExulrtA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BIHBYzUa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO+SQPxt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mWvkzfboBx5/RDjushhuxIFq5GXsy8cNTvdM7wcHU5w=; b=h+hCWfLDGokHAJ+OB4vt43aJ2I
-	KWCUHe3FUuLxt+kjsI5hKBK33B7hQes0EsWmmhwAf+NkCAKwxWsDM2G3oa2ntJzFG7Sp6IbDVMRoJ
-	B95xuP5Uw5sF9KiRDbPj3VYuajNSQ26b6WeF7FC2306lrE3Ie6U5ROF7ltggbMtve0xqtsQm0Tksi
-	p15IDy4SR3+RyfHBriOElf526I97Y91PR5H7RnWar8mBOH4jo4/d7OFa1A62AE1xDdSjii+EEdgaP
-	5Pc+TyDQw8+GIKFOd0wn657WeWssU8wAp3SdgAb2YpioR6lEOS+vLRZmW6ue5kN4ChSdYnu8m60VF
-	3wdlrHew==;
+	bh=1pq9O40Nun1hAxvPQ415au8j4US8D+kTO0KO8eTSOTQ=; b=BIHBYzUaK8tgwhE14dYw8a6O4B
+	NZxLujVzQupjlB/hfmOUu/J0+f7SXQHS3ihDykvyNCpSjgtb+EAIZ2n5XgGRje5PwqC/7Rp9003KP
+	8KGG/ovyfcZZIJjFcct2bcWMVpyfIpfuzgpT1UQBen6SPqisYSotmIBcIF5d1yWaE4FBqK1YaSWXc
+	xEvb1w+tixuLTxfwEnBnNRfWSQr/qIGcc4lNidGTQC39knF3zx37Tg0iCt6fvdPV66KURWBfIyfLT
+	X6koY4ez8y1sggaqJEU1xYk1dyUdv8IMngmH8oLrv4sw3m5ZwJTs0SC/XH5ofuJXmHS1Sg5xNpbYf
+	gAzCRJJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTcE-00000001gFx-0S0A;
-	Fri, 18 Dec 2026 08:47:02 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeTj8-00000001hBG-0r7z;
+	Fri, 18 Dec 2026 08:54:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTc6-00000001gCC-3uoV;
-	Fri, 18 Dec 2026 08:46:56 +0000
+	id 1xeTj5-00000001hAN-1jeP;
+	Fri, 18 Dec 2026 08:54:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 625336227D;
-	Fri, 18 Dec 2026 08:46:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3BE41F000D9;
-	Fri, 18 Dec 2026 08:46:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8895041AF2;
+	Fri, 18 Dec 2026 08:54:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B1291F000D9;
+	Fri, 18 Dec 2026 08:54:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583614;
-	bh=KKWai9Lv40OPhYnwTKYmijPz5a7T2RbXWfPYytknWgQ=;
+	s=k20260515; t=1797584046;
+	bh=Z+ktUMVJzRFNVm7ZVLpYrtUHdsvj/QWR+gwuuzYh8Xw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SExulrtA78Q4i2nC5vA6UBRYt4+V3Fg9FwJWGyyDYynJigOFnhDVwIZ7XZuGLJRKn
-	 VXEI2Sa3zE1CtdTeSyw7ooBDXlkGdyR+mvTJIX6hsfDjKKcPYl61TgBbMBwI55ytxN
-	 K4F+NOQfgz9sh/S/i3q1aKqW/veNpuf8IWUakX/ZWYs4Ta+B4NgcJG0AzL+8SUxwB/
-	 B/r8D9aqPcEITYd82VgIzQXRf/5Qr9oQoV53ROsFFzLa6TsxuI3X+VShF9kUzSuUss
-	 MJZ6UZx/Vwv+6Jf7zD2E7MOig5bp+8psdCeErBZMQdKdhNx4XVjxOBtmlfUwGF7cw9
-	 /DwPjb0t248RQ==
-Date: Fri, 18 Dec 2026 09:46:50 +0100
+	b=ZO+SQPxtGku/crrh52QqYOMg9WJnsS8E9+32YD9LNyrUVyWq/hNpCf4+TuM5Q5Lhb
+	 VNkdEw3A6hxCp51sh0OnjzAXraqH/xO29xWZH8VUc6S85gi/3X3HU+kIsaaNniTDtC
+	 UZidTMVDoJioA/Bt9RoKtcDmqFTMHxzAv0K7rARMKliX8DLJh6vwjtMZxKPYhbYTE4
+	 ADY1E+EgmUSnJCzrGEH9PmXGqBbDdjfSCLizoLNfM8PdgOYe+JYL+fLD5PTT2y9paP
+	 rV1AhpOkcidi0r/SuZ+WfrGlpeQDNznPKqKxj9EeWALbxX547Zrf/NNf5LvaG9JQkM
+	 9av7vwvzPRedw==
+Date: Fri, 18 Dec 2026 09:54:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
-Cc: linux-phy@lists.infradead.org, Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Georgi Djakov <djakov@kernel.org>, linux-usb@vger.kernel.org, 
-	dmaengine@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, linux-arm-msm@vger.kernel.org, Will Deacon <will@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Guru Das Srinagesh <linux@gurudas.dev>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Frank Li <Frank.Li@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Viresh Kumar <viresh.kumar@linaro.org>, linux-pm@vger.kernel.org, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, 
-	Amit Kucheria <amitk@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Robert Marko <robimarko@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Vinod Koul <vkoul@kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, Konrad Dybcio <konradybcio@kernel.org>, 
-	devicetree@vger.kernel.org, linux-mmc@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>
-Subject: Re: [PATCH v2 06/22] dt-bindings: mailbox: qcom-ipcc: document the
- Camano Inter-Processor Communication Controller
-Message-ID: <20261218-authentic-crane-from-mars-3bd150@quoll>
+Cc: Amit Kucheria <amitk@kernel.org>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, linux-phy@lists.infradead.org, Radu Rendec <radu@rendec.net>, 
+	linux-usb@vger.kernel.org, linux-crypto@vger.kernel.org, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Will Deacon <will@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Robert Marko <robimarko@gmail.com>, 
+	Frank Li <Frank.Li@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+	linux-mmc@vger.kernel.org, Guru Das Srinagesh <linux@gurudas.dev>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Robin Murphy <robin.murphy@arm.com>, dmaengine@vger.kernel.org, 
+	Thara Gopinath <thara.gopinath@gmail.com>, Konrad Dybcio <konradybcio@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, linux-pm@vger.kernel.org, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	linux-kernel@vger.kernel.org, Daniel Lezcano <daniel.lezcano@kernel.org>
+Subject: Re: [PATCH v2 09/22] dt-bindings: crypto: qcom,prng: document Camano
+Message-ID: <20261218-super-heron-of-relaxation-31c2dd@quoll>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-6-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-6-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,12 +94,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Mon, 14 Dec 2026 11:06:24 +0000, Aditya Choudhury wrote:
-> Document the Inter-Processor Communication Controller on the Camano SoC.
+On Mon, 14 Dec 2026 11:06:27 +0000, Aditya Choudhury wrote:
+> Document Camano SoC compatible for the True Random Number Generator.
 > 
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml | 1 +
+>  Documentation/devicetree/bindings/crypto/qcom,prng.yaml | 1 +
 >  1 file changed, 1 insertion(+)
 > 
 
