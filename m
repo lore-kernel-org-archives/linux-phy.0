@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BE2606A687
-	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 13:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEC0606A33F
+	for <linux-phy@archiver.kernel.org>; Fri, 18 Dec 2026 13:05:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u4NdPtck;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvRWOdfY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q66sJ/XB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S82kGddv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZPu9Vez5Cd0CbkH5aMoNSvXWn2zMVm/k43R4eR50Bqo=; b=u4NdPtckdRHd2yseRNoaTp3LxZ
-	vDoQhyfLCk67jj8gqEMo6N4iSbd+mMEcEIb02B8bwzzL15uw1IwP/ROECuc9foXe0XCOyrqbyUw9y
-	MQKdSY39O4nhdveomut+srzyZb/XpUgcm5FFXSK9ow2trhsL2I2mAx4iKp9BpXNzw+2T6WqEuCsCB
-	kykXt9ONhy8yefONzv6S0HuJLaB6IdgmKNlEpIt6gCx4COzH2NA9F0zrtJjcoNiYxjwcVYXKWXnMG
-	WBhSt1i+iNbeLng+jBvqtPFyNr2wx9K2LJin57wYpzw6Pg3HPr7BGNaeDg9H5o2GA+HLOCjra0LBd
-	MUj3D6sg==;
+	bh=KKi7cj39J+uyhigeiNrQ6d3frIDQGzz4AqY5tjvgBs8=; b=Q66sJ/XB6a4E1EYM/Ql7HQWxM7
+	3X0cqRW4qS9WTvnILe/J/Nf/v0ZgcjC4CF7c2Iw3KnzvcYv1tAN/rpx5bLUL89DJt7rUBaeaphgCg
+	W003d027USrALE54YSHrz7uOHZ5Bn9019kB6nwbVJd7Uwhr/06bBXLYV5n8GdSibpo6CMzV5EI3nK
+	WXwRidbjuFLmx/asa3Gr2qdI0N3d4n+pZJoPWMI1QaCeD2+dB3/qfrsA2viBRARHhjdOVIlHVFQU8
+	AkLKYGGt20wImQeCJ98i+IDxTCZr8rTxYIlex67bl7EPj9NC0XqNJIV28TLRU5zcjzODn/aRyBjVx
+	4y3I6Tnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXeG-00000002Vf5-0U8u;
-	Fri, 18 Dec 2026 13:05:24 +0000
+	id 1xeXei-00000002Vom-1ptj;
+	Fri, 18 Dec 2026 13:05:52 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXeA-00000002VdL-1Tgy;
-	Fri, 18 Dec 2026 13:05:22 +0000
+	id 1xeXef-00000002VnB-3p3h;
+	Fri, 18 Dec 2026 13:05:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id C456162891;
-	Fri, 18 Dec 2026 13:05:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 82ED01F000D9;
-	Fri, 18 Dec 2026 13:05:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 558B76289B;
+	Fri, 18 Dec 2026 13:05:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D43C11F000DE;
+	Fri, 18 Dec 2026 13:05:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599117;
-	bh=S+oEbgJTNQu1frmxr6PspHg49r4qirZ1oEEI+ObSIZs=;
+	s=k20260515; t=1797599149;
+	bh=mjVLmdk7JCltzYP4qzW5bhkyZ19kjK+cHoh7y1S4EnY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gvRWOdfYEZSps8hb0kd5FVin05cOLoXcMqVRswbdig4elhkNB8rxEPjdTHDwjI1Va
-	 NneBKlY0qUjHpE0FvmwN10UHKZqo+QDxy6d7LVdUyNBE9UvmG0ASYJnz2Yi+HEVGoJ
-	 NcVSd6wpb+QD7dHaQLntdca7Mnw8UvNjj3jE2NwKlq9xWsb5jgskCpjIlASyzYHmjC
-	 3IFf563H0OsTtbxB45veUm0bLY88aNnlik/0120/Rr32SF3uWG2URMjH9ribOnmcpl
-	 Vc4SxCNPKYIgTmlH3WS29+LMQ7G0fMZ3+Ks37yXxdWzUxQpWPnvdZpZ6LiUzEKh7R3
-	 lPY+mFk+RxYqQ==
-Date: Fri, 18 Dec 2026 14:05:14 +0100
+	b=S82kGddv2tV075ylnG8ePynm/BJKFj6wI7DU0OCCjuiadRMsMb11BfxW6GBMreC15
+	 pCr7WB8RhEC2XbdA/eQhUBXP2z5yBKoJHu1CPgorlU/V9ctgpfwSRZnQ/U9ZjGNWgK
+	 yV6xyJtEVHTPxVmxphdxnUSCwY8y2yB4NNZ/UY793MLGDhoGuGOK4KytIDN+I1YedM
+	 7keUcGMJyZbb7+nCOkHh7kJKrO/7GkwFE3qg7YGyoL3PMmZwElHK5u7NtwZwx4XTlW
+	 MCm0l7gWL1VluNqGtNCuEW0MvNHS09LX3o5z+gflnNj3VjnQs2qhvYgQW7qfpL+4I9
+	 Itx36bt+JldtQ==
+Date: Fri, 18 Dec 2026 14:05:45 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -65,15 +65,16 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v3 02/23] soc: qcom: pd-mapper: Add support for Camano
-Message-ID: <cr7alhvbal5uftkbyevawjkert42jjzoqdhh2b2d3v6fflu4ci@lujw3wpbcymx>
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v3 03/23] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy:
+ document the Camano QMP UFS PHY
+Message-ID: <swfvu66yucshxlwho6cgr4i4jt5cwylfgfdmbs2hurw4uhepgs@2nl5wo3fytbu>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-2-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-3-33971f121835@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-2-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-3-33971f121835@inferno0230.in>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,13 +94,10 @@ X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 12:24:59PM +0000, Aditya Choudhury wrote:
-> Add support for the Qualcomm Camano SoC to the protection domain mapper.
+On Fri, Dec 18, 2026 at 12:25:00PM +0000, Aditya Choudhury wrote:
+> Document the QMP UFS PHY on the Camano SoC. It is fully compatible with
+> the PHY implemented in Milos, so use the Milos compatible as fallback.
 > 
-> It has the same exact protection domain configuration as SM8550 SoC,
-> so reuse that.
-> 
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
 
