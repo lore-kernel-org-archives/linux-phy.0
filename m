@@ -2,88 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A60606A336
-	for <linux-phy@archiver.kernel.org>; Sat, 19 Dec 2026 19:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C68606A32F
+	for <linux-phy@archiver.kernel.org>; Sat, 19 Dec 2026 19:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ABc7+x46;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=JI02V/zw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QZ3Tu/Gm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bG/xoeXr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HNbsMcafsAvJo9J7rFJDWi0jHXEOjyhZn5h5tABfRsA=; b=ABc7+x46Ffm4ZjSOakormV8ong
-	9GTL1v0/irQ3aD+aGIip8RrPtLTjCoLRL8b3Qpg8vzjTYSQRKVn+ApJJDXI8zmwgdEZCbT6qebmG8
-	+uiZff1MOow2wbLbzALg1FrPCfznRl9pXJi/Iw4j6kvqd5natcbZ3IfEbEOGLO1KTj7ZHRMRmuTi9
-	2uMyK9xAOzRWj4K3xS8KDhhwZUF1gcwGrpCo7SFdUzISFGOkN63xGePnzheeHz3jLQ7XjSM6Wskq0
-	bdGYFFOytfPQx0BWw0CuxpOhjO6Wjp9hH0hS5zfE+/9sg2qwfu3w4BwBEQQWrtWIv25D6v5iUaZxh
-	evb1XDDg==;
+	bh=632OCoj2jkrp5iycK8CumsGpdDLrgJncEcx2zOgrR8Q=; b=QZ3Tu/GmqrHUHL9SKlwZGQ2fpm
+	4aO9feul6C1K8PB0MDbhQ2MNqyVrU8sNpJWV+Zu6qneqGwaJ/3T2TuKAr4jKlDu7mMGnSRoQ7j1Yt
+	SvsB/2mCvF/+hC+uHD1DfgzVq9yxZ8HkGsIzwCrigS0bl5RfXJEOOzNW51JblwiBlX40Gfg94Bl4U
+	vxV0iDKEYO+9tdnO/eeylCZPd0rPU2lnXAvsWJfWMse2k4P94VWPFWPeFkl5UwXWOZbdDpFXesLr+
+	ncm1zqwxS/IXxWyEUJwDhANWRvgnhkpdqU/ZhsZLQ1Oa+JQTiMWBIsKl//uqtCk6Bd4qdAFttEt2m
+	F3cvsuJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xezyt-00000005Gna-0R4p;
-	Sat, 19 Dec 2026 19:20:35 +0000
-Received: from mout-p-202.mailbox.org ([2001:67c:2050:0:465::202])
+	id 1xf04f-00000005HCn-2uyI;
+	Sat, 19 Dec 2026 19:26:33 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xezyo-00000005Glc-0BQM
+	id 1xf04e-00000005HCd-0R5B
 	for linux-phy@lists.infradead.org;
-	Sat, 19 Dec 2026 19:20:31 +0000
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jsDrB3slRzMkyp;
-	Sat, 19 Dec 2026 20:20:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797708026;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YHhJnoO8IyeqxS+f4+8MX7+7fjC0YXbX2yOjTm9M69I=;
-	b=JI02V/zw2bEwdZVWpuTLo7PdlRWAiEPI34psFNX36j1wUMG4oe2Lpg+7NtQ8Un8pa9Wg7z
-	qVP3b5+T4hAQvG9HzfQZoVDIYG+Sn90UXH/9xWapArQ+upzZxmjPwNr9CBBg+OQ4JpHvw6
-	3+QHDdjE5ApoFE+izuvFjcyW9+S2IYiG/MhAhfV/JAg+5pvlXcmaggenQ6Qsi5W8vTH2n+
-	bAYDpFjwmIoli+pzCJ8mrUdB+l97Pto342GgqegIFSYqDmiT37lSe29bG2Cyo53rd9OewQ
-	yKAbr7bieqiJn3dzPFh5Rf8J60Dj7FAyobcsMRvoZky/qK+O+ENme/huJGzNFQ==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-phy@lists.infradead.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Hai Pham <hai.pham.ud@renesas.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Phong Hoang <phong.hoang.wz@renesas.com>,
-	Rob Herring <robh@kernel.org>,
-	Tam Nguyen <tam.nguyen.xa@renesas.com>,
-	Thanh Quan <thanh.quan.xn@renesas.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v6 3/3] phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
-Date: Sat, 19 Dec 2026 20:19:28 +0100
-Message-ID: <20261219192003.84129-4-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219192003.84129-1-marek.vasut+renesas@mailbox.org>
+	Sat, 19 Dec 2026 19:26:32 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3AD5E60621;
+	Sat, 19 Dec 2026 19:26:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83AC41F000D9;
+	Sat, 19 Dec 2026 19:26:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797708390;
+	bh=Yt0DY5SHc3pNGHhyA+mgCHfCRX7y7VB2q5ieLBzt9eg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bG/xoeXrZMWx3/9kQpq8vkOXlH+3nVLCa4D5cCv1AJJlG9uYBUbcmzyDK2xEBiuJ+
+	 Ntzf0Bx2H9WFu4peir7G/93NIfNytaU0GEwFuvHiT0/stYEPIcB+hJxk3K911ZVD5B
+	 fGNKIrYCVdt5RCzsVePe35OQOfWdy5cHEPUE1Pya2oMoOQGXlODdgvhpKVsScUNux/
+	 g/rmaqKZyb90HZgT5kufqfNaPoOg/tkxLBuWSE1WdMPS7X5S2fZmfk4r6IBg83+DHm
+	 QD/nxP3Ahb6V/FUQnshSglQ1XpBx9F2NwFMsu1u76JRCsl1SdhV4rJbm2NSYyVf55o
+	 3Ie/kdUSJgZgw==
+Message-ID: <sashiko-outbox-279783@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/3] phy: renesas: rcar-gen5-mpphy: Document how to
+ obtain firmware
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261219192003.84129-4-marek.vasut+renesas@mailbox.org>
 References: <20261219192003.84129-1-marek.vasut+renesas@mailbox.org>
+ <20261219192003.84129-4-marek.vasut+renesas@mailbox.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-ID: 9de893ca5bf7b781aec
-X-MBO-RS-META: feoapbanrfauusnf786cx4wf1mhj3ify
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_112030_228857_BE3AF5C8 
-X-CRM114-Status: GOOD (  16.03  )
-X-Spam-Score: -2.8 (--)
+Date: Sat, 19 Dec 2026 19:26:30 +0000
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,109 +65,45 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Renesas R-Car X5H (r8a78000) contains a Multi-Protocol PHY, which requires
-firmware to be downloaded into it. Add documentation on how to obtain the
-firmware in correct format.
-
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Hai Pham <hai.pham.ud@renesas.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Phong Hoang <phong.hoang.wz@renesas.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Tam Nguyen <tam.nguyen.xa@renesas.com>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>
-Cc: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-Cc: Vinh Nguyen <vinh.nguyen.xz@renesas.com>
-Cc: Vinod Koul <vkoul@kernel.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-phy@lists.infradead.org
-Cc: linux-renesas-soc@vger.kernel.org
----
-V2: New patch
-V3: Move documentation from Documentation/phy/ to Documentation/driver-api/phy/
-V4: No change
-V5: No change
-V6: No change
----
- Documentation/driver-api/phy/index.rst        |  1 +
- .../phy/renesas-rcar-gen5-mpphy-firmware.rst  | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-
-diff --git a/Documentation/driver-api/phy/index.rst b/Documentation/driver-api/phy/index.rst
-index 579cfe3b7b82f..c53e7eee3bbc5 100644
---- a/Documentation/driver-api/phy/index.rst
-+++ b/Documentation/driver-api/phy/index.rst
-@@ -7,4 +7,5 @@ Generic PHY Framework
- .. toctree::
- 
-    phy
-+   renesas-rcar-gen5-mpphy-firmware
-    samsung-usb2
-diff --git a/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-new file mode 100644
-index 0000000000000..ce2fba03de0da
---- /dev/null
-+++ b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-@@ -0,0 +1,33 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+====================================================
-+Firmware of Multi-Protocol PHY for Renesas R-Car X5H
-+====================================================
-+
-+Renesas R-Car X5H (r8a78000) has a Multi-Protocol PHY, requiring a specific
-+firmware download during startup.
-+
-+However, Renesas currently cannot distribute the firmware free of charge.
-+
-+The firmware file "MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx" (note that
-+the file name might be different between different datasheet revisions) can be
-+found in the datasheet encoded as spreadsheet, and as such, the file's content
-+must be converted back to binary form. This can be achieved using the following
-+example script:
-+
-+.. code-block:: sh
-+
-+	$ libreoffice --headless --convert-to csv MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx
-+	$ tail -n +3 MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.csv | cut -d "," -f 3 | \
-+		sed 's@0x\(..\)\(..\)@0x\2\1@' | xxd -r -p > rcar_gen5_mp_phy.bin
-+
-+Once the text content has been converted into a binary firmware file, verify
-+its checksum as follows:
-+
-+.. code-block:: sh
-+
-+	$ sha256sum rcar_gen5_mp_phy.bin
-+	d9352ba55f095b7f5adaa3f2bce93f5c58eee310b0faf39c290cb5885e1aa7b8  rcar_gen5_mp_phy.bin
-+
-+The resulting binary file called "rcar_gen5_mp_phy.bin" should be placed in
-+the "/lib/firmware" directory before the driver runs.
--- 
-2.53.0
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gcGh5OiByZW5lc2FzOiByY2Fy
+LWdlbjUtbXBwaHkgZG9jIGtlZXBzIDB4IHByZWZpeCBiZWZvcmUgeHhkIC1yCiAgLXAKLS0KCmNv
+bW1pdCBiMzAyYzM2YzQ4MTk2NmMzMTUzNGNhNzg5MzBhMjVjODMyNjE2NTQ1CkF1dGhvcjogTWFy
+ZWsgVmFzdXQgPG1hcmVrLnZhc3V0K3JlbmVzYXNAbWFpbGJveC5vcmc+CgpwaHk6IHJlbmVzYXM6
+IHJjYXItZ2VuNS1tcHBoeTogRG9jdW1lbnQgaG93IHRvIG9idGFpbiBmaXJtd2FyZQoKVGhpcyBj
+b21taXQgYWRkcyBkb2N1bWVudGF0aW9uIGRlc2NyaWJpbmcgaG93IHRvIGNvbnZlcnQgdGhlIFJl
+bmVzYXMgUi1DYXIKWDVIIE11bHRpLVByb3RvY29sIFBIWSBmaXJtd2FyZSBmcm9tIHRoZSBkYXRh
+c2hlZXQgc3ByZWFkc2hlZXQgaW50byB0aGUKYmluYXJ5IGZpbGUgZXhwZWN0ZWQgYnkgdGhlIGRy
+aXZlci4KCj4gZGlmZiAtLWdpdCBhL0RvY3VtZW50YXRpb24vZHJpdmVyLWFwaS9waHkvcmVuZXNh
+cy1yY2FyLWdlbjUtbXBwaHktZmlybXdhcmUucnN0IGIvRG9jdW1lbnRhdGlvbi9kcml2ZXItYXBp
+L3BoeS9yZW5lc2FzLXJjYXItZ2VuNS1tcHBoeS1maXJtd2FyZS5yc3QKPiBuZXcgZmlsZSBtb2Rl
+IDEwMDY0NAo+IGluZGV4IDAwMDAwMDAwMDAwMDAuLmNlMmZiYTAzZGUwZGEKPiAtLS0gL2Rldi9u
+dWxsCj4gKysrIGIvRG9jdW1lbnRhdGlvbi9kcml2ZXItYXBpL3BoeS9yZW5lc2FzLXJjYXItZ2Vu
+NS1tcHBoeS1maXJtd2FyZS5yc3QKClsgLi4uIF0KCj4gKy4uIGNvZGUtYmxvY2s6OiBzaAo+ICsK
+PiArCSQgbGlicmVvZmZpY2UgLS1oZWFkbGVzcyAtLWNvbnZlcnQtdG8gY3N2IE1QUEhZX2Z3X29m
+ZnNldGFkZHJfZGF0YV92ZXI0cDAxYV9wYXRjaDBhLnhsc3gKPiArCSQgdGFpbCAtbiArMyBNUFBI
+WV9md19vZmZzZXRhZGRyX2RhdGFfdmVyNHAwMWFfcGF0Y2gwYS5jc3YgfCBjdXQgLWQgIiwiIC1m
+IDMgfCBcCj4gKwkJc2VkICdzQDB4XCguLlwpXCguLlwpQDB4XDJcMUAnIHwgeHhkIC1yIC1wID4g
+cmNhcl9nZW41X21wX3BoeS5iaW4KCltTZXZlcml0eTogTG93XQpTaG91bGQgdGhlIHNlZCByZXBs
+YWNlbWVudCBzdHJpcCB0aGUgMHggcHJlZml4ICh1c2luZyBAXDJcMUAgaW5zdGVhZCBvZgpAMHhc
+MlwxQCkgYmVmb3JlIHBpcGluZyBpbnRvIHh4ZCAtciAtcD8KClBsYWluIHJldmVyc2UgaGV4ZHVt
+cCBtb2RlIGV4cGVjdHMgcmF3IGhleCBkaWdpdHMsIGFuZCBrZWVwaW5nIDB4IG9ubHkgd29ya3MK
+b24gVmltIHh4ZCBiZWNhdXNlIGl0IGRpc2NhcmRzIGEgcGVuZGluZyBuaWJibGUgb24gdGhlIG5v
+bi1oZXggJ3gnLiAgT3RoZXIKaW1wbGVtZW50YXRpb25zIHN1Y2ggYXMgVG95Ym94IHh4ZCBrZWVw
+IHRoZSBsZWFkaW5nIDAgYXMgYSBuaWJibGUgYW5kIHNraXAKJ3gnLCBjb3JydXB0aW5nIHRoZSBi
+aW5hcnkgb3V0cHV0IGFuZCBmYWlsaW5nIHRoZSBzaGEyNTZzdW0gY2hlY2suCgotLSAKU2FzaGlr
+byBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjE5MTky
+MDAzLjg0MTI5LTEtbWFyZWsudmFzdXQrcmVuZXNhc0BtYWlsYm94Lm9yZz9wYXJ0PTMKCi0tIAps
+aW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBz
+Oi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXBoeQo=
