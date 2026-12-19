@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA3F606A32D
-	for <linux-phy@archiver.kernel.org>; Sat, 19 Dec 2026 06:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6BD606A32D
+	for <linux-phy@archiver.kernel.org>; Sat, 19 Dec 2026 06:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sPry4StG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=moiav+N4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E4444g4O;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GSBRsGa7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,69 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=BZ44+LnCDsJXhOzxrCHdoNJoeVegz38yWg4nkcVqxU4=; b=sPry4StGPkZGVfkgqMUtrqA9Yr
-	tXhIVrUZ9xzcpsQAy4pAO1YoIVHpzZ7SxZz+dPNnm//p2hxVUvQ2ui7lYV/q9IfiKCqqK3Yos5of3
-	7UHRqZ3nhE1E9gMs8Gd910U0n9d6smQjStrvPcnfreqdM6//Yvm3QyiwJIdJNfMbpfsx6XzJyyzND
-	U8UeV52aOLt4AInTq3QxEPvMpa7wzQAQG/Y05Qj8MYLxVxugpNYAF0f+7sLVQRl7pxd7/KzcZMWv4
-	tqpVdQjT5LVXPqe8HxfZOEWJtnT2z73IpYcT3q8Ax0xwRAHqR6Y9QCwrsIfiZxbTa2n9VByvw4xyR
-	jZt/rrAA==;
+	bh=blQfk66hEQp02b7FqRMIU3mA0QzANyEvi4HBvRGycYU=; b=E4444g4O8ZYY8//iOsmmv65Rb1
+	yA39t8uJQ5njka1dGN3X9gdR8YMMNkR7ZMkNgz/aOu1t8L84veMnki5yPFW0DwrDUbI7TMhunaX5n
+	B3d6H8TqvMQ9uYrSmxB7S6YdGAvg5sHI0WDfdnuTmFg0Mopk6endc4DQMwAMZnlRa4Ie0+RoqRnAk
+	hwuncit3yl1jTVtoFaw4cOOOFwMCifgykYCrqb+qlliICHMTF2+rinf77aWpU/5S0pg9hS58heowR
+	Dhqz80eHFjhsEGrb+qhYy/I0JEOPla/CkFAYNDgK05DCOtuHMRK/rbyuzAJQqIBqydl9ySc4gTdAo
+	fdNA79bA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xenpX-00000004CdT-1Xmc;
-	Sat, 19 Dec 2026 06:22:07 +0000
-Received: from mail-pj1-x1048.google.com ([2607:f8b0:4864:20::1048])
+	id 1xenpi-00000004CgY-1ux2;
+	Sat, 19 Dec 2026 06:22:18 +0000
+Received: from mail-pf1-x447.google.com ([2607:f8b0:4864:20::447])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xenow-00000004CR5-2aRl
+	id 1xenox-00000004CRA-2Yrl
 	for linux-phy@lists.infradead.org;
-	Sat, 19 Dec 2026 06:21:36 +0000
-Received: by mail-pj1-x1048.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso2480725a91.2
-        for <linux-phy@lists.infradead.org>; Fri, 18 Dec 2026 22:21:29 -0800 (PST)
+	Sat, 19 Dec 2026 06:21:37 +0000
+Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-8e263eb939aso3722041b3a.0
+        for <linux-phy@lists.infradead.org>; Fri, 18 Dec 2026 22:21:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797661289; x=1798266089; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1797661290; x=1798266090; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nrjzmQ7DDHOam+I7aJ/oyikdsupTrHiY8Fbw+2HKl7M=;
-        b=moiav+N4rp8omh/Z5T4JWGuiJN6AXbxgCj732/3lQDCwHie2gFZBqO5qlvgpAqMWuJ
-         gsYU8tM7kUi7z4QI+snFYw9eDyT/rFA8lH2BzRUOz6nWOLJq6bDpyBWgcgxSXR63Dhix
-         l/H3sKtzJCK6dPGzcpwdx/n0SzQf0TqWlP6LMR1MvmFOLq1YphzOMqfuXDYf6pncV1aE
-         iSLk6Enfdnc2nbrSUWR2eG+ROnEUa9xUcpuGQy3KQfpcX3pk5Soh16S959HxUFqfZTds
-         ccOPzroxE4IQ6l+ebeZOz/QzRoYGYRNqVs84qKfofrnzacgaB5JeS6FjpucYthGgtomH
-         mdJw==
+        bh=ANQnqLYJ6lwx/Vvls3e8zREVISpmmRaynlBj8G2fGcQ=;
+        b=GSBRsGa7TQpHAzLYuO/ccH6Ij5Vjl0VY1144qf4bF1xLAgtXwGZfB5ITaf7uMA0KR1
+         hj2gYDzVY8CRrGQnn245DknAv5wP6beQrAAuK3wMHLqeXMZ1peBQhscbV6vY+TijaZt7
+         E4PkCh2TZhPrue5vhKEaUV2fsC/bhYZXnLuG22yuMFyzLTutzAyy3HTN4GXjvsr87/Y4
+         COwOF3t6yz9ZTdlgRu9BaA0U1bUtEkW5wZngwA+kXE2KazATeZB36cyK1Lqzuqa42Wnz
+         pw0jTOdaZBw4y6c89Gpae+yrgKlc1ZDNCkD7GDZ1owhikG3+g+D9ibeEhUJRS5vJcxNq
+         S/FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797661289; x=1798266089;
+        d=1e100.net; s=20260707; t=1797661290; x=1798266090;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nrjzmQ7DDHOam+I7aJ/oyikdsupTrHiY8Fbw+2HKl7M=;
-        b=Vlq5w+VdW/TlEZb4MXFGT38a1loIXJKAYvzQ8GCwf59Qk0pQLPUB8bNMEuxhDtJxIp
-         qd7t4Q6yEZlteRRCt9qdneE0LYZCfjZ+tbbMS8TAizltG1fBilOX1c7zzkB3sJUVK7Vh
-         py+URnEUaRZHea7INPysD6WGf/kGePQOVqkA9qAbYFvQBELQilP7QLGA5kBKsRMb9a84
-         k0lhciXuHzyAh5hM1rKS9D6m5fs3LEmMJk7E+2ghNlhkCao0BLNNVzhLjrTY0NVkzoTp
-         IKN+FXGPvVClKFe2whdiR7hW/R8tpF7rGxvcjVd1GcDrai7IkY4Yc+dgo5CPGyYvnmUc
-         +BoA==
-X-Forwarded-Encrypted: i=1; AL+hErHsMUhhbYJp7EctjqYoAVc7h256DFtlJ/aJVdINpM9uC/tevuK8FiFpM4/hUu4oFGcVN2Fz5A/NP2w=@lists.infradead.org
-X-Gm-Message-State: AB4q+uE1fHuZgQpJjB2SCooNsq5knWjHtCWu2m2nuphCLYcmhuY1V/ul
-	UPkDiqRAOOQVH4W+QyFMwq8JnJ1vv97TOwmyT0K0pLKT2NSCSY42FvhdwH9AHQDQLv5kvVej1CK
-	J27iWwMtQgjWyGQ46Xg==
-X-Received: from pjqz5.prod.google.com ([2002:a17:90a:b105:b0:3b8:1f3f:8e02])
+        bh=ANQnqLYJ6lwx/Vvls3e8zREVISpmmRaynlBj8G2fGcQ=;
+        b=VIpMvuQBEao2nptnZbPr2GkGzVry0ytpWEvM7fREUV/KkiPeMigwrA0IVRKav0GMkb
+         UhOh4VmWoTHsWKALZXYBKQSfvNPXQlZkcpWG53mh8CLGD+xbbimxV4PPweLXX0exmefl
+         GNx8aL6Hm8gRtb8Zlr305KGu8wo6LpZs4zXa5ciwbDoj2s/RvS0LT3vhHcSj58rJop8s
+         ejDlzzO91vTw+y9hxK2Ai3M1n13FKM6JJdgsBhRcjxsaS7j3tG1DkiHxDXwucok8kW07
+         h9h9U4sz/OZtwq0hNjLnNp8ib6qaLPiieDk2UMXweAHm0y34Tf9H8yiYELJ8xcOfRvx/
+         W0QQ==
+X-Forwarded-Encrypted: i=1; AL+hErEUiwner+GLKkRya3AiHQCE+mYPhQKwchd/dqznQdPcX3TNAnsCb0hXj3ZTXHDH7BQMkxfKbOPzjLI=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGzYWHAJZ7pT5uPvi5vcAs7gby1mbkn7h+FNB4fg3+mYykXaWva
+	mxUo9ajvlrXcYwxwSAQY0FXqO5ROc57Fj1w2A07Pi+yQx17mOP4d18gk7gzhwTau3ZcNPyvY/Ld
+	rfHw68YXIenPg9THHLw==
+X-Received: from pfbi17-n2.prod.google.com ([2002:a05:6a00:a511:20b0:89f:d3bc:a1ad])
  (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:4d86:b0:3a0:7261:d58e with SMTP id 98e67ed59e1d1-3b9b68ffec9mr662898a91.22.1797661288774;
- Fri, 18 Dec 2026 22:21:28 -0800 (PST)
-Date: Sat, 19 Dec 2026 06:21:19 +0000
+ 2002:a05:6a00:28c5:b0:8e2:de49:804d with SMTP id d2e1a72fcca58-8f2460a2d55mr606344b3a.31.1797661289568;
+ Fri, 18 Dec 2026 22:21:29 -0800 (PST)
+Date: Sat, 19 Dec 2026 06:21:20 +0000
 In-Reply-To: <20261219062115.3928958-9-rdbabiera@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261219062115.3928958-9-rdbabiera@google.com>
 X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1684; i=rdbabiera@google.com;
- h=from:subject; bh=Fe1jALnSYsj9J1GgsQr6wMpgTcXi5eigUsxMRCFtkxA=;
- b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlGJifgrZLDlZVVHYt1KETcTu8Ae7i8EBjKwC/p+WS
- 25581e+o5SFQYyLQVZMkYW75JL0qfC9DhxWxQtg5rAygQxh4OIUgIlM9GFkeFN3M+Vryb4+TUmT
- IKEn0p3/dQ73Pn5We+zdGtcj/yf6H2VkeO4VLHvN3cPj3SUmsaL9oVdf7N/QxLRv8kdD6aob232 esQMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2610; i=rdbabiera@google.com;
+ h=from:subject; bh=/ciwnCP/qKzPz9hSQzP2h8lW2WzVDZPg12N9cbyEbRQ=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlGIDmzNq5B/bbW7gv8fmlSrm+d3FT5H1S0+yq1Pbx
+ IvWF9U6SlkYxLgYZMUUWbhLLkmfCt/rwGFVvABmDisTyBAGLk4BmMjVawz/A3fPCzc+9oi5j7n/
+ oLXRbg9ttwf7qiJfrvOcVnbPzGVlMCPDT/5ZR/bd/W1++I/SAsW99tt43YXEC1PrlDO0zcIjP7p wAwA=
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261219062115.3928958-12-rdbabiera@google.com>
-Subject: [PATCH 3/7] usb: dwc3: host: Forward the xhci reset hooks to the glue
+Message-ID: <20261219062115.3928958-13-rdbabiera@google.com>
+Subject: [PATCH 4/7] usb: dwc3: Split out and export dwc3_enable_usb3_susphy()
 From: RD Babiera <rdbabiera@google.com>
 To: gregkh@linuxfoundation.org, Thinh.Nguyen@synopsys.com, 
 	mathias.nyman@intel.com, vkoul@kernel.org, peter.griffin@linaro.org
@@ -86,9 +86,8 @@ Cc: andre.draszik@linaro.org, tudor.ambarus@linaro.org,
 	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_222131_716095_7C2EE403 
-X-CRM114-Status: UNSURE (   8.02  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261218_222131_718075_F7B15137 
+X-CRM114-Status: GOOD (  11.48  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,56 +111,86 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-In host mode, xhci resets the controller through USBCMD.HCRST instead
-of DCTL.CSFTRST. Forward the xhci-plat reset hooks to the glue soft
-reset ops, so the glue sees the same sequence in both modes.
-
-The glue ops run under xhci->lock here. If they take dwc->lock, it
-nests inside xhci->lock.
+A glue driver may need to control the usb3 phy suspend without
+touching the usb2 phy, for example to keep the usb3 phy out of suspend
+across a soft reset. Split the usb3 part out of dwc3_enable_susphy()
+and export it.
 
 Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 Signed-off-by: RD Babiera <rdbabiera@google.com>
 ---
- drivers/usb/dwc3/host.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ drivers/usb/dwc3/core.c | 22 +++++++++++++++++++++-
+ drivers/usb/dwc3/glue.h | 10 ++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
-index 8c38b1119198..4c8aad3c8304 100644
---- a/drivers/usb/dwc3/host.c
-+++ b/drivers/usb/dwc3/host.c
-@@ -86,9 +86,32 @@ static int dwc3_xhci_resume_quirk(struct usb_hcd *hcd)
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 504f266f1af4..f9bd11cb851e 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -125,7 +125,7 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
  	return 0;
  }
  
-+static struct dwc3 *dwc3_xhci_plat_to_dwc(struct usb_hcd *hcd)
-+{
-+	return dev_get_drvdata(hcd->self.controller->parent);
-+}
-+
-+static void dwc3_xhci_plat_reset_prepare(struct usb_hcd *hcd)
-+{
-+	dwc3_soft_reset_prepare(dwc3_xhci_plat_to_dwc(hcd));
-+}
-+
-+static void dwc3_xhci_plat_reset_asserted(struct usb_hcd *hcd)
-+{
-+	dwc3_soft_reset_asserted(dwc3_xhci_plat_to_dwc(hcd));
-+}
-+
-+static void dwc3_xhci_plat_reset_done(struct usb_hcd *hcd)
-+{
-+	dwc3_soft_reset_done(dwc3_xhci_plat_to_dwc(hcd));
-+}
-+
- static const struct xhci_plat_priv dwc3_xhci_plat_quirk = {
- 	.resume_quirk = dwc3_xhci_resume_quirk,
- 	.plat_start = dwc3_xhci_plat_start,
-+	.reset_prepare = dwc3_xhci_plat_reset_prepare,
-+	.reset_asserted = dwc3_xhci_plat_reset_asserted,
-+	.reset_done = dwc3_xhci_plat_reset_done,
- };
+-static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
++static void __dwc3_enable_usb3_susphy(struct dwc3 *dwc, bool enable)
+ {
+ 	u32 reg;
+ 	int i;
+@@ -141,6 +141,20 @@ static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
  
- static void dwc3_host_fill_xhci_irq_res(struct dwc3 *dwc,
+ 		dwc3_writel(dwc, DWC3_GUSB3PIPECTL(i), reg);
+ 	}
++}
++
++void dwc3_enable_usb3_susphy(struct dwc3 *dwc, bool enable)
++{
++	guard(spinlock_irqsave)(&dwc->lock);
++
++	__dwc3_enable_usb3_susphy(dwc, enable);
++}
++EXPORT_SYMBOL_GPL(dwc3_enable_usb3_susphy);
++
++static void dwc3_enable_usb2_susphy(struct dwc3 *dwc, bool enable)
++{
++	u32 reg;
++	int i;
+ 
+ 	for (i = 0; i < dwc->num_usb2_ports; i++) {
+ 		reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
+@@ -153,6 +167,12 @@ static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+ 	}
+ }
+ 
++static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
++{
++	__dwc3_enable_usb3_susphy(dwc, enable);
++	dwc3_enable_usb2_susphy(dwc, enable);
++}
++
+ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+ {
+ 	guard(spinlock_irqsave)(&dwc->lock);
+diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
+index a3c8d339f050..73c60525e74c 100644
+--- a/drivers/usb/dwc3/glue.h
++++ b/drivers/usb/dwc3/glue.h
+@@ -163,6 +163,16 @@ void dwc3_gadget_exit(struct dwc3 *dwc);
+  */
+ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable);
+ 
++/**
++ * dwc3_enable_usb3_susphy - Control SUSPHY for all USB3 ports
++ * @dwc: Pointer to DWC3 controller context
++ * @enable: True to enable SUSPHY, false to disable
++ *
++ * Enables or disables the USB3 PHY SUSPEND for all available ports.
++ * It takes dwc->lock internally.
++ */
++void dwc3_enable_usb3_susphy(struct dwc3 *dwc, bool enable);
++
+ /**
+  * dwc3_set_prtcap - Set the USB controller PRTCAP mode
+  * @dwc: Pointer to DWC3 controller context
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
