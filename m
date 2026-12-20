@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAD3606A31A
-	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 13:26:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58097606A697
+	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 14:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fqGqAHZ+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDtbB0Zg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uEGjPUfW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoI2uKt/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,93 +14,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QxQ+ZrPPaxCx1TFsFEfNThbsQN7MgzBpzxht7Le61Bg=; b=fqGqAHZ+7i3UOm56w3TRwSrad2
-	0p3I32RjiBFOWSItBgaDgf9tV48CAjRX35Fb/sWmGfzov286ZicmFyIG+9d4XRkSPQ6cMbjXwU0Nt
-	jLUmOdHQ2AubjD7Whah7G15OnMGkyLEQu/RfaTqJPk/1nhfrbTzVacFM/rTct/nIlVJigUGXDK8zV
-	363IUoMlMgyawyooZQwrY4JXAnRg5wnhW1TZTovTa7J3TQY8L0EGYEgPXrx2hYO/gvdMj1YumE00m
-	yWdAt9zuT2A/CiOJ6uT8SvakXI4P3jHzl34OZB16zGj7QMvQE4ngTmLfeh/dqpYrQ8Ph3mlLR/pQV
-	HSX+gsSQ==;
+	bh=qqmVZvL4oC46KtqZtxn35I3r1BfLFTALYjC7bTVMtRE=; b=uEGjPUfWbkvG3WgZWUsA2X+SK4
+	KT42ebhOGXkhRCeM+IhaxfYbqcAUrhujL2/VleF4+UrFtzKBS8qi6OjZIuvdyapiBEYJ19jUVxr+o
+	Tm+O53I/0Dj97DHx7VtepjlNcHrNgnmlwRAgGrLexDD9dtLi2Ine5HpM37k+97vxs7GD6fPK/WHoe
+	I/l/mwxH8sHrpk1NBrHxT4D1JksMTCSe2SymJ3rbrcWFaMei06n7xbN/sZezD4EJiTCXYkxbPAZJe
+	hmIWwq9vxKhAls2XNKOgIPP+17HOfnFphMtSq6AKFxT17q4qgPRvnGlXakiGuEm0gukG/F8fGkhRe
+	2oZwkf9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfGvf-00000006Ewi-2uXx;
-	Sun, 20 Dec 2026 13:26:23 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfIJ9-00000006OAB-3PN6;
+	Sun, 20 Dec 2026 14:54:43 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfGvW-00000006Eo3-2yi8;
-	Sun, 20 Dec 2026 13:26:14 +0000
+	id 1xfIJ7-00000006O80-3jy2;
+	Sun, 20 Dec 2026 14:54:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E348612B8;
-	Sun, 20 Dec 2026 13:26:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A10DC43C67;
+	Sun, 20 Dec 2026 14:54:41 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797773172;
-	b=HnM0fqgEiZx79BPDiirEUTMx+45fLbktgFXUqVSzVlI+x9I5y31t2BTH6sDYjawoyqsu
-	 9aLwT7zw+71M8JV2xF8TSRz/olulonBdEGFk+8Kj00kcFgpngObnQmC2lp02VUh7wqSAh
-	 JPGUq5x4FJMJLH6OqWtZw9jlfS4c+QoleJ3QTVw3JvhqcoB674M70Z8rBRP0M5TGRK6YF
-	 hMt1j/CuwAJp5TF3+EjJqxIwwbFJiK84T0I2urJzhS6n1lDwcM7B0E6CvW93IU+zHJZlO
-	 ZCr4w9iuE7fPney614BTajB+tDJWzaGLwTfsvlwNEXbZW6aO0hvuzVt22BBD8MuL1sw==
+	t=1797778481;
+	b=VK9SaSp1Tgp4HoSEvkdstl7vGDl//AFnquioEXVAoh9D4O5ySqR9JcZhIUPcrwkevR7A
+	 p0jiTT16jcMrxuAmqXtNHYMbPuRlvWncwQy42nEvnP9bEjjLYMhJqzLCVouYEK4QmggxY
+	 T4RdznV7zAo5fiAQgjmlfZ9lakYvQbSPOCZ7lUseI9SRpM7qnYy3t56jB+u8sgEAxLC4C
+	 aFhsoqRhxCp4COTvabQ4SIZwPu1wBRDgQBBOyGwJ+3QA3Y09amV7EqoMnT6QMSFlkX299
+	 k91z25A4ktHrAXeJdtwYQi/HLYkC2pUwf9KPShcPV98Aw0A62z8jEip8jRjhCd4jLcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797773172;
+	c=relaxed/relaxed; t=1797778481;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M6YIL2BIYMn/JA9psMjii7jj/RRcETMShMY3Nkm8VPw=;
-	b=UOWnL4Ukn1Hfj1QOYo0UR2JheTUgYl7Ad5NPxsTEPccsCcq9z8HETevfD4RnMoCis4DQ
-	 rIjdMZZEM4UFDUWgMXVmF+I73Abdqy6TGxlSkDrrXyKYNIe0WK7b34TBDd5fdIPPRIcil
-	 9OjbACtifk4sr4/eLv6hMCv+yr3PYBDLGPGM7OfEJgV2bhu2AltDjp0zszV3cYyBhYk4r
-	 ph4XTUjTn6sKGtQXkRrrkaKJPqXF4WaSISuJZWwkDJz7es3grdWHrXCPNValSGI3Vn1Dv
-	 oqLDmLGw+w5uEBCipdlgIAzSTzQuUaGGFZj8C+oaXoeYziCIU4tEc+ebRo0pRSlxELA==
+	bh=AHOpU13d/r3pcm2gMmxHNHWHepoT9bAMZkEEFz1COFg=;
+	b=FbFQ+XQ07szhY+pZir/Zvo72YwHq6I5qchHlaaFnPxsdX6pNchZValxc8HNusvo4hQJh
+	 on5k60mieCzICxJdedHsceQ9ysOKCoaXE/INFPn0xbUNfypsH3AP7FSXGQnMIga2ntRiy
+	 rSmYvfpIVXEkFOSG7y7TqbelnKcYT4WmunK9qA+7RsLcKRuIL2knPEoBbYzifU6s/EoLQ
+	 Lo4ukBN9lLXOUsy4iBs2B6ClJMPhhB1xUlU7GkpZL1/VK0cSyJk5wqafGWmyH51Atdix1
+	 ZjQN8bzn4hHcA7hmw4Xt312PJMI1/dhusYyItjGfTHNKrEfmumSLV4bbNhKMA9JXhRQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47F1A1F000DB;
-	Sun, 20 Dec 2026 13:26:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0FC391F000D9;
+	Sun, 20 Dec 2026 14:54:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797773172;
-	bh=M6YIL2BIYMn/JA9psMjii7jj/RRcETMShMY3Nkm8VPw=;
+	s=k20260515; t=1797778481;
+	bh=AHOpU13d/r3pcm2gMmxHNHWHepoT9bAMZkEEFz1COFg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hDtbB0ZgdGlIA1QlTIKBGwnBoUsrgw3GOSMtFFTFO4WYDQZz0sMf+3LVI4O0TKRV3
-	 5QJyi9a/Jpx+w18XXsazbb45otLIHvRkCrgwClfMFon86qUsLjDHG8P0e9DOPdynHZ
-	 IJQi+xzz29B96MLYNlvHAr5srcJZRDvDPx8NbqbOng8P7lR2IqHrgvD3Mu7CIAo65r
-	 FRF7iP/SJ6hJSGwmkDQy1sOEzqGSOb82eNLEnKdGxjmcBADuWQTfllRiRnx85oroIv
-	 mv1MRYl4bcxdlog4Q1D/0udhW1PnveeuCLVNN7v4PCYbr2rYrxMSApFirsV38Evwxg
-	 c4ztC/I2wu60Q==
+	b=IoI2uKt/XeO/nmoz9CyGyHcPrm/+DCpVSvz4LDlaCuRCFbmVfoIHOR8nJykxeaeDJ
+	 owEO1KFIhDjLCG6og7aTmO52SDeepWtXd0vZGd8IhIk/E1ZtfLnv2SsYU2lVeAk/hz
+	 sUNR5IiE/aDtc5iziseyvKaQM4H3g2GcaL2bCjO578UKnDCeHTxsSoVSXWO/vCrTXE
+	 bPiGkyOCPp/cl1zJwzmsVJOKNU1S3xbNwODAy4nKMuZKehKUikpp7zJoeLgkE90trU
+	 ki+83V6ilKA9TCbYAaBX5cvX3IlvHjvxAs6kqthAKcujZ8ryzp3CZsI+b3Iux5AvF2
+	 wrDtRqaJ5LVVA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C898F55CD3;
-	Sun, 20 Dec 2026 13:26:11 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 13:26:10 +0000
-Subject: [PATCH 2/2] phy: amlogic: phy-meson-g12a-usb2: Add SC2 support
+	by lkml.kernel.org (Postfix) with ESMTP id 9524F55D1F;
+	Sun, 20 Dec 2026 14:54:40 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 14:54:39 +0000
+Subject: [PATCH v2 1/4] dt-bindings: clock: exynos7: Add FSYS0 USB host and
+ HSIC IDs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
-References: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
-In-Reply-To: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
+Message-Id: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-1-54976033741d@gmail.com>
+References: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
+In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
+To: jbrunet+clk@baylibre.com, robh@kernel.org, peter.griffin@linaro.org, 
+ bmasney+clk@redhat.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
+ vkoul@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org, 
+ cw00.choi@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
+ linux-clk@vger.kernel.org, m.szyprowski@samsung.com, 
+ devicetree@vger.kernel.org, alim.akhtar@samsung.com, mani@kernel.org, 
+ neil.armstrong@linaro.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797773170; l=3187;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=BdVKYCmbGkadElxvZk1yTAvd3SjpAus/SI4hoYo80Mo=;
- b=9jg/2u6LMjnW4Fwn+k82itqeqP7fxovi2DfeZN9pKXIKNH0lG9Bw8UdzfFeknCNW/Wl6CEEPG
- tRg+hQwDhl1APnsERRQAmzOMwT+KqVSXOQGgu6BBtlnR3sv5O6W4kVK
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778479; l=1191;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=QrdX4SRkI1NIl4dFER7O895KRczkK9uH1ShxhUOWhoc=;
+ b=aOPGDJkREA+KDROlRISGHzV35oJT+E8HL3N92TOXW8XiZLhzZIzFgdR+wmrVNogUbBHYvYz0n
+ X3KISO1HssfAGzTyF7cQL2fD7wq+Kc8mMrIWEgIE6ZG1GVAsvWa0cUR
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,9 +110,9 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: msingh2127@gmail.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: jiangtianyou189@gmail.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
@@ -122,61 +122,47 @@ X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RnJvbTogTWF5YW5rIFJhdXQgPG1zaW5naDIxMjdAZ21haWwuY29tPgoKVGhlIEFtbG9naWMgU0My
-IChTOTA1WDQpIFVTQjIgUEhZIG5lZWRzIHRoZSBQTEwgRENPIGNsb2NrIHNlbGVjdCBiaXQKc2V0
-IGluIFIxOCwgYXMgb24gQTEgYW5kIFM0LiBBbWxvZ2ljJ3MgU0MyIGRldmljZSB0cmVlIHNwZWNp
-ZmllcwoweGFjNWY2OWU1IGZvciBSMTgsIGVkZ2UtZHJpdmUgdHJpbSAzIGluIFIyMCBhbmQgMHg3
-ODAwMCBpbiBSMTMuClVzZSB0aGUgRzEyQSB0dW5pbmcgcGF0aCB3aXRoIHRoZSBhZGRpdGlvbmFs
-IERDTyBiaXQgcmF0aGVyIHRoYW4gdGhlClM0IGVkZ2UtZHJpdmUgdHJpbSBhbmQgZGlzY29ubmVj
-dCB0aHJlc2hvbGQuCgpLZWVwIHRoZSBHMTJBIFI0IGNhbGlicmF0aW9uIHNldHRpbmcgKDB4MDgw
-ZjBmMGYpIHVzZWQgZHVyaW5nIFVTQgpwZXJpcGhlcmFsIHRlc3RpbmcuIFRoZSB2ZW5kb3IgRFQg
-bGlzdHMgMHgwODAwMGZmZiBmb3IgcGxsLXNldHRpbmctNTsKdGhlIHR3byB2YWx1ZXMgYXJlIG5v
-dCBpZGVudGljYWwuCgpFeHRlbmQgdGhlIFM0IHN1cHBvcnQgYWRkZWQgYnkgQ2hyaXN0aWFuIFN0
-ZWZhbiBLw7Z2w6lyLURyYXhsLgoKTGluazogaHR0cHM6Ly9uZXN0LW9wZW4tc291cmNlLmdvb2ds
-ZXNvdXJjZS5jb20vbWFuaWZlc3RfcmVwb3Mva2VybmVsLysvMzgyNjk0NGE5MTYwYjZlOWI4Y2M4
-ODNkOTY5NmJjNTE2ZjRjZjAxOS9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tc2My
-LmR0c2kjNzA0ClNpZ25lZC1vZmYtYnk6IE1heWFuayBSYXV0IDxtc2luZ2gyMTI3QGdtYWlsLmNv
-bT4KLS0tCiBkcml2ZXJzL3BoeS9hbWxvZ2ljL3BoeS1tZXNvbi1nMTJhLXVzYjIuYyB8IDE1ICsr
-KysrKysrKysrLS0tLQogMSBmaWxlIGNoYW5nZWQsIDExIGluc2VydGlvbnMoKyksIDQgZGVsZXRp
-b25zKC0pCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9waHkvYW1sb2dpYy9waHktbWVzb24tZzEyYS11
-c2IyLmMgYi9kcml2ZXJzL3BoeS9hbWxvZ2ljL3BoeS1tZXNvbi1nMTJhLXVzYjIuYwppbmRleCA1
-ZmU5ZDQ4NGQzNDkuLjM0OTg1OWMyY2JjZSAxMDA2NDQKLS0tIGEvZHJpdmVycy9waHkvYW1sb2dp
-Yy9waHktbWVzb24tZzEyYS11c2IyLmMKKysrIGIvZHJpdmVycy9waHkvYW1sb2dpYy9waHktbWVz
-b24tZzEyYS11c2IyLmMKQEAgLTE1MSw2ICsxNTEsNyBAQCBlbnVtIG1lc29uX3NvY19pZCB7CiAJ
-TUVTT05fU09DX0cxMkEgID0gMCwKIAlNRVNPTl9TT0NfQTEsCiAJTUVTT05fU09DX1M0LAorCU1F
-U09OX1NPQ19TQzIsCiB9OwogCiBzdHJ1Y3QgcGh5X21lc29uX2cxMmFfdXNiMl9wcml2IHsKQEAg
-LTIyMiw5ICsyMjMsMTEgQEAgc3RhdGljIGludCBwaHlfbWVzb25fZzEyYV91c2IyX2luaXQoc3Ry
-dWN0IHBoeSAqcGh5KQogCS8qCiAJICogVGhlIFM0IHNoYXJlcyB0aGUgQTEncyBNUExMIHByb2dy
-YW1taW5nOiBpdHMgc3RvY2sgInBsbC1zZXR0aW5nLTMiCiAJICogKDB4YWM1ZjY5ZTUpIGlzIHRo
-ZSBHMTJBIFIxOCB2YWx1ZSB3aXRoIE1QTExfRENPX0NMS19TRUwgKGJpdCAxMykKLQkgKiBzZXQs
-IHdoaWNoIGlzIGV4YWN0bHkgd2hhdCB0aGUgQTEgcGF0aCBhZGRzIGhlcmUuCisJICogc2V0LCB3
-aGljaCBpcyBleGFjdGx5IHdoYXQgdGhlIEExIHBhdGggYWRkcyBoZXJlLiBUaGUgU0MyIHVzZXMg
-dGhlCisJICogc2FtZSB2YWx1ZS4KIAkgKi8KLQlpZiAocHJpdi0+c29jX2lkID09IE1FU09OX1NP
-Q19BMSB8fCBwcml2LT5zb2NfaWQgPT0gTUVTT05fU09DX1M0KQorCWlmIChwcml2LT5zb2NfaWQg
-PT0gTUVTT05fU09DX0ExIHx8IHByaXYtPnNvY19pZCA9PSBNRVNPTl9TT0NfUzQgfHwKKwkgICAg
-cHJpdi0+c29jX2lkID09IE1FU09OX1NPQ19TQzIpCiAJCXZhbHVlIHw9IFBIWV9DVFJMX1IxOF9N
-UExMX0RDT19DTEtfU0VMOwogCiAJcmVnbWFwX3dyaXRlKHByaXYtPnJlZ21hcCwgUEhZX0NUUkxf
-UjE4LCB2YWx1ZSk7CkBAIC0yNTUsNyArMjU4LDcgQEAgc3RhdGljIGludCBwaHlfbWVzb25fZzEy
-YV91c2IyX2luaXQoc3RydWN0IHBoeSAqcGh5KQogCQl2YWx1ZSB8PSBGSUVMRF9QUkVQKFBIWV9D
-VFJMX1IyMF9VU0IyX0VER0VfRFJWX1RSSU1fMV8wLCAzKTsKIAlyZWdtYXBfd3JpdGUocHJpdi0+
-cmVnbWFwLCBQSFlfQ1RSTF9SMjAsIHZhbHVlKTsKIAotCWlmIChwcml2LT5zb2NfaWQgPT0gTUVT
-T05fU09DX0cxMkEpCisJaWYgKHByaXYtPnNvY19pZCA9PSBNRVNPTl9TT0NfRzEyQSB8fCBwcml2
-LT5zb2NfaWQgPT0gTUVTT05fU09DX1NDMikKIAkJcmVnbWFwX3dyaXRlKHByaXYtPnJlZ21hcCwg
-UEhZX0NUUkxfUjQsCiAJCQkgICAgIEZJRUxEX1BSRVAoUEhZX0NUUkxfUjRfQ0FMSUJfQ09ERV83
-XzAsIDB4ZikgfAogCQkJICAgICBGSUVMRF9QUkVQKFBIWV9DVFJMX1I0X0NBTElCX0NPREVfMTVf
-OCwgMHhmKSB8CkBAIC0yOTYsNyArMjk5LDcgQEAgc3RhdGljIGludCBwaHlfbWVzb25fZzEyYV91
-c2IyX2luaXQoc3RydWN0IHBoeSAqcGh5KQogCQl2YWx1ZSB8PSBGSUVMRF9QUkVQKFBIWV9DVFJM
-X1IzX0hTRElDX1JFRiwgMSk7CiAJcmVnbWFwX3dyaXRlKHByaXYtPnJlZ21hcCwgUEhZX0NUUkxf
-UjMsIHZhbHVlKTsKIAotCWlmIChwcml2LT5zb2NfaWQgPT0gTUVTT05fU09DX0cxMkEpIHsKKwlp
-ZiAocHJpdi0+c29jX2lkID09IE1FU09OX1NPQ19HMTJBIHx8IHByaXYtPnNvY19pZCA9PSBNRVNP
-Tl9TT0NfU0MyKSB7CiAJCS8qIEFuYWxvZyBTZXR0aW5ncyAqLwogCQlyZWdtYXBfd3JpdGUocHJp
-di0+cmVnbWFwLCBQSFlfQ1RSTF9SMTQsIDApOwogCQlyZWdtYXBfd3JpdGUocHJpdi0+cmVnbWFw
-LCBQSFlfQ1RSTF9SMTMsCkBAIC0zOTEsNiArMzk0LDEwIEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3Qg
-b2ZfZGV2aWNlX2lkIHBoeV9tZXNvbl9nMTJhX3VzYjJfb2ZfbWF0Y2hbXSA9IHsKIAkJLmNvbXBh
-dGlibGUgPSAiYW1sb2dpYyxzNC11c2IyLXBoeSIsCiAJCS5kYXRhID0gKHZvaWQgKilNRVNPTl9T
-T0NfUzQsCiAJfSwKKwl7CisJCS5jb21wYXRpYmxlID0gImFtbG9naWMsc2MyLXVzYjItcGh5IiwK
-KwkJLmRhdGEgPSAodm9pZCAqKU1FU09OX1NPQ19TQzIsCisJfSwKIAl7IC8qIFNlbnRpbmVsICov
-IH0KIH07CiBNT0RVTEVfREVWSUNFX1RBQkxFKG9mLCBwaHlfbWVzb25fZzEyYV91c2IyX29mX21h
-dGNoKTsKCi0tIAoyLjQzLjAKCgoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5
-QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4v
-bGlzdGluZm8vbGludXgtcGh5Cg==
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+
+Append the HSIC PLL, USB host and bridge gates, both PHY user clocks and
+the 48 MHz, 480 MHz and reference outputs. Keep the existing USB3 and
+MMC clock indices stable.
+
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ include/dt-bindings/clock/exynos7-clk.h | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/include/dt-bindings/clock/exynos7-clk.h b/include/dt-bindings/clock/exynos7-clk.h
+index fce33c7..1e61088 100644
+--- a/include/dt-bindings/clock/exynos7-clk.h
++++ b/include/dt-bindings/clock/exynos7-clk.h
+@@ -138,6 +138,18 @@
+ #define OSCCLK_PHY_CLKOUT_USB30_PHY		8
+ #define ACLK_PDMA0			9
+ #define ACLK_PDMA1			10
++/* USB 2.0 host and HSIC */
++#define FOUT_HSIC_PLL			11
++#define ACLK_AHB_USBHS			12
++#define ACLK_AHB2AXI_USBHS		13
++#define ACLK_AXIUS_USBHS_FSYS0X		14
++#define ACLK_USBHOST20			15
++#define PHYCLK_USBHOST20_FREECLK_HSIC1_USER	16
++#define PHYCLK_USBHOST20_PHYCLOCK_HSIC1_USER	17
++#define SCLK_USBHOST20_48M		18
++#define SCLK_USBHOST20_HSIC_480M	19
++#define OSCCLK_PHY_CLKOUT_USB20_HSIC_PHY	20
++/* Legacy count retained for source compatibility. */
+ #define FSYS0_NR_CLK			11
+ 
+ /* FSYS1 */
+
+-- 
+2.56.1
+
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
