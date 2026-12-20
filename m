@@ -2,66 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3A2606A6B2
-	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 06:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A10606A31A
+	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 09:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i+0tUBsi;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XIL9EGi+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fhqh7bZr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsMBkPlU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fuMkl3prjNUVeE+NrdBn4b61ZTmu98NTyIwVBQZ7k6g=; b=i+0tUBsiNfNfxSEyGeT8P2kz1O
-	i1hsM2Pgbkl1bZbhIgtsbqOcp+Nww3Osbyg9xjesgyfMRkIgkUSDar10g4+T2N+FOC1hjBUy3vZnd
-	JP5WpwqwtMvjUUU21Njw/YB0L0aQlPJwr5UG+0PwqmFkVcUVBoLRoPRVaHf5WFHtPWS78kr0Vry/c
-	EUvDTefIUpPrqKmytt202pP7UTInTmjfcceW1amBsM1L4C2zn3prZYfIL/K5E28+T9G6N/d/sTI+h
-	PTveYy+ou1y9V1r+dde1dLcPDcdbcs7CORQ4blXsmU5MACNglpk0YLdHb1elvLMLVWhfl2k20alW8
-	zaxltLpA==;
+	bh=Npm8jmbob7xqWFq/mMiX6cpQIB8kx69fsxSKExWWMYg=; b=Fhqh7bZrbA9GtxagaLP7LTSCu5
+	D1DKhCJD5Z6goZ9U6MLxIZHu2tyInNLI/mmVedZewdwBIph9rNiH/5n4ewgQPameKUeKwknjHgYSX
+	zXVVzy8eche7GMKThPCdn+/J3zV6VehtE/TcKNV8j5SGwVfBkB1j9/BvEWGiDtGwwCBkaqwwe0+1Z
+	IH4Cc67ZMbANHog9i1lzt4/5xA/WRTY3KBRaweuhIGrmfPKol8RW7IVfaSWs8QTbRw1YufnY5LA6c
+	74aaJlLgvPA0QKBnFSEb5A9lJvYjNYysetWAQzqpP3+WztA8MqLpXRe5ETNLTINu0Ogug7PUd/ScN
+	6E3vbQUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfA9i-00000005kN3-1oTt;
-	Sun, 20 Dec 2026 06:12:26 +0000
-Received: from out28-125.mail.aliyun.com ([115.124.28.125])
+	id 1xfCrV-00000005tJT-06vx;
+	Sun, 20 Dec 2026 09:05:49 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfA9d-00000005kKx-48ub
-	for linux-phy@lists.infradead.org;
-	Sun, 20 Dec 2026 06:12:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797747139; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=gbrU8gkQDqjYNj5pkZkGn4LnPEdnDMXy0mwhyA09jpo=;
-	b=XIL9EGi+mlp9OeGMQnvV4i4CQfpQG7rqJYulp/rHIVcja+WsSxLGHD4Q0pwsYldmhQqAXDtfWUj6MXh64ZgvZRcIiirk1SDiTwEfHOEhKpKvkAOjknU45XtQNS1/y7vL7PpQq2wfCjFoh6NoY2yO3brIhsq7jIpKpR8J95mLKoE=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07790531|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.000513883-0.000157478-0.999329;FP=4358329902775037870|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kRxvJRk_1797747137;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRxvJRk_1797747137 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:12:18 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Justin Chen <justin.chen@broadcom.com>,
-	Al Cooper <alcooperx@gmail.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	linux-phy@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] phy: broadcom: brcm-usb: reject phandle arguments without a phy type
-Date: Sun, 20 Dec 2026 14:12:17 +0800
-Message-ID: <20261220061217.1720847-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	id 1xfCrI-00000005t7K-3CBy;
+	Sun, 20 Dec 2026 09:05:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 36BC56114C;
+	Sun, 20 Dec 2026 09:05:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797757535;
+	b=UPO+AoQNprqDvALSuRowvlGv04FAZkLo1iqpzW8x0RlRH2cGucndc6DhUHlheYR05PVz
+	 Qw1gHV1JjxT2uxSH3tMSyBo59RcG+ne1hMFo6XlBQG/stfvOfx1jw+Ykhca5AUokDqPSN
+	 AwPoYBYjl0I1vxrlwZjTHiAuCLBDTYgA/tH6ZDhr0+TpUlbJY6lmsCL8O09F0rqnCgpBS
+	 8AflLNYd5bIMgYzMAyFpLJdc/USl/8l/JfDCGkmo5+SFj/sugAVZQ+FV4M/xRKwbqPVtY
+	 ypZdN+x5D4o7YncyLpvLHJ/4SlAusFyOmJvNkP2x7SawmjPDRpmCJKQoauiTOzE9S9Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797757535;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=k66NoHhgb1YcDUPwnmf8/plfR6XWmJ8VSFAj/uxJm2Y=;
+	b=Mx7vk+LCkOXZ2fzhrYUQknwUvtCPtoS0e+Eht4zTNrq+6UjpwuO7TRDzB46aY2cSrpUS
+	 s+IXwooaG4BqA5Vtlsyq9PHd2wINnf5eKgL5Ttgk2R7edGZnqJAK660gBnhYQ2dUgo7P4
+	 PJwVCp1JYaOmCga0vtADRkUyEYX0TFwsZU8st0cnQQwlww3DO3tMKBuhEFmZsAuF/Kw3C
+	 NwsKPUQ4Hj1Bw5gyRCP+mGN+YVSf6LOJuaBQRDxMJscolWlGCRTKg0p8n1w8gUnGU5KKg
+	 muTt5O2TvsYCB0/c5KPFWkmnBKRX3kjwkJtQfTOEtk7IpMcHaYCZ4Zr1eR3GdpzGdEA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4DBD91F000D9;
+	Sun, 20 Dec 2026 09:05:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797757535;
+	bh=k66NoHhgb1YcDUPwnmf8/plfR6XWmJ8VSFAj/uxJm2Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UsMBkPlUZfvyWYMYVD+7Rmx5CVbE16m9BewhGz1hLciornIfAHeTK/lJLXfJU/tUQ
+	 HoBlMqaFz+6A8NyzeEp2WhzTSFeJBiIvHWF2/xV07R/0sLOfN3CLpYxN8Q4gk3Czdc
+	 7gOdXBPy/1PWMCC1xnCA3ujf04k/WC5V5LCg98FzIQZ8NpzirzGEjjdt5iwJKXsILh
+	 L51484iAt9H1ERSUiokSlYjcp7nAy2ceOKOMra/skecFtY9m925leMvRpbyQzOiOUd
+	 zHg9vJPAupKxLb4wCo2ns+dfyidx8O8oXYIjtFz9TeBKXSI2ZSDEafl5A3hv/aOWdh
+	 93Rwp+MgY0lUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CDDFC55BE5;
+	Sun, 20 Dec 2026 09:05:34 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Subject: [PATCH 0/4] phy: samsung-usb2: Add Exynos7420 HSIC PHY and FSYS0
+ clocks
+Date: Sun, 20 Dec 2026 09:05:33 +0000
+Message-Id: <20261220-phy-samsung-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_221222_371681_6636F68E 
-X-CRM114-Status: UNSURE (   7.79  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2O2wqDMBBEf0Xy3EBcoxF/pfiQy0ZTUNusKYr47
+ 01rHw8znJmDEcaAxLriYBHfgcIyZyhvBbOjngfkwWVmIKApAQR/jjsnPVGaB57IAMdtnxdSMmc
+ jBcsNNFZUlccaNMuaZ0Qftt/Evb+YknmgXb/efyPiK+Xt9aoxowm5XaYprF0hLBirUCnfaplP1
+ K5xulJayDaTR+WcNAiS9ef5AUFy3YrQAAAA
+X-Change-ID: 20261220-phy-samsung-usb2-exynos7420-hsic-b26c033fe52a
+To: robh@kernel.org, jbrunet+clk@baylibre.com, krzk+dt@kernel.org, 
+ vkoul@kernel.org, sboyd@kernel.org, s.nawrocki@samsung.com, 
+ cw00.choi@samsung.com, conor+dt@kernel.org, bmasney+clk@redhat.com, 
+ peter.griffin@linaro.org
+Cc: neil.armstrong@linaro.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, m.szyprowski@samsung.com, 
+ alim.akhtar@samsung.com, linux-clk@vger.kernel.org, mani@kernel.org, 
+ linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757533; l=1789;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=80c78w4gOhtrMRGc4yp+93g/Y5Cq8wvHSsEeRB56ynY=;
+ b=R1W8MlVujbR8wULokaI4eaKGp9mYI+hipz7hIAInb6h+t1QKNA4MXfAzxL/OxByKWzRoTViGl
+ jeHytCoCDYADikTFlteeTJtosy631npTmdV46pAyMYg0P/7e1vwmfK0
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,51 +113,55 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+Reply-To: jiangtianyou189@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-brcm_usb_phy_xlate() switches on args->args[0] without checking that the
-consumer passed an argument at all.  When the PHY provider node declares
-"#phy-cells = <0>", of_parse_phandle_with_args() succeeds with
-args_count == 0 and never writes args[], so the switch tests an
-uninitialized stack value from _of_phy_get().  Depending on that value
-the caller may get the USB2 PHY, the USB3 PHY or -ENODEV, instead of a
-clean error for the invalid binding.
+The Galaxy S6 internal modem uses the Exynos7420 HSIC link. Patches
+1 and 2 describe and implement its FSYS0 clocks. Patches 3 and 4 add
+the nine-clock PHY binding and driver using the common clock framework.
+These pairs can build independently. Both are needed to use the PHY
+on a board. The PHY shares a PMU register with USB3.
 
-Reject the phandle before looking at the argument.
+OpenAI Codex (GPT-6) assisted with a review of kernel conflicts,
+matching, error paths and submission rules, then revised the code,
+bindings and commit messages. Checks included git apply, checkpatch,
+arm64 W=1 object builds and targeted DT schema validation. These
+revisions have not been tested on hardware.
 
-Fixes: 49859e55e364 ("phy: usb: phy-brcm-usb: Add Broadcom STB USB phy driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/phy/broadcom/phy-brcm-usb.c | 3 +++
- 1 file changed, 3 insertions(+)
+Jiang Tianyou (4):
+      dt-bindings: clock: exynos7: Add FSYS0 USB host and HSIC IDs
+      clk: samsung: exynos7: Add the FSYS0 HSIC and USB host clocks
+      dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
+      phy: samsung-usb2: Add Exynos7420 HSIC support
 
-diff --git a/drivers/phy/broadcom/phy-brcm-usb.c b/drivers/phy/broadcom/phy-brcm-usb.c
-index 59d756a10d6c..665d301b2aa2 100644
---- a/drivers/phy/broadcom/phy-brcm-usb.c
-+++ b/drivers/phy/broadcom/phy-brcm-usb.c
-@@ -183,6 +183,9 @@ static struct phy *brcm_usb_phy_xlate(struct device *dev,
- 	 * values 0 and 1 are for backward compatibility with
- 	 * device tree nodes from older bootloaders.
- 	 */
-+	if (args->args_count < 1)
-+		return ERR_PTR(-EINVAL);
-+
- 	switch (args->args[0]) {
- 	case 0:
- 	case PHY_TYPE_USB2:
--- 
-2.50.1
+ .../devicetree/bindings/phy/samsung,usb2-phy.yaml  |  52 ++++++++-
+ drivers/clk/samsung/clk-exynos7.c                  |  77 ++++++++++++-
+ drivers/clk/samsung/clk-pll.c                      |   4 +
+ drivers/phy/samsung/Kconfig                        |   2 +-
+ drivers/phy/samsung/phy-exynos5250-usb2.c          | 123 +++++++++++++++++++++
+ drivers/phy/samsung/phy-samsung-usb2.c             |  72 +++++++++++-
+ drivers/phy/samsung/phy-samsung-usb2.h             |  14 ++-
+ include/dt-bindings/clock/exynos7-clk.h            |  13 ++-
+ 8 files changed, 344 insertions(+), 13 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-phy-samsung-usb2-exynos7420-hsic-b26c033fe52a
+
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
+
 
 
 -- 
