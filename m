@@ -2,67 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7ABF606A335
-	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 18:15:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40073606A688
+	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 18:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UqZb52Wl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1h+imrM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y9rFxA9M;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lr/8Iijy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0zYvw21wcUcO0fVROVN8Il+2JYvcLvAYSInhNSLOpKA=; b=UqZb52Wl0U6U8OyVvbizF+O4o1
-	wlr6BpNjZhf2MQGtxSS597Gl0QA+24PV/OwPcWROEBqBCzEC7gCKPX6yeb26DvYXa9HXO7WP5KBPn
-	n9Bd9SzIa1wMe0ppHQAe6ST/Huzj20h94fm0tcaICQzYojNUFi2KZMYG5ToheuEAVTj9Op755w6Wr
-	Us7qkSPyaDqtuDN/apIuP//2SrpeWv53NIGpckTihfJCR7FzAgLEmqtZc5y24kj2+w//XRMC8q+Ts
-	en5sln8K8/UHPErEeWkv8s144iZ+WffQhoDKg9P51AYPr22G8i42s2I5ZKiM8EWhd5jLjasthGFQ+
-	FhSWH6tg==;
+	bh=6n/bbbwsGptQdjFLDrlRIaVxYK80Xhwh970NByXQXck=; b=Y9rFxA9MdBwT7YEf1JjKEnumj7
+	n5dLh6YnYiFS5b0WkW+0iq/MdZyWkkkVtO/Zu+ts+uJa3NTrTznqFjzMy5oR+8w9A1Jb1aHLf4d4Y
+	3KMt4baUvFz2WUR0uccaCYLuqRGA2N7ENSrEaYW/iMGN7nLVNCltzovSphSNFYAh1wTASWXEuYjRc
+	taYLLSBkFbFfyibMa/Tp60IKIdVR6+t4PKrBV2CSSPAIp41xCczA4iIedMCRH3ByPZ2D94BKRJ9hb
+	BKRNH4WtTX4nbR3Kpb+WdOt0PoGpaKBLqyHB6YYtdpSyMdKWLpBPhPylFh1jx0S9gq8pIZWVcW0In
+	7ppnORVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfLRM-00000006dhO-2F2S;
-	Sun, 20 Dec 2026 18:15:24 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfM6l-00000006fzI-3CK7;
+	Sun, 20 Dec 2026 18:58:11 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfLRK-00000006dhA-2IUh;
-	Sun, 20 Dec 2026 18:15:22 +0000
+	id 1xfM6j-00000006fyW-3bqv;
+	Sun, 20 Dec 2026 18:58:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7C22460ED5;
-	Sun, 20 Dec 2026 18:15:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9858A1F000D9;
-	Sun, 20 Dec 2026 18:15:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4B28144EF8;
+	Sun, 20 Dec 2026 18:58:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76ACF1F000DA;
+	Sun, 20 Dec 2026 18:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797790521;
-	bh=2/pbFvc3AyIJ048bD5zlPO5wDjmeruifgmIMVwhQ25Y=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=I1h+imrMemLkdlqegR/4aXk77qxxbkbtMX3d6BgM4ZMRfnfTAEVn+9GsxMT2T3+ta
-	 J8Fbpz7JU0m924Y2+gVWPzRY3mLEKFChhPHPdWOSZhqivBfcwr2q6NE0scvvqa8yPF
-	 Hchzn1CfJvuI4CMPV6haw+/HUGwrARPddx8WOjey/7FoZ/MZrQ0H+I8ufXQxDUHrfJ
-	 lzRGDPPlSj8PVCGSZASmHQKM1jExZg9sF71mxLIT1d0BFtfhH1E51LZCu1N0m+wjs/
-	 sPAZgaACAHSxJRiVAIL5aDzFb4wtDRIzv7nyVmwFTeDq5PK43x9+flyPTSwuprS/pR
-	 IdfGItzIxrhXQ==
+	s=k20260515; t=1797793089;
+	bh=TXPJUe6w6QVQKBN1qctWQwfl2wTNHAS/QX8Jw/7JFsU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Lr/8IijyhqIzN/OWkbAJe5ifEfPxPglOH4TLBDb/c7/G7LnpIRudU3Z8R9SefWdnR
+	 z8EvqE6yM5RAJJlij/Ne1wreiOY8L9t7ZyJ8lyRGRPEwZcCw3KlA8JktXDT4E2OkrY
+	 VGG3daqFTyjYhyZltyzcRnDukiKPwU2sRR/Mj8lNHNDQOZhvTy+FPSypmhUwhGXq9M
+	 zCw+ETPkLQES6e0SW2it2IDdFFbCTxfPRCU1XBMDyXUoO5hmtaDfndubVn6DRY6NbD
+	 kWJ6No0PIcB4u+vJIIecsPGhSPkeIlp5yw+fbVVB/w2Wn18Bz6sC0IXGenC1uTDQTU
+	 btwVlNBe/0LcQ==
+Date: Sun, 20 Dec 2026 19:58:07 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Robert Marko <robimarko@gmail.com>, Frank Li <Frank.Li@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Vinod Koul <vkoul@kernel.org>, Zhang Rui <rui.zhang@intel.com>, linux-kernel@vger.kernel.org, 
+	iommu@lists.linux.dev, Manivannan Sadhasivam <mani@kernel.org>, 
+	linux-pm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, linux-arm-msm@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-crypto@vger.kernel.org, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, dmaengine@vger.kernel.org, Lukasz Luba <lukasz.luba@arm.com>, 
+	linux-usb@vger.kernel.org, Radu Rendec <radu@rendec.net>, Amit Kucheria <amitk@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-mmc@vger.kernel.org, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>
+Subject: Re: [PATCH v3 04/23] dt-bindings: phy: qcom,snps-eusb2-phy: Document
+ the Camano eUSB2 PHY
+Message-ID: <20261220-attractive-versed-muskrat-bcd9b0@quoll>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-4-33971f121835@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2 0/4] phy: samsung-usb2: Add Exynos7420 HSIC PHY and
- FSYS0 clocks
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: jbrunet+clk@baylibre.com, robh@kernel.org, peter.griffin@linaro.org, 
- bmasney+clk@redhat.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
- vkoul@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org, 
- cw00.choi@samsung.com, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, 
- m.szyprowski@samsung.com, devicetree@vger.kernel.org, 
- alim.akhtar@samsung.com, mani@kernel.org, neil.armstrong@linaro.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
-References: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
-Date: Sun, 20 Dec 2026 19:15:17 +0100
-Message-Id: <179779051779.8324.9609348771893063534.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Disposition: inline
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-4-33971f121835@inferno0230.in>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,45 +87,33 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-20 14:54 +0000, Jiang Tianyou wrote:
-> The internal modem connects to the USB host via HSIC. The first pair
-> of patches supplies the FSYS0 clocks. The second pair describes the
-> nine PHY inputs and adds the Exynos7420 power sequence.
-> 
-> Samsung universal7420 lists the bus and bridge clocks on both the
-> host and PHY nodes in arch/arm64/boot/dts/exynos7420.dtsi. The PHY
-> also programs the EHCI interface during power-up. Keep the clocks
-> available throughout this sequence. The Exynos7420 CAL path releases
-> host reset before setting up HSIC without a separate reset pulse.
-> The legacy Exynos5250 path uses a different sequence.
-> 
-> Changes in v2
-> - Preserve FSYS0_NR_CLK and size the provider from the last ID.
-> - Rename the two 60 MHz inputs to free and hsic_phy.
-> - Select a separate Exynos7420 object and explain the reset sequence
->   and shared clock requirements. No reset timing or gate changes.
-> - Link to v1: https://lore.kernel.org/r/20261220-phy-samsung-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com
-> 
-> OpenAI Codex (GPT-6) assisted with review, code, commit messages and
-> local validation. These revisions have not been tested on hardware.
->
 
-Please do not combine independent patches into one patchset. Patchset
-should be organized pre subsystem. If there is going to be v3, please
-split clock from phy.
+On Fri, 18 Dec 2026 12:25:01 +0000, Aditya Choudhury wrote:
+> Document the Synopsys eUSB2 PHY on the Camano SoC. It is fully
+> compatible with the one on SM8550: it takes the same clock, supplies and
+> reset, so use the SM8550 compatible as fallback, as Milos and Eliza do.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+
+
+
 
 -- 
 linux-phy mailing list
