@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8EA606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3CD606A32F
 	for <linux-phy@archiver.kernel.org>; Sun, 20 Dec 2026 14:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FcXjcXhP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amqXSFZC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j/TVzQse;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdQLfZR+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lVT+Emp+39jtyHn4xsBGGXxt/8vWOhxaVa4k1SXv3hI=; b=FcXjcXhPyaytW4NKw71k35KWVI
-	dDjnyle3JhDs5IptOdRMnql0QUWleVT2SDa0t8eeZomeEh+zrHwI1S2RXRq7th4PW4+p6gDim8vfK
-	soGplJtGGyawgihX9YndkKy70UrTonFbhZN5fpgjj4j4KvFQC2jDEAJp4JroUQeXpc3xwpQlVFOts
-	FRH7qN3sulykodwp6e/x0ZR9GZlOg7k77j2igcQbqM5CWT6cTXT+5DTsPdtEoAoUrqJPGgWh1ubqA
-	/ZSWTdjCG98884lwsyv74mZEAonZOMn1JUDkrftGXGc/R3joxCXvZ66vSHat4J1GbXh2JsCk8JcQ8
-	zOcDOhmQ==;
+	bh=8affJlCabj9SZUQNq8prQPoBgDsgG3xAEOzeCw/hXDk=; b=j/TVzQsepqdRBja4q19joCwqgc
+	VOHdSc9txJONa0z5COf7rUc6A1LNhaLdd0CCsPEt6ECrUB+EVexCH4INO2Iuyyxe/EvZXkuRdb6k7
+	WieASwtwen47j+Bls96MTrEgEkSHXmWMgCs87+Ix97PY236jeQSgaL2deaUUh3eQ29WPoniHAuNCT
+	BJQxlEOy/YeGVdHfG+oHq3jpER/Wfgt/Vvq+vcUCHiNZrQV0wj6/o9qxkynUQ99cR+di9uRb+Btuf
+	NJZ0BlpMOi/+8kX6PY+E6mcsgV5/WfsuTR6Rff5iTiFHZ5xRqkIQJFaKpt1WxKzjvtMvIItwrehwr
+	h+L38yOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIJP-00000006OKB-1h5D;
+	id 1xfIJP-00000006OKF-1zjQ;
 	Sun, 20 Dec 2026 14:54:59 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIJ9-00000006O8k-074x;
+	id 1xfIJ9-00000006O9C-0rDn;
 	Sun, 20 Dec 2026 14:54:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 69BF36182A;
+	by sea.source.kernel.org (Postfix) with ESMTP id B01CC42344;
 	Sun, 20 Dec 2026 14:54:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797778482;
-	b=eC7O4yKIcBtluFPcpehPVhyDxOtGIzEdm+QkiPumdtzk2MlZ+akIa6hYJNkseaOXCLyi
-	 Tb9HjISI+E4QNPi8OlBpTUYe3HV+F23b/tE/YPgxodsWmMHyXGsq9HnXLES+RVblbghde
-	 Lov6aFVBx5ylunCsPXVaTI4CmBVuIvsqo5WSzrAuPrHY2k3hLQMdIoX1l4RfrxJV+aGeJ
-	 iQt8X6S1WvHFMBpW9OdpzK4dsm/1bf89HTa0sEQiB41BtPawfKAaiP8FhnmyPjtbjRDTP
-	 Ttdy4HhyVCIbcJr9dBaw/8QZqEb/4tAtBHL8QTPZSxH8M1HV9xzOhic69M8Y5odKd7g==
+	b=OUBfx3/dYrCMzf9Y9XAmdimhKfPTLGGDAKcsh+hYzcdy/Vz9s8mZ96/8uQR3KGA1SJ1Y
+	 B9e6x1/zQQRaUfHcxxV+35relqQpjv7ci8eq9dMw0TbPs0TfkuFyk/3JxHqMBukLSZps0
+	 ODVzaHgPvoxLEbV8S8UtFkbu/wlzT+7/rZWbxyTPLX3XbL2D7/A9f67V4ntBUSNek5SAq
+	 TBZjAmoJ1aZfpwdtYSdtDIjnrBMGYrQpwANf2qYn3g4bKygUbiqJ2ReI22Gygs+w8gZK6
+	 nCky+7Wmrg1+Gigh6EFZcmFqhSvFl429VCKk1yK3toEbHkZnC/XhMWOb1Ukh30uCO/A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797778482;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GCrrOYYyG7YxRIsnyZ4EBUqNOUFiGv1vAv749YuBuu8=;
-	b=VPaLlB7HZ7f01SyZ0VQ066YXdyjZ9O/z8+iMCEmv8CaVapjk2qXnInD5UutR0hR+we3S
-	 TQ8bzIBJO14pxhsAIbTxrD3YRqZocdtXnxIRr6XHgIQiArWPYHe3FryZ48K/MTF0C1z7r
-	 14rwYxn7J2lN6JsBb9GZzp9C8aWrUZyHvG1MmzBrV5NofAlgSbALUfm7mTWR0nwbNDz3W
-	 AMqgxUSx38cjUsnt88rYJmY03JwWYc6Br/RST7Mkhr7gPV7ryBx2pB2RtBXT1tJP0hu7t
-	 tnGgI+IJnQe3w72ci97aTrTxtJQcmmUttRUK+IpN6oQ5AByektKrggPBgu5KYeOoiqQ==
+	bh=XqwdrrntBuec+BKXc6tnZ0AHNlJurmbd3K/d7vy5qZI=;
+	b=Jjy/4KoT/nvUhTfotfRF7lq1JM2h0IgbBgmH2RKwk3ocRlsqvJXnj0nEnj8oNp6NGkje
+	 yLfxEPmbZFTXJZDbIZ8tRDUifYdOp/HqPSUO2WWkAvd+RfArjwEPCwDTcBxJ2kPQo6a6/
+	 QC7NllJ8ZyFlJ8tlU+cGNdWw2xZw+tGl4btKmU3U6qFyK+gdsOw15dZQG/iyRjDaQtrNQ
+	 y8t8WC4GJn36o+F8Ji9RXLUfI7qaj9A8VcYlkrLPoirzsah73rc0PvHdKBsxJBKSHWMxy
+	 nI2/5kEvB+mXN+chB+PGHHjet/OnFaoY2/ZBlxqqZGJph/fv7RS2DeQ4vk9bwMkt09w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4AE681F008B4;
+	by smtp.kernel.org (Postfix) with ESMTPS id 829B91F00AE8;
 	Sun, 20 Dec 2026 14:54:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797778482;
-	bh=GCrrOYYyG7YxRIsnyZ4EBUqNOUFiGv1vAv749YuBuu8=;
+	bh=XqwdrrntBuec+BKXc6tnZ0AHNlJurmbd3K/d7vy5qZI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=amqXSFZCn+GmNGEKhjPReTp+F+gNySFYKuRSMMnuGNf6HJI5wMA5RTQdHA9y8vv61
-	 85a4WMM/zUyiTOPuBPr8MF+I+VIl87WbT/ktG5kxI6vRFcYTn9IOiOQ5Fti3y6W7ZI
-	 aYt6zn2ozALUsrtQtdPXmgeKw2Vr9roCbw4HCiPEmoPpIWQt/u3AvBZvcCPs/cGwAv
-	 /LOvJKPpUOo0qLDJl0waREsvYH7eei4Ppsbmj1QrG5AyLOwhwlgUOYjrFR/KXbb917
-	 huuNsUnscRFUELgMwOsYf6FjJbuY69k3+7In/RmQV8bWmwF1evOAbdhOhY1JODn2WZ
-	 ro5ePU/CVWY6g==
+	b=hdQLfZR+PeNrALwiPwl88rscSKDl528VfPo3WuUCFJXubc13G7gI9ARybZnHdyya1
+	 ZUrz6sDyKDEefkG8NFDDNZAy/6yW+qE57f8lJdoh6uNx3iVhbtE9KkIU7TnYve4LuG
+	 w/SisjSyySHVdX1IES4NJvCTySS4HJG7wnNxyebnkLVP8oJ7+9XVBk57/ZEUw796hA
+	 IDcKAlQQxgPDq4lT7GrGbYmIWMVZt9/c+fMbjjr0ibJN5bsTX7Dg4tlZECcInIf7hf
+	 PHSJg6/58b25gz18qr+Td4szPqwKj4JcV4ixrWPC24Wi2nnKm6k4JhxaNRC9S5Ju0Y
+	 IWdMXI3yYJU5Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF9D055D20;
-	Sun, 20 Dec 2026 14:54:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 134DF55D24;
+	Sun, 20 Dec 2026 14:54:41 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 14:54:40 +0000
-Subject: [PATCH v2 2/4] clk: samsung: exynos7: Add the FSYS0 HSIC and USB
- host clocks
+Date: Sun, 20 Dec 2026 14:54:41 +0000
+Subject: [PATCH v2 3/4] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-2-54976033741d@gmail.com>
+Message-Id: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-3-54976033741d@gmail.com>
 References: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
 In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
 To: jbrunet+clk@baylibre.com, robh@kernel.org, peter.griffin@linaro.org, 
@@ -91,11 +91,11 @@ Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, alim.akhtar@samsung.com, mani@kernel.org, 
  neil.armstrong@linaro.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778479; l=8388;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778479; l=3603;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=6egOft9V9im4sDyJ5cV1szWaX+A8owkE/Ev+cAI/2KE=;
- b=HIZg2JMOkkFMS7sAdqgJcmlA7ijsKJqGY6cdlN/Q/W7lj6I9/39s6XRxtc4q2mXx3t1iF0IkR
- BxfjCgxyf2yDy5a+NywyPlHLwZLusDPiBR97FoGp1Xb+MVKex5pdTeS
+ bh=cNqpr+c/68SlfDQ8Iuvc2SmXJSoaBdst0m+StvXQD7g=;
+ b=FZ2rss4Upr/VT6SG5BwRIxViL0pYIIa85HSZ+FISzMrYt5ZmO8MxZuOmf0WoqdOuByFI2c5H6
+ kp1zEuioFSoC9UQCuOB1Y4DynfBQQlCHezfCf39DTSyQu7OOhgKhlQZ
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -124,202 +124,110 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Model the HSIC PLL, 48 MHz divider, host bridges and PHY clocks in
-CMU_FSYS0. A 24 MHz oscillator feeds the PLL and a divide-by-two path
-provides the 12 MHz PHY reference. Return zero for an unprogrammed PLL
-with a zero predivider when CCF reads the initial rate.
+Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+reference and bus clocks, three bridge clocks and four functional
+clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+two-clock interface on older SoCs.
 
-Follow the Samsung universal7420 clock driver for the AHB and AXI bridge
-gates (bits 21 and 15) and the FREECLK and PHYCLOCK muxes and gates
-(bits 20 and 16). Allow rate requests to select the PLL and the two 60
-MHz PHY sources without exposing internal muxes to consumers.
+The Samsung Exynos7420 device tree lists these bus clocks on both the
+host and PHY. Keep the bridge and 48 MHz host clocks available for the
+whole PHY power sequence, which also programs the host interface.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/clk/samsung/clk-exynos7.c | 79 ++++++++++++++++++++++++++++++++++++++-
- drivers/clk/samsung/clk-pll.c     |  4 ++
- 2 files changed, 81 insertions(+), 2 deletions(-)
+ .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 52 +++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
-index fe0fa5b..fdc8c73 100644
---- a/drivers/clk/samsung/clk-exynos7.c
-+++ b/drivers/clk/samsung/clk-exynos7.c
-@@ -872,9 +872,12 @@ CLK_OF_DECLARE(exynos7_clk_peris, "samsung,exynos7-clock-peris",
- 	exynos7_clk_peris_init);
+diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+index 7db7605..7889c32 100644
+--- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+@@ -20,6 +20,7 @@ description: |
+     2 - HSIC0 ("hsic0"),
+     3 - HSIC1 ("hsic1"),
+   Exynos3250 has only USB device phy available as phy 0.
++  Exynos7420 has only the HSIC PHY available as phy 0.
  
- /* Register Offset definitions for CMU_FSYS0 (0x10E90000) */
-+#define HSIC_PLL_LOCK			0x0000
-+#define HSIC_PLL_CON0			0x0100
- #define MUX_SEL_FSYS00			0x0200
- #define MUX_SEL_FSYS01			0x0204
- #define MUX_SEL_FSYS02			0x0208
-+#define DIV_FSYS0			0x0600
- #define ENABLE_ACLK_FSYS00		0x0800
- #define ENABLE_ACLK_FSYS01		0x0804
- #define ENABLE_SCLK_FSYS01		0x0A04
-@@ -892,17 +895,41 @@ PNAME(mout_phyclk_usbdrd300_udrd30_phyclk_user_p)	= { "fin_pll",
- 				"phyclk_usbdrd300_udrd30_phyclock" };
- PNAME(mout_phyclk_usbdrd300_udrd30_pipe_pclk_user_p)	= { "fin_pll",
- 				"phyclk_usbdrd300_udrd30_pipe_pclk" };
-+PNAME(mout_hsic_pll_p)			= { "fin_pll", "fout_hsic_pll" };
-+PNAME(mout_phyclk_usbhost20_freeclk_hsic1_user_p)	= { "fin_pll",
-+				"phyclk_usbhost20_freeclk_hsic1" };
-+PNAME(mout_phyclk_usbhost20_phyclock_hsic1_user_p)	= { "fin_pll",
-+				"phyclk_usbhost20_phyclock_hsic1" };
+   Exynos4210 and Exynos4212 use mode switching and require that mode switch
+   register is supplied.
+@@ -32,17 +33,34 @@ properties:
+       - samsung,exynos4x12-usb2-phy
+       - samsung,exynos5250-usb2-phy
+       - samsung,exynos5420-usb2-phy
++      - samsung,exynos7420-usb2-phy
+       - samsung,s5pv210-usb2-phy
+ 
+   clocks:
++    minItems: 2
+     items:
+-      - description: PHY module gate clock.
+-      - description: Reference rate clock of PHY module.
++      - description: PHY module gate clock
++      - description: PHY reference clock (12 MHz on Exynos7420)
++      - description: USB high speed AHB bus clock
++      - description: USB high speed AHB to AXI bridge clock
++      - description: USB high speed AXI upsizer clock
++      - description: HSIC PLL output gate at 480 MHz
++      - description: USB host clock at 48 MHz
++      - description: HSIC free-running clock at 60 MHz
++      - description: HSIC PHY clock at 60 MHz
+ 
+   clock-names:
++    minItems: 2
+     items:
+       - const: phy
+       - const: ref
++      - const: ahb
++      - const: ahb2axi
++      - const: axius
++      - const: hsic
++      - const: usbhost
++      - const: free
++      - const: hsic_phy
+ 
+   "#phy-cells":
+     const: 1
+@@ -73,6 +91,24 @@ required:
+   - samsung,pmureg-phandle
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          const: samsung,exynos7420-usb2-phy
++    then:
++      properties:
++        clocks:
++          minItems: 9
++        clock-names:
++          minItems: 9
++        samsung,sysreg-phandle: false
++    else:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
 +
-+static const struct samsung_pll_rate_table hsic_pll_rates[] __initconst = {
-+	PLL_35XX_RATE(24 * MHZ, 480000000, 240, 6, 1),
-+	{ },
-+};
+   - if:
+       properties:
+         compatible:
+@@ -100,3 +136,15 @@ examples:
+         samsung,sysreg-phandle = <&sysreg_system_controller>;
+         samsung,pmureg-phandle = <&pmu_system_controller>;
+     };
 +
-+static const struct samsung_pll_clock fsys0_pll_clks[] __initconst = {
-+	PLL(pll_1452x, FOUT_HSIC_PLL, "fout_hsic_pll", "fin_pll",
-+	    HSIC_PLL_LOCK, HSIC_PLL_CON0, hsic_pll_rates),
-+};
- 
- /* fixed rate clocks used in the FSYS0 block */
- static const struct samsung_fixed_rate_clock fixed_rate_clks_fsys0[] __initconst = {
- 	FRATE(0, "phyclk_usbdrd300_udrd30_phyclock", NULL, 0, 60000000),
- 	FRATE(0, "phyclk_usbdrd300_udrd30_pipe_pclk", NULL, 0, 125000000),
-+	FRATE(0, "phyclk_usbhost20_freeclk_hsic1", NULL, 0, 60000000),
-+	FRATE(0, "phyclk_usbhost20_phyclock_hsic1", NULL, 0, 60000000),
-+};
-+
-+static const struct samsung_fixed_factor_clock fsys0_fixed_factor_clks[] __initconst = {
-+	FFACTOR(0, "oscclk_phy_div2", "fin_pll", 1, 2, 0),
- };
- 
- static const unsigned long fsys0_clk_regs[] __initconst = {
-+	HSIC_PLL_LOCK,
-+	HSIC_PLL_CON0,
- 	MUX_SEL_FSYS00,
- 	MUX_SEL_FSYS01,
- 	MUX_SEL_FSYS02,
-+	DIV_FSYS0,
- 	ENABLE_ACLK_FSYS00,
- 	ENABLE_ACLK_FSYS01,
- 	ENABLE_SCLK_FSYS01,
-@@ -913,12 +940,21 @@ static const unsigned long fsys0_clk_regs[] __initconst = {
- static const struct samsung_mux_clock fsys0_mux_clks[] __initconst = {
- 	MUX(0, "mout_aclk_fsys0_200_user", mout_aclk_fsys0_200_user_p,
- 		MUX_SEL_FSYS00, 24, 1),
-+	/* Rate requests must be able to switch away from the oscillator. */
-+	nMUX_F(0, "mout_hsic_pll", mout_hsic_pll_p,
-+	       MUX_SEL_FSYS00, 28, 1, CLK_SET_RATE_PARENT, 0),
- 
- 	MUX(0, "mout_sclk_mmc2_user", mout_sclk_mmc2_user_p,
- 		MUX_SEL_FSYS01, 24, 1),
- 	MUX(0, "mout_sclk_usbdrd300_user", mout_sclk_usbdrd300_user_p,
- 		MUX_SEL_FSYS01, 28, 1),
- 
-+	nMUX(0, "mout_phyclk_usbhost20_freeclk_hsic1_user",
-+	     mout_phyclk_usbhost20_freeclk_hsic1_user_p,
-+	     MUX_SEL_FSYS02, 20, 1),
-+	nMUX(0, "mout_phyclk_usbhost20_phyclock_hsic1_user",
-+	     mout_phyclk_usbhost20_phyclock_hsic1_user_p,
-+	     MUX_SEL_FSYS02, 16, 1),
- 	MUX(0, "mout_phyclk_usbdrd300_udrd30_pipe_pclk_user",
- 		mout_phyclk_usbdrd300_udrd30_pipe_pclk_user_p,
- 		MUX_SEL_FSYS02, 24, 1),
-@@ -927,15 +963,30 @@ static const struct samsung_mux_clock fsys0_mux_clks[] __initconst = {
- 		MUX_SEL_FSYS02, 28, 1),
- };
- 
-+static const struct samsung_div_clock fsys0_div_clks[] __initconst = {
-+	DIV_F(0, "dout_sclk_usbhost20_48m", "mout_hsic_pll",
-+	      DIV_FSYS0, 4, 4, CLK_SET_RATE_PARENT, 0),
-+};
-+
- static const struct samsung_gate_clock fsys0_gate_clks[] __initconst = {
- 	GATE(ACLK_PDMA1, "aclk_pdma1", "mout_aclk_fsys0_200_user",
- 			ENABLE_ACLK_FSYS00, 3, 0, 0),
- 	GATE(ACLK_PDMA0, "aclk_pdma0", "mout_aclk_fsys0_200_user",
- 			ENABLE_ACLK_FSYS00, 4, 0, 0),
-+	GATE(ACLK_AHB_USBHS, "aclk_ahb_usbhs", "mout_aclk_fsys0_200_user",
-+	     ENABLE_ACLK_FSYS00, 21, 0, 0),
- 	GATE(ACLK_AXIUS_USBDRD30X_FSYS0X, "aclk_axius_usbdrd30x_fsys0x",
- 		"mout_aclk_fsys0_200_user",
- 		ENABLE_ACLK_FSYS00, 19, 0, 0),
--
-+	GATE(ACLK_AHB2AXI_USBHS, "aclk_ahb2axi_usbhs",
-+	     "mout_aclk_fsys0_200_user",
-+	     ENABLE_ACLK_FSYS00, 20, 0, 0),
-+	GATE(ACLK_AXIUS_USBHS_FSYS0X, "aclk_axius_usbhs_fsys0x",
-+	     "mout_aclk_fsys0_200_user",
-+	     ENABLE_ACLK_FSYS00, 15, 0, 0),
-+
-+	GATE(ACLK_USBHOST20, "aclk_usbhost20", "mout_aclk_fsys0_200_user",
-+	     ENABLE_ACLK_FSYS01, 28, 0, 0),
- 	GATE(ACLK_USBDRD300, "aclk_usbdrd300", "mout_aclk_fsys0_200_user",
- 		ENABLE_ACLK_FSYS01, 29, 0, 0),
- 	GATE(ACLK_MMC2, "aclk_mmc2", "mout_aclk_fsys0_200_user",
-@@ -947,6 +998,14 @@ static const struct samsung_gate_clock fsys0_gate_clks[] __initconst = {
- 	GATE(SCLK_USBDRD300_REFCLK, "sclk_usbdrd300_refclk", "fin_pll",
- 		ENABLE_SCLK_FSYS01, 8, 0, 0),
- 
-+	GATE(PHYCLK_USBHOST20_FREECLK_HSIC1_USER,
-+	     "phyclk_usbhost20_freeclk_hsic1_user",
-+	     "mout_phyclk_usbhost20_freeclk_hsic1_user",
-+	     ENABLE_SCLK_FSYS02, 20, CLK_SET_RATE_PARENT, 0),
-+	GATE(PHYCLK_USBHOST20_PHYCLOCK_HSIC1_USER,
-+	     "phyclk_usbhost20_phyclock_hsic1_user",
-+	     "mout_phyclk_usbhost20_phyclock_hsic1_user",
-+	     ENABLE_SCLK_FSYS02, 16, CLK_SET_RATE_PARENT, 0),
- 	GATE(PHYCLK_USBDRD300_UDRD30_PIPE_PCLK_USER,
- 		"phyclk_usbdrd300_udrd30_pipe_pclk_user",
- 		"mout_phyclk_usbdrd300_udrd30_pipe_pclk_user",
-@@ -956,19 +1015,35 @@ static const struct samsung_gate_clock fsys0_gate_clks[] __initconst = {
- 		"mout_phyclk_usbdrd300_udrd30_phyclk_user",
- 		ENABLE_SCLK_FSYS02, 28, 0, 0),
- 
-+	GATE(SCLK_USBHOST20_48M, "sclk_usbhost20_48m",
-+	     "dout_sclk_usbhost20_48m",
-+	     ENABLE_SCLK_FSYS04, 12, CLK_SET_RATE_PARENT, 0),
-+	GATE(SCLK_USBHOST20_HSIC_480M, "sclk_usbhost20_hsic_480m",
-+	     "mout_hsic_pll",
-+	     ENABLE_SCLK_FSYS04, 16, CLK_SET_RATE_PARENT, 0),
-+	GATE(OSCCLK_PHY_CLKOUT_USB20_HSIC_PHY,
-+	     "oscclk_phy_clkout_usb20_hsic_phy",
-+	     "oscclk_phy_div2",
-+	     ENABLE_SCLK_FSYS04, 24, 0, 0),
- 	GATE(OSCCLK_PHY_CLKOUT_USB30_PHY, "oscclk_phy_clkout_usb30_phy",
- 		"fin_pll",
- 		ENABLE_SCLK_FSYS04, 28, 0, 0),
- };
- 
- static const struct samsung_cmu_info fsys0_cmu_info __initconst = {
-+	.fixed_factor_clks	= fsys0_fixed_factor_clks,
-+	.nr_fixed_factor_clks	= ARRAY_SIZE(fsys0_fixed_factor_clks),
-+	.pll_clks		= fsys0_pll_clks,
-+	.nr_pll_clks		= ARRAY_SIZE(fsys0_pll_clks),
- 	.fixed_clks		= fixed_rate_clks_fsys0,
- 	.nr_fixed_clks		= ARRAY_SIZE(fixed_rate_clks_fsys0),
- 	.mux_clks		= fsys0_mux_clks,
- 	.nr_mux_clks		= ARRAY_SIZE(fsys0_mux_clks),
-+	.div_clks		= fsys0_div_clks,
-+	.nr_div_clks		= ARRAY_SIZE(fsys0_div_clks),
- 	.gate_clks		= fsys0_gate_clks,
- 	.nr_gate_clks		= ARRAY_SIZE(fsys0_gate_clks),
--	.nr_clk_ids		= FSYS0_NR_CLK,
-+	.nr_clk_ids		= OSCCLK_PHY_CLKOUT_USB20_HSIC_PHY + 1,
- 	.clk_regs		= fsys0_clk_regs,
- 	.nr_clk_regs		= ARRAY_SIZE(fsys0_clk_regs),
- };
-diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-index 3d837bd..075bad2 100644
---- a/drivers/clk/samsung/clk-pll.c
-+++ b/drivers/clk/samsung/clk-pll.c
-@@ -221,6 +221,10 @@ static unsigned long samsung_pll35xx_recalc_rate(struct clk_hw *hw,
- 	pdiv = (pll_con >> PLL35XX_PDIV_SHIFT) & PLL35XX_PDIV_MASK;
- 	sdiv = (pll_con >> PLL35XX_SDIV_SHIFT) & PLL35XX_SDIV_MASK;
- 
-+	/* A powered-down HSIC PLL may not have been programmed yet. */
-+	if (!pdiv)
-+		return 0;
-+
- 	fvco *= mdiv;
- 	do_div(fvco, (pdiv << sdiv));
- 
++  - |
++    phy@15530000 {
++        compatible = "samsung,exynos7420-usb2-phy";
++        reg = <0x15530000 0x100>;
++        #phy-cells = <1>;
++        clocks = <&host_aclk>, <&hsic_ref>, <&ahb>, <&ahb2axi>, <&axius>,
++                 <&hsic_480m>, <&host_48m>, <&freeclk>, <&phyclk>;
++        clock-names = "phy", "ref", "ahb", "ahb2axi", "axius",
++                      "hsic", "usbhost", "free", "hsic_phy";
++        samsung,pmureg-phandle = <&pmu_system_controller>;
++    };
 
 -- 
 2.56.1
