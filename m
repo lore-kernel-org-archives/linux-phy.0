@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2706060A2617
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 14:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5317C60A262C
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 14:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TImSOnxO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jMT9XF1R;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WWLtTlRp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U1Dsxh72;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o3p2jMo/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJpDLOZa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,90 +15,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kmACeCS7lZe92fdcNBfY5G516Oj5AtGQbg5C0lMvlK8=; b=TImSOnxOX9mo/NZBdg3gCK54Jj
-	CZcDGTFC/DS3czjkPDn8mzpx920z4qcBEoVZl1TLPjmbWSCSwmEBFC7+xpiw0/i4MBvknfKkRYAj1
-	PlMUP0hEeccvTgHKyW6Z6wzhd1vhSb/BVbGB7GQjnWzFwBryUiHBBG3yAfTCZMfp2IRw81xRD5jhF
-	TvZ5mfaSsmrg05k99ATj0Lr293HSlkqpAh3iG39sl38sITXZcTdviRIWKo/Ir1DgnV4OMgsw/w/ZV
-	4h3FE/1/s8ggL6sg3rXTpKIqhlhi4gm2znpj0hpao7fzXipdSs9mea4P9Q7kf4QDvS9pK1nzSgHaP
-	QXYTK9PA==;
+	bh=+EMIPQPO4JfbRpvvPQ1LSYrv1Cs0F/uESEFoy52T5ds=; b=U1Dsxh72HXcv+foSs1WmPDe1/u
+	Si9slX+zqcT4NyiT277Fp13ozZqTK+Va5Bmfysq34qYU0Ey7Y247JK6RpF6WxWhYUfo/ICCgW4yhM
+	knesptv0KqzHwb5tDHKOyKhjbYS9Z+3ZfBsaJcesMu4Ar2PNMBA7s75WbjvQZ7jyXZvfSUtSS74ex
+	rM1JalFHYRdFwlSu7XC4/wPJp+UnYQGMxBezUFfEWm4os0rRhHeSJ4AWQ/XYB+eo3U983Je75+p99
+	iEIYHtToZDJC4+5SFbOjyPUj5a1JTuzOUN1KwuihB2jy/YslToO2wXid3gXkS71Mxsl14lFEEl0qD
+	R+m5f7bQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdzZ-00000008FLf-3hDO;
-	Mon, 21 Dec 2026 14:03:57 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xfdzc-00000008FMu-0Ekh;
+	Mon, 21 Dec 2026 14:04:00 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdzX-00000008FJx-1Pdm
+	id 1xfdzX-00000008FJw-2lVg
 	for linux-phy@lists.infradead.org;
-	Mon, 21 Dec 2026 14:03:56 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVBY32349949
-	for <linux-phy@lists.infradead.org>; Mon, 21 Dec 2026 14:03:55 GMT
+	Mon, 21 Dec 2026 14:03:57 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBhusW435807
+	for <linux-phy@lists.infradead.org>; Mon, 21 Dec 2026 14:03:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/ZZk8BqadcVRAzetqjUKFWDH2Ne/syEJ7SW/bUz2gq0=; b=jMT9XF1R5egcbibR
-	2KXkBSwwBTPsnm8e27tA8NKwn4ku4Y9NLgXR58gXhJsFpcFTJyn2iOBlvD1JRoiD
-	H81peotQZk50SyakCRlYSso10K53r79t4GsiKfjGCtOWzXrea6pErT61FM3vhMqj
-	GHhqRiok5P8mYmpJWpvJZH5KDP3Bfll5RfWX0u/GnX2wUM6Ac4pjLaZ6LsCxtPrn
-	JoTe9jcdA9Nkr2t/klPMzwrLGrfToZG7tbvfu3AEOdJJIXWD8sgTdU2iH2qOQtUa
-	+SsEdZ2GxKS6Sa5HeUToJSKno00aRoEAEmJDalvL/lkKQKIjgPPb8b3EeZ8Qkgik
-	fkezIg==
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy1j9f0x-1
+	xHNZmv481Xh3ballqJ0ajyMiwSFBpXQnur2olfNnzas=; b=o3p2jMo/iVELPyzG
+	ELxLc9lxrd9ehD5NGdbwrbXvRpHKwYvPWFytO84zMKJBXQHXwJvSOAems4V862vA
+	KCoHQP0guWfs8s3AG2sckU4yMU5H6ThysM2/VVfJayJ3BitMj9nV+iYAri8zLg+O
+	tRoDKVkQZosEC8tO8hmEM0i1EKKBhiC8BN8a6OAMF4CbpVEY9HKFOf3Z5e9vzka1
+	bAnsrvQvDi//ZU4Z1FnFRdIOm5MbOtdruVaClFiGAhbeafv6P6Z1nPSia7NMvVur
+	ph2IIRYT38opvrg4LwkiALBLWz23vSTYbgdi1M1zyIgBhiOAXW/+MnvhZ6wADPEm
+	LMO8Gw==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq3ge8dtq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
 	for <linux-phy@lists.infradead.org>; Mon, 21 Dec 2026 14:03:54 +0000 (GMT)
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f03d2856b3so1057204e0c.1
-        for <linux-phy@lists.infradead.org>; Mon, 21 Dec 2026 06:03:54 -0800 (PST)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f03e1a0f55so3627910e0c.2
+        for <linux-phy@lists.infradead.org>; Mon, 21 Dec 2026 06:03:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797861834; x=1798466634; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797861833; x=1798466633; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/ZZk8BqadcVRAzetqjUKFWDH2Ne/syEJ7SW/bUz2gq0=;
-        b=WWLtTlRpY+XykBiLW/M83mqm76dFGFvp+LFVQOzadJBv4r2Tn0M8a84DWHrDr1bqF5
-         9k7qUur7r0PyKv9oMFmgegidImnTuqcH86QWNmiMUTut6cw15086lIXMS+RGkogGbEf8
-         pYZ7Rv36E/4mdwOz8ODCJ94cPDAHSzAq7L+oJBdNshbcttT4xoyMYlhOClAOaWi1fwQo
-         YdoLfSI3qGvSnn12jXPpzAE75KtQf7D8si5vaO8noHSFzde/2YLDkMd0T/Hwdou81meD
-         gc8GyuJ88hdElpHKx4UBS0UYXcU5KUGND91DCLRgtNtJqLFUrrUhk33BjfOM/oLiil7r
-         Hmbg==
+        bh=xHNZmv481Xh3ballqJ0ajyMiwSFBpXQnur2olfNnzas=;
+        b=UJpDLOZaQh/mTSI1FwBSvaHA3yJV3LpH3+lgByAscrzXzJtXnICppOaQrpyQzctAv+
+         0z6K/dXqKv7jzQymclTJAZ2A5xgdGSh3qm0NB8E72w2jWuovr4pD4YUl3RdphmFaFGbu
+         qDKdv6yXEYrH77a5w4fzsG1OozIS7f2PAKXRsQn+cBcrDNRRRcQyT6xrs9w/gF/Leuig
+         lix72JILL+nr4weIFET+vfhjizvElM+7q8lxYxGpfWCNU4KAUb0kC5is8i50bIFf6+M+
+         EwahJYyPlzkOT4il5HBvAIFRVzviPYNK0KtWzXUM94hPfiO6A/ffwpbzam8Wd278361p
+         g4lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861834; x=1798466634;
+        d=1e100.net; s=20260707; t=1797861833; x=1798466633;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/ZZk8BqadcVRAzetqjUKFWDH2Ne/syEJ7SW/bUz2gq0=;
-        b=Z79OOvflrfJf59xlx6kFt0caPpUXP5542K4ZyGCvQt2Uc1r4LReYG6Gc4otZ4+gUUA
-         eyc4Fe4ehqs+JMntVguj3jZVHgs1GcM768C/JqdlLghcvKAh0Dk0R53HhItLVQ4CWux8
-         8ClvvnRpPhQghPY7d0C4Bjckqw0llXgyDBwngx1zsb6nQ5c45YBTDHE6MaAJMtGD+6VA
-         dI4NmN92ZFGL6GsUp2W+b5ffWwFNejMPRze0hgS7DcadWYjeA8RP1K4ZgWfUrhYorHsg
-         IE2CdL6F0l61uqkAjh4voguvS6suZrOhua3/h1L1yJHtQyU4aLTR6PUVz5lm5HWVMcas
-         2esA==
-X-Forwarded-Encrypted: i=1; AL+hErGE4i4gM5A8G+Z4BjVIAw2veS5ooq4som2Ls0b1bnWs8TR36ZfeNHYUGa6fz+afdBlS6ePAa6huGU0=@lists.infradead.org
-X-Gm-Message-State: AB4q+uG3kqjnVDwAmRVBeDUqNo7Bl6u/Ut2cqPvh7I7gQGQwEfr3T3TY
-	sf0xbcXSybKATxA2DbOC18TIPhGmMRR350DYVkjek2M8LtcWSfQ9jzmeDdbOZjKfdv5pd8ub7Vg
-	9GDDGaxG07Wjh/9LB5GRRXeO3htrRoKFsDJHa49IM7ckqYnJCVs2c7coII9LHkJIQ+ffF
-X-Gm-Gg: AZFdTZfvZ24nCfNIx8DKnunBRn+Uz7EuzZVqttU1vQvVWPezT7DTpresbeEuE929/xC
-	/2drB6E6Wsn3aDYu51+OSTBMBXvQCGaRJKPNCWSgXfAyzD0ph/yC1/fUQUjYJ0o0ogK4opqo7Up
-	3KQbJ7NNE1Hx5W9yPAsK8peCn9pcuYrDGfCbdVxxrsM+5D2xg0kAkKb4nNx/tNp+6ekgLmsap1o
-	1faLBp/KvXmVnFwg/vKVRXkihY+BoaGQIpn+X29/NRz9ZTl7fn9ZUB25GED1rYBp7sVPgm4mL65
-	5vp3bgv2vHS4/psVkCuJZW8bZ2KCitmECW/fuO8eWkZCO6E6xpnZWIw72RJRonwEUoPjBDoPbj1
-	4fQ8+YHgtRadI1hy7m8FH0TmmW8dxdD3a73nscz33im6f43JWjjbTRBjDKCjtoK1WSymYUiDx3k
-	aYWx7ykw==
-X-Received: by 2002:a05:6122:490d:b0:5f1:c90c:6d08 with SMTP id 71dfb90a1353d-5f1d8879808mr1866509e0c.2.1797861833700;
+        bh=xHNZmv481Xh3ballqJ0ajyMiwSFBpXQnur2olfNnzas=;
+        b=saKadI2SiAvZRYULjJG9mVrZEo39SENAPI+5+cy1C44ExxjnFxAKBTS6cfYNsHqsn5
+         vkMoV6iL/SVOu3SxMjnJiBD7CGcvuWPTCf19bnrU576HMP9p073mjtmwImPk0iZi7zkB
+         JKNDYFTrg47cNM/XYNWi+qyywpTSERk/9YEMHq0tLmqrtpQHtoZDg5TeSUWCcupiAMA+
+         fs5PNX3XKpBDsCeBiQyBTPOCAzREQDg5rPjA121/6m3pEmFvrXPKv462Kc8CnJJCYNzM
+         y0mXjRq3XS4kNYFiZWxWpjs00Wv9Lj7BpJUxamx2XAi3KsvmYfS+Z33Pyao8ycxC5WnS
+         ZEEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHbx49zvwP5Pc0QnvqKKk72D1JDumnBJc964FTJ2c60jqUL/Ze6jrElwT/+Nu3fqAzLR7gm8WYKBJM=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGe3XIzuWfg3/OLmrMwIHxwBDtZK7/6vLlUH/w7u41fefHUcQY6
+	ngwXoANhD5JWFeisHBsZzWzxB2OMxVoCUAm2MK/j0T4wY5wmfbR34VWPumgf8aMdH13n3diQ/80
+	IAHSG5Zl3itRKZNObODK3eI/OObwk3T/Q9xEV4ZjS0xadE2AadXpKfCeoEc8yNZhNlnGJ
+X-Gm-Gg: AZFdTZcAZa/mVO5tydDr5mQOJ3MJW5hfMaPqGACOeCwsUNSZHWCewEGr2XZupRtUvAI
+	NPwYW4FDq+FX3JQ8IpzlvmmYEBgARFs/N8EMUp2o15gcvcJAgVF6OcB5VoDommO2Syjzzo5iEYI
+	LcNP9iKQHMmXO4WGH60Ri+o3SbCJCj5jrtLX4MXDN37okFHhEIzlkY3csgnBPiiofrjXZcCzJoa
+	80wP10Iah3VKbHP7jrjOUNHin04Is1nCJBHyc/6pdPalJp1poe1VpWTC2l9P1z/4WZBG4nd01TK
+	t/mzCI19YTRU+oAV7T5kBeCiZTZMb392l5SeZnvcXIB8qiKDQf8rCe6ZYQed8mGELFcSAvROLfT
+	6hYpKwg5qQVN5FLAx6hnbl7amZyoM/zL/02JyZAxDrdA4gcy017hOybSUFHma2tmPwOMMTU/A6e
+	bGXihsSw==
+X-Received: by 2002:a05:6122:e22a:b0:5f0:464f:32dd with SMTP id 71dfb90a1353d-5f1d9f308ffmr2350519e0c.15.1797861833197;
         Mon, 21 Dec 2026 06:03:53 -0800 (PST)
-X-Received: by 2002:a05:6122:490d:b0:5f1:c90c:6d08 with SMTP id 71dfb90a1353d-5f1d8879808mr1866463e0c.2.1797861833067;
-        Mon, 21 Dec 2026 06:03:53 -0800 (PST)
+X-Received: by 2002:a05:6122:e22a:b0:5f0:464f:32dd with SMTP id 71dfb90a1353d-5f1d9f308ffmr2350469e0c.15.1797861832761;
+        Mon, 21 Dec 2026 06:03:52 -0800 (PST)
 Received: from localhost ([2a02:2a40:7e76:200:de8f:de25:7769:b324])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb184sm171842066b.29.2026.12.21.06.03.50
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb184sm171842166b.29.2026.12.21.06.03.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 21 Dec 2026 06:03:51 -0800 (PST)
 From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 15:03:29 +0100
-Subject: [PATCH v3 4/9] drm/msm/hdmi: Split PHY init from power up
+Date: Mon, 21 Dec 2026 15:03:30 +0100
+Subject: [PATCH v3 5/9] drm/msm/hdmi: Add support for PM OPP table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261221-drm-msm-hdmi-eliza-v3-4-cc003c7f5175@oss.qualcomm.com>
+Message-Id: <20261221-drm-msm-hdmi-eliza-v3-5-cc003c7f5175@oss.qualcomm.com>
 References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
 In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -123,52 +123,52 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org,
         Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
         linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5774;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2697;
  i=krzysztof.kozlowski@oss.qualcomm.com; h=from:subject:message-id;
- bh=h/Qzod2oISo3eMFyUEVjUWuSk5Bal2UK1RQct++sfC0=;
- b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrKTHApWehI2pxIowDLcM6wYHqBTqMLWOeCUAlJ
- cl1J62aPxiJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaykxwAAKCRDBN2bmhouD
- 1xp3EACEDAcWQP9PlpUemeF7XZdniRx2srT2AuOi4qY/Ij6cKGH3FdPbbvZPTgT7rzau8iG7TBf
- GF/07YIsDTsGyuckdv/Tt55PypmsTUqJFPUHAGZ1Ll632xZM0nX+UhlctqMIjTPEstCDiu6DPgh
- SqdHmNyQEgUQK8yH6a25r4cli+U0ocMtUD43NnuBFlGHRyHNNGdFHC3NPN//api+MBWLUs1OWCt
- 7nlXMF6Ub/mmW8ETxr+kp2OSEBWmWKqkCZMs/LzWOEanfVvQgkmA9Szg/wZ2a9JqKnVnrTQ9+FB
- JEa8xu8NRYz4jdEKKCDlERt72igDBQLVsv2rdkhAKhBYx1Mwf3MLlRF2/OVunIq5lHMkxuDX4A5
- 9KnhGKMerTGY90oy+HquhooPEIL3vwWzKEwdFEnrOxFnUfHgq5LE2oJLBZhkx5wRpxuvoEyJHEI
- 8l/vlgW2Ju8OJUj31jhyIg7aBFaInW0CTkm2j3sWCB9BVJIwAU9spUJO7jUQBtEpDhPfU1TNEvt
- rew297HUk+alp0KMvUrkTeAlWmZGbKwDLcHOo9gjQRRqm5nnsc6Nvn2tRhupzQ8OxDeeSJ9DE8p
- G3zTxiBJzOKJ8F1t/uCDsBqyxVW5OJq3BWAci444WYCQusY4uCAXlQGjj17x9XGkUO94fgtCxss
- ASBARMD3waTgJ1w==
+ bh=bGsGKP+7o5v6vleMy0ZzTbvDvoe9zJgpJdLOZfzhNz0=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrKTHBfCJqM7OecOLp5tyA+pi9GWUDxFZHNK5Jk
+ M5HbHD1LtyJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaykxwQAKCRDBN2bmhouD
+ 1yb8D/4ymaX6woIyngQx+TFzr+v+HbAqENpzKkL3+DQts1r0sj7VVXwPPVCCNYgUkFdd/YLnopO
+ 2WfbtJSNdRFbW6pNZYvZilawSMTvwnwAfhTV7vDXarAr0woeQNrcsXolEWHgi+6uLz/liz4oyd5
+ hlmgZc/ljOd1LjR/GisAvswSrEL9jHwEi6Bn0kGSdbKixVZh9p3MJPkf2zMvu+GwGPaZzzP/eNj
+ EXFkgRrKv3pOmFKCUrxV6i08vno9LS5BJ7MXKgO7UNzzx/XfIalksUV32814UjLc0FmgaG40aS9
+ Qb11vCR7jAEHg/WKecltSgbBhYlGuobwS1zL/A8OVLkT43Xz9hvy3GWUnKHCSPrBjT1DlVK9HZe
+ dhW0U02xCYxw/I7YCcmJQe40E44hjEemtrdpTzUDM9eHZk9QteNrwmvKGTRCX9GeNHFKzyEu6A8
+ BjA37dVcmE0M9qjUlOeJ1smgqPDEX2twf8LbYt4Waq4gLBdo8DuF/iu1YQ7ao0zT/2djb3Pf50p
+ uWmk/cQRsl/lbkgPgwF/1yq3tvFAHVFVng+IRrBYYVu6mf+7p2BagUEldPPQzupORmoCQ+qz8BP
+ A7MdBXX86Y3BCP7Bjudg0ALN8HUE8z5MT81lrPYNS2InLCKnK3QUsOyIE0b8qSct1heOTc69+Hr
+ qMhN8q92g5Tam3A==
 X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp;
  fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXwugzDqCtENOV
- 8V/UkI53qLNjsDl6ear1twYqpYQbj1eXoUL+++VldRH3CKrDHGfR7gWaTz3SARbEJ/YocOjNM6M
- 7WcRXne3csMl/B7w3wOaXuU9ngDKtiU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXxCP/7jx+qd0J
- 1MU6vyBO0YG+4ZvU4eUloYg7cj4HMMO7uFqkMHYmZH3L/BGJm4HdBWbqaRKQ8YrCFo2C9aKW8LM
- vXqZKEYbgkcxD68c0lz3DuY2GgfbNTuXPhQpOjPSAOyXLuaLLgrvmeCBluHqSJ+bdgbKcw2lEEG
- UqFe9rlum7v4MDGW8MGt1pUoohBjU0fEgAGxeivRQpA3IWqC8eJo5tlfH0qYgT4pJQd3s9R9KA/
- f5b3D/+fQ4ZGZspG5f9jY3hUpsQ5ALYghvNVGNConMapR/i5rGAAtCKLlCpkHVrM7QxRsh9KrgR
- hSujrQR3/qo+SdEhl6kQzm7lpsNLlmTh59kA4i5CETapc774j30klO4CjIOb4Bllk0S3ZnQ2UPT
- 5QoOngehA1RpJT14D0oMk4jCP0WXAimTR8Q7dFn6loBK5MvGlo6J+sq7mLmtxlFrTUbw1ybp/Zv
- PXtiw7yixhoiL/Q76ZQ==
-X-Authority-Analysis: v=2.4 cv=Y95tIReN c=1 sm=1 tr=0 ts=6b2931ca cx=c_pps
- a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: gDlFX2GTZpck-UctRjfSq4g7e555hxdI
+X-Proofpoint-GUID: gDlFX2GTZpck-UctRjfSq4g7e555hxdI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX/PwtQE9DPIsc
+ q8/coTYkxY1LAPPA5dqLJRvP0tWSSM+FOcXFqYlHeHhduMJqtrNjKeevE9a+QxqgG0TJ/kWFjta
+ jpUr36xnlk6P4Q0cNJdLMBhj6O+KXSRYQMfyf/FYh6+808IeB9/aYAKR2n9ujmv38To9EsH8ZT/
+ LXjGMVT+ftlqlS5QvYA7zymAgJvkyDPQbpTLu23Vueo7iZ+6X7mbn6j02qHI7qf81BoGWIb6B7x
+ 0JBctRVNYxQebOP33edcsRs1dC3xpIJwYeyHdckL5JOqMqpLDZGw3KALbCl2sQ92d4nvx02vL9e
+ rU1tTe3HsLwVRtfp9o99ejX6vBwiGn1xUKEonZzSVCh44dkhCaYIvOsRPbiRW+HbJ7QQDPiPVQj
+ +LgHyFejh+mq8uvGWGs3gCksmF/yeUV0gEvxFpS8XLxb/+yaqvWRNLGXWgylPL72KgaHuz/kIPG
+ +T+YJWHT/rkqq7stTpA==
+X-Authority-Analysis: v=2.4 cv=RecFmFtv c=1 sm=1 tr=0 ts=6b2931ca cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=05d6VaHTnKNHruZ_zX4A:9 a=QEXdDO2ut3YA:10 a=tNoRWFLymzeba-QzToBc:22
-X-Proofpoint-ORIG-GUID: eqWyOYrqyh6zQtacsXgtDseHAorzm10e
-X-Proofpoint-GUID: eqWyOYrqyh6zQtacsXgtDseHAorzm10e
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=okbY6iKQDyIq8oE6p24A:9 a=QEXdDO2ut3YA:10 a=vmgOmaN-Xu0dpDh8OwbV:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX9tDIsa0qODHx
+ JrgSugGPFRzEZe1Uij0Gd8Igd4Ah2mKrMbQ7F+5YwIb6pdrsr0Qv/wMoWCb9T9gofH95zJlzPMC
+ pD5T/fMVbtHrwimkm07jrcLOwTDlQsc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ spamscore=0 lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 impostorscore=0 priorityscore=1501 suspectscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_060355_386051_904EA27B 
-X-CRM114-Status: GOOD (  18.50  )
+X-CRM114-CacheID: sfid-20261221_060355_819533_15A9E084 
+X-CRM114-Status: GOOD (  17.11  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -189,174 +189,94 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Future Eliza SoC HDMI PHY and HDMI block require certain clock
-operations, like reparenting pixclok to HDMI PHY PLL, once PHY is
-initialized.  Similarly to what is happening on Qualcomm MSM DSI blocks
-since SM8750.
-
-Rework and split the HDMI msm_hdmi_power_on() into smaller steps:
-
-1. Leave untouched logic related to runtime PM (power on the domain).
-   This is done only once, guarded by "if (hdmi->power_on) {" condition,
-
-2. During every msm_hdmi_bridge_atomic_pre_enable(), initialize the HDMI
-   PHY with new msm_hdmi_phy_init() as it was previously powered down.
-   Currently no-op for all the PHYs,
-
-3. Similarly, for every enable prepare and set rate of HDMI pixclock
-   (extp_clk).  This will also reparent the pixclock to HDMI PHY PLL
-   later and should happen after the HDMI PHY is initialized (point 2
-   above).
-
-Commit should have no practical impact on existing devices.
+Allow scaling the domain rails with PM OPP, which uses the pixclock
+("extp").  This allows proper votes depending on requested HDMI pixel
+rate.
 
 Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/hdmi/hdmi.h        |  4 ++++
- drivers/gpu/drm/msm/hdmi/hdmi_bridge.c | 43 +++++++++++++++++++++++++++-------
- drivers/gpu/drm/msm/hdmi/hdmi_phy.c    | 16 +++++++++++++
- 3 files changed, 54 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/msm/hdmi/hdmi.c        | 12 ++++++++++++
+ drivers/gpu/drm/msm/hdmi/hdmi_bridge.c | 21 ++++++++++++++++-----
+ 2 files changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.h b/drivers/gpu/drm/msm/hdmi/hdmi.h
-index 436d4f9fe346..306b988bca72 100644
---- a/drivers/gpu/drm/msm/hdmi/hdmi.h
-+++ b/drivers/gpu/drm/msm/hdmi/hdmi.h
-@@ -151,6 +151,8 @@ enum hdmi_phy_type {
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.c b/drivers/gpu/drm/msm/hdmi/hdmi.c
+index 6c41d064b440..45815d59189b 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi.c
+@@ -366,6 +366,18 @@ static int msm_hdmi_dev_probe(struct platform_device *pdev)
+ 		goto err_put_bridge;
+ 	}
  
- struct hdmi_phy_cfg {
- 	enum hdmi_phy_type type;
-+	void (*init)(struct hdmi_phy *phy, unsigned long pixclock);
-+	void (*deinit)(struct hdmi_phy *phy);
- 	void (*powerup)(struct hdmi_phy *phy, unsigned long pixclock);
- 	void (*powerdown)(struct hdmi_phy *phy);
- 	const char * const *reg_names;
-@@ -186,6 +188,8 @@ static inline u32 hdmi_phy_read(struct hdmi_phy *phy, u32 reg)
++	if (hdmi->extp_clk) {
++		ret = devm_pm_opp_set_clkname(dev, "extp");
++		if (ret)
++			goto err_put_bridge;
++	}
++
++	ret = devm_pm_opp_of_add_table(dev);
++	if (ret && ret != -ENODEV) {
++		ret = dev_err_probe(dev, ret, "invalid OPP table in device tree\n");
++		goto err_put_bridge;
++	}
++
+ 	if (!hdmi->hpd_gpiod)
+ 		DBG("failed to get HPD gpio");
  
- int msm_hdmi_phy_resource_enable(struct hdmi_phy *phy);
- void msm_hdmi_phy_resource_disable(struct hdmi_phy *phy);
-+void msm_hdmi_phy_init(struct hdmi_phy *phy, unsigned long pixclock);
-+void msm_hdmi_phy_deinit(struct hdmi_phy *phy);
- void msm_hdmi_phy_powerup(struct hdmi_phy *phy, unsigned long pixclock);
- void msm_hdmi_phy_powerdown(struct hdmi_phy *phy);
- void __init msm_hdmi_phy_driver_register(void);
 diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-index 49587927e8a5..b5f31c9744c2 100644
+index b5f31c9744c2..ac60afdad2e2 100644
 --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
 +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
-@@ -14,16 +14,20 @@
- #include "hdmi.h"
+@@ -5,6 +5,7 @@
+  */
  
- static int msm_hdmi_power_on(struct drm_bridge *bridge)
-+{
-+	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
-+	struct hdmi *hdmi = hdmi_bridge->hdmi;
-+
-+	return pm_runtime_resume_and_get(&hdmi->pdev->dev);
-+}
-+
-+static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
- {
- 	struct drm_device *dev = bridge->dev;
- 	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
- 	struct hdmi *hdmi = hdmi_bridge->hdmi;
- 	int ret;
+ #include <linux/delay.h>
++#include <linux/pm_opp.h>
+ #include <drm/drm_bridge_connector.h>
+ #include <drm/drm_edid.h>
+ #include <drm/display/drm_hdmi_helper.h>
+@@ -30,18 +31,26 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
  
--	ret = pm_runtime_resume_and_get(&hdmi->pdev->dev);
--	if (ret)
--		return ret;
--
  	if (hdmi->extp_clk) {
  		DBG("pixclock: %lu", hdmi->pixclock);
- 		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
-@@ -33,7 +37,6 @@ static int msm_hdmi_power_on(struct drm_bridge *bridge)
+-		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
+-		if (ret)
+-			DRM_DEV_ERROR(dev->dev, "failed to set extp clk rate: %d\n", ret);
++
++		ret = dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
++		if (ret) {
++			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
++			return ret;
++		}
+ 
  		ret = clk_prepare_enable(hdmi->extp_clk);
  		if (ret) {
  			DRM_DEV_ERROR(dev->dev, "failed to enable extp clk: %d\n", ret);
--			pm_runtime_put(&hdmi->pdev->dev);
- 			return ret;
+-			return ret;
++			goto err_pm_opp;
  		}
  	}
-@@ -51,10 +54,16 @@ static void power_off(struct drm_bridge *bridge)
- 	 */
- 	mdelay(16 + 4);
  
-+	pm_runtime_put(&hdmi->pdev->dev);
-+}
+ 	return 0;
 +
-+static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
-+{
-+	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
-+	struct hdmi *hdmi = hdmi_bridge->hdmi;
++err_pm_opp:
++	dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
 +
- 	if (hdmi->extp_clk)
++	return ret;
+ }
+ 
+ static void power_off(struct drm_bridge *bridge)
+@@ -62,8 +71,10 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
+ 	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
+ 	struct hdmi *hdmi = hdmi_bridge->hdmi;
+ 
+-	if (hdmi->extp_clk)
++	if (hdmi->extp_clk) {
  		clk_disable_unprepare(hdmi->extp_clk);
--
--	pm_runtime_put(&hdmi->pdev->dev);
++		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
++	}
  }
  
  #define AVI_IFRAME_LINE_NUMBER 1
-@@ -303,6 +312,20 @@ static void msm_hdmi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
- 				msm_hdmi_phy_resource_disable(phy);
- 				return;
- 			}
-+
-+			msm_hdmi_phy_init(phy, hdmi->pixclock);
-+			/*
-+			 * Re-parent clocks and set rates once phy is properly
-+			 * initialized.  OTOH, TX DATA on the phy should not be
-+			 * enabled before clocks are configured.
-+			 */
-+			if (msm_hdmi_clk_prepare(bridge)) {
-+				msm_hdmi_phy_deinit(phy);
-+				pm_runtime_put(&hdmi->pdev->dev);
-+				msm_hdmi_phy_resource_disable(phy);
-+				return;
-+			}
-+
- 			hdmi->power_on = true;
- 		}
- 	}
-@@ -336,9 +359,11 @@ static void msm_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
- 	mutex_lock(&hdmi->state_mutex);
- 	msm_hdmi_set_mode(hdmi, hdmi->hpd_enabled);
- 
--	msm_hdmi_phy_powerdown(phy);
--
- 	if (hdmi->power_on) {
-+		msm_hdmi_phy_powerdown(phy);
-+		msm_hdmi_clk_unprepare(bridge);
-+		msm_hdmi_phy_deinit(phy);
-+
- 		hdmi->power_on = false;
- 		if (hdmi->connector->display_info.is_hdmi)
- 			msm_hdmi_audio_update(hdmi);
-diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-index c805724dfda7..9a91151d7e4e 100644
---- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-+++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-@@ -104,6 +104,22 @@ void msm_hdmi_phy_resource_disable(struct hdmi_phy *phy)
- 	pm_runtime_put_sync(dev);
- }
- 
-+void msm_hdmi_phy_init(struct hdmi_phy *phy, unsigned long pixclock)
-+{
-+	if (!phy || !phy->cfg->init)
-+		return;
-+
-+	phy->cfg->init(phy, pixclock);
-+}
-+
-+void msm_hdmi_phy_deinit(struct hdmi_phy *phy)
-+{
-+	if (!phy || !phy->cfg->deinit)
-+		return;
-+
-+	phy->cfg->deinit(phy);
-+}
-+
- void msm_hdmi_phy_powerup(struct hdmi_phy *phy, unsigned long pixclock)
- {
- 	if (!phy || !phy->cfg->powerup)
 
 -- 
 2.53.0
