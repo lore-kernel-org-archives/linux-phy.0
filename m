@@ -2,82 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842ED606A330
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 22:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73AAD606A337
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 23:56:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KweZaA2f;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kFOHTEsr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KdBSZpA5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:CC:To:Subject:
-	From:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2cT8tkjF2t/ACExjzBLTo6kMR+EJYdrpeF/PPjaP+58=; b=KweZaA2fysuZ7xKg9/Uf2KSmPC
-	PwVBAJPjqsQCiQ8J0K0FeY8M0Y2ZRwAxJUId/xhQX1FN3XwkXsO++cTTrcRvmIjt97NzP4GPwzWAd
-	gXTMoW2LYLu3NU/j6/tYhnBQprIdRtYAtdycw8pHncWOtOS90ARIWdg4M/BO+bdHgF8J+r5tToH/J
-	1ae3bc6ywKjeutFHkyHJC+v6ZfsdJ0969iSdjpkEbN3qzbMCy6TnkvZiwlqQmeot0uWtzEP+cHbSm
-	q3kgmjg9BzIPmZ14ZxmnDkg05PU7ZqLS5b03QwyT9i7wLEk9eRfAGOGnFg2wFZ38wGKYufv1Ac1wV
-	AEI+cmXw==;
+	bh=B9oeIMyLuLf1bXmyzlNgSRsT4hfPmybbd64eydgQOTI=; b=kFOHTEsruKohzDdJsqmg3z0SIS
+	1xdjqIv5P1XqMcMGyYmg53WPWYpaymzQDPPTKvCHJNtyqYNU+5+G1IBHOIYYZOiGZ9Yu8VSmXwGwB
+	PfPDAj/A1+JRKgWJKNTJ84bGDLZsj1eqYZdMrxF2b7XC8+MTPNXH06I190dUET/mlg7gzUu6WCyHX
+	D5gMIddDb8Vic/fDHOpAFIsKnk4JGVVwzy9ci66ZR1yUL9uPr523ONn0tP/fUAcV4LG1xNd/jEEMj
+	ZP/yEU8YCqd5AE+IxfCkAbhOJqGmYq2hkrRWuDf5dnl7qVyDUWZeFW3J/vz+nEuwIE29Tgll+ejpg
+	PerxzzAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfltA-00000009Ilu-18zQ;
-	Mon, 21 Dec 2026 22:29:52 +0000
-Received: from smtpout6.r2.mail-out.ovh.net ([54.36.141.6])
+	id 1xfnEw-00000009MaB-00Sn;
+	Mon, 21 Dec 2026 23:56:26 +0000
+Received: from mail-oo1-xc32.google.com ([2607:f8b0:4864:20::c32])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflt5-00000009Ijn-0SS1
+	id 1xfnEt-00000009MZR-2Hdb
 	for linux-phy@lists.infradead.org;
-	Mon, 21 Dec 2026 22:29:51 +0000
-Received: from ex.mail.ovh.net (unknown [10.108.42.172])
-	by mo511.mail-out.ovh.net (Postfix) with SMTP id 4jtXxf52c5z9rwg;
-	Mon, 21 Dec 2026 22:29:42 +0000 (UTC)
-Message-ID: <9530f37c-2351-437f-a486-83242c8014fd@aliel.fr>
-Date: Mon, 21 Dec 2026 23:29:40 +0100
+	Mon, 21 Dec 2026 23:56:25 +0000
+Received: by mail-oo1-xc32.google.com with SMTP id 006d021491bc7-6df5e315bd1so304158eaf.2
+        for <linux-phy@lists.infradead.org>; Mon, 21 Dec 2026 15:56:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797897382; x=1798502182; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
+        b=KdBSZpA5PBZI108nN0ttATpXQlU7uo2hpkbGyZf2lZeeq11AE8Cs3kGW9EHl5Rj4S9
+         /GfT5oaCiDhUOYtjg7k+57E5bqCJ6Ro2ySg1miUzysr1bSDQ4ndUaVU5dcj4ZND3XYEM
+         iw64uUTgtKcYJKvdTECBF66e6MwS5G1CbUn5q0mNQ7HktQOHH1K5ac3tIixwTQPAlZQ1
+         vKI2FeD+R4RyhgOpat7Suy+hIiI92oxgyWtd8iBp+8Tm5ksDLn4ePKYdQ7GKJDEcA3RB
+         s1fSOTJWho0MxMO5aHevwzSbUNaahJM8drVSArAo1zhhcsbc7XdYgQBiii+iTjofbMUC
+         JbZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897382; x=1798502182;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RGUhl/oHBjExcYGgdb65uGHiptjj9soTe3rMOrSTp+g=;
+        b=Avhde70JSGf/+SM5ZEvf4Q7Kd2P4gYybYo2kHMjNREbGkvx85yQhE48/5/DKzDVhyN
+         kTjvc8y2lqt3SujC/VWmnwB2xCpejFK1Y29LOXvMVQXLoOEUpkPWltwIW/Jajz72enq6
+         HRIGuw+FdgZIRDHq+0zIJBA3/QuIO5hTwV62NRyO/7dntDDBmyQAYxo7lTHh5mWc0OWx
+         sIUGn259qraWeXZuN8tuiUTF6H2tZJdC4tPryC9YEgMHbqoG5AaiPRWTLaMbhtho4fUg
+         FsRr8HZ1LP2ZEQsBrN8ZqMo9ZI/jdNUGppkGinizZDZvoBiM7IzGPzs6L3xiv0ksm40e
+         96AQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8g25aPsrPQNywZckSLMts9AjTTtYRQ8fW7BnvnhJokmWvuSElHSAOSTK74a8/k5aJ8viZXSTr7XA=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEgz132S5rQwNsp5YRHXXdr5FBTD98KFXkT7r3+G2TCfLESBs+2
+	cWXPM8v4WahMtXPGg9Yte2Sa7VW/pG4BkLlX8R/BbmeoviSFcNbojR6heGaE+HwG
+X-Gm-Gg: AZFdTZdF0Xl3BpTZdnL14y7IgwpSZ/aqtYeNhw2M2FQYlVt4SE19TYdV9M86fRJ2IT9
+	lIdmDYPcvNcexhYgoP9zbwJf3K4dq+xzUPaJqQT40H17KUKTWAeXHD/CjIycOZIwraA+qGU0xRl
+	0+A6/LzReJvIDAFpPHmsonEKx7wIZeqj2H4KxPX7Vxa1U8iAsxZjKsGQwxU3drrqoOcM0w6ww6r
+	eVWbbWHhqtIUdQDeoeznwAGIr7+vm+X7fXZMIdRE+r3ZcNTD9Eq9imf3z+aZkBx46ebmv9FLAcd
+	5B4BYf5H/uMcNa1tYmJXKxC8t5Zpcm2SHZ3GmKw1bx5sL6v9/02wm1rMsqEPDxupIl2EF/MH61S
+	LRLmaAXDlTlGdc2EN/MqhRHqyZdgDjU7EvVU4I1Rj/xgDB1bz4TWvNx/g/TeY6UyTPwv97OLpEh
+	aXpyE9pEgo9ghT8IlWCx7M85HLjHfF+7aLFxpmeNRMPWNLntzpFmP9Vk2Hw1lEvaXIBTNGAsrTK
+	0jV+zeIP96rhfZTZkYEQnQifAHbidAfmmHmCnaTsI/PpaejssC8UA2nnA0ZmIO/paPjC8ocUWos
+	xayAsjPv8PlKkzOjD7Ogz2uuwVcM+GqeSLN9CbTsa1tbpOYONJIDNzRVE3jY45oLCfIo7piRlPm
+	UPaazwsho0vu8T+pKlVLIeiXmpKfyLJq0xU3UBVc=
+X-Received: by 2002:a05:6820:55da:20b0:6f3:61a3:9b46 with SMTP id 006d021491bc7-73ac8266bd7mr205229eaf.75.1797897381738;
+        Mon, 21 Dec 2026 15:56:21 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-73788b39dd2sm2227304eaf.11.2026.12.21.15.56.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:56:21 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Colin Foster <colin.foster@in-advantage.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] phy: ocelot-serdes: Fail probe when the parent has no hsio regmap
+Date: Mon, 21 Dec 2026 23:56:18 +0000
+Message-ID: <20261221235618.1020782-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
- GPU
-To: Neil Armstrong <neil.armstrong@linaro.org>, Lucas Tanure
-	<tanure@linux.com>
-CC: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lee Jones
-	<lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, Vinod Koul
-	<vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Martin Blumenstingl
-	<martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam
-	<mani@kernel.org>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu
-	<jian.hu@amlogic.com>, Jianxin Pan <jianxin.pan@amlogic.com>,
-	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<mfd@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-phy@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-pm@vger.kernel.org>
-References: <20261213100421.907799-1-tanure@linux.com>
- <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
- <20261216154650.1406363-1-tanure@linux.com>
- <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Language: en-US
-In-Reply-To: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-X-ClientProxiedBy: CAS1.indiv.local (172.16.1.1) To DAG11EX2.indiv.local
- (172.16.2.112)
-DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
- c=relaxed/relaxed; t=1797892182; h=from:to:subject:date;
- bh=OtnAaM+WvoXIDR2Vmn7TfpXsfLugw4bB7nZcjXEzx88=;
- b=GEadZxuMk32toQmwRBPfMSD+kBe1mdQ5i64sNg43iREmmQveM4DVPtDE6O83QGi+ZWNNJbVUKzq8tA+xCkK4j7B2/HvnA3HQnJweHQS8l3Kc3Z2nI/bSnZsbPNJ5dtAyL7BD2lIdRlQS+Uxc8cnDnHOywu2qdFq3drC6wL0b9j6+ULwv4rdS5wXsc1nteLO0nVKxK9gErLWcvDDLHOsew6VcqkJGCJ5E5iA/cnjYxO71suwtBU0UlnTIi4Lj/8zTNgVd8hpKM9dBblTZXdkw/sP+nP3Gyk45HTU6vV9bfZMryZDRpAgiKe2JUvZBihckgGyQKo9OVxUzez3SvuYCUQ==
-x-ovh-tracer-id: 12130445596793245036
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFas81Bv4eovNunLCRFcQXoNrVJHDp7LEz21k/RslaqMnWDhnEkyU8QdYN9wiMlQrZ9RDLOQewAaHgbj4y13beO+J0qMS0XCZqgqQpfOdxdQU0eZILa3S4Qq/dOFii+wG5qOpbRUtQYzrUa/T3I8cdnC9ZGDnQPxHhiLwljLjQRKzS4E/MiDz8TyAlnk+ZWd8jpTpw7TMTVYwOoBtsulYck20/cbk0ne7NnpY0yOuDOXZgGp46+lSQimS0n0PHdTU4PADtVV1fWUVRBsVKF2uOSKPwKRq6HU6KVl97J7CJEf4PC+agRp04y6pvfc9nT1bhYDHAUGVQY5w3xeBURk/xPnPUGjHFnDayPkBbSydd4PQyT3eXXdJCnpTgetbhvYrMkiHFgIx+aJlO5DcFl1rmDx/GLUlp7aGPmvlFZujl+ZqQ5AwEiBPkrjL4moosMmyJLlV6z8k6pLQewtrOXM36hPokLDLJn2ktAuLOiV2sWSlpCDhqf6jOGimJZYI7HXKGXuOnm7jXhtnfaVDagVyvmDFtbQvjrorL90+6sJ6irylSJRKzyMkggz5eevQ1sEFjQ6XZoVhdEozlPZ6M6GqpTqO6QA8tPa3XDDB/wD300DkPP8Blbp+b5cl3w92k/WxuWybpp4erIo+z+P2GG1MI/GyxZ6LCL9Rr8beEis4Plew
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_142947_284026_8C02AC98 
-X-CRM114-Status: GOOD (  20.93  )
-X-Spam-Score: -1.7 (-)
+X-CRM114-CacheID: sfid-20261221_155623_593569_07EE9E3C 
+X-CRM114-Status: GOOD (  20.14  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,66 +100,105 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTIvMTcvMjYgMDk6NDgsIE5laWwgQXJtc3Ryb25nIHdyb3RlOgo+IE9uIDEyLzE2LzI2IDE2
-OjQ2LCBMdWNhcyBUYW51cmUgd3JvdGU6Cj4+IEhpIE5laWwsCj4+Cj4+IE9uIDEyLzE0LzI2IDA5
-OjUxLCBOZWlsIEFybXN0cm9uZyB3cm90ZToKPj4+IEl0IHdvdWxkIGJlIGJldHRlciB0byByZXVz
-ZSB0aGUgY3VycmVudCBkcm0vbWVzb24gYnkgbWFraW5nIGl0IG1vcmUKPj4+IG1vZHVsYXIsIHRy
-eSB0byBtb3ZlIHRoZSBjdXJyZW50IEdYL0cxMiBjb2RlIGludG8gY2FsbGJhY2tzIGFuZAo+Pj4g
-aW1wbGVtZW50Cj4+PiB0aGUgVDcgd2l0aCB0aGlzLgo+Pgo+PiBPSywgSSB3aWxsIGRvIHRoYXQu
-IEkgY29tcGFyZWQgdGhlIHJlZ2lzdGVyczogb2YgdGhlIDgxIFZQVSByZWdpc3RlcnMgaW4KPj4g
-dGhlIFQ3IGRyaXZlciB0aGF0IG1lc29uX3JlZ2lzdGVycy5oIGFsc28gZGVmaW5lcywgNzkgaGF2
-ZSB0aGUgc2FtZQo+PiBhZGRyZXNzIGFzIG9uIEcxMkEuIE9ubHkgdGhlIHR3byBPU0Qgc2NhbGVy
-IGNvbnRyb2wgcmVnaXN0ZXJzIG1vdmVkLiBTbwo+PiBtb3N0IG9mIHRoZSBUNyBWUFUgY29kZSBp
-cyBhbHJlYWR5IGluIGRybS9tZXNvbiwgYW5kIHRoZSBUNyBwYXJ0IGJlY29tZXMKPj4gc21hbGw6
-IHRoZSBlbmNvZGVyIHJvdXRpbmcgdGhyb3VnaCB0aGUgc2VjdXJlIG1vbml0b3IsIHRoZSBwZXIt
-T1NECj4+IGNvbG91ciBtYXRyaXgsIHRoZSBPU0QgYmxlbmQgYW5kIHNjYWxlciBzZXR1cCwgYW5k
-IHRoZSB2aWRlbyBjbG9ja3MKPj4gdGhyb3VnaCBDQ0YuCj4+Cj4+IE15IHBsYW46Cj4+IDEuIEEg
-cmVmYWN0b3Igd2l0aCBubyBmdW5jdGlvbmFsIGNoYW5nZTogYSBwZXItU29DIG9wcyBzdHJ1Y3R1
-cmUgaW4gdGhlCj4+IMKgwqDCoCBtYXRjaCBkYXRhIHJlcGxhY2VzIHRoZSBtZXNvbl92cHVfaXNf
-Y29tcGF0aWJsZSgpIGNoZWNrcyBpbiB0aGUKPj4gwqDCoMKgIHBsYW5lLCBDUlRDLCBWSVUsIFZQ
-UCBhbmQgSERNSSBlbmNvZGVyIGNvZGUuIEkgY2FuIHRlc3QgRzEyIG9uIGEgVklNMwo+PiDCoMKg
-wqAgKEcxMkIpLiBJIGhhdmUgbm8gR1ggYm9hcmQsIHNvIEkgd291bGQgbmVlZCBoZWxwIHRvIHRl
-c3QgR1hCQiwgR1hMCj4+IMKgwqDCoCBhbmQgR1hNLgo+PiAyLiBUNyBWUFUgc3VwcG9ydCBhcyBv
-bmUgbW9yZSBzZXQgb2YgY2FsbGJhY2tzLgo+IAo+IEdyZWF0IHBsYW4KPiAKPj4KPj4gSSB3b3Vs
-ZCBiYXNlIHRoaXMgb24gUm9uYWxkJ3MgQ0NGIHNlcmllcywgYmVjYXVzZSBpdCBhbHNvIGNoYW5n
-ZXMKPj4gbWVzb25fZHJ2LmMsIG1lc29uX3ZjbGsuYyBhbmQgdGhlIFZQVSBiaW5kaW5nLiBJcyB0
-aGF0IGZpbmUgd2l0aCB5b3UsIG9yCj4+IHNob3VsZCBJIHdhaXQgdW50aWwgaXQgaXMgbWVyZ2Vk
-Pwo+IAo+IFN5bmMgd2l0aCBSb25hbGQsIGl0J3MgZmluZSB0byByZWJhc2Ugb24gcGVuZGluZyBw
-YXRjaGVzCj4gCj4+Cj4+PiBTZXBhcmF0ZSBub2RlcywgYXMgdG9kYXkgZm9yIEdYL0cxMi4KPj4K
-Pj4gT0suIFRoZSBUNyBIRE1JIHRyYW5zbWl0dGVyIGJlY29tZXMgaXRzIG93biBub2RlIGFuZCBh
-IGRybV9icmlkZ2UgZHJpdmVyCj4+IChEUk1fQlJJREdFX09QX0hETUkpLCBsaW5rZWQgdG8gVlBV
-IHBvcnQgMSBhbmQgdG8gYW4gaGRtaS1jb25uZWN0b3IKPj4gbm9kZS4gVGhlIEhETUkgUExMIGFu
-ZCB2aWRlbyBjbG9jayBzZXR1cCBzdGF5cyBvbiB0aGUgVlBVIHNpZGUsIGFzCj4+IG1lc29uX2Vu
-Y29kZXJfaGRtaSBkb2VzIHRvZGF5Lgo+Pgo+PiBPdGhlciBjaGFuZ2VzIGZvciB0aGUgbmV4dCB2
-ZXJzaW9uOgo+PiAtIFRoZSBUNyBIRE1JIFRYIFBIWSBoYXMgaXRzIG93biByZWdpc3RlciBibG9j
-ayBpbiB0aGUgYW5hbG9nIGNvbnRyb2wKPj4gwqDCoCBhcmVhLCBhY2Nlc3NlZCBieSBNTUlPLCBz
-byBJIHdvdWxkIGtlZXAgaXQgYXMgYSBzZXBhcmF0ZSBQSFkgZHJpdmVyLgo+PiDCoMKgIElmIHlv
-dSBhbmQgTWFydGluIHByZWZlciBpdCBpbnNpZGUgcGh5LW1lc29uLWhkbWktdHguYyBvbmNlIFJv
-bmFsZCdzCj4+IMKgwqAgc2VyaWVzIGxhbmRzLCBJIGNhbiBtb3ZlIGl0IHRoZXJlLgo+IAo+IE9L
-IGZvciBhIHNlcGFyYXRlIHBoeSBpZiBpdCBkb2Vzbid0IGR1cGxpY2F0ZSB0b28gbXVjaCBjb2Rl
-Cj4gCgpATHVjYXMsCgpJIHRoaW5rIGl0IHNob3VsZCBiZSBhbiBhbmFjdHJsIHN5c2NvbiBmb3Ig
-UzQvVDcgUEhZcy4KCgpATmVpbCwKCkZvciB2NyBjYW4gSSBzZW5kIHNvbWV0aGluZyBzaW1pbGFy
-IHRvIHY1IFswXSBidXQgd2l0aCBhIHJlZyBvbiBEVApiaW5kaW5nLiBTbyBpdCB3b3VsZCBrZWVw
-IGNvbnNpc3RlbmN5IGZyb20gbWVzb244IHRvIG5ld2VyIFNvQ3MuCgpbMF0KaHR0cHM6Ly9sb3Jl
-Lmtlcm5lbC5vcmcvYWxsLzIwMjYxMTI3LW1lc29uLWRybS1jcmVhdGUtaGRtaXR4LXBoeS12NS0w
-LTg4YzQzZWI5NTQ2OEBhbGllbC5mci8KCj4+IC0gVGhlIGNsb2NrIHBhdGNoZXMgKEhETUkgUExM
-IGZpeCwgdmlkZW8sIFZQVSBhbmQgSERNSSBUWCBjbG9ja3MpIGdvIHRvCj4+IMKgwqAgdGhlaXIg
-b3duIHNlcmllcy4gTXkgdmlkLXBsbC1kaXYgcGF0Y2ggZG9lcyB0aGUgc2FtZSBhcyBSb25hbGQn
-cwo+PiDCoMKgIDAzLzE4LCBzbyBJIGRyb3AgaXQgYW5kIHVzZSBoaXMuCj4+IC0gVGhlIGN1cnNv
-ciBwbGFuZSBjb21lcyBsYXRlciwgYXMgYSBzZXBhcmF0ZSBwYXRjaC4KPiAKPiBJIG1lcmdlZCBh
-IHBhdGNoc2V0IGFkZGluZyBPU0QyIGZvciBHMTIgb24gZHJtLW1pc2MtbmVjdCB3aGljaCBjYW4g
-YmUKPiB1c2VkIGFzIGN1cnNvciBwbGFuZSwKPiBiYXNlIHlvdXIgY29kZSBvbiB0aGlzIHRyZWUu
-Cj4gCj4gTmVpbAo+IAo+Pgo+PiBUaGFua3MsCj4+IEx1Y2FzCj4gCgoKLS0gCkJlc3QgcmVnYXJk
-cywKUm9uYWxkCgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5m
-cmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9s
-aW51eC1waHkK
+When the SerDes block is not behind a syscon (VSC7512 controlled over
+SPI), serdes_probe() falls back to dev_get_regmap() on the parent
+device. dev_get_regmap() returns NULL, not an ERR_PTR, when the parent
+has no regmap of that name, but the result is only checked with
+IS_ERR(). The probe then succeeds with ctrl->regs == NULL and registers
+the PHY provider, and the first phy_set_mode() that selects a mux
+setting on one of the SerDes PHYs dereferences the NULL regmap in
+regmap_update_bits().
+
+The parent MFD driver creates the "hsio" regmap in
+ocelot_core_try_add_regmap() and does not check the result, so a
+failure there leaves the parent without it.
+
+Fail the probe with -ENODEV and a message when the fallback finds no
+regmap.
+
+This was found with an experimental script that looks for IS_ERR()
+checks on the result of functions that return NULL on failure. We wrote
+it for a research project that turns review feedback on earlier kernel
+patches into search rules. The hit was then checked by an AI code review
+agent, and I confirmed it by reading the code.
+
+I have no VSC7512. I tested in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c
+with a test module that adds two "mscc,ocelot-serdes" platform devices
+(matched by name) with the "hsio" register resource, one under a parent
+that has a regmap named "hsio" with registers in memory and one under a
+parent that has none. It then does what a port does with its SerDes: it
+takes the PHY for <0 SERDES1G(0)> from the driver's xlate function,
+called directly because the guest has no device tree, and calls
+phy_set_mode_ext(PHY_MODE_ETHERNET, PHY_INTERFACE_MODE_SGMII). Without
+this patch both devices probe, and the call on the second one oopses:
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000090
+  RIP: 0010:regmap_update_bits_base+0x20/0xa0
+   serdes_set_mode+0x86/0x590 [phy_ocelot_serdes]
+   phy_set_mode_ext+0x4b/0x80
+
+With this patch the second probe fails with "error -ENODEV: no hsio
+regmap on the parent", and the first device probes and takes the mode
+call as before. Not tested on real hardware.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: 672faa7bbf60 ("phy: phy-ocelot-serdes: add ability to be used in a non-syscon configuration")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
+---
+ drivers/phy/mscc/phy-ocelot-serdes.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
+
+drivers/mfd/ocelot-core.c is not changed by this patch: it still goes
+on when the regmap cannot be created, and the SerDes driver now refuses
+to probe in that case.
+
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
+
+diff --git a/drivers/phy/mscc/phy-ocelot-serdes.c b/drivers/phy/mscc/phy-ocelot-serdes.c
+index 36bb5468158a..41a8bd04a9f4 100644
+--- a/drivers/phy/mscc/phy-ocelot-serdes.c
++++ b/drivers/phy/mscc/phy-ocelot-serdes.c
+@@ -507,9 +507,14 @@ static int serdes_probe(struct platform_device *pdev)
+ 	if (IS_ERR(ctrl->regs)) {
+ 		/* Fall back to using IORESOURCE_REG, if possible */
+ 		res = platform_get_resource(pdev, IORESOURCE_REG, 0);
+-		if (res)
++		if (res) {
+ 			ctrl->regs = dev_get_regmap(ctrl->dev->parent,
+ 						    res->name);
++			if (!ctrl->regs)
++				return dev_err_probe(&pdev->dev, -ENODEV,
++						     "no %s regmap on the parent\n",
++						     res->name);
++		}
+ 	}
+ 
+ 	if (IS_ERR(ctrl->regs))
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
