@@ -2,59 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278DA606A31A
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 08:06:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B28B606A337
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 08:11:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wrw0LO6w;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7Fg+QXJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cK74+Bqb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw1bFH9P
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/EQQravfwRGDj3vht39nu7Ty7Eob+ITI28HoSGGB0k4=; b=Wrw0LO6wq4YBAAcshMIjufHtJu
-	UghlQkAVP+Gfc4Tka0CjAgfPwAoQrgBQDMADvdTluFNLHktmQxR4XEHQgVrnKuWY5wMTUY2VOtqg1
-	sK3fCxlaD/esfKec0Gl9VMNHYBHVsAD5VAIWZ8kEBkpXZe3yK7qRH9t1nkNpYATzFAKlvQjoIfVOA
-	jg5JC8dIbr4doxGWTqL/Dlqz2NWKCeyhd7lQwbiofaLzHI5JyHUxDS4V3wtTcp2guqSLJag2trvBS
-	hU0a7iveqNCa2SN2Qc9J8EzkM3DL8S+QtsU9cBgX26F1IukBhIyjJBaDO4xJsoxzNKurSifXS2Hip
-	r3G6PkxA==;
+	bh=2j8HJFuJGtZyiXn2K8KnvFSHiG8QjxJPV61zeiImgu8=; b=cK74+Bqbj/nJEnK1axc/DuK3p6
+	DZ00OUL0vU02D6rYHZ+aQOiCyaV45RDd4N3NSMVH5iJZ7eQbr4K/EQGV+vCH4KFco2tpjL8ne8K+T
+	u95Jhcaj+5faSF3j/VPtEa6q5DjNOhJOp1bR9jFrI01V3kym8NTaIQAD9iqhWnQF3fkdTTIdI3cbN
+	V+MYvaIWwAfBDPLNCoc4mICW+0kLA0x8Bg5IemkuRBy1wCtxlLTzjGPtpdNhh421XGC3l3HcNI8U7
+	D3pUhtfBFXRY8DfOLn4EksELlIUhTs908ixXsfUye+sBAmWNlLbfB7i5orv8xnbM+WzbNntEIEJHm
+	66dClGQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYPo-00000007Q2e-3itf;
-	Mon, 21 Dec 2026 08:06:40 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfYU6-00000007QlN-48aK;
+	Mon, 21 Dec 2026 08:11:07 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYPn-00000007Q2W-2ma9
-	for linux-phy@lists.infradead.org;
-	Mon, 21 Dec 2026 08:06:39 +0000
+	id 1xfYTv-00000007QcD-0KtE;
+	Mon, 21 Dec 2026 08:10:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1E719422BA;
-	Mon, 21 Dec 2026 08:06:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EED11F000D9;
-	Mon, 21 Dec 2026 08:06:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D213D4168C;
+	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797840654;
+	b=c9FqvqcFqfxPCPp4nN0AEC7Gck2bg7GXPzratr04BecxU5KFNkR6n/1piD6XqA+goG/8
+	 oT2o+4+FSf0l/b9dvOHPhSu+IKJiMOChDtcFwOZwYHnt/jPbb6Dg6V7Cr1NNkL/dlIcp3
+	 /tujmLMYdxNmhV+sVF6+vbFxyfW4owbyO1tMy0VkiyuoUBsxrk7gdZonnjZ+20ttUZ/Lm
+	 xht4RdnNqcMWg54Ccev8XijKuLyb187MUm51ksaNkX8WlPd1kDkTyLnTEHVKEWb6pnKVS
+	 X+6BC6ht+ndo6WxzymFW9Km0w7tX4XAdzj7yCK4MFfSwkFzorMsnC2ja/CHIe3gu5tw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797840654;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
+	b=hBU284V5Q41kaFc+m3QvMnkRl2OLM3dM6x5UpPZryMaZIUaTRGR96ExIIWLRtPgNy2Uc
+	 hS8AjE7vnvDAY2Y8mCGBOrqJxH1P4YfcdTwPxF/DZBTxW90vdjEMDDs6FAqQwIxEaPm9X
+	 MG/7msSSlc6dWCx24fdw413SuFPbMXpCZ91CwnHYCbH7imK647sE9n9Wk+XaNSLQZSrLp
+	 Bkf4oFvSfJKR6Z6ujUCo8wpUpKdAjZbVzGRD2EHHJCQX6PZAVlMwNGrWCGfArdAbCYkSO
+	 f9Gir+8VoSnciNI7OoDLMBn+R30etIyVaVuUcah8i3W2vecNTcVpg2fGi3aTL1pwVfg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 44EA01F000E4;
+	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840399;
-	bh=cUyEehmkxf8PU3zj31lyWAEPHUXBA9/p72EziAAMzqU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N7Fg+QXJH1hV0Tlqwvs5yCvK+/akuLLjxKv3YSRYl2fnZxV6KJNfkAsbp2FIsOeaS
-	 UiUEjsLdR3mYwPLHO1XyTjLlujeJLUEAS3yTh8V0GEwtbgR3oNecGpKfK+aC3agzYv
-	 ffMImZocRelEJ8Y7lX7vkzv5qKtqdTcfhM2ODK+j15hCbAnLrJQsfe1okva8JONG5N
-	 XHAfvVQH492zRCR9K5LPuUtEx/t0U8DZmbInbTE5WMkzBgb7GukNi8zOX+uNzopNRD
-	 B7cJNFPa2gbkdUqWHIBNd3cCGIDqtOmRuoEJCa+p0p6LNbXce8HvSa44fkotcAKirB
-	 5RhRIR+OwN5hw==
-Message-ID: <sashiko-outbox-281183@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] phy: qcom: sgmii-eth-scmi: add SA8797P support
-To: "Jichao Zhu" <jichao.zhu@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261221-qcom-sgmii-scmi-sa8797p-v2-3-f018169fd1ae@oss.qualcomm.com>
-References: <20261221-qcom-sgmii-scmi-sa8797p-v2-0-f018169fd1ae@oss.qualcomm.com>
- <20261221-qcom-sgmii-scmi-sa8797p-v2-3-f018169fd1ae@oss.qualcomm.com>
+	s=k20260515; t=1797840654;
+	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dw1bFH9PCdnpayluH54gsvq/ja7XQNCV/DoYn17/QRi+aAfj1Dzh3UX58xMvU1LYn
+	 Z+ae8wVBysWL1E3h6i+KjJvNgoDDKvYDYF6KfI4NWVkLbv72FCMa3PPZyBZPon2Jm9
+	 zGr6JBse2j1+/H2WrdV6zTvK9DingPMNdBiP1l9p9tDAK4hxRKknIqp3vQxf83rudq
+	 ThmMUVqAnWHkW1dMIruWrampm67fv1QrXt+MI907ps52a1xIr+q/53sPLA+XBQrSpm
+	 ttqMZJlgGaYcKI8RvgFdtnh8IINykm/AoLkKzH8ROJVyR4wmgo5DuGdL7ccmkusPqT
+	 P9FHEeHytZ+4g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CEB4656065;
+	Mon, 21 Dec 2026 08:10:53 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 08:10:53 +0000
+Subject: [PATCH] phy: mediatek: hdmi: Make the bias current properties
+ optional
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:06:38 +0000
+Message-Id: <20261221-b4-mtk-hdmi-phy-bias-v1-1-0854a5a1a80e@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw6CMBBFf4V07URogIC/Ylz0MdjRUEinGgjpv
+ 9tqXJ6b+zoEYyBkcakOEfBNTIvP0JwqYZzydwSymYWsZd/IZgDdwhyf4OxMsLodNCmGXtV26Ka
+ x7UYrcnQNONH2rb3efswv/UATS1dxaMUIOihvXJEKnj1uEf5DxeSI4xL2ci6l9AFKbwIQrAAAA
+ A==
+X-Change-ID: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840653; l=1885;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=G3Gs92+/1TlR3PBMGTNDxbMAtOlg9A+9eyvnwfYnDjk=;
+ b=SreJQoUVEBMWsMzf90Y5z8LRYccg8gvplxSCaGEwyH3OZQWf4kXpUxwrycokl2VjgaOJGC4Vk
+ XOXzyRP0/O1B1rCr0miyOxuqKZevgE3952Cl7/cCr8wC6ERL58lHn7Z
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,60 +113,72 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: emcp@enser.io
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gcGh5OiBxY29tOiBTQTg3
-OTdQIDVHQkFTRS1SIGZhaWxzIC1FQlVTWSB3aGVuIHBvd2VyX29uKCkKICBwcmVjZWRlcyBzZXRf
-bW9kZSgpCi0tCgpjb21taXQgMjAwZTcxODQ5MTJkOWM3MzEwNDg4YTdiZDg1Y2YyNDFhYjIxMjBi
-NQpBdXRob3I6IEppY2hhbyBaaHUgPGppY2hhby56aHVAb3NzLnF1YWxjb21tLmNvbT4KCnBoeTog
-cWNvbTogc2dtaWktZXRoLXNjbWk6IGFkZCBTQTg3OTdQIHN1cHBvcnQKClRoaXMgY29tbWl0IGFk
-ZHMgU0E4Nzk3UCBzdXBwb3J0IHRvIHRoZSBRdWFsY29tbSBTR01JSSBTQ01JIFBIWSBkcml2ZXIK
-d2l0aCB0d28gU2VyRGVzIHBlcmZvcm1hbmNlIGRvbWFpbnMgKCJzZXJkZXMiIGFuZCAic2VyZGVz
-LTVnIiksIHJlamVjdHMKZG9tYWluIGNoYW5nZXMgd2hpbGUgcG93ZXJlZCBvbiwgYW5kIGFkZHMg
-YSBzZXRfc3BlZWQoKSBvcCBmb3IgVVNYR01JSQpiYW5kd2lkdGggc2NhbGluZy4KCj4gZGlmZiAt
-LWdpdCBhL2RyaXZlcnMvcGh5L3F1YWxjb21tL3BoeS1xY29tLXNnbWlpLWV0aC1zY21pLmMgYi9k
-cml2ZXJzL3BoeS9xdWFsY29tbS9waHktcWNvbS1zZ21paS1ldGgtc2NtaS5jCj4gaW5kZXggYmQ0
-ZWQwZjg5NmM2MS4uZDEyNjNhMmFkODllYiAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BoeS9xdWFs
-Y29tbS9waHktcWNvbS1zZ21paS1ldGgtc2NtaS5jCj4gKysrIGIvZHJpdmVycy9waHkvcXVhbGNv
-bW0vcGh5LXFjb20tc2dtaWktZXRoLXNjbWkuYwoKWyAuLi4gXQoKPiBAQCAtMTY1LDE1ICsxODgs
-NjEgQEAgc3RhdGljIGludCBxY29tX2R3bWFjX3NnbWlpX3BoeV9zY21pX3NldF9tb2RlKHN0cnVj
-dCBwaHkgKnBoeSwgZW51bSBwaHlfbW9kZSBtb2QKPiAgCWlmICghbSkKPiAgCQlyZXR1cm4gLUVJ
-TlZBTDsKPiAgCj4gKwkvKgo+ICsJICogVGhlIFNlckRlcyBpcyBjb25uZWN0ZWQgdG8gYSBmaXhl
-ZC1saW5rIHN3aXRjaCBwb3J0IG9yIHRvIGEgUEhZCj4gKwkgKiB1c2luZyBhIHNpbmdsZSBob3N0
-IGludGVyZmFjZSwgc28gdGhlIG1vZGUgbmV2ZXIgaGFzIHRvIG1vdmUgdG8KPiArCSAqIHRoZSBv
-dGhlciBkb21haW4gd2hpbGUgcG93ZXJlZCBvbi4gQ2hhbmdpbmcgdGhlIG1vZGUgd2l0aGluIHRo
-ZQo+ICsJICogc2FtZSBkb21haW4gaXMgc3RpbGwgYWxsb3dlZC4KPiArCSAqLwo+ICsJaWYgKG0t
-PnBkX2lkeCAhPSBwcml2LT5hY3RpdmVfcGRfaWR4ICYmIHBoeS0+cG93ZXJfY291bnQpIHsKPiAr
-CQlkZXZfZXJyKGRldiwgImNhbm5vdCBjaGFuZ2UgcGVyZm9ybWFuY2UgZG9tYWluIHdoaWxlIHBv
-d2VyZWQgb25cbiIpOwo+ICsJCXJldHVybiAtRUJVU1k7Cj4gKwl9CgpbU2V2ZXJpdHk6IE1lZGl1
-bV0KQ2FuIHRoaXMgZ3VhcmQgcmVqZWN0IHRoZSBpbml0aWFsIFBIWV9JTlRFUkZBQ0VfTU9ERV81
-R0JBU0VSIGNvbmZpZ3VyYXRpb24Kd2l0aCAtRUJVU1kgd2hlbiBwaHlfcG93ZXJfb24oKSBpcyBj
-YWxsZWQgYmVmb3JlIHBoeV9zZXRfbW9kZV9leHQoKT8KCnFjb21fZHdtYWNfc2dtaWlfcGh5X3Nj
-bWlfcHJvYmUoKSBpbml0aWFsaXplcyBwcml2LT5hY3RpdmVfcGRfaWR4IHRvIDAKKFBEX0lEWF9T
-RVJERVMpIGFuZCBwcml2LT5wZXJmX3N0YXRlIHRvIFNQRUVEXzEwMDAuICBUaGUgR2VuZXJpYyBQ
-SFkgQVBJCihEb2N1bWVudGF0aW9uL2RyaXZlci1hcGkvcGh5L3BoeS5yc3QpIGFuZCBxY29tX2V0
-aHFvc19zZXJkZXNfcG93ZXJ1cCgpCmFsbG93IHBoeV9wb3dlcl9vbigpIHRvIHJ1biBiZWZvcmUg
-cGh5X3NldF9tb2RlX2V4dCgpLgoKV2hlbiBwaHlfcG93ZXJfb24oKSBydW5zIGZpcnN0IG9uIFNB
-ODc5N1AsIGl0IHZvdGVzIFNQRUVEXzEwMDAgb24gZG9tYWluIDAKYW5kIGluY3JlbWVudHMgcGh5
-LT5wb3dlcl9jb3VudC4gIFRoZSBmaXJzdCBwaHlfc2V0X21vZGVfZXh0KCkgZm9yClBIWV9JTlRF
-UkZBQ0VfTU9ERV81R0JBU0VSIChQRF9JRFhfNUdfU0VSREVTKSB0aGVuIGZhaWxzIHdpdGggLUVC
-VVNZLApicmVha2luZyA1R0JBU0UtUiBicmluZ3VwLgoKRm9yIDEwR0JBU0UtUiBhbmQgVVNYR01J
-SSwgY2FsbGluZyBwaHlfcG93ZXJfb24oKSBmaXJzdCBhbHNvIHZvdGVzIHRoZQpTQTgyNTVQIFNQ
-RUVEXzEwMDAgbGV2ZWwgb24gZG9tYWluIDAgYmVmb3JlIGFueSBtb2RlIGlzIHNldC4gIERlZmVy
-cmluZwp0aGUgcGVyZm9ybWFuY2Ugc3RhdGUgdm90ZSB1bnRpbCBzZXRfbW9kZSgpIHJ1bnMgd2hl
-biBubyBtb2RlIGhhcyBiZWVuCmNvbmZpZ3VyZWQgeWV0IHdvdWxkIGF2b2lkIGJvdGggcHJvYmxl
-bXMuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNo
-c2V0LzIwMjYxMjIxLXFjb20tc2dtaWktc2NtaS1zYTg3OTdwLXYyLTAtZjAxODE2OWZkMWFlQG9z
-cy5xdWFsY29tbS5jb20/cGFydD0zCgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1w
-aHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1h
-bi9saXN0aW5mby9saW51eC1waHkK
+From: Erik Peterson <emcp@enser.io>
+
+The binding lists mediatek,ibias and mediatek,ibias_up as optional, with
+defaults, but the driver fails to probe without them. Use the defaults.
+
+Prepared with help from an AI coding assistant.
+
+Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
+further MT8135 patches that are not posted yet. The kernel was started by
+kexec from the vendor 3.10 kernel; a cold boot was not tested. The
+PHY now probes without the two properties. HDMI output was not tested with
+a display.
+---
+ drivers/phy/mediatek/phy-mtk-hdmi.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/phy/mediatek/phy-mtk-hdmi.c b/drivers/phy/mediatek/phy-mtk-hdmi.c
+index d063fc787c28..a5034e96d04c 100644
+--- a/drivers/phy/mediatek/phy-mtk-hdmi.c
++++ b/drivers/phy/mediatek/phy-mtk-hdmi.c
+@@ -142,14 +142,17 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(hdmi_phy->pll),
+ 				    "Failed to register PLL\n");
+ 
++	/* Both are optional; these are the defaults in the binding */
++	hdmi_phy->ibias = 0xa;
+ 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias",
+ 				   &hdmi_phy->ibias);
+-	if (ret < 0)
++	if (ret < 0 && ret != -EINVAL)
+ 		return dev_err_probe(dev, ret, "Failed to get ibias\n");
+ 
++	hdmi_phy->ibias_up = 0x1c;
+ 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias_up",
+ 				   &hdmi_phy->ibias_up);
+-	if (ret < 0)
++	if (ret < 0 && ret != -EINVAL)
+ 		return dev_err_probe(dev, ret, "Failed to get ibias_up\n");
+ 
+ 	dev_info(dev, "Using default TX DRV impedance: 4.2k/36\n");
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
