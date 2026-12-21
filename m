@@ -2,60 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C03606A31A
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 22:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FCE606A6A0
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 22:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=omjSOdLG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3lb7n38
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HNYrstBC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=gxASDNGO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QKxlzd2J2yb8c0yTAivFIGXk7wzz3D0VndSoimXPAsE=; b=omjSOdLGK1YV4lPpQa9eWKPvhV
-	HzBk4IJvmB7HRfzMjIK6CFT5OcLMVKLz5L3VMOMpEXWZb1d3w/TmdkKiL7r08hLsUclmtq8FSF5hw
-	Yg+JGZWT9qUrZw38yrhFrnTUedRsNPQDqO8EiaxTvoFKRzIbpLzF9C8GIoKmRTTTGets1xnXq/dEH
-	hlS6b6fX/I3Qx3TUePkmbhY1oKcvoMjA7BB+S71yNWm6uTqhpjlRJZiJKotY2y3Jr3elOxZJoknNB
-	rKBQwTcLfyIZWx6y5nfxACXDwpN0W6/cEjzAoZifSkRMuy7hlA86t6LhQ86rONhb9pFznAla0XpER
-	0JEpisXw==;
+	bh=n8FDEpXnsuDn2b84jzQYmWT/3voHLHy328CkKIUh4eY=; b=HNYrstBCRJKqwE9L1aR5/G3+oM
+	L0sQ3WV+cdUGvgMJK5weHpv3omUJ+hFmI14lUDkQUJP6vve9nylsp/CDCn2411dq6VR0b4qn6REJj
+	KDIqeuoaJUk5lRY320AiwGNndtIA1MlUu2Uqe2yBCAiLu7sw1AnSEdta+7iIfm3bZbpnIb5RtYgM2
+	eT1VX8rJ9mHC1dW7i1u0p3iwk4q/gpeoQeOogxz+2oU1lHu/HpivcuO2q3M7Kjszzc6rnSp4RU7sW
+	6ggPSTSTyoEQBr/l0coTYTccFFNs2+w5rtOW6iC5RBXoc/D2Oeu0N7dpOYSRGUt6PpB9WymUYQK1+
+	UWnO2dow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflaz-00000009Hbc-0iBf;
-	Mon, 21 Dec 2026 22:11:05 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xflcq-00000009HfY-1qeN;
+	Mon, 21 Dec 2026 22:13:00 +0000
+Received: from mx.nabladev.com ([178.251.229.89])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflax-00000009HbW-3lGy
-	for linux-phy@lists.infradead.org;
-	Mon, 21 Dec 2026 22:11:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5C701443FD;
-	Mon, 21 Dec 2026 22:11:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0C31F000D9;
-	Mon, 21 Dec 2026 22:11:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797891063;
-	bh=dAt4G6cfeH2SO0etEq+CvsAMzMKvAjsJbO7v3wzvolE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G3lb7n38ZaVy4LzDAHYXoXO8ZEi3lziqRJndVkSrakSN4oWasOjGtHfKmLGjISHtx
-	 +Sxlgnwp/xvQ1CnzTSoOaiEDto4SRaQ0RcvJrh15tqbIJ9T9pZ2onnuHhhDuajgMB8
-	 zg9SL7OA3OHQI3PAMq1UK2OpXVUX6C0MyEm0R809aF8ZgAIjYKeYs6ydd2ede6CSN3
-	 PltvlBdbrbUwRGu8fOjqSH1eyEnCMQhHz3aZlvD/gtIIxapduQqtLYV/sEq0mmmrD/
-	 Gw+Ys0QpkbM2N1WTl0cDuM8YPvfLyX/BupNqn7e3bKY9yutWSRgEpdytjbCvtRX3+h
-	 7b5C2oAwucMzw==
-Message-ID: <sashiko-outbox-283386@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain
- driver
-To: =?utf-8?b?U3RlZmFuIETDtnNpbmdlcg==?= <stefandoesinger@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, lee@kernel.org
-In-Reply-To: <20261222-zx29usb-v2-3-24b72874c3e5@gmail.com>
-References: <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
- <20261222-zx29usb-v2-3-24b72874c3e5@gmail.com>
+	id 1xflcm-00000009Hf1-2OGg;
+	Mon, 21 Dec 2026 22:12:58 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AAF7E111E37;
+	Mon, 21 Dec 2026 23:12:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797891169; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=57R7053N29p+VMw9Jy2v4Z/glZu/tDw/q5RBtdecsuw=;
+	b=gxASDNGOV4puqKv/ufzCBkarcstNKc7F2yahLO/glfI/8CkdFL1tqiv/gwOCvl8DtVG7Sc
+	nI7Q1hYbrcSeeA8V4sy605Y88sdHyRTTJSINrrdt8McLc8UEacFXPV1vo1/kNUVbJG30F4
+	n1ehW/83lqEFtlDgSxNmZcpeov/cWA2r1B/GwUgHRwnKt8u34xXLjLLIQil+9oKkK0Ujqx
+	ur33IPGaByUQo34Rsbpq9v2tK9aTMiiG2JurrclIcUZmxV7gskUYcMiY5fv7HbosJAwRXv
+	ALgYGRnu+eJcM8ZdzLwND18K9qkz7f5JmZ+JlXKVaXTejJ7bnJCsbDkmqJrIFw==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-phy@lists.infradead.org
+Cc: Pankaj Dev <pankaj.dev@st.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Rahul Kumar <rahul.kumar05@st.com>,
+	Christian Bruel <christian.bruel@foss.st.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	devicetree@vger.kernel.org,
+	kernel@dh-electronics.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH v7] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
+Date: Mon, 21 Dec 2026 23:12:10 +0100
+Message-ID: <20261221221242.191142-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 22:11:02 +0000
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_141257_003122_D258C926 
+X-CRM114-Status: GOOD (  25.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,83 +81,542 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBwbWRvbWFpbjogenRlOiB1
-c2UtYWZ0ZXItZnJlZSBvbiB1bmJpbmQgb3Igcm1tb2QgaW4KICB6eDI5X3BkX3JlbW92ZV9kb21h
-aW4oKQotIFtNZWRpdW1dIHBtZG9tYWluOiB6dGU6IHBhcmVudCBvZl9ub2RlIGluIHp4MjlfcGRf
-cHJvYmUoKSBjYW4gc3RpY2sKICBzdGF5X29uIHRydWUKLSBbTG93XSBwbWRvbWFpbjogenRlOiB1
-bnVzZWQgZGV2IGZpZWxkIGluIHN0cnVjdCB6eDI5X3BtX2RvbWFpbgotLQoKY29tbWl0IGVhMWVm
-NGU5NzM1NjhkYTE0YTg4MDg0NDJlM2IxNjg3OGNiYjIwZDEKQXV0aG9yOiBTdGVmYW4gRMO2c2lu
-Z2VyIDxzdGVmYW5kb2VzaW5nZXJAZ21haWwuY29tPgoKcG1kb21haW46IHp0ZTogQWRkIGEgengy
-OTc1MjB2MyBwb3dlciBkb21haW4gZHJpdmVyCgpUaGlzIGNvbW1pdCBhZGRzIGEgZ2VuZXJpYyBw
-b3dlciBkb21haW4gZHJpdmVyIGZvciB0aGUgWlRFIHp4Mjk3NTIwdjMgU29DLApleHBvc2luZyB0
-aGUgVVNCIHBvd2VyIGRvbWFpbiBiYWNrZWQgYnkgdGhlIHBhcmVudCBzb2NzeXMgc3lzY29uIHJl
-Z21hcC4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvcG1kb21haW4venRlL3p4Mjk3NTIwdjMtcG0t
-ZG9tYWluLmMgYi9kcml2ZXJzL3BtZG9tYWluL3p0ZS96eDI5NzUyMHYzLXBtLWRvbWFpbi5jCj4g
-bmV3IGZpbGUgbW9kZSAxMDA2NDQKPiBpbmRleCAwMDAwMDAwMDAwMDAwLi5mMTk1OGE3NmIwN2E0
-Cj4gLS0tIC9kZXYvbnVsbAo+ICsrKyBiL2RyaXZlcnMvcG1kb21haW4venRlL3p4Mjk3NTIwdjMt
-cG0tZG9tYWluLmMKClsgLi4uIF0KCj4gK3N0cnVjdCB6eDI5X3BtX2RvbWFpbiB7Cj4gKwlzdHJ1
-Y3QgZ2VuZXJpY19wbV9kb21haW4JZ3BkOwo+ICsJc3RydWN0IGRldmljZQkJCSpkZXY7Cj4gKwlz
-dHJ1Y3QgcmVnbWFwCQkJKm1hcDsKPiArCXVuc2lnbmVkIGludAkJCWRvbWFpbjsKPiArfTsKCltT
-ZXZlcml0eTogTG93XQpJcyB0aGUgZGV2IGZpZWxkIGluIHN0cnVjdCB6eDI5X3BtX2RvbWFpbiBu
-ZWVkZWQ/ICB6eDI5X3BkX3Byb2JlKCkgYXNzaWducwppdCwgYnV0IG5vdGhpbmcgcmVhZHMgaXQg
-YmVjYXVzZSB6eDI5X3BkX29uKCkgYW5kIHp4MjlfcGRfb2ZmKCkgbG9nIHRocm91Z2gKJmRvbWFp
-bi0+ZGV2IGluc3RlYWQuCgpbIC4uLiBdCgo+ICtzdGF0aWMgdm9pZCB6eDI5X3BkX3JlbW92ZV9k
-b21haW4odm9pZCAqZGF0YSkKPiArewo+ICsJc3RydWN0IGdlbmVyaWNfcG1fZG9tYWluICpnZW5w
-ZCA9IGRhdGE7Cj4gKwo+ICsJcG1fZ2VucGRfcmVtb3ZlKGdlbnBkKTsKPiArfQoKW1NldmVyaXR5
-OiBIaWdoXQpDYW4gdW5iaW5kaW5nIHRoZSBkcml2ZXIgb3IgdW5sb2FkaW5nIHRoZSBtb2R1bGUg
-d2hpbGUgYSBjb25zdW1lciBpcyBhdHRhY2hlZApjYXVzZSBhIHVzZS1hZnRlci1mcmVlIG9uIHp4
-MjlfcGQ/CgpCZWNhdXNlIHRoZSBwcm92aWRlciB1c2VzIGRldi0+cGFyZW50LT5vZl9ub2RlLCBm
-d19kZXZsaW5rIGxpbmtzIGNvbnN1bWVycyB0bwp0aGUgcGFyZW50IHNvY3N5cyBkZXZpY2UgYW5k
-IGRvZXMgbm90IHVuYmluZCB0aGVtIHdoZW4gdGhpcyBjaGlsZCB1bmJpbmRzLgpTaW5jZSB0aGUg
-ZHJpdmVyIGlzIHRyaXN0YXRlIHdpdGhvdXQgLnN1cHByZXNzX2JpbmRfYXR0cnMgPSB0cnVlLCBz
-eXNmcwp1bmJpbmQgb3Igcm1tb2QgY2FuIHJ1biB3aGlsZSBnZW5wZC0+ZGV2aWNlX2NvdW50IGlz
-IG5vbi16ZXJvLgoKcG1fZ2VucGRfcmVtb3ZlKCkgdGhlbiByZXR1cm5zIC1FQlVTWSB3aXRob3V0
-IHJlbW92aW5nIGdlbnBkIGZyb20gZ3BkX2xpc3Qgb3IKY2FuY2VsaW5nIGdlbnBkLT5wb3dlcl9v
-ZmZfd29yaywgYW5kIHp4MjlfcGRfcmVtb3ZlX2RvbWFpbigpIGRpc2NhcmRzIHRoZQplcnJvci4g
-IERldnJlcyBmcmVlcyB6eDI5X3BkIGFueXdheSwgbGVhdmluZyBhIGRhbmdsaW5nIGRvbWFpbiBv
-biBncGRfbGlzdAphbmQgb24gdGhlIGF0dGFjaGVkIGNvbnN1bWVyLCBhbmQgcm1tb2QgdW5tYXBz
-IHp4MjlfcGRfb24oKSBhbmQgengyOV9wZF9vZmYoKS4KCk1ha2luZyB0aGUgZHJpdmVyIGJ1aWx0
-LWluIGFuZCBzZXR0aW5nIC5zdXBwcmVzc19iaW5kX2F0dHJzID0gdHJ1ZSB3b3VsZApwcmV2ZW50
-IHRlYXJpbmcgZG93biBhbiBhY3RpdmUgZG9tYWluLgoKWyAuLi4gXQoKPiArCQlyZXMgPSBwbV9n
-ZW5wZF9pbml0KCZ6eDI5X3BkW2ldLmdwZCwgTlVMTCwgIXJlcyk7Cj4gKwkJaWYgKHJlcykKPiAr
-CQkJcmV0dXJuIGRldl9lcnJfcHJvYmUoZGV2LCByZXMsICJmYWlsZWQgdG8gaW5pdCBwb3dlciBk
-b21haW5cbiIpOwo+ICsJCXJlcyA9IGRldm1fYWRkX2FjdGlvbl9vcl9yZXNldChkZXYsIHp4Mjlf
-cGRfcmVtb3ZlX2RvbWFpbiwgJnp4MjlfcGRbaV0uZ3BkKTsKPiArCQlpZiAocmVzKQo+ICsJCQly
-ZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIHJlcywgImZhaWxlZCB0byBhZGQgcG1fZ2VucGQgcmVs
-ZWFzZSBjYWxsYmFja1xuIik7Cj4gKwl9Cj4gKwo+ICsJengyOV9wZF9kYXRhLT5kb21haW5zID0g
-ZG9tYWluczsKPiArCXp4MjlfcGRfZGF0YS0+bnVtX2RvbWFpbnMgPSBBUlJBWV9TSVpFKHBvd2Vy
-X2RvbWFpbnMpOwo+ICsKPiArCXJlcyA9IG9mX2dlbnBkX2FkZF9wcm92aWRlcl9vbmVjZWxsKG9m
-X25vZGUsIHp4MjlfcGRfZGF0YSk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIHJlZ2lzdGVyaW5n
-IHRoZSBwcm92aWRlciBvbiBkZXYtPnBhcmVudC0+b2Zfbm9kZSB3aXRob3V0CkdFTlBEX0ZMQUdf
-Tk9fU1RBWV9PTiBsZWF2ZSBnZW5wZC0+c3RheV9vbiBwZXJtYW5lbnRseSB0cnVlPwoKV2hlbiB0
-aGlzIGRyaXZlciBsb2FkcyBhcyBhIG1vZHVsZSBhZnRlciB6eDI5NzUyMHYzX2NybSBoYXMgYm91
-bmQgdG8gc29jc3lzLApzb2NzeXMgaGFkIG5vIHN5bmNfc3RhdGUgY2FsbGJhY2sgYXQgcHJvYmUg
-dGltZSwgc28gc3RhdGVfc3luY2VkIHdhcyBuZXZlcgpjcmVhdGVkIGFuZCBzeW5jX3N0YXRlIHdh
-cyBuZXZlciBxdWV1ZWQuICBvZl9nZW5wZF9hZGRfcHJvdmlkZXJfb25lY2VsbCgpCm9ubHkgd3Jp
-dGVzIGRldi0+ZHJpdmVyLT5zeW5jX3N0YXRlIHZpYSBkZXZfc2V0X2Rydl9zeW5jX3N0YXRlKCku
-CgpJZiB0aGUgZG9tYWluIHdhcyBwb3dlcmVkIG9uIGF0IHByb2JlIHRpbWUgYW5kIG5vIGNvbnN1
-bWVyIG9mIHNvY3N5cyBwcm9iZXMKYWZ0ZXJ3YXJkLCBvZl9nZW5wZF9zeW5jX3N0YXRlKCkgbmV2
-ZXIgcnVucyBhbmQgZ2VucGRfcG93ZXJfb2ZmKCkga2VlcHMKcmV0dXJuaW5nIGVhcmx5IGJlY2F1
-c2UgZ2VucGQtPnN0YXlfb24gc3RheXMgdHJ1ZS4gIFRoZSBzYW1lIGhhcHBlbnMgYWZ0ZXIgYQpj
-aGlsZCB1bmJpbmQgYW5kIHJlYmluZCBvbmNlIHNvY3N5cyBoYXMgYWxyZWFkeSBzeW5jZWQgc3Rh
-dGUuCgpJbiBhZGRpdGlvbiwgZGV2X3NldF9kcnZfc3luY19zdGF0ZSgpIHBlcmZvcm1zIGFuIHVu
-bG9ja2VkIHdyaXRlIHRvCnp4Mjk3NTIwdjNfY3JtLmRyaXZlci5zeW5jX3N0YXRlLCB3aGljaCBp
-cyBzaGFyZWQgYWNyb3NzIHNpYmxpbmcgQ1JNCmluc3RhbmNlcy4gIFNldHRpbmcgR0VOUERfRkxB
-R19OT19TVEFZX09OIG9yIGhhbmRsaW5nIHN5bmNfc3RhdGUgaW4gdGhlCnBhcmVudCBNRkQgZHJp
-dmVyIHdvdWxkIGF2b2lkIHN0aWNraW5nIHN0YXlfb24uCgotLSAKU2FzaGlrbyBBSSByZXZpZXcg
-wrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjIyLXp4Mjl1c2ItdjItMC0y
-NGI3Mjg3NGMzZTVAZ21haWwuY29tP3BhcnQ9MwoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QK
-bGludXgtcGh5QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3Jn
-L21haWxtYW4vbGlzdGluZm8vbGludXgtcGh5Cg==
+From: Pankaj Dev <pankaj.dev@st.com>
+
+Add USB2 PHY driver for STM32MP25 USB2 controllers, which includes the
+USB2.0 host-only controller and USB 2.0 part of the DWC3 controller.
+Two such PHYs in total are present in STM32MP25 SoC, they both are
+slightly different, therefore they use different compatible string
+to discern them.
+
+Reviewed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Signed-off-by: Pankaj Dev <pankaj.dev@st.com>
+Co-developed-by: Rahul Kumar <rahul.kumar05@st.com>
+Signed-off-by: Rahul Kumar <rahul.kumar05@st.com>
+Co-developed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Co-developed-by: Christian Bruel <christian.bruel@foss.st.com>
+Signed-off-by: Christian Bruel <christian.bruel@foss.st.com>
+Co-developed-by: Marek Vasut <marex@nabladev.com>
+Signed-off-by: Marek Vasut <marex@nabladev.com>
+---
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Christian Bruel <christian.bruel@foss.st.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Pankaj Dev <pankaj.dev@st.com>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
+Cc: Rahul Kumar <rahul.kumar05@st.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: kernel@dh-electronics.com
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+---
+V2: - Fix up Sob/Cdb lines
+    - Operate PHY as a syscon subnode
+V3: - Update copyright years
+    - Register two sets of clock, one 480 MHz PLL and one CMN
+    - Split PHY ops per PHY, since the PHY2 does not have set mode ops
+    - Fix up Sob/Cdb lines further
+V4: - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
+      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
+V5: Cache both PHY mode and submode
+V6: - Rebase on next-20261211
+    - Add RB/TB from Fabrice
+    - Add TB from Dario
+V7: - Depend on RESET_CONTROLLER
+    - Select MFD_SYSCON
+    - Add phy_lock mutex around init and exit calls, turn en_refcnt into integer
+    - Add error unwinding into init and exit calls
+    - Update bit handling in stm32_usb2phy_set_mode()
+    - Reorder probe function, register PHY last, validate match data
+    - Drop sleep ops
+---
+ drivers/phy/st/Kconfig             |  12 +
+ drivers/phy/st/Makefile            |   1 +
+ drivers/phy/st/phy-stm32-usb2phy.c | 418 +++++++++++++++++++++++++++++
+ 3 files changed, 431 insertions(+)
+ create mode 100644 drivers/phy/st/phy-stm32-usb2phy.c
+
+diff --git a/drivers/phy/st/Kconfig b/drivers/phy/st/Kconfig
+index 49206185e5633..ac76970ae830a 100644
+--- a/drivers/phy/st/Kconfig
++++ b/drivers/phy/st/Kconfig
+@@ -58,3 +58,15 @@ config PHY_STM32_USBPHYC
+ 	  used by an HS USB Host controller, and the second one is shared
+ 	  between an HS USB OTG controller and an HS USB Host controller,
+ 	  selected by a USB switch.
++
++config PHY_STM32_USB2PHY
++	tristate "STMicroelectronics STM32MP25 USB2.0 PHY Controller driver"
++	depends on ARCH_STM32 || COMPILE_TEST
++	depends on COMMON_CLK
++	depends on RESET_CONTROLLER
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Enable this to support the High-Speed USB 2.0 transceivers that are
++	  part of the STMicroelectronics STM32MP25 SoCs. The PHY itself is a
++	  Synopsys FEMTO-PHY.
+diff --git a/drivers/phy/st/Makefile b/drivers/phy/st/Makefile
+index cb80e954ea9f0..4945df5ed78a8 100644
+--- a/drivers/phy/st/Makefile
++++ b/drivers/phy/st/Makefile
+@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_ST_SPEAR1340_MIPHY)	+= phy-spear1340-miphy.o
+ obj-$(CONFIG_PHY_STIH407_USB)		+= phy-stih407-usb.o
+ obj-$(CONFIG_PHY_STM32_COMBOPHY)	+= phy-stm32-combophy.o
+ obj-$(CONFIG_PHY_STM32_USBPHYC) 	+= phy-stm32-usbphyc.o
++obj-$(CONFIG_PHY_STM32_USB2PHY) 	+= phy-stm32-usb2phy.o
+diff --git a/drivers/phy/st/phy-stm32-usb2phy.c b/drivers/phy/st/phy-stm32-usb2phy.c
+new file mode 100644
+index 0000000000000..13b316907c233
+--- /dev/null
++++ b/drivers/phy/st/phy-stm32-usb2phy.c
+@@ -0,0 +1,418 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * STMicroelectronics STM32 USB2 PHY Controller driver
++ * Currently Only supported for STM32MP25
++ *
++ * Copyright (C) 2022-2026 STMicroelectronics
++ * Author(s): Pankaj Dev <pankaj.dev@st.com>.
++ */
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/clk.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_platform.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <linux/usb/role.h>
++
++#define SYSCFG_USB2PHY2CR_USB2PHY2CMN		BIT(2)
++#define SYSCFG_USB2PHY2CR_VBUSVALID		BIT(4)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL		BIT(5)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXT		BIT(6)
++
++#define USBH_NUM_CLK				2
++
++struct stm32_usb2phy {
++	struct phy				*phy;
++	struct regmap				*regmap;
++	struct device				*dev;
++	struct reset_control			*rstc;
++	struct clk				*phyref;
++	struct regulator			*vdd33;
++	const struct stm32mp2_usb2phy_hw_data	*hw_data;
++	/* Synchronize en_refcnt */
++	struct mutex				phy_lock;
++	enum phy_mode				mode;
++	unsigned int				en_refcnt;
++	int					submode;
++	u32					cr_offset;
++	bool					is_init;
++	struct clk_hw				clkpll_hw;
++	struct clk_hw				clkcmn_hw;
++	/* Must be last */
++	struct clk_hw_onecell_data		onecell;
++};
++
++struct stm32mp2_usb2phy_hw_data {
++	u32			phyrefsel_mask;
++	const struct phy_ops	*phy_ops;
++};
++
++static int stm32_usb2phy_enable(struct stm32_usb2phy *phy_dev)
++{
++	const struct stm32mp2_usb2phy_hw_data *phy_data = phy_dev->hw_data;
++	unsigned int refsel;
++	unsigned long rate;
++	int ret;
++
++	guard(mutex)(&phy_dev->phy_lock);
++
++	/* Check if a phy is already init or clkpll in use */
++	if (phy_dev->en_refcnt)
++		return 0;
++
++	phy_dev->en_refcnt++;
++
++	rate = clk_get_rate(phy_dev->phyref);
++	if (rate == 19200000) {
++		refsel = 0;
++	} else if (rate == 20000000) {
++		refsel = 1;
++	} else if (rate == 24000000) {
++		refsel = 2;
++	} else {
++		ret = -EINVAL;
++		goto error_refcnt;
++	}
++
++	ret = regmap_update_bits(phy_dev->regmap,
++				 phy_dev->cr_offset,
++				 phy_data->phyrefsel_mask,
++				 field_prep(phy_data->phyrefsel_mask, refsel));
++	if (ret)
++		goto error_refcnt;
++
++	ret = regulator_enable(phy_dev->vdd33);
++	if (ret)
++		goto error_refcnt;
++
++	ret = clk_prepare_enable(phy_dev->phyref);
++	if (ret)
++		goto error_regdis;
++
++	ret = reset_control_reset(phy_dev->rstc);
++	if (ret)
++		goto error_clkdis;
++
++	return 0;
++
++error_clkdis:
++	clk_disable_unprepare(phy_dev->phyref);
++error_regdis:
++	regulator_disable(phy_dev->vdd33);
++error_refcnt:
++	phy_dev->en_refcnt--;
++
++	return ret;
++}
++
++static int stm32_usb2phy_disable(struct stm32_usb2phy *phy_dev)
++{
++	int ret;
++
++	guard(mutex)(&phy_dev->phy_lock);
++
++	/* Enable count underflow */
++	if (!phy_dev->en_refcnt)
++		return -EINVAL;
++
++	/* Check if a phy is still init or clkpll in use */
++	phy_dev->en_refcnt--;
++	if (phy_dev->en_refcnt)
++		return 0;
++
++	ret = reset_control_assert(phy_dev->rstc);
++	if (ret)
++		goto error_refcnt;
++
++	clk_disable_unprepare(phy_dev->phyref);
++
++	ret = regulator_disable(phy_dev->vdd33);
++	if (ret)
++		goto error_reg;
++
++	return 0;
++
++error_reg:
++	clk_prepare_enable(phy_dev->phyref);
++	reset_control_deassert(phy_dev->rstc);
++error_refcnt:
++	phy_dev->en_refcnt++;
++
++	return ret;
++}
++
++static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		   SYSCFG_USB2PHY2CR_VBUSVALID |
++		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++	u32 val;
++	int ret;
++
++	if (mode == PHY_MODE_USB_HOST) {
++		val = SYSCFG_USB2PHY2CR_VBUSVALID;
++	} else if (mode == PHY_MODE_USB_DEVICE) {
++		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
++	} else {
++		return -EINVAL;
++	}
++
++	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
++	if (ret)
++		return ret;
++
++	phy_dev->mode = mode;
++	phy_dev->submode = submode;
++
++	return 0;
++}
++
++static int stm32_usb2phy1_init(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	phy_dev->is_init = true;
++
++	return 0;
++}
++
++static int stm32_usb2phy2_init(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	if (phy_dev->mode != PHY_MODE_INVALID) {
++		ret = stm32_usb2phy_set_mode(phy, phy_dev->mode, phy_dev->submode);
++		if (ret) {
++			stm32_usb2phy_disable(phy_dev);
++			return ret;
++		}
++	}
++
++	phy_dev->is_init = true;
++
++	return 0;
++}
++
++static int stm32_usb2phy_exit(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_disable(phy_dev);
++	if (ret)
++		return ret;
++
++	phy_dev->is_init = false;
++
++	return 0;
++}
++
++static const struct phy_ops stm32_usb2phy1_data = {
++	.init = stm32_usb2phy1_init,
++	.exit = stm32_usb2phy_exit,
++	.owner = THIS_MODULE,
++};
++
++static const struct phy_ops stm32_usb2phy2_data = {
++	.init = stm32_usb2phy2_init,
++	.exit = stm32_usb2phy_exit,
++	.set_mode = stm32_usb2phy_set_mode,
++	.owner = THIS_MODULE,
++};
++
++static int stm32_usb2phy_clkpll_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	return stm32_usb2phy_enable(phy_dev);
++}
++
++static void stm32_usb2phy_clkpll_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	stm32_usb2phy_disable(phy_dev);
++}
++
++static unsigned long stm32_usb2phy_clkpll_recalc_rate(struct clk_hw *hw,
++						      unsigned long parent_rate)
++{
++	return 480000000;
++}
++
++static const struct clk_ops stm32_usb2phy_clkpll_ops = {
++	.prepare = stm32_usb2phy_clkpll_prepare,
++	.unprepare = stm32_usb2phy_clkpll_unprepare,
++	.recalc_rate = stm32_usb2phy_clkpll_recalc_rate,
++};
++
++static int stm32_usb2phy_clkcmn_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	return regmap_clear_bits(phy_dev->regmap, phy_dev->cr_offset,
++				 SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static void stm32_usb2phy_clkcmn_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	regmap_set_bits(phy_dev->regmap, phy_dev->cr_offset,
++			SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static const struct clk_ops stm32_usb2phy_clkcmn_ops = {
++	.prepare = stm32_usb2phy_clkcmn_prepare,
++	.unprepare = stm32_usb2phy_clkcmn_unprepare,
++};
++
++static int stm32_usb2phy_probe(struct platform_device *pdev)
++{
++	struct phy_provider *phy_provider;
++	struct device *dev = &pdev->dev;
++	struct stm32_usb2phy *phy_dev;
++	char *pllname, *cmnname;
++	const __be32 *offset;
++	struct phy *phy;
++	int ret;
++
++	if (!dev->of_node)
++		return -EINVAL;
++
++	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
++	if (!phy_dev)
++		return -ENOMEM;
++
++	phy_dev->dev = dev;
++	phy_dev->submode = USB_ROLE_NONE;
++	phy_dev->hw_data = device_get_match_data(dev);
++	if (!phy_dev->hw_data)
++		return -EINVAL;
++
++	dev_set_drvdata(dev, phy_dev);
++	mutex_init(&phy_dev->phy_lock);
++
++	phy_dev->rstc = devm_reset_control_get(dev, NULL);
++	if (IS_ERR(phy_dev->rstc))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
++
++	phy_dev->phyref = devm_clk_get(dev, NULL);
++	if (IS_ERR(phy_dev->phyref))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
++
++	phy_dev->vdd33 = devm_regulator_get(dev, "vdd33");
++	if (IS_ERR(phy_dev->vdd33))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
++
++	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
++	if (IS_ERR(phy_dev->regmap))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
++
++	offset = of_get_address(dev->of_node, 0, NULL, NULL);
++	if (!offset)
++		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
++
++	phy_dev->cr_offset = be32_to_cpu(*offset);
++
++	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
++
++	phy_dev->phy = phy;
++	phy_set_drvdata(phy, phy_dev);
++
++	pllname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_48m",
++				 of_node_full_name(dev->of_node));
++	if (!pllname)
++		return -ENOMEM;
++
++	cmnname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_cmn",
++				 of_node_full_name(dev->of_node));
++	if (!cmnname)
++		return -ENOMEM;
++
++	phy_dev->onecell.num = USBH_NUM_CLK;
++	phy_dev->onecell.hws[0] = &phy_dev->clkpll_hw;
++	phy_dev->onecell.hws[1] = &phy_dev->clkcmn_hw;
++
++	phy_dev->clkpll_hw.init = CLK_HW_INIT_NO_PARENT(pllname, &stm32_usb2phy_clkpll_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkpll_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register PLL clock\n");
++
++	phy_dev->clkcmn_hw.init = CLK_HW_INIT_HW(cmnname, &phy_dev->clkpll_hw,
++						 &stm32_usb2phy_clkcmn_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkcmn_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register CMN clock\n");
++
++	ret = devm_of_clk_add_hw_provider(phy_dev->dev, of_clk_hw_onecell_get, &phy_dev->onecell);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to add clock provider\n");
++
++	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++	if (IS_ERR(phy_provider))
++		return PTR_ERR(phy_provider);
++
++	return 0;
++}
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 Host controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy1_hwdata = {
++	.phyrefsel_mask = GENMASK(6, 4),
++	.phy_ops = &stm32_usb2phy1_data,
++};
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 part of DWC3 controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy2_hwdata = {
++	.phyrefsel_mask = GENMASK(14, 12),
++	.phy_ops = &stm32_usb2phy2_data,
++};
++
++static const struct of_device_id stm32_usb2phy_of_match[] = {
++	{ .compatible = "st,stm32mp25-usb2phy1", .data = &stm32mp25_usb2phy1_hwdata },
++	{ .compatible = "st,stm32mp25-usb2phy2", .data = &stm32mp25_usb2phy2_hwdata },
++	{ /* sentinel */ },
++};
++MODULE_DEVICE_TABLE(of, stm32_usb2phy_of_match);
++
++static struct platform_driver stm32_usb2phy_driver = {
++	.probe = stm32_usb2phy_probe,
++	.driver = {
++		.name = "stm32-usb2phy",
++		.of_match_table = stm32_usb2phy_of_match,
++	}
++};
++
++module_platform_driver(stm32_usb2phy_driver);
++
++MODULE_AUTHOR("Pankaj Dev <pankaj.dev@st.com>");
++MODULE_DESCRIPTION("STMicroelectronics Generic USB2PHY driver for stm32");
++MODULE_LICENSE("GPL");
+-- 
+2.53.0
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
