@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D166F606A31A
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 16:01:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE9A606A31A
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 16:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5BXeBskh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoRXqUzf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=opNXuFBB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hE69sRPI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c1ArEW/6OtA+E98dlLgQ5Fj2qJMvl6iDFC2uGuxkB7Q=; b=5BXeBskhS0/kdQF+cBwuUxFaki
-	QTWN2YVEPwLvPsT+TtgOsyYFZeP9nuoBT0Akfb0MnATKMkAAx7ebbCC/6BSbcyA8PzgdNkeGnyH+w
-	GcjDbgK1TbY9/OwYg9fGBIx65wHMNTlhp3uBhNN4mPBq3HO8aJ8MyiJNehw9Bh4yVtzIOhwQVFs4L
-	qAIcdqxpjgogiACgqRbxkvh1Jh54UU+PZeesJRncfXgg1obFKlvvYpFMcGC8EurmVU59Q1XwJ2/Pn
-	EJdAbNHthDr1wrbq+Wm74Q4iknckaV41WXONaLKWdVHq3KqekavV6KS4fXO0cL4N6EzxTIzXtEQz8
-	usj+CEUw==;
+	bh=cVPOPW1NaXHLJr01BEPTucY/oTyK39xTaweqvfqiugc=; b=opNXuFBBshrV3aEffPIDYWBFdc
+	a75Hf2u/YM2P8nep0BNrMXBX9u/GGhSb30qen3Ynw71MY5ebuNYtulM7ie8+Bx1zHOYoGEkipnXA8
+	bx8hm+y4/kq4yfblEEKLv3vUlQv/85rxkhNZYGaNCkjUa1s1xyPDJVsZ1UG+FqAIFUk2xGGtT1YMT
+	HoxHLNY31aqxQXsW2l46xR70oOUv8ziVYJIlQc/oCzrlAAb2fqO5QLN5d7Xse29hJOCWdKvjIDTnh
+	jisWx08mZww6NWSti4hNKN/vE1PEx17sq9u2T7RIHfcRtNI4wSSsy4/hR9cvUSZc49NCZN3mS5TV6
+	Zp9k6PgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffpb-00000008Wrx-2VX3;
-	Mon, 21 Dec 2026 16:01:47 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfgLC-00000008Z5q-1prj;
+	Mon, 21 Dec 2026 16:34:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffpa-00000008Wrr-2wDy
+	id 1xfgLA-00000008Z5d-2Sol
 	for linux-phy@lists.infradead.org;
-	Mon, 21 Dec 2026 16:01:46 +0000
+	Mon, 21 Dec 2026 16:34:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B820F611CC;
-	Mon, 21 Dec 2026 16:01:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44511F000D9;
-	Mon, 21 Dec 2026 16:01:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0C8FA6185E;
+	Mon, 21 Dec 2026 16:34:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4871F000D9;
+	Mon, 21 Dec 2026 16:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797868905;
-	bh=+Ucgh1zTrNUrWfsrNCdL7mBXfIGjHfubKqskCFzpALQ=;
+	s=k20260515; t=1797870863;
+	bh=xn+E/LRp8Bc2tb0/j4pna7AnO3IPJYXQA0+BA/5343o=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KoRXqUzfuI6pQJDn+oGitzD1Qiqe//oQNHTfCbQcoOw97Vr3PpFqaR9b8TjjiYQxt
-	 2EQwHSL5NtgfcyYwsz6ARCPqaei1IUBty6yPEIha4LTPAJNIG1atKg9a4coXPH4LRE
-	 IZIq3ZxgR7z4dpX60stKdOe6VpGBSIVk/aWzWz6AeURJLjtY7ud49yr0r4n3EycjoM
-	 mV/gbXIVIYy+xS1M43z3joqKBvLSbV4or5vcdLKOsM+Bqw+CS49K1HYnQJM8Uta7ff
-	 yjDZbVD+H+2iHNR9F6GUSicN4mCK6RKgL7RdSMJ9tLICjBMypm2Pi2LcYs13tyckM3
-	 YphCV4iDTJf2g==
-Message-ID: <8d33c9a1-26a1-4881-8ef4-955e96d3b8ba@kernel.org>
-Date: Mon, 21 Dec 2026 17:01:40 +0100
+	b=hE69sRPIPCF0qtWJ69L7nVmwBULsYA/Vmf5M4DDWgIPBjGNYxZNVPv4idQRIWvlsH
+	 HZOD0mJWCfVLCmE6ZzN/WyiaVavOgrLIXth48j55kTuxcfbS8jT/xFDuhznI1crBxo
+	 INn9FXCPlppvH429E/UxnP2/DYx4dZ2o7MwxTXysbivlN271ptoMeXe+vfGWuDn01N
+	 tv32DN9pIvm2ciGrEEzUx27up49HfIZQqW1qAt8PlylA/QcG2CljBnqOcZoGoRcU5l
+	 mZK0df44808YjmVKUBRzj/6wXvlqO6griVQr8uPq+UH0dy0cOaBdROXIUQWwI0LwEn
+	 r7kQxLw9r0Luw==
+Message-ID: <979accf8-0972-4adf-9c7c-2c49280d688e@kernel.org>
+Date: Mon, 21 Dec 2026 17:34:19 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/9] drm/msm/hdmi: Split PHY init from power up
+Subject: Re: [PATCH v3 6/9] drm/msm/hdmi: Add HDMI for Eliza SoC
 To: sashiko-reviews@lists.linux.dev,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
 References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-4-cc003c7f5175@oss.qualcomm.com>
- <sashiko-outbox-281789@kernel.org>
+ <20261221-drm-msm-hdmi-eliza-v3-6-cc003c7f5175@oss.qualcomm.com>
+ <sashiko-outbox-281793@kernel.org>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -103,7 +103,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <sashiko-outbox-281789@kernel.org>
+In-Reply-To: <sashiko-outbox-281793@kernel.org>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,13 +123,35 @@ X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 21/12/2026 15:17, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/msm/hdmi: commit message contradicts pre_enable() power_on
->   guard
+On 21/12/2026 15:21, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] drm/msm/hdmi: early duplicate platform_set_drvdata() risks
+>   phy UAF
 
-I can improve commit msg a bit.
+Ack, some stale code.
+
+> - [Medium] drm/msm/hdmi: admits >340 MHz HDMI 2.0 modes without
+>   scrambling/SCDC
+
+I cannot address it, as I have no documentation about PHY and cannot
+even test it.
+
+> - [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
+>   false
+
+False positive, that was intentional. round rate is not possible when
+PHY is off.
+
+> - [Medium] drm/msm/hdmi: msm_hdmi_clk_reparent() ignores
+>   clk_set_parent() error
+
+Not a problem, it's not fatal. Driver should proceed.
+
+> - [Low] drm/msm/hdmi: OPP ceiling checked before +1 Hz rounding and
+>   wrong clock field
+
+Not a real issue, but I can improve the code.
 
 
 Best regards,
