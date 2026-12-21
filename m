@@ -2,67 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E29A606A332
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 11:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8718D606A334
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 12:01:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WukJXB5G;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jN31Y3S1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z7krGHSC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LRLSpdYv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Fpr4D0bfYK7kssqdeYarhNXFefvwjRxp+zIM41Cfcoo=; b=WukJXB5GIh6Yg/Pf17Scw0EtdU
-	amvyIlMj4dqSZnOpW7WFBVXTlMei4umaLuyPu4qk5jrRcR72qg2NUSpq3y3gFe+Roq8CTCgzm6yvc
-	w+b9cQONXUtW99txt7n5ixndh2M26VAVRpExTakLWETnTisSHxDh0wIly+duomAJle25fetU+wfCf
-	rIyGF1yywaggprxRTUFgZfgUn1chs8xHGq8VRnfs4X72a515VpK/48jq8kw1DIfhtNX8coRq3vZ+f
-	nHARTlfE0tX4SUE8S3cjxJeb95FbgSSq92ro0MnBSo/npy13so3xB3FVuGXy4pAtrrzn7XgGahyBu
-	qUWZA7YQ==;
+	bh=bAhdnNjHo0DWTJKWnJzeOSXY8cK5loQ9v1Bc5X47WO4=; b=Z7krGHSC/Kg4/JsUAaOsse13tW
+	aVGWGzlP5AXvNBUTaG3JBEl4sjMGH/2flaMBPHcTpSbcCeaf6srXG0wKWZILTn2ut0PcbJxvMhPcW
+	d9KqfSRTUVRwA5UTA6zSfCUn7K01NzBPuk5AAtiKqfPMMsgWMHrJN9c4EMO2FoRxBX8h/zKrPICaL
+	663TER9gS2rKvS1cll2wiJdxRJzzp8gfX8lynG9XsNsKi0jA5MthXK/ZCKYsPAdBD01lptn7gSTza
+	oCG+oM1hCUR17QKT9t2nP5GUXcYEB+pGcaZ/HVjJbRfK65f3PTZgWe2NKcdsxj6xYdyBV5oSTmOUX
+	wgnIzfmA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc2v-00000007uym-1Zqs;
-	Mon, 21 Dec 2026 11:59:17 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfc5W-00000007vtc-1BGX;
+	Mon, 21 Dec 2026 12:01:58 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc2W-00000007ufF-0ztC
-	for linux-phy@lists.infradead.org;
-	Mon, 21 Dec 2026 11:58:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 68F6661E0B;
-	Mon, 21 Dec 2026 11:58:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 783BE1F000DC;
-	Mon, 21 Dec 2026 11:58:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797854331;
-	bh=qJg8cq5BrzOCyvXYOhBLhIFZd0I/648TDsT+9RjXxj0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jN31Y3S1pA+JzGWUDXll6RbVUDKJuY++2z2ryDzKquD60/VWAFJ0nKsZwcX/B9lh1
-	 G0vnECXEbHnes7sTRGcd3/mqU3EzoapTTkcwWfXsqzA+gGLp6wBOlWEaBXqmd3eicp
-	 UpTPsB8EygnRC56GUsILNX6yt1JEY5bg69QC4llqtFM1xuXc4RgE0KYNUdpCJJazj9
-	 gE/+nxbbes/3cjWHB9/1R4klZEa1gbpK3h2m/7coGW6V60EChuEngH41v4krvF3tZ1
-	 g0gi1QDGH9IwSYg547kpd8A4v6aaTbX/W9CQPPdIaHVrK28vePzPcRglmGZc/+XhBn
-	 C62NfGXY0yuGA==
-Date: Mon, 21 Dec 2026 12:58:48 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-Cc: lorenzo.bianconi@oss.qualcomm.com, linux-kernel@vger.kernel.org, 
-	sagar.cheluvegowda@oss.qualcomm.com, Bartosz Golaszewski <brgl@kernel.org>, 
-	hongmei.xu@oss.qualcomm.com, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Vinod Koul <vkoul@kernel.org>, bartosz.golaszewski@oss.qualcomm.com, 
-	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: phy: qcom,sa8255p-dwmac-sgmii-phy:
- add SA8797P
-Message-ID: <20261221-groovy-pygmy-frog-1c3edf@quoll>
-References: <20261221-qcom-sgmii-scmi-sa8797p-v2-0-f018169fd1ae@oss.qualcomm.com>
- <20261221-qcom-sgmii-scmi-sa8797p-v2-1-f018169fd1ae@oss.qualcomm.com>
+	id 1xfc5S-00000007vsf-2uHy;
+	Mon, 21 Dec 2026 12:01:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797854512;
+	bh=opSzoCrxf8iP4/NVN5XRIibIzDsY9k29enOVeV5SiGY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LRLSpdYvVl7BN1tNNAEMkhjQucU6ABvQ6EN/gUGuZD+tR8Hgc0eA/9OlqhvK1Ohrr
+	 ZloKUgineP3xFZZQtZ3bWa6/5nwRx/jgVQUowyLTz47ZK4wEQNaa2rCctLjpA3eYpy
+	 Tf739FdCJxla+JOo/RdGlBoyq050/oFBcJEBDMVRQ+1wxwFYCti7dym+j1C1Jt1YII
+	 TjVms5g6Vz/MmWzwy+5/gCWPaXP1DbNoaZTb5jcWDnVmruKynbg/PN3/FWBakOnBwg
+	 Dc8ZZyE/5WHDhSccafFTLh6o4BPe/ZJPBVUvqCafIsgnCaAZXAsCvIif1cQHumKxG3
+	 ctI8lSKBhRFcA==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CDE9D17E034F;
+	Mon, 21 Dec 2026 13:01:51 +0100 (CET)
+Message-ID: <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
+Date: Mon, 21 Dec 2026 13:01:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261221-qcom-sgmii-scmi-sa8797p-v2-1-f018169fd1ae@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+To: Roman Vivchar <rva333@protonmail.com>, venkat.yadlapati@yahoo.com
+Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>,
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ phone-devel@vger.kernel.org
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com>
+ <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com>
+ <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_040154_885782_AF8B432E 
+X-CRM114-Status: GOOD (  14.83  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,41 +82,55 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Mon, 21 Dec 2026 15:53:14 +0800, Jichao Zhu wrote:
-> SA8797P has a firmware-managed SerDes PHY like SA8255P, but it supports
-> different interface modes and its firmware exposes two performance
-> domains: one used only by 5GBASE-R and one used by the other modes. It
-> is not compatible with SA8255P, so add a separate compatible.
+On 12/13/26 10:17, Roman Vivchar wrote:
+> On Sunday, December 13th, 2026 at 10:36 AM, Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 > 
-> Add the SA8797P compatible to the existing binding. Require both
-> domains and their names on SA8797P, and keep a single unnamed domain
-> on SA8255P.
+>> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>>
+>> On the OnePlus Pad (MT6983), VBUS isn't wired to the controller: the
+>> MT6375 PMIC senses it, and its Type-C port controller reports the
+>> attachment through the USB role switch. Without VBUS, the device MAC
+>> never sees a session, and leaving it in device mode while nothing is
+>> attached keeps the controller and its PHY powered.
+>>
+>> With mediatek,force-vbus, force VBUS valid in the device MAC while it
+>> works as a device, and start or stop the gadget session on the role
+>> switch requests instead: USB_ROLE_NONE now really stops the device
+>> controller, after the gadget driver has finished its disconnect, which
+>> it may need the controller for. The role switch callback does this
+>> synchronously, so TCPM can't use the connector again before the gadget
+>> is detached, and the role starts as NONE until TCPM reports an
+>> attachment.
 > 
-> Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-> ---
->  .../bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml | 45 ++++++++++++++++++++--
->  1 file changed, 42 insertions(+), 3 deletions(-)
+> This is the wrong layer to handle this. Nearly every mediatek mobile SoC
+> since early mt67xx (and even some mt65xx!) has this exact issue, including
+> many MUSB-based SoCs. Adding workaround in MTU3 doesn't fix the problem
+> properly.
 > 
+> This should be handled at the PHY level instead. Take a look at the T-PHY
+> draft [1] and check if XSPHY has similar way to force role.
+> 
+> [1] https://github.com/mt6768-mainline/linux/commit/3ebfa3c6feb97a45716a095a80b69191f8c9f55c
+> 
+Roman, you got it mostly right - and I can confirm that the mediatek,force-vbus
+property is a hack for making right the multiple wrongs in the downstream kernel.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fun story: during bringup of some platform, we also had this hack to get USB to
+actually work as early as possible (because USB is a nice commodity to have),
+but then - of course - we removed it in favor of doing things properly ;-)
 
-Best regards,
-Krzysztof
-
-
-
-
+Cheers,
+Angelo
 
 -- 
 linux-phy mailing list
