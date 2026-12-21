@@ -2,108 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B28B606A337
-	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 08:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C142A606A336
+	for <linux-phy@archiver.kernel.org>; Mon, 21 Dec 2026 08:15:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cK74+Bqb;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw1bFH9P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e+QMdDja;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRt/P1Px
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2j8HJFuJGtZyiXn2K8KnvFSHiG8QjxJPV61zeiImgu8=; b=cK74+Bqbj/nJEnK1axc/DuK3p6
-	DZ00OUL0vU02D6rYHZ+aQOiCyaV45RDd4N3NSMVH5iJZ7eQbr4K/EQGV+vCH4KFco2tpjL8ne8K+T
-	u95Jhcaj+5faSF3j/VPtEa6q5DjNOhJOp1bR9jFrI01V3kym8NTaIQAD9iqhWnQF3fkdTTIdI3cbN
-	V+MYvaIWwAfBDPLNCoc4mICW+0kLA0x8Bg5IemkuRBy1wCtxlLTzjGPtpdNhh421XGC3l3HcNI8U7
-	D3pUhtfBFXRY8DfOLn4EksELlIUhTs908ixXsfUye+sBAmWNlLbfB7i5orv8xnbM+WzbNntEIEJHm
-	66dClGQg==;
+	bh=JSkJ5241lsG+l6Ysn8RhgWn6dkGeuU4YDAy76lLP3hQ=; b=e+QMdDjaAMT6zFSJ2YAt43/7vs
+	O40T301LgWw1Vkfb025cnLa1SmtGE+JYat5m6p88SlJLNM5PsXm8M5bc7KDPxC0KLnx4VfmR1a28w
+	81sJ2fTsVEd2Iw/RyvNk/vpbDfhDeR5FiQ1ibBVxf1cl9F46AcBNdGgemfLs8A7uZ6nFOTjgesNkh
+	cmLq+DBbPUsBUQ2QQuCgf2Ws+qSxCmw8VWw03/DJHhT4JSLMniHx78rXUuKwpMUAysKlg5SIFMtzq
+	gvHg8c1x/IAl8MJ7obWNfK8h+R5wqzdvEFwu+5C33mxUqmCGeaYhy6G6c+/rA/ZPkX9P8Qg6KEmm5
+	xdWuI5VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYU6-00000007QlN-48aK;
-	Mon, 21 Dec 2026 08:11:07 +0000
+	id 1xfYXx-00000007RZN-2Bzx;
+	Mon, 21 Dec 2026 08:15:05 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYTv-00000007QcD-0KtE;
-	Mon, 21 Dec 2026 08:10:57 +0000
+	id 1xfYXv-00000007RZ3-1Gaw;
+	Mon, 21 Dec 2026 08:15:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D213D4168C;
-	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797840654;
-	b=c9FqvqcFqfxPCPp4nN0AEC7Gck2bg7GXPzratr04BecxU5KFNkR6n/1piD6XqA+goG/8
-	 oT2o+4+FSf0l/b9dvOHPhSu+IKJiMOChDtcFwOZwYHnt/jPbb6Dg6V7Cr1NNkL/dlIcp3
-	 /tujmLMYdxNmhV+sVF6+vbFxyfW4owbyO1tMy0VkiyuoUBsxrk7gdZonnjZ+20ttUZ/Lm
-	 xht4RdnNqcMWg54Ccev8XijKuLyb187MUm51ksaNkX8WlPd1kDkTyLnTEHVKEWb6pnKVS
-	 X+6BC6ht+ndo6WxzymFW9Km0w7tX4XAdzj7yCK4MFfSwkFzorMsnC2ja/CHIe3gu5tw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797840654;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
-	b=hBU284V5Q41kaFc+m3QvMnkRl2OLM3dM6x5UpPZryMaZIUaTRGR96ExIIWLRtPgNy2Uc
-	 hS8AjE7vnvDAY2Y8mCGBOrqJxH1P4YfcdTwPxF/DZBTxW90vdjEMDDs6FAqQwIxEaPm9X
-	 MG/7msSSlc6dWCx24fdw413SuFPbMXpCZ91CwnHYCbH7imK647sE9n9Wk+XaNSLQZSrLp
-	 Bkf4oFvSfJKR6Z6ujUCo8wpUpKdAjZbVzGRD2EHHJCQX6PZAVlMwNGrWCGfArdAbCYkSO
-	 f9Gir+8VoSnciNI7OoDLMBn+R30etIyVaVuUcah8i3W2vecNTcVpg2fGi3aTL1pwVfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 44EA01F000E4;
-	Mon, 21 Dec 2026 08:10:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0D1B7408B8;
+	Mon, 21 Dec 2026 08:15:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4070B1F000D9;
+	Mon, 21 Dec 2026 08:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840654;
-	bh=re3egX8sKiMlQ40qdsBPaekSocI60zloRHaVSPqwN8c=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dw1bFH9PCdnpayluH54gsvq/ja7XQNCV/DoYn17/QRi+aAfj1Dzh3UX58xMvU1LYn
-	 Z+ae8wVBysWL1E3h6i+KjJvNgoDDKvYDYF6KfI4NWVkLbv72FCMa3PPZyBZPon2Jm9
-	 zGr6JBse2j1+/H2WrdV6zTvK9DingPMNdBiP1l9p9tDAK4hxRKknIqp3vQxf83rudq
-	 ThmMUVqAnWHkW1dMIruWrampm67fv1QrXt+MI907ps52a1xIr+q/53sPLA+XBQrSpm
-	 ttqMZJlgGaYcKI8RvgFdtnh8IINykm/AoLkKzH8ROJVyR4wmgo5DuGdL7ccmkusPqT
-	 P9FHEeHytZ+4g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEB4656065;
-	Mon, 21 Dec 2026 08:10:53 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 08:10:53 +0000
-Subject: [PATCH] phy: mediatek: hdmi: Make the bias current properties
- optional
+	s=k20260515; t=1797840902;
+	bh=el5Edifv6vMmz94P2pgXMZyZQy/t0GX6ZqjrjbsN1ag=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LRt/P1PxcGKgAMzyWHKSusyrOJkT2oo349qgAT0ZCxn0+1ZdkvS+5EK2J7uEO6Myp
+	 JBpfO1GFUuyaepKzQFAqW0ncO56N5dCXfNZxKySErlq7+NxiUdLJbXsZRBaSrR6+JL
+	 GWZr2bVIyy2Xg7Sflzh+j3UyaF6MYylp7ObccQgVOlGTwkO4VsRi/FQZ4SROQcsGLR
+	 hKZzbQO4lrMbNSJ7rlCnuA79JbtT3KBi9Lsfx+sTqSvU4YER3WQWySTwtvgWK/csZX
+	 uX7TerPqR1Y+TTYwocqizhS3S3mhrsXQr4RdH/XQAQZmNqmiw3qOFGG02jy7JG22fA
+	 bcDAfbbLJe4xA==
+Date: Mon, 21 Dec 2026 09:15:00 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: robh@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
+	conor+dt@kernel.org, krzk+dt@kernel.org, vkoul@kernel.org, devicetree@vger.kernel.org, 
+	neil.armstrong@linaro.org, linux-arm-kernel@lists.infradead.org, 
+	linux-phy@lists.infradead.org, m.szyprowski@samsung.com, linux-kernel@vger.kernel.org, 
+	alim.akhtar@samsung.com, mani@kernel.org, linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
+Message-ID: <20261221-educational-stirring-meerkat-a06aea@quoll>
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261221-b4-mtk-hdmi-phy-bias-v1-1-0854a5a1a80e@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw6CMBBFf4V07URogIC/Ylz0MdjRUEinGgjpv
- 9tqXJ6b+zoEYyBkcakOEfBNTIvP0JwqYZzydwSymYWsZd/IZgDdwhyf4OxMsLodNCmGXtV26Ka
- x7UYrcnQNONH2rb3efswv/UATS1dxaMUIOihvXJEKnj1uEf5DxeSI4xL2ci6l9AFKbwIQrAAAA
- A==
-X-Change-ID: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840653; l=1885;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=G3Gs92+/1TlR3PBMGTNDxbMAtOlg9A+9eyvnwfYnDjk=;
- b=SreJQoUVEBMWsMzf90Y5z8LRYccg8gvplxSCaGEwyH3OZQWf4kXpUxwrycokl2VjgaOJGC4Vk
- XOXzyRP0/O1B1rCr0miyOxuqKZevgE3952Cl7/cCr8wC6ERL58lHn7Z
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
+Content-Disposition: inline
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,69 +69,75 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: emcp@enser.io
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Erik Peterson <emcp@enser.io>
+On Mon, Dec 21, 2026 at 12:35:11AM +0000, Jiang Tianyou wrote:
+> Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+> reference and bus clocks, three bridge clocks and four functional
+> clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+> two-clock interface on older SoCs. The internal HSIC link has no VBUS.
+> 
+> The Samsung Exynos7420 device tree lists these bus clocks on both the
 
-The binding lists mediatek,ibias and mediatek,ibias_up as optional, with
-defaults, but the driver fails to probe without them. Use the defaults.
+Does it? Where?
 
-Prepared with help from an AI coding assistant.
+> host and PHY. Keep the bridge and 48 MHz host clocks available for the
+> whole PHY power sequence, which also programs the host interface.
+> 
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> ---
+>  .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 53 +++++++++++++++++++++-
+>  1 file changed, 51 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> index 7db7605..0caf417 100644
+> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> @@ -20,6 +20,7 @@ description: |
+>      2 - HSIC0 ("hsic0"),
+>      3 - HSIC1 ("hsic1"),
+>    Exynos3250 has only USB device phy available as phy 0.
+> +  Exynos7420 has only the HSIC PHY available as phy 0.
+>  
+>    Exynos4210 and Exynos4212 use mode switching and require that mode switch
+>    register is supplied.
+> @@ -32,17 +33,34 @@ properties:
+>        - samsung,exynos4x12-usb2-phy
+>        - samsung,exynos5250-usb2-phy
+>        - samsung,exynos5420-usb2-phy
+> +      - samsung,exynos7420-usb2-phy
+>        - samsung,s5pv210-usb2-phy
+>  
+>    clocks:
+> +    minItems: 2
+>      items:
+> -      - description: PHY module gate clock.
+> -      - description: Reference rate clock of PHY module.
+> +      - description: PHY module gate clock
+> +      - description: PHY reference clock (12 MHz on Exynos7420)
 
-Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
-further MT8135 patches that are not posted yet. The kernel was started by
-kexec from the vendor 3.10 kernel; a cold boot was not tested. The
-PHY now probes without the two properties. HDMI output was not tested with
-a display.
----
- drivers/phy/mediatek/phy-mtk-hdmi.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Drop "(12 MHz on Exynos7420)"
 
-diff --git a/drivers/phy/mediatek/phy-mtk-hdmi.c b/drivers/phy/mediatek/phy-mtk-hdmi.c
-index d063fc787c28..a5034e96d04c 100644
---- a/drivers/phy/mediatek/phy-mtk-hdmi.c
-+++ b/drivers/phy/mediatek/phy-mtk-hdmi.c
-@@ -142,14 +142,17 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(hdmi_phy->pll),
- 				    "Failed to register PLL\n");
- 
-+	/* Both are optional; these are the defaults in the binding */
-+	hdmi_phy->ibias = 0xa;
- 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias",
- 				   &hdmi_phy->ibias);
--	if (ret < 0)
-+	if (ret < 0 && ret != -EINVAL)
- 		return dev_err_probe(dev, ret, "Failed to get ibias\n");
- 
-+	hdmi_phy->ibias_up = 0x1c;
- 	ret = of_property_read_u32(dev->of_node, "mediatek,ibias_up",
- 				   &hdmi_phy->ibias_up);
--	if (ret < 0)
-+	if (ret < 0 && ret != -EINVAL)
- 		return dev_err_probe(dev, ret, "Failed to get ibias_up\n");
- 
- 	dev_info(dev, "Using default TX DRV impedance: 4.2k/36\n");
+> +      - description: USB high speed AHB bus clock
+> +      - description: USB high speed AHB to AXI bridge clock
+> +      - description: USB high speed AXI upsizer clock
 
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261218-b4-mtk-hdmi-phy-bias-6a0d85f9459d
+I have doubts these clocks really are inputs to this device.
+
+> +      - description: HSIC PLL output gate at 480 MHz
+> +      - description: USB host clock at 48 MHz
+> +      - description: HSIC free-running clock at 60 MHz
 
 Best regards,
---  
-Erik Peterson <emcp@enser.io>
-
+Krzysztof
 
 
 -- 
