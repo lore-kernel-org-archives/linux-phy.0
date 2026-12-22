@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5C0606A336
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 18:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A76D606A336
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 19:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PHib5ZNm;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qd9v01Z4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ftWm06B6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tb7wFzvU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,84 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0MDmWKisUg7n5f1h05WUOBmU+XtU3Czcm/v0hGcJXBk=; b=PHib5ZNmqDlMFFwC2C+fEKUMNt
-	7nsitNxGXQYMtPmFTjQteJHD3kJM90sYI3J+PNw2xRCQUYFFhKcPdqadoQAyJDvUsU2mbf4HD9o1r
-	DYC0sS5/Pr8tyCtT0EX2LgsqBU4o/rI8zlHFzYNgvZOOyRmLLsUK73TgUNySyiGVj9ds0rdrrTSxh
-	E+j1/DpA/OjDA4gWpiz0zic7YxVA1788qxsSsazjIeQ65Cw2uI8MIR5bgpETCkPtA6I8T/UIJnFF5
-	xveWds/8vpF6X0FnPjkeS9rhdT0bIw/aufGnn/NuwLCqQkYOo5jnb5PuNLakR0xquJfXFfl7jb2n/
-	zEdJlUVw==;
+	bh=Ca1ii2k72fQzeke4Zj4Y1VDxDUVnBLo00VDkb2EQJvQ=; b=ftWm06B68KKt8I/avoIapEJnqM
+	gITBJ/uGX3UKCCr1qnAxQFcPCR17nU6VxDF553H3vQQeqMrATFOBaA09rx0yb1Hcmc5xo5uLWT+lf
+	tJCC10jzIORwXJLLDW1UX4HXbonZDna+7zFsobnYkRbrVpjT0oExZOs6SDFDB33bJdiXcH+4dDaKm
+	yq2n3D3ZP/MKewOEmJG5/1ZTzlck1Y3mZWvVzqxKiYHSlqz5H8GhcG8c1/tB5ydT1I8Dde4S97ZSC
+	roRM091GDYmrT9P8c6tJYWsjj+EOu+MGiLs0KoFj7FLOCM4mQq3NNIzLGahdj0GN2xpuNkooLAmGn
+	4Ck8J8UQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg54Y-0000000BKGZ-1zgJ;
-	Tue, 22 Dec 2026 18:58:54 +0000
-Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
+	id 1xg5Lk-0000000BLnV-2stX;
+	Tue, 22 Dec 2026 19:16:40 +0000
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg54V-0000000BKG9-1Nta
+	id 1xg5Li-0000000BLn9-3kho
 	for linux-phy@lists.infradead.org;
-	Tue, 22 Dec 2026 18:58:52 +0000
-Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b5d5f9938cso645351c88.1
-        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 10:58:50 -0800 (PST)
+	Tue, 22 Dec 2026 19:16:40 +0000
+Received: by mail-pl1-x636.google.com with SMTP id d9443c01a7336-2f7656669f6so7020065ad.3
+        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 11:16:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965930; x=1798570730; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797966998; x=1798571798; darn=lists.infradead.org;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
-        b=qd9v01Z4MeaIiYF6zJzjZbzXbCh+OdP+AMCQxXYtQ5t0nsLTWOTY9FWKfZoc5puBI9
-         T0833sPDud2tr7s3NjhwJGUzR5f4fO5+9+uLxZeQnBEbdPtzImKJgUAfYlYoowHpXEEr
-         6YK2VvXDhYKt09XcuwfFlybumdYZ23AmP4nphyVeujLDL+4fou6ENKj0TGjsdhoZ5Zpc
-         P/TsXxQwNOtDKSQQXdlS1Iv6F5DG+jDCux75Ec9aA94p2s23el63tPyZN+Be3GZ+rc6i
-         OQowH7PnxcbQIsxuH0BiL8kSdkJxXtVCdHPH2rryQJMUVqsauMhK2mmbZafuv4dRz/I3
-         4Cyg==
+        bh=jzve5RSxSYWOVLkooB2FKyxd2zSGH2+SVHsAzHW2efQ=;
+        b=Tb7wFzvURA4E46YifgmiUX53otJoFLpaC/VjT8xQUliNpqa+t8VWPNMJwVxVk64QJw
+         KkVHNpbeBpoBVjZGn319qJklLdVUc00tF/lUudTO1jXRZr0SyXHRGuTeCrE1/F/RHXIV
+         XY/NXI/DTsIXB8E+nez9Fjb5pzcvWFxUgJ/mRrmmsPrwvlmVhl7q6pvr/03d9jc0l41y
+         0dNJhTB9McqkvCVU1ZS6g9O2eVMbtUc8HpEeky/++A6Zw03c2wtO1AndpwhVAL+EoHBx
+         6dGLCgJHr5fsxYPfGp491pqxVqxr57MvmY9um+WwwiTLaI3+8jckzARn+S0Q7QUOad5w
+         5KPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965930; x=1798570730;
+        d=1e100.net; s=20260707; t=1797966998; x=1798571798;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
-        b=jltjPNVIZksNn4JB2kmNG2e33k8ONMyOB2t4cECLjSGOpOEOQVjaR9SCtZ4+/hc8HN
-         4C2XzU752AtZFtwY9Ek6amm8lsxfOFYF4GBc0TJTnAT/dq7P8BqSt7ck4d+/NFYsDLM5
-         om7Cp2EmNuDSjtOjiu96DDiCv7RDQU0QmclCto1Ubpq1rShvoV/q3CpVGmIf/pxcZVph
-         pPlnyMWWO3pCw7X8m5PZEmuztgEoqWPAVNRtNqb2FTMEYm1cL0ON/tkVfeVa2yVl2hET
-         Qpkc38i+91mcO0PYN9kdAjayaSAIBiqiozz3nLq/itOUISjoTN93CJ2IQUK0Gmg2Ba5J
-         QU2Q==
-X-Forwarded-Encrypted: i=1; AL+hErGo4AxBfDdFkbifSrddzsCnLThaSZWXMlhGYWfNZaD6VuW4nNLEvJDsrFN/OMg4bYNaCSHxLyvDm+Q=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGUivLZTL1h+uHl1clKPVqyyRRW54a7QavWwFBpJkrAi1c/e6MM
-	F/I/cwIX/UpJtUbUTQrV/objWSXcuLeQwtgV4yBeMP9o0lqxm/h47kGPOSIxCbEecYg2uw==
-X-Gm-Gg: AZFdTZfWCmtw26ErG+lqZI2Q8aifCf0pmHBYTUcsWMIdPuV6pwt8r5BcH9PIl4rq37l
-	+Rj2GPjwWsZ9ouK5nnkmNvGwj53jhKa5MM1DOzTaY8NYYT0WZRWWxFXjaPAA7iaO5yjv5vQ9t6C
-	umNFUTtgJPymMnKbuMzvq43n/mUdbEXTcOWyZRrmaPq6H4hbcEsbkmpzsoY9fzcAB+hThf9p79A
-	OtpRbL3wSuKf3TNpISOF8AtKDVpayvY+kB2WD898vjL5SdxNGbHQDLIoaE0llL34CVwa1iZXw6S
-	unZjVDnR0V1dt6kxb5ub4Hp8lnMMmUv6xss1jRpUqO50HoWR3WxCPXJUGOjWUGRgjVflR+QcDRD
-	fV2PLFjRVlGpfQ44c10hCPkYKOOjYRbo5t0+tl91Q46e5n9tQmjZcNcUdyMU723KeG8TYvbVAEv
-	fpp99Mxmh+EF+F43on/FdvihwKriKtdF6CjUK/uAiGnbZAt2NBYLWR8w3SVi/0738bWShHF776T
-	Jo13PAOhFLCligBwa1si8yEs1PjV78CDlwTMzwfJjrO3UdeWOvt/nC5g48JQVlWGRMb4A3tB67S
-	Mm6CMBDJekuoTEG0uM9fhn4CeWSQH0Q8AystejI3IcwsRjrS0HV7vzyc3uOxiqk2t4pUnmTcBQp
-	eLCrGHpXj
-X-Received: by 2002:a05:701b:4518:10b0:1b7:7922:68b8 with SMTP id a92af1059eb24-1c9b5de42edmr2688560c88.5.1797965930042;
-        Tue, 22 Dec 2026 10:58:50 -0800 (PST)
+        bh=jzve5RSxSYWOVLkooB2FKyxd2zSGH2+SVHsAzHW2efQ=;
+        b=19FQFkhKGm9WQe0ZTgs93K51oDPCImX/Das4+8BUlhpQAF6YibQHw3GUKS+zWq/O4K
+         bIGK/e5HuAD5lzPMucTgP/ccG7W79QN+Iqhr7PRpGo4kNYPUgMZJGZDuMsFzO0QAnAFW
+         rXmUay3MCdc0JCjKvqdDfl/eieOavdkkmWpBuiJzOhjrIWLVmgtlG31f0q70n6nN2vYw
+         TGu8YI0AdCNE2iOLRFqN5l+uXho8u+WI43zWT5n8nXANuT+w5VxmChlZLRO6cr7ZmHNM
+         00IL69em42xSMWXKurOcgFtku31Tpr8duJD8CQoiY0gyyGZBXqQsCZllctQ0CzHEhA9U
+         3PPQ==
+X-Forwarded-Encrypted: i=1; AL+hErE10qn8mUxlRLH1NCoauIzoJ7a8O3+UInT7fkF3kNUtQTQJYg1hx9AuTknb3rcZePWt32MwiauYsro=@lists.infradead.org
+X-Gm-Message-State: AB4q+uG2GMBXTylmNdlYMQKjV6OiYtdODbA3DOutRkuycn8UiHYL720U
+	M3qXvKyNXM47MNND+JXOiFR+So4OuZ1RR8N9PpqRoPTsETnMMko6bvV6
+X-Gm-Gg: AZFdTZe2RBWbJyjItE0bK8uk6hCQAlyYKmFlbXGks+mAvxlc/1ioS/bjBtrC8jTiFQR
+	+j3udfextbMBKeERAc6Q26KSdMt1eai1l4sr6Rs5uJWGIHqvYBOCZN1SGa/rog8iMoJTg7qTv8L
+	uT5LbvkTKYR6A+iR/nayv5+23XhrPNdcT6vmiVMpN9O8ssZjk6otqJvn8mOVcgmQxrb3fmv6y5X
+	mVo/l0d7n7MaAm5UZBLzXZ+SEecwWtvxg2jpqmU6IZe1f8AgnuE0Yr0ssfto+1pjNPDXs7Zw7tp
+	EYkGvH3hMMKbcAIyhpYoy72tl5uKyx0A+ocAn7Ic2ST/4X0kfKKbsnDNdMP0wtQdK2U1uzOJHzY
+	/Vtx7p1W5tNBu+zTr+qyALZd2YIBHN342+nJFbl/tegVUvzSwnwmLYn1Hxi4LdRNMCEbO1ZeeBk
+	sgWnm+LoL5obyu2UA3Fy22UdCjIsm/4UKvyIuckgXYGL7CuSHE0Vibppt2Xcqilx9KYFLMY/dUl
+	9b6yHfsglSHgnnAntQPFil4nQ5zl9RUL6FnJUoS0PB5mfyNfWXjHK5RduE9RipKJnteZpaPLACt
+	jNK8AjPx5D71QhkWJEy8mUzJD0ADo7JKHbTfTgLGEzGaQiX/vQTth1rLBI3CBSM=
+X-Received: by 2002:a17:902:d58b:b0:2ef:e20f:3eeb with SMTP id d9443c01a7336-2f77237b45cmr25451565ad.20.1797966997544;
+        Tue, 22 Dec 2026 11:16:37 -0800 (PST)
 Received: from silicon.doe.home ([197.250.83.30])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33892034c88.9.2026.12.22.10.58.43
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462928c5sm8912724b3a.51.2026.12.22.11.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:58:49 -0800 (PST)
+        Tue, 22 Dec 2026 11:16:36 -0800 (PST)
 From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev,
  linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com,
- lee@kernel.org, Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
-Date: Tue, 22 Dec 2026 21:58:34 +0300
-Message-ID: <IN3scuC5RH2QPvucIgh6UQ@gmail.com>
-In-Reply-To: <sashiko-outbox-283386@kernel.org>
+ lee@kernel.org
+Subject: Re: [PATCH v2 5/6] ARM: dts: zte: Declare nodes to enable the board's dwc2
+ controller
+Date: Tue, 22 Dec 2026 22:16:10 +0300
+Message-ID: <PD7XRT92Qfu6e5sfX04GfQ@gmail.com>
+In-Reply-To: <sashiko-outbox-283381@kernel.org>
 References: <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
- <20261222-zx29usb-v2-3-24b72874c3e5@gmail.com>
- <sashiko-outbox-283386@kernel.org>
+ <20261222-zx29usb-v2-5-24b72874c3e5@gmail.com>
+ <sashiko-outbox-283381@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_105851_379712_0AA8A1D9 
-X-CRM114-Status: GOOD (  19.49  )
+X-CRM114-CacheID: sfid-20261222_111638_943465_C941232F 
+X-CRM114-Status: GOOD (  15.13  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,7 +102,7 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============1352297835412911366=="
+Content-Type: multipart/mixed; boundary="===============5732692269341434491=="
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
@@ -111,98 +111,88 @@ X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1352297835412911366==
-Content-Type: multipart/signed; boundary="nextPartZU39k-pNRc-TbPaq6fIheQ";
+--===============5732692269341434491==
+Content-Type: multipart/signed; boundary="nextPartgitm1HOIRTqRcTwntn8BrA";
  micalg="pgp-sha256"; protocol="application/pgp-signature"
 
---nextPartZU39k-pNRc-TbPaq6fIheQ
+--nextPartgitm1HOIRTqRcTwntn8BrA
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
 From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Subject:  Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
-Date: Tue, 22 Dec 2026 21:58:34 +0300
-Message-ID: <IN3scuC5RH2QPvucIgh6UQ@gmail.com>
-In-Reply-To: <sashiko-outbox-283386@kernel.org>
+Date: Tue, 22 Dec 2026 22:16:10 +0300
+Message-ID: <PD7XRT92Qfu6e5sfX04GfQ@gmail.com>
+In-Reply-To: <sashiko-outbox-283381@kernel.org>
 MIME-Version: 1.0
 
-Am Dienstag, 22. Dezember 2026, 01:11:02 Ostafrikanische Zeit schrieb sashiko-
+Am Dienstag, 22. Dezember 2026, 01:01:50 Ostafrikanische Zeit schrieb sashiko-
 bot@kernel.org:
 
 > [Severity: Low]
-> Is the dev field in struct zx29_pm_domain needed?  zx29_pd_probe() assigns
-> it, but nothing reads it because zx29_pd_on() and zx29_pd_off() log through
-> &domain->dev instead.
-
-Ack, I forgot to remove that when I removed the custom devlink
-
-> [Severity: High]
-> Can unbinding the driver or unloading the module while a consumer is
-> attached cause a use-after-free on zx29_pd?
-
-As mentioned in the patch node, this is a known problem pending a fix in the 
-mfd core.
-
-If I temporarily let this pmdomain driver bind to the zte,zx297520v3-socsys 
-compatible directly until the Ethernet-related reset driver is added, the 
-issue goes away for now. It will come back again when I add a reset driver (or 
-anything else in the grab bag of registers that socsys is).
-
-> [Severity: Medium]
-> Can registering the provider on dev->parent->of_node without
-> GENPD_FLAG_NO_STAY_ON leave genpd->stay_on permanently true?
+> Should usb@1500000 include a SoC-specific compatible (such as
+> "zte,zx297520v3-usb") before the generic "snps,dwc2" fallback?
 > 
-> When this driver loads as a module after zx297520v3_crm has bound to socsys,
-> socsys had no sync_state callback at probe time, so state_synced was never
-> created and sync_state was never queued.  of_genpd_add_provider_onecell()
-> only writes dev->driver->sync_state via dev_set_drv_sync_state().
-> 
-> If the domain was powered on at probe time and no consumer of socsys probes
-> afterward, of_genpd_sync_state() never runs and genpd_power_off() keeps
-> returning early because genpd->stay_on stays true.  The same happens after a
-> child unbind and rebind once socsys has already synced state.
-> 
-> In addition, dev_set_drv_sync_state() performs an unlocked write to
-> zx297520v3_crm.driver.sync_state, which is shared across sibling CRM
-> instances.  Setting GENPD_FLAG_NO_STAY_ON or handling sync_state in the
-> parent MFD driver would avoid sticking stay_on.
-To be honest I don't fully understand what Sashiko is saying here. It seems 
-that with some probe orders, power domains will remain enabled even if no 
-consumer gets activated.
+> Per Documentation/devicetree/bindings/writing-bindings.rst, SoC devices
+> should use a SoC-specific compatible before any fallback.  With only
+> "snps,dwc2", future kernels cannot match zx297520v3-specific quirks in
+> dwc2_of_match_table without breaking DTB backwards compatibility.
 
-The GENPD_FLAG_NO_STAY_ON description doesn't sound like I want the flag, 
-although I can't think of anything that would break either.
+I have no particular opinion either way. Having a zte,zx297520v3-usb 
+compatible for quirks possibly discovered in the future sounds like a 
+reasonable precaution.
 
---nextPartZU39k-pNRc-TbPaq6fIheQ
+Is the DTB backwards compatiblity concern true though? An old DTB that uses 
+only "snps,dwc2" would not get a device specific quirk, but it would work just 
+as well as it does before the hardware quirk was discovered and implemented, 
+right?
+
+I guess Sashiko is right re "writing-bindings.rst".
+> - DO use a SoC-specific compatible for all SoC devices, followed by a
+>   fallback if appropriate. SoC-specific compatibles are also preferred for
+>   the fallbacks.
+
+So I'll put a SoC-specific compatible in place in v3.
+
+> [Severity: Low]
+> Should usb@1500000 carry a phandle label and status = "disabled" here,
+> with enablement and dr_mode = "peripheral" moved to the board dts?
+
+I prefer to not add a phandle and extra enablement until I run across a board 
+that does not have a working USB port or otherwise needs a custom 
+implementation. It'd add extra code without a clear need that can be added 
+later (the DTSI/DTS split and per-board enablement aren't ABI as I understand 
+it). That's not a strong opinion though so I can implement Sashiko's 
+suggestion if maintainers prefer it that way.
+--nextPartgitm1HOIRTqRcTwntn8BrA
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part.
 Content-Transfer-Encoding: 7Bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqyFobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoi/jIQAI94JDlgGmpvqTa6FR/w
-pjfSJ8yO+IC7AZF34ZN3L8PxigGHbOLz0dNTLUPk7ryBeNiC8awBcPY7StEL+QQk
-ND2Yxw/DjAnhk0Uix1fLg1sDro8mhIsSAvC0zUT47e0xRsy+AiDUIIvyAE8FJEF9
-Fv6rWaavEYSi3JuZdC44ZZUrWaw8xGo1DVdV4hknYV16Mo5EpfZC0SeKxERmzQ6I
-cRIUqOzIOznsaCyxokfq+sL8IODW9ImyDEedYVQaDpeAi1+PIzPo2Uao4SmOipmp
-aoT7j5Y+t3iXW75PUHh10DViRdHvYft9mWHSgypNY1Swe1EBY/9V3W6B810Mu82r
-CDpHOhK3zUdqqQg6Xc/2+bfG3cHpuR19Lf95GF0OxqrknDWpxyQqNvWeER4g9ISt
-ykFvVCL0k87CoscAB/Kk9k+rAN5ESax3vg14kyEjoyk60wFtKKr5EegELOJXwAbR
-y2o9boX2d7UxX7a3vAFWLGXrnMcXY9jtxURBkB7B39Imcij/5oMGZ65tOSFx1ayF
-LB5A4SFHYhLUd2IsI0HC3Yz7Hu9l764XZ8+RiVlR/TKz20X4TXfi/F8lSWbK2JSa
-hABGVsQOUtVSsI9UhUUDCUa3hOUIdr9wM8JBRnDopiPr5RFLpPnm/eN8ItGKNKWt
-JnOPZ3mMYN6oLI59ANv8ytHk
-=0dMM
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqzHobFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoi4TsQAJgyRPyVAK4AmpH0l+4E
+RRBsnpPxGQEyA1+iUEmUDfSd8lYXIF8Lzsvc4sARO0dXPZ8IgTNtEVwMGnJt0EHd
+jJAtAtvF4P/sLOI6Ba2JtFjzy4WBi24u5cxCPTS4j7qVZ+sc94joT6ifxLt6X/+p
+Lv+PMsCFuEP0Ad0+X45bB12vTlW2JK2vvEBjfExUoXPTyI7HrTVakqesDDT18DaH
+POFRe7KP1vcrGTlowt0xo8DuNvHm4vZqsNdFVE/KopTs8ztXVrtPWt9n7AER4oJ8
+R2uooS5fktzYJZEzKsbsrKrebceYGfqAYdJGeVWcAaFGHE0GjcVbKZPnWJAA6t27
+7g5lZAmN4KzdKO9nJOEcYBSimMq6DsmAhKHo32msy9WI7aQ7gZtWPXNm2k7w8GCZ
+MO5cSlypDJOaNPRufpbA1cfLX2ttiZ4K0q+H19SjU1XbiiWlNickfM+HtqLCI4Ms
+q15hVka6ZgU81gLInHQoRDlR/Svbh4XsGrLi0ts6NzKwc62VwjBrT9B3qi4T4zzk
+o8NCZyvdzHRIw4J+DF2/K6J+IRbDR1BPFDRVoE1DQ7wp4eOSQyt76rpoBCQy9FLo
+1VvScFD+gWfoQDe769HndOg8PnZziU/NMx+x1uc8KkzZAXNI49MRkz79AAfwl6Na
+MmT2+VRACVplZinFgjtMNbyO
+=hMba
 -----END PGP SIGNATURE-----
 
---nextPartZU39k-pNRc-TbPaq6fIheQ--
+--nextPartgitm1HOIRTqRcTwntn8BrA--
 
 
 
 
 
---===============1352297835412911366==
+--===============5732692269341434491==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -213,7 +203,7 @@ linux-phy mailing list
 linux-phy@lists.infradead.org
 https://lists.infradead.org/mailman/listinfo/linux-phy
 
---===============1352297835412911366==--
+--===============5732692269341434491==--
 
 
 
