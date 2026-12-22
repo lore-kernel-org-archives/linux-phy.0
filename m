@@ -2,76 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7C3606A333
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 01:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF90606A31A
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 02:08:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BWR7aZ0m;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=des3WaaO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z752wj9w;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrXonLv8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YEWAY6MOCuTYGoHU22xPVEowDwD2xMaC2AjycxhTqb0=; b=BWR7aZ0m/YNy1kghF9x3AJy4aj
-	hYgFv8b3Pv59lmiJ5LQvFlRBj18aHquV4RvLcA/oDFsp5Us8kZf6ouoKF8XAlEL1+glZL32dhvrMo
-	iDsydfOqsyzWbu8wz4WcXh7EpCab9d/dO5muqlQzo5EJ+V0JruV+U1SYgzEyjLVjUxlA1TycpM9Tl
-	9BqJtp6nPkQ34Ha2jZqgiTPibyTAYMgB8p1jsnbu4p7LsBhfyBx13J9VQueZMPqNvZxay3HB6xj7w
-	RS1VvtziXTF3npJregJBM1U9AvF52/RQ/gC8EHnBqgFngamvx7gpi46lBXnwoORXbC3e1qqV1ErUG
-	5kQIE6JQ==;
+	bh=HR1dXr/FefVVQo5atVK1/xToRfAbPO7yqrHg6oU0z4c=; b=Z752wj9weZV7au3GFkZTphcvun
+	fseO04FTZ4W6HF6f1eqCJSxVpoJpzh883x9yU7kzUGZsVbHmj8tGIDjv94CnpIOpQP8kH6uEOo+64
+	A4wNNOAr6ezi7RQl9UlD/iDnVm9RbPuesZ1ZgHuQy6C32g2bzPL11cSbzze50xYjd/F1+sFXM9qW/
+	QC2v/JUUG2MAl4xSrMp5V3mEBWh2isq+J20N6YmL9S1NH3CpNzc60HYzUURJEx3AmB2IL9dREwoC5
+	rfx9MtW1En0YRVkj4D6Epi/8uM/cGcZL/I+UxSnqCO0NtjEj+IgoSfKUho122EIGyznlJ38NCjOo2
+	YMRY9JLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfp66-00000009RsB-2fxz;
-	Tue, 22 Dec 2026 01:55:26 +0000
-Received: from mx.nabladev.com ([178.251.229.89])
+	id 1xfpJB-00000009Tnm-1xK1;
+	Tue, 22 Dec 2026 02:08:57 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfp63-00000009RrC-2R2h;
-	Tue, 22 Dec 2026 01:55:25 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A3715111E77;
-	Tue, 22 Dec 2026 02:55:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797904520; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=v54AY1WostrnG6q77/nhGPoVii2OIu1271Yc4QYZgOw=;
-	b=des3WaaO0kVVYHCNZYVyXc+dsNU7FWBgs1ElLRvawIzs6TKFVf+EyiDLDxNnFkG0GBAJwF
-	xPHeixQ1pLsg/0suqkalfFW8P06zUs8TCEPBAmta1bJVHBu56hm6bZYvCAURPeik5dl6He
-	3GHrmygG2cqKWDCuwipd3Of6J89ts6JBvbS11COgkbTd/ettQ9zKBzCteWioYS7b1pbRcU
-	v0zVp1K39APWYUGIhIz+x95eaGt6UEa4lfFt4JVmZDcj6DhUdcfhNFM0vupc4Vaek5zxrz
-	WRwevuEpSM0GBZ4zK/DRP+BRsT3yy0nZ/Zws2b/1Vjin+FgB2kvXOX7l+rztUQ==
-From: Marek Vasut <marex@nabladev.com>
-To: linux-phy@lists.infradead.org
-Cc: Pankaj Dev <pankaj.dev@st.com>,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Rahul Kumar <rahul.kumar05@st.com>,
-	Christian Bruel <christian.bruel@foss.st.com>,
-	Marek Vasut <marex@nabladev.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Rob Herring <robh@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	devicetree@vger.kernel.org,
-	kernel@dh-electronics.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: [PATCH v8] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
-Date: Tue, 22 Dec 2026 02:54:44 +0100
-Message-ID: <20261222015515.258218-1-marex@nabladev.com>
-X-Mailer: git-send-email 2.53.0
+	id 1xfpJ9-00000009TnD-2D6z
+	for linux-phy@lists.infradead.org;
+	Tue, 22 Dec 2026 02:08:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 01C2840E55;
+	Tue, 22 Dec 2026 02:08:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A901F000D9;
+	Tue, 22 Dec 2026 02:08:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797905334;
+	bh=P8ojJjMuwkfLIg4Rp2dQbJNIL0OJSdTDCe62R6+6Phc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LrXonLv8NQrJ3lmqLWfbO6IYlJKxCFLX7WrJMYQJY2c+nPmbsIWAPk7sWWudC2ENZ
+	 /sMWGlD77UU+hNHmhdCtEi7ANYhg/qzH0IIkuhhx0lU90Ig7cfWlP8MfoYaHGQSNSy
+	 qBwm/Ls/Pbn5Hg9EIOfAh4HJAGfkLt1CMDNIKJvBBhrUxwPKJWsDiWBBI2lElgUwWQ
+	 1fYihwd1rIV9hg3iMkKJvLoK43DRjSvcPgjQ3xDd+4VP+ZcfcGo/zwWa2ySe3Fhufc
+	 RMZGDG2odkrLHSj/jkwq7ty4xG6GtHAfgF2U1Fz+IkyYP8j+p9KGnEi93oYAzH7Nj/
+	 e6jvlcDDNUsdw==
+Message-ID: <sashiko-outbox-283614@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
+ PHY
+To: "Marek Vasut" <marex@nabladev.com>, linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261222015515.258218-1-marex@nabladev.com>
+References: <20261222015515.258218-1-marex@nabladev.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_175524_000821_0F0EE9BE 
-X-CRM114-Status: GOOD (  26.11  )
-X-Spam-Score: -2.1 (--)
+Date: Tue, 22 Dec 2026 02:08:49 +0000
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,542 +64,146 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Pankaj Dev <pankaj.dev@st.com>
-
-Add USB2 PHY driver for STM32MP25 USB2 controllers, which includes the
-USB2.0 host-only controller and USB 2.0 part of the DWC3 controller.
-Two such PHYs in total are present in STM32MP25 SoC, they both are
-slightly different, therefore they use different compatible string
-to discern them.
-
-Reviewed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Signed-off-by: Pankaj Dev <pankaj.dev@st.com>
-Co-developed-by: Rahul Kumar <rahul.kumar05@st.com>
-Signed-off-by: Rahul Kumar <rahul.kumar05@st.com>
-Co-developed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Co-developed-by: Christian Bruel <christian.bruel@foss.st.com>
-Signed-off-by: Christian Bruel <christian.bruel@foss.st.com>
-Co-developed-by: Marek Vasut <marex@nabladev.com>
-Signed-off-by: Marek Vasut <marex@nabladev.com>
----
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Christian Bruel <christian.bruel@foss.st.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Pankaj Dev <pankaj.dev@st.com>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: Rahul Kumar <rahul.kumar05@st.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Rosen Penev <rosenp@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>
-Cc: devicetree@vger.kernel.org
-Cc: kernel@dh-electronics.com
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-phy@lists.infradead.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
----
-V2: - Fix up Sob/Cdb lines
-    - Operate PHY as a syscon subnode
-V3: - Update copyright years
-    - Register two sets of clock, one 480 MHz PLL and one CMN
-    - Split PHY ops per PHY, since the PHY2 does not have set mode ops
-    - Fix up Sob/Cdb lines further
-V4: - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
-      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
-V5: Cache both PHY mode and submode
-V6: - Rebase on next-20261211
-    - Add RB/TB from Fabrice
-    - Add TB from Dario
-V7: - Depend on RESET_CONTROLLER
-    - Select MFD_SYSCON
-    - Add phy_lock mutex around init and exit calls, turn en_refcnt into integer
-    - Add error unwinding into init and exit calls
-    - Update bit handling in stm32_usb2phy_set_mode()
-    - Reorder probe function, register PHY last, validate match data
-    - Drop sleep ops
-V8: - Drop is_init
-    - Mask SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL
-    - Rename clk...48m to clk...480m
-    - Switch locking from guard to explicit mutex_*()
-    - Depend on HAS_IOMEM
----
- drivers/phy/st/Kconfig             |  13 +
- drivers/phy/st/Makefile            |   1 +
- drivers/phy/st/phy-stm32-usb2phy.c | 412 +++++++++++++++++++++++++++++
- 3 files changed, 426 insertions(+)
- create mode 100644 drivers/phy/st/phy-stm32-usb2phy.c
-
-diff --git a/drivers/phy/st/Kconfig b/drivers/phy/st/Kconfig
-index 49206185e5633..3a2b7fd2412cd 100644
---- a/drivers/phy/st/Kconfig
-+++ b/drivers/phy/st/Kconfig
-@@ -58,3 +58,16 @@ config PHY_STM32_USBPHYC
- 	  used by an HS USB Host controller, and the second one is shared
- 	  between an HS USB OTG controller and an HS USB Host controller,
- 	  selected by a USB switch.
-+
-+config PHY_STM32_USB2PHY
-+	tristate "STMicroelectronics STM32MP25 USB2.0 PHY Controller driver"
-+	depends on ARCH_STM32 || COMPILE_TEST
-+	depends on COMMON_CLK
-+	depends on HAS_IOMEM
-+	depends on RESET_CONTROLLER
-+	select GENERIC_PHY
-+	select MFD_SYSCON
-+	help
-+	  Enable this to support the High-Speed USB 2.0 transceivers that are
-+	  part of the STMicroelectronics STM32MP25 SoCs. The PHY itself is a
-+	  Synopsys FEMTO-PHY.
-diff --git a/drivers/phy/st/Makefile b/drivers/phy/st/Makefile
-index cb80e954ea9f0..4945df5ed78a8 100644
---- a/drivers/phy/st/Makefile
-+++ b/drivers/phy/st/Makefile
-@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_ST_SPEAR1340_MIPHY)	+= phy-spear1340-miphy.o
- obj-$(CONFIG_PHY_STIH407_USB)		+= phy-stih407-usb.o
- obj-$(CONFIG_PHY_STM32_COMBOPHY)	+= phy-stm32-combophy.o
- obj-$(CONFIG_PHY_STM32_USBPHYC) 	+= phy-stm32-usbphyc.o
-+obj-$(CONFIG_PHY_STM32_USB2PHY) 	+= phy-stm32-usb2phy.o
-diff --git a/drivers/phy/st/phy-stm32-usb2phy.c b/drivers/phy/st/phy-stm32-usb2phy.c
-new file mode 100644
-index 0000000000000..4e47d19a63d34
---- /dev/null
-+++ b/drivers/phy/st/phy-stm32-usb2phy.c
-@@ -0,0 +1,412 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * STMicroelectronics STM32 USB2 PHY Controller driver
-+ * Currently Only supported for STM32MP25
-+ *
-+ * Copyright (C) 2022-2026 STMicroelectronics
-+ * Author(s): Pankaj Dev <pankaj.dev@st.com>.
-+ */
-+#include <linux/bitfield.h>
-+#include <linux/clk-provider.h>
-+#include <linux/clk.h>
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_platform.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/reset.h>
-+#include <linux/usb/role.h>
-+
-+#define SYSCFG_USB2PHY2CR_USB2PHY2CMN		BIT(2)
-+#define SYSCFG_USB2PHY2CR_VBUSVALID		BIT(4)
-+#define SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL		BIT(5)
-+#define SYSCFG_USB2PHY2CR_VBUSVLDEXT		BIT(6)
-+
-+#define USBH_NUM_CLK				2
-+
-+struct stm32_usb2phy {
-+	struct phy				*phy;
-+	struct regmap				*regmap;
-+	struct device				*dev;
-+	struct reset_control			*rstc;
-+	struct clk				*phyref;
-+	struct regulator			*vdd33;
-+	const struct stm32mp2_usb2phy_hw_data	*hw_data;
-+	/* Synchronize en_refcnt */
-+	struct mutex				phy_lock;
-+	enum phy_mode				mode;
-+	unsigned int				en_refcnt;
-+	int					submode;
-+	u32					cr_offset;
-+	struct clk_hw				clkpll_hw;
-+	struct clk_hw				clkcmn_hw;
-+	/* Must be last */
-+	struct clk_hw_onecell_data		onecell;
-+};
-+
-+struct stm32mp2_usb2phy_hw_data {
-+	u32			phyrefsel_mask;
-+	const struct phy_ops	*phy_ops;
-+};
-+
-+static int stm32_usb2phy_enable(struct stm32_usb2phy *phy_dev)
-+{
-+	const struct stm32mp2_usb2phy_hw_data *phy_data = phy_dev->hw_data;
-+	unsigned int refsel;
-+	unsigned long rate;
-+	int ret;
-+
-+	mutex_lock(&phy_dev->phy_lock);
-+
-+	/* Check if a phy is already init or clkpll in use */
-+	phy_dev->en_refcnt++;
-+	if (phy_dev->en_refcnt > 1) {
-+		mutex_unlock(&phy_dev->phy_lock);
-+		return 0;
-+	}
-+
-+	rate = clk_get_rate(phy_dev->phyref);
-+	if (rate == 19200000) {
-+		refsel = 0;
-+	} else if (rate == 20000000) {
-+		refsel = 1;
-+	} else if (rate == 24000000) {
-+		refsel = 2;
-+	} else {
-+		ret = -EINVAL;
-+		goto error_refcnt;
-+	}
-+
-+	ret = regmap_update_bits(phy_dev->regmap,
-+				 phy_dev->cr_offset,
-+				 phy_data->phyrefsel_mask,
-+				 field_prep(phy_data->phyrefsel_mask, refsel));
-+	if (ret)
-+		goto error_refcnt;
-+
-+	ret = regulator_enable(phy_dev->vdd33);
-+	if (ret)
-+		goto error_refcnt;
-+
-+	ret = clk_prepare_enable(phy_dev->phyref);
-+	if (ret)
-+		goto error_regdis;
-+
-+	ret = reset_control_reset(phy_dev->rstc);
-+	if (ret)
-+		goto error_clkdis;
-+
-+	mutex_unlock(&phy_dev->phy_lock);
-+
-+	return 0;
-+
-+error_clkdis:
-+	clk_disable_unprepare(phy_dev->phyref);
-+error_regdis:
-+	regulator_disable(phy_dev->vdd33);
-+error_refcnt:
-+	phy_dev->en_refcnt--;
-+	mutex_unlock(&phy_dev->phy_lock);
-+
-+	return ret;
-+}
-+
-+static int stm32_usb2phy_disable(struct stm32_usb2phy *phy_dev)
-+{
-+	int ret;
-+
-+	mutex_lock(&phy_dev->phy_lock);
-+
-+	/* Enable count underflow */
-+	if (!phy_dev->en_refcnt) {
-+		mutex_unlock(&phy_dev->phy_lock);
-+		return -EINVAL;
-+	}
-+
-+	/* Check if a phy is still init or clkpll in use */
-+	phy_dev->en_refcnt--;
-+	if (phy_dev->en_refcnt) {
-+		mutex_unlock(&phy_dev->phy_lock);
-+		return 0;
-+	}
-+
-+	ret = reset_control_assert(phy_dev->rstc);
-+	if (ret)
-+		goto error_refcnt;
-+
-+	clk_disable_unprepare(phy_dev->phyref);
-+
-+	ret = regulator_disable(phy_dev->vdd33);
-+	if (ret)
-+		goto error_reg;
-+
-+	mutex_unlock(&phy_dev->phy_lock);
-+
-+	return 0;
-+
-+error_reg:
-+	clk_prepare_enable(phy_dev->phyref);
-+	reset_control_deassert(phy_dev->rstc);
-+error_refcnt:
-+	phy_dev->en_refcnt++;
-+	mutex_unlock(&phy_dev->phy_lock);
-+
-+	return ret;
-+}
-+
-+static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
-+{
-+	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
-+	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
-+		   SYSCFG_USB2PHY2CR_VBUSVALID |
-+		   SYSCFG_USB2PHY2CR_VBUSVLDEXT |
-+		   SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
-+	u32 val;
-+	int ret;
-+
-+	if (mode == PHY_MODE_USB_HOST) {
-+		val = SYSCFG_USB2PHY2CR_VBUSVALID;
-+	} else if (mode == PHY_MODE_USB_DEVICE) {
-+		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
-+		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL |
-+		      SYSCFG_USB2PHY2CR_VBUSVLDEXT;
-+	} else {
-+		return -EINVAL;
-+	}
-+
-+	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
-+	if (ret)
-+		return ret;
-+
-+	phy_dev->mode = mode;
-+	phy_dev->submode = submode;
-+
-+	return 0;
-+}
-+
-+static int stm32_usb2phy1_init(struct phy *phy)
-+{
-+	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
-+
-+	return stm32_usb2phy_enable(phy_dev);
-+}
-+
-+static int stm32_usb2phy2_init(struct phy *phy)
-+{
-+	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
-+	int ret;
-+
-+	ret = stm32_usb2phy_enable(phy_dev);
-+	if (ret)
-+		return ret;
-+
-+	if (phy_dev->mode != PHY_MODE_INVALID) {
-+		ret = stm32_usb2phy_set_mode(phy, phy_dev->mode, phy_dev->submode);
-+		if (ret) {
-+			stm32_usb2phy_disable(phy_dev);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int stm32_usb2phy_exit(struct phy *phy)
-+{
-+	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
-+
-+	return stm32_usb2phy_disable(phy_dev);
-+}
-+
-+static const struct phy_ops stm32_usb2phy1_data = {
-+	.init = stm32_usb2phy1_init,
-+	.exit = stm32_usb2phy_exit,
-+	.owner = THIS_MODULE,
-+};
-+
-+static const struct phy_ops stm32_usb2phy2_data = {
-+	.init = stm32_usb2phy2_init,
-+	.exit = stm32_usb2phy_exit,
-+	.set_mode = stm32_usb2phy_set_mode,
-+	.owner = THIS_MODULE,
-+};
-+
-+static int stm32_usb2phy_clkpll_prepare(struct clk_hw *hw)
-+{
-+	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
-+						     clkpll_hw);
-+
-+	return stm32_usb2phy_enable(phy_dev);
-+}
-+
-+static void stm32_usb2phy_clkpll_unprepare(struct clk_hw *hw)
-+{
-+	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
-+						     clkpll_hw);
-+
-+	stm32_usb2phy_disable(phy_dev);
-+}
-+
-+static unsigned long stm32_usb2phy_clkpll_recalc_rate(struct clk_hw *hw,
-+						      unsigned long parent_rate)
-+{
-+	return 480000000;
-+}
-+
-+static const struct clk_ops stm32_usb2phy_clkpll_ops = {
-+	.prepare = stm32_usb2phy_clkpll_prepare,
-+	.unprepare = stm32_usb2phy_clkpll_unprepare,
-+	.recalc_rate = stm32_usb2phy_clkpll_recalc_rate,
-+};
-+
-+static int stm32_usb2phy_clkcmn_prepare(struct clk_hw *hw)
-+{
-+	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
-+						     clkcmn_hw);
-+
-+	return regmap_clear_bits(phy_dev->regmap, phy_dev->cr_offset,
-+				 SYSCFG_USB2PHY2CR_USB2PHY2CMN);
-+}
-+
-+static void stm32_usb2phy_clkcmn_unprepare(struct clk_hw *hw)
-+{
-+	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
-+						     clkcmn_hw);
-+
-+	regmap_set_bits(phy_dev->regmap, phy_dev->cr_offset,
-+			SYSCFG_USB2PHY2CR_USB2PHY2CMN);
-+}
-+
-+static const struct clk_ops stm32_usb2phy_clkcmn_ops = {
-+	.prepare = stm32_usb2phy_clkcmn_prepare,
-+	.unprepare = stm32_usb2phy_clkcmn_unprepare,
-+};
-+
-+static int stm32_usb2phy_probe(struct platform_device *pdev)
-+{
-+	struct phy_provider *phy_provider;
-+	struct device *dev = &pdev->dev;
-+	struct stm32_usb2phy *phy_dev;
-+	char *pllname, *cmnname;
-+	const __be32 *offset;
-+	struct phy *phy;
-+	int ret;
-+
-+	if (!dev->of_node)
-+		return -EINVAL;
-+
-+	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
-+	if (!phy_dev)
-+		return -ENOMEM;
-+
-+	phy_dev->dev = dev;
-+	phy_dev->submode = USB_ROLE_NONE;
-+	phy_dev->hw_data = device_get_match_data(dev);
-+	if (!phy_dev->hw_data)
-+		return -EINVAL;
-+
-+	dev_set_drvdata(dev, phy_dev);
-+	mutex_init(&phy_dev->phy_lock);
-+
-+	phy_dev->rstc = devm_reset_control_get(dev, NULL);
-+	if (IS_ERR(phy_dev->rstc))
-+		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
-+
-+	phy_dev->phyref = devm_clk_get(dev, NULL);
-+	if (IS_ERR(phy_dev->phyref))
-+		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
-+
-+	phy_dev->vdd33 = devm_regulator_get(dev, "vdd33");
-+	if (IS_ERR(phy_dev->vdd33))
-+		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
-+
-+	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
-+	if (IS_ERR(phy_dev->regmap))
-+		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
-+
-+	offset = of_get_address(dev->of_node, 0, NULL, NULL);
-+	if (!offset)
-+		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
-+
-+	phy_dev->cr_offset = be32_to_cpu(*offset);
-+
-+	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
-+	if (IS_ERR(phy))
-+		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
-+
-+	phy_dev->phy = phy;
-+	phy_set_drvdata(phy, phy_dev);
-+
-+	pllname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_480m",
-+				 of_node_full_name(dev->of_node));
-+	if (!pllname)
-+		return -ENOMEM;
-+
-+	cmnname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_cmn",
-+				 of_node_full_name(dev->of_node));
-+	if (!cmnname)
-+		return -ENOMEM;
-+
-+	phy_dev->onecell.num = USBH_NUM_CLK;
-+	phy_dev->onecell.hws[0] = &phy_dev->clkpll_hw;
-+	phy_dev->onecell.hws[1] = &phy_dev->clkcmn_hw;
-+
-+	phy_dev->clkpll_hw.init = CLK_HW_INIT_NO_PARENT(pllname, &stm32_usb2phy_clkpll_ops, 0);
-+	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkpll_hw);
-+	if (ret)
-+		return dev_err_probe(phy_dev->dev, ret, "Failed to register PLL clock\n");
-+
-+	phy_dev->clkcmn_hw.init = CLK_HW_INIT_HW(cmnname, &phy_dev->clkpll_hw,
-+						 &stm32_usb2phy_clkcmn_ops, 0);
-+	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkcmn_hw);
-+	if (ret)
-+		return dev_err_probe(phy_dev->dev, ret, "Failed to register CMN clock\n");
-+
-+	ret = devm_of_clk_add_hw_provider(phy_dev->dev, of_clk_hw_onecell_get, &phy_dev->onecell);
-+	if (ret)
-+		return dev_err_probe(phy_dev->dev, ret, "Failed to add clock provider\n");
-+
-+	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-+	if (IS_ERR(phy_provider))
-+		return PTR_ERR(phy_provider);
-+
-+	return 0;
-+}
-+
-+/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 Host controller */
-+static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy1_hwdata = {
-+	.phyrefsel_mask = GENMASK(6, 4),
-+	.phy_ops = &stm32_usb2phy1_data,
-+};
-+
-+/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 part of DWC3 controller */
-+static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy2_hwdata = {
-+	.phyrefsel_mask = GENMASK(14, 12),
-+	.phy_ops = &stm32_usb2phy2_data,
-+};
-+
-+static const struct of_device_id stm32_usb2phy_of_match[] = {
-+	{ .compatible = "st,stm32mp25-usb2phy1", .data = &stm32mp25_usb2phy1_hwdata },
-+	{ .compatible = "st,stm32mp25-usb2phy2", .data = &stm32mp25_usb2phy2_hwdata },
-+	{ /* sentinel */ },
-+};
-+MODULE_DEVICE_TABLE(of, stm32_usb2phy_of_match);
-+
-+static struct platform_driver stm32_usb2phy_driver = {
-+	.probe = stm32_usb2phy_probe,
-+	.driver = {
-+		.name = "stm32-usb2phy",
-+		.of_match_table = stm32_usb2phy_of_match,
-+	}
-+};
-+
-+module_platform_driver(stm32_usb2phy_driver);
-+
-+MODULE_AUTHOR("Pankaj Dev <pankaj.dev@st.com>");
-+MODULE_DESCRIPTION("STMicroelectronics Generic USB2PHY driver for stm32");
-+MODULE_LICENSE("GPL");
--- 
-2.53.0
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+NiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBwaHk6IHN0bTMyOiB1bnN1
+cHBvcnRlZCByZXNldF9jb250cm9sX3Jlc2V0KCkgYW5kIG1pc3NpbmcgcmVzZXQKICBhc3NlcnQK
+LSBbSGlnaF0gcGh5OiBzdG0zMjogQUItQkEgZGVhZGxvY2sgYmV0d2VlbiBwaHlfbG9jayBhbmQg
+Q0NGCiAgcHJlcGFyZV9sb2NrCi0gW01lZGl1bV0gcGh5OiBzdG0zMjogYnJva2VuIHJvbGxiYWNr
+IGFuZCByZWZjb3VudCBsZWFrIGluCiAgc3RtMzJfdXNiMnBoeV9kaXNhYmxlKCkKLSBbTG93XSBw
+aHk6IHN0bTMyOiB1bmNvb3JkaW5hdGVkIFVTQjJQSFkyQ01OIHdyaXRlcyBpbiBzZXRfbW9kZSgp
+IGFuZAogIGNsa2NtbgotIFtMb3ddIHBoeTogc3RtMzI6IG9mX25vZGVfZnVsbF9uYW1lKCkgdXNl
+ZCBvbiBvd24gRFQgbm9kZSBpbgogIHN0bTMyX3VzYjJwaHlfcHJvYmUoKQotIFtMb3ddIHBoeTog
+c3RtMzI6IGRlYWQgd3JpdGUtb25seSBzdWJtb2RlIGZpZWxkIGFuZCB1bnVzZWQgdXNiL3JvbGUu
+aAogIGluY2x1ZGUKLS0KCmNvbW1pdCAzOTM1YThjOWVmYjFiMWY5NmM1M2YzMjAyYzZmOGRlNDM0
+MjBjZGE5CkF1dGhvcjogUGFua2FqIERldiA8cGFua2FqLmRldkBzdC5jb20+CgpwaHk6IHN0bTMy
+OiBBZGQgc3VwcG9ydCBmb3IgU1QgU1RNMzJNUDI1IFVTQjItRkVNVE8gUEhZCgpUaGlzIGNvbW1p
+dCBhZGRzIGEgZ2VuZXJpYyBQSFkgYW5kIGNsb2NrIHByb3ZpZGVyIGRyaXZlciBmb3IgdGhlIHR3
+bwpVU0IgMi4wIEZFTVRPIFBIWXMgb24gU1RNaWNyb2VsZWN0cm9uaWNzIFNUTTMyTVAyNSBTb0Nz
+LgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9waHkvc3QvcGh5LXN0bTMyLXVzYjJwaHkuYyBiL2Ry
+aXZlcnMvcGh5L3N0L3BoeS1zdG0zMi11c2IycGh5LmMKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+
+IGluZGV4IDAwMDAwMDAwMDAwMDAuLjRlNDdkMTlhNjNkMzQKPiAtLS0gL2Rldi9udWxsCj4gKysr
+IGIvZHJpdmVycy9waHkvc3QvcGh5LXN0bTMyLXVzYjJwaHkuYwoKWyAuLi4gXQoKPiArc3RydWN0
+IHN0bTMyX3VzYjJwaHkgewo+ICsJc3RydWN0IHBoeQkJCQkqcGh5Owo+ICsJc3RydWN0IHJlZ21h
+cAkJCQkqcmVnbWFwOwo+ICsJc3RydWN0IGRldmljZQkJCQkqZGV2Owo+ICsJc3RydWN0IHJlc2V0
+X2NvbnRyb2wJCQkqcnN0YzsKPiArCXN0cnVjdCBjbGsJCQkJKnBoeXJlZjsKPiArCXN0cnVjdCBy
+ZWd1bGF0b3IJCQkqdmRkMzM7Cj4gKwljb25zdCBzdHJ1Y3Qgc3RtMzJtcDJfdXNiMnBoeV9od19k
+YXRhCSpod19kYXRhOwo+ICsJLyogU3luY2hyb25pemUgZW5fcmVmY250ICovCj4gKwlzdHJ1Y3Qg
+bXV0ZXgJCQkJcGh5X2xvY2s7Cj4gKwllbnVtIHBoeV9tb2RlCQkJCW1vZGU7Cj4gKwl1bnNpZ25l
+ZCBpbnQJCQkJZW5fcmVmY250Owo+ICsJaW50CQkJCQlzdWJtb2RlOwoKW1NldmVyaXR5OiBMb3dd
+CklzIHBoeV9kZXYtPnN1Ym1vZGUgdXNlZCBhbnl3aGVyZT8KCnN0bTMyX3VzYjJwaHlfcHJvYmUo
+KSBpbml0aWFsaXplcyBpdCB0byBVU0JfUk9MRV9OT05FICh0aGUgb25seSB1c2VyIG9mCmxpbnV4
+L3VzYi9yb2xlLmgpIGFuZCBzdG0zMl91c2IycGh5X3NldF9tb2RlKCkgc2F2ZXMgdGhlIHBhcmFt
+ZXRlciwgYnV0Cm5vdGhpbmcgZXZlciBpbnNwZWN0cyBpdC4KClsgLi4uIF0KCj4gKwlyZXQgPSBy
+ZWdtYXBfdXBkYXRlX2JpdHMocGh5X2Rldi0+cmVnbWFwLAo+ICsJCQkJIHBoeV9kZXYtPmNyX29m
+ZnNldCwKPiArCQkJCSBwaHlfZGF0YS0+cGh5cmVmc2VsX21hc2ssCj4gKwkJCQkgZmllbGRfcHJl
+cChwaHlfZGF0YS0+cGh5cmVmc2VsX21hc2ssIHJlZnNlbCkpOwo+ICsJaWYgKHJldCkKPiArCQln
+b3RvIGVycm9yX3JlZmNudDsKPiArCj4gKwlyZXQgPSByZWd1bGF0b3JfZW5hYmxlKHBoeV9kZXYt
+PnZkZDMzKTsKPiArCWlmIChyZXQpCj4gKwkJZ290byBlcnJvcl9yZWZjbnQ7Cj4gKwo+ICsJcmV0
+ID0gY2xrX3ByZXBhcmVfZW5hYmxlKHBoeV9kZXYtPnBoeXJlZik7Cj4gKwlpZiAocmV0KQo+ICsJ
+CWdvdG8gZXJyb3JfcmVnZGlzOwo+ICsKPiArCXJldCA9IHJlc2V0X2NvbnRyb2xfcmVzZXQocGh5
+X2Rldi0+cnN0Yyk7Cj4gKwlpZiAocmV0KQo+ICsJCWdvdG8gZXJyb3JfY2xrZGlzOwoKW1NldmVy
+aXR5OiBIaWdoXQpBcyByZXBvcnRlZCBieSBGYWJyaWNlIEdhc25pZXIgb24gdjYgWzFdLCBkb2Vz
+IHRoaXMgcmVzZXQgaGFuZGxpbmcgYnJlYWsgUEhZCmluaXRpYWxpemF0aW9uIG9uIFNUTTMyTVAy
+NT8KClRoZSBTVE0zMk1QMjUgUkNDIHJlc2V0IGNvbnRyb2xsZXIgKHN0bTMyX3Jlc2V0X29wcyBp
+bgpkcml2ZXJzL2Nsay9zdG0zMi9yZXNldC1zdG0zMi5jKSBvbmx5IGltcGxlbWVudHMgLmFzc2Vy
+dCwgLmRlYXNzZXJ0LCBhbmQKLnN0YXR1cyB3aXRob3V0IGEgLnJlc2V0IGNhbGxiYWNrLCBzbyBy
+ZXNldF9jb250cm9sX3Jlc2V0KCkgdW5jb25kaXRpb25hbGx5CnJldHVybnMgLUVOT1RTVVBQIGFu
+ZCBmYWlscyBldmVyeSBQSFkgaW5pdCBhbmQgUExMIGNsb2NrIHByZXBhcmUuCgpJbiBhZGRpdGlv
+biwgbmVpdGhlciBzdG0zMl91c2IycGh5X3Byb2JlKCkgbm9yIHN0bTMyX3VzYjJwaHlfZW5hYmxl
+KCkgYXNzZXJ0cwpwaHlfZGV2LT5yc3RjIGJlZm9yZSBwcm9ncmFtbWluZyBwaHlyZWZzZWxfbWFz
+ay4gIFNpbXBseSBzd2l0Y2hpbmcgdG8KcmVzZXRfY29udHJvbF9kZWFzc2VydCgpIHdpdGhvdXQg
+YXNzZXJ0aW5nIHJlc2V0IGZpcnN0IGxlYXZlcyB0aGUgUEhZIG91dCBvZgpyZXNldCB3aGlsZSBj
+aGFuZ2luZyBwaHlyZWZzZWwgYW5kIHNraXBzIHBvd2VyLW9uIHJlc2V0IG9uIGNvbGQgYm9vdCBv
+ciB3YXJtCnJlYm9vdC4KClsgLi4uIF0KCj4gKwlyZXQgPSByZXNldF9jb250cm9sX2Fzc2VydChw
+aHlfZGV2LT5yc3RjKTsKPiArCWlmIChyZXQpCj4gKwkJZ290byBlcnJvcl9yZWZjbnQ7Cj4gKwo+
+ICsJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKHBoeV9kZXYtPnBoeXJlZik7Cj4gKwo+ICsJcmV0ID0g
+cmVndWxhdG9yX2Rpc2FibGUocGh5X2Rldi0+dmRkMzMpOwo+ICsJaWYgKHJldCkKPiArCQlnb3Rv
+IGVycm9yX3JlZzsKPiArCj4gKwltdXRleF91bmxvY2soJnBoeV9kZXYtPnBoeV9sb2NrKTsKPiAr
+Cj4gKwlyZXR1cm4gMDsKPiArCj4gK2Vycm9yX3JlZzoKPiArCWNsa19wcmVwYXJlX2VuYWJsZShw
+aHlfZGV2LT5waHlyZWYpOwo+ICsJcmVzZXRfY29udHJvbF9kZWFzc2VydChwaHlfZGV2LT5yc3Rj
+KTsKPiArZXJyb3JfcmVmY250Ogo+ICsJcGh5X2Rldi0+ZW5fcmVmY250Kys7Cj4gKwltdXRleF91
+bmxvY2soJnBoeV9kZXYtPnBoeV9sb2NrKTsKPiArCj4gKwlyZXR1cm4gcmV0Owo+ICt9CgpbU2V2
+ZXJpdHk6IE1lZGl1bV0KQ2FuIHRoZSByb2xsYmFjayBpbiBzdG0zMl91c2IycGh5X2Rpc2FibGUo
+KSBwZXJtYW5lbnRseSBsZWFrIGVuX3JlZmNudCBvcgp1bmRlcmZsb3cgdGhlIHBoeXJlZiBjbG9j
+ayBjb3VudHM/CgpXaGVuIHJlc2V0X2NvbnRyb2xfYXNzZXJ0KCkgb3IgcmVndWxhdG9yX2Rpc2Fi
+bGUoKSBmYWlscywgcmVzdG9yaW5nIGVuX3JlZmNudApsZWF2ZXMgdGhlIFBIWSBlbmFibGVkIHdo
+aWxlIHZvaWQgY2FsbGVycyBsaWtlIHN0bTMyX3VzYjJwaHlfY2xrcGxsX3VucHJlcGFyZSgpCih3
+aGVyZSBDQ0YgaGFzIGFscmVhZHkgZGVjcmVtZW50ZWQgcHJlcGFyZV9jb3VudCB0byAwKSBvciB0
+aGUgdW5jaGVja2VkIGVycm9yCnBhdGggaW4gc3RtMzJfdXNiMnBoeTJfaW5pdCgpIG5ldmVyIHJl
+dHJ5IGRpc2FibGUsIHBlcm1hbmVudGx5IGxlYWtpbmcKZW5fcmVmY250LCBwaHlyZWYsIGFuZCB2
+ZGQzMy4KCkluIGFkZGl0aW9uLCB0aGUgZXJyb3JfcmVnIHBhdGggaWdub3JlcyB0aGUgcmV0dXJu
+IHZhbHVlcyBvZgpjbGtfcHJlcGFyZV9lbmFibGUoKSBhbmQgcmVzZXRfY29udHJvbF9kZWFzc2Vy
+dCgpIGJlZm9yZSBpbmNyZW1lbnRpbmcKZW5fcmVmY250LiAgSWYgY2xrX3ByZXBhcmVfZW5hYmxl
+KCkgZmFpbHMsIHRoZSBuZXh0IHN0bTMyX3VzYjJwaHlfZGlzYWJsZSgpCmNhbGxzIGNsa19kaXNh
+YmxlX3VucHJlcGFyZSgpIGFnYWluIGFuZCB1bmRlcmZsb3dzIHRoZSBjbG9jayBjb3VudHMuCgpb
+IC4uLiBdCgo+ICtzdGF0aWMgaW50IHN0bTMyX3VzYjJwaHlfY2xrcGxsX3ByZXBhcmUoc3RydWN0
+IGNsa19odyAqaHcpCj4gK3sKPiArCXN0cnVjdCBzdG0zMl91c2IycGh5ICpwaHlfZGV2ID0gY29u
+dGFpbmVyX29mKGh3LCBzdHJ1Y3Qgc3RtMzJfdXNiMnBoeSwKPiArCQkJCQkJICAgICBjbGtwbGxf
+aHcpOwo+ICsKPiArCXJldHVybiBzdG0zMl91c2IycGh5X2VuYWJsZShwaHlfZGV2KTsKPiArfQo+
+ICsKPiArc3RhdGljIHZvaWQgc3RtMzJfdXNiMnBoeV9jbGtwbGxfdW5wcmVwYXJlKHN0cnVjdCBj
+bGtfaHcgKmh3KQo+ICt7Cj4gKwlzdHJ1Y3Qgc3RtMzJfdXNiMnBoeSAqcGh5X2RldiA9IGNvbnRh
+aW5lcl9vZihodywgc3RydWN0IHN0bTMyX3VzYjJwaHksCj4gKwkJCQkJCSAgICAgY2xrcGxsX2h3
+KTsKPiArCj4gKwlzdG0zMl91c2IycGh5X2Rpc2FibGUocGh5X2Rldik7Cj4gK30KCltTZXZlcml0
+eTogSGlnaF0KQ2FuIGNhbGxpbmcgc3RtMzJfdXNiMnBoeV9lbmFibGUoKSBhbmQgc3RtMzJfdXNi
+MnBoeV9kaXNhYmxlKCkgZnJvbSBib3RoIHRoZQpQSFkgb3BzIGFuZCB0aGUgY2xrX29wcyBjYXVz
+ZSBhbiBBQkJBIGRlYWRsb2NrIGJldHdlZW4gcGh5X2xvY2sgYW5kIENDRidzCmdsb2JhbCBwcmVw
+YXJlX2xvY2s/CgpDUFUwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgQ1BVMQotLS0tICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgLS0tLQpsb2NrKCZwaHlfZGV2LT5waHlfbG9jaykK
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxvY2socHJlcGFyZV9sb2NrKQpsb2Nr
+KHByZXBhcmVfbG9jaykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxvY2soJnBo
+eV9kZXYtPnBoeV9sb2NrKQoKICoqKiBERUFETE9DSyAqKioKCkNQVTA6IHBoeV9pbml0KCkgLT4g
+c3RtMzJfdXNiMnBoeV9lbmFibGUoKSAtPiBjbGtfZ2V0X3JhdGUoKQpDUFUxOiBjbGtfcHJlcGFy
+ZSgpIC0+IHN0bTMyX3VzYjJwaHlfY2xrcGxsX3ByZXBhcmUoKSAtPgogICAgICBzdG0zMl91c2Iy
+cGh5X2VuYWJsZSgpCgpzdG0zMl91c2IycGh5X2VuYWJsZSgpIGFuZCBzdG0zMl91c2IycGh5X2Rp
+c2FibGUoKSBjYWxsIGNsa19nZXRfcmF0ZSgpLApjbGtfcHJlcGFyZV9lbmFibGUoKSwgYW5kIGNs
+a19kaXNhYmxlX3VucHJlcGFyZSgpIHdoaWxlIGhvbGRpbmcgcGh5X2xvY2ssCndoaWNoIGFjcXVp
+cmVzIGdsb2JhbCBwcmVwYXJlX2xvY2suICBCZWNhdXNlIHVzYmhfb2hjaSBhbmQgdXNiaF9laGNp
+IGFyZQpzZXBhcmF0ZSBwbGF0Zm9ybSBkZXZpY2VzIHNoYXJpbmcgdXNiMl9waHkxIGFzIGJvdGgg
+YSBQSFkgYW5kIGEgY2xvY2sKcHJvdmlkZXIsIGNvbmN1cnJlbnQgUEhZIGluaXQvZXhpdCBhbmQg
+Y2xvY2sgcHJlcGFyZS91bnByZXBhcmUgY2FuIHdlZGdlIHRoZQpjbG9jayBzdWJzeXN0ZW0uCgpb
+IC4uLiBdCgo+ICtzdGF0aWMgaW50IHN0bTMyX3VzYjJwaHlfY2xrY21uX3ByZXBhcmUoc3RydWN0
+IGNsa19odyAqaHcpCj4gK3sKPiArCXN0cnVjdCBzdG0zMl91c2IycGh5ICpwaHlfZGV2ID0gY29u
+dGFpbmVyX29mKGh3LCBzdHJ1Y3Qgc3RtMzJfdXNiMnBoeSwKPiArCQkJCQkJICAgICBjbGtjbW5f
+aHcpOwo+ICsKPiArCXJldHVybiByZWdtYXBfY2xlYXJfYml0cyhwaHlfZGV2LT5yZWdtYXAsIHBo
+eV9kZXYtPmNyX29mZnNldCwKPiArCQkJCSBTWVNDRkdfVVNCMlBIWTJDUl9VU0IyUEhZMkNNTik7
+Cj4gK30KPiArCj4gK3N0YXRpYyB2b2lkIHN0bTMyX3VzYjJwaHlfY2xrY21uX3VucHJlcGFyZShz
+dHJ1Y3QgY2xrX2h3ICpodykKPiArewo+ICsJc3RydWN0IHN0bTMyX3VzYjJwaHkgKnBoeV9kZXYg
+PSBjb250YWluZXJfb2YoaHcsIHN0cnVjdCBzdG0zMl91c2IycGh5LAo+ICsJCQkJCQkgICAgIGNs
+a2Ntbl9odyk7Cj4gKwo+ICsJcmVnbWFwX3NldF9iaXRzKHBoeV9kZXYtPnJlZ21hcCwgcGh5X2Rl
+di0+Y3Jfb2Zmc2V0LAo+ICsJCQlTWVNDRkdfVVNCMlBIWTJDUl9VU0IyUEhZMkNNTik7Cj4gK30K
+CltTZXZlcml0eTogTG93XQpDYW4gc3RtMzJfdXNiMnBoeV9jbGtjbW5fcHJlcGFyZSgpL3VucHJl
+cGFyZSgpIGFuZCBzdG0zMl91c2IycGh5X3NldF9tb2RlKCkKY2xvYmJlciBlYWNoIG90aGVyJ3Mg
+U1lTQ0ZHX1VTQjJQSFkyQ1JfVVNCMlBIWTJDTU4gYml0PwoKc3RtMzJfdXNiMnBoeV9wcm9iZSgp
+IHJlZ2lzdGVycyBjbGtjbW5faHcgZm9yIGJvdGggc3Qsc3RtMzJtcDI1LXVzYjJwaHkxIGFuZApz
+dCxzdG0zMm1wMjUtdXNiMnBoeTIsIGFuZCBjbGtjbW5fcHJlcGFyZSgpL3VucHJlcGFyZSgpIGNs
+ZWFyIGFuZCBzZXQKU1lTQ0ZHX1VTQjJQSFkyQ1JfVVNCMlBIWTJDTU4gdW5kZXIgQ0NGIHByZXBh
+cmVfbG9jay4gIE9uIHVzYjJwaHkyLApzdG0zMl91c2IycGh5X3NldF9tb2RlKCkgd3JpdGVzIHRo
+ZSBzYW1lIGJpdCB1bmRlciBwaHktPm11dGV4IHdpdGggbm8gc2hhcmVkCmxvY2sgb3Igc3RhdGUg
+Y29vcmRpbmF0aW9uLCBzbyBpbnRlcmxlYXZlZCBjYWxscyBzaWxlbnRseSBvdmVyd3JpdGUgdGhl
+CmhhcmR3YXJlIHN0YXRlLgoKWyAuLi4gXQoKPiArCXBsbG5hbWUgPSBkZXZtX2thc3ByaW50Zihk
+ZXYsIEdGUF9LRVJORUwsICJjbGtfJXNfNDgwbSIsCj4gKwkJCQkgb2Zfbm9kZV9mdWxsX25hbWUo
+ZGV2LT5vZl9ub2RlKSk7Cj4gKwlpZiAoIXBsbG5hbWUpCj4gKwkJcmV0dXJuIC1FTk9NRU07Cj4g
+Kwo+ICsJY21ubmFtZSA9IGRldm1fa2FzcHJpbnRmKGRldiwgR0ZQX0tFUk5FTCwgImNsa18lc19j
+bW4iLAo+ICsJCQkJIG9mX25vZGVfZnVsbF9uYW1lKGRldi0+b2Zfbm9kZSkpOwo+ICsJaWYgKCFj
+bW5uYW1lKQo+ICsJCXJldHVybiAtRU5PTUVNOwoKW1NldmVyaXR5OiBMb3ddClNob3VsZCBkZXZf
+bmFtZShkZXYpIGJlIHVzZWQgaGVyZSBpbnN0ZWFkIG9mIG9mX25vZGVfZnVsbF9uYW1lKCk/CgpE
+ZXZpY2Ugbm9kZSBuYW1lcyBhcmUgbm90IEFCSSBmb3IgaW5kaXZpZHVhbCBkcml2ZXJzIHVubGVz
+cyBkb2N1bWVudGVkIGFzCmNoaWxkIG5vZGVzIGluIHRoZSBEZXZpY2V0cmVlIGJpbmRpbmcsIGFu
+ZCB0d28gc3lzY29ucyB3aXRoIHRoZSBzYW1lIGNoaWxkCm5vZGUgbmFtZSB3b3VsZCBjb2xsaWRl
+IGluIHRoZSBnbG9iYWwgY2xvY2sgbmFtZXNwYWNlLgoKWzFdIGh0dHBzOi8vbG9yZS5rZXJuZWwu
+b3JnL3IvNDU2ZWM1NzYtMDMyMi00ZTRhLWI5YjctYzkyYzg3MzI3NWEyQGZvc3Muc3QuY29tCgot
+LSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIw
+MjYxMjIyMDE1NTE1LjI1ODIxOC0xLW1hcmV4QG5hYmxhZGV2LmNvbT9wYXJ0PTEKCi0tIApsaW51
+eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8v
+bGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXBoeQo=
