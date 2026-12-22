@@ -2,55 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4906960A383F
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 03:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8D5606AE77
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 03:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AI5Qh1cV;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HgU0idpd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i4kJvOEw;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=TXyfla3p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aplisZm4TXD6zT3IZiedENeifx8WIc8a+D0Hm8U7HQ4=; b=AI5Qh1cVr2dblzHqD+V/KOqynl
-	kVMgkqZr0MSvEX8k3SIaXS6/RQ/cm4k/lD0rb8vxzSU27kEvn+BsmTqOc8Z6guF0nwycaYxHQ/H4U
-	AquGORHUDSbd26nBp+mBM3J+1IZa75fCRJJn3c5qqHzRkFmLbMMKFIN2WJpbsdyovEv87bRdav9o/
-	zebkHaTp4v5x4PdFI5nBWPnjOGxCZJt9x5rxgBsnCEhAA70Y4TV7vtP9OMK7fccZZB9CkBSZaDhI8
-	dr02pJiasTnu68TIIAjUiUcBXCLZvQMkcBSDRjvpm+fuaPeWT3JZMST9xtgCgst+Ml8o+AdwP8pbB
-	R+tUiALg==;
+	bh=qVdHusrOXEzUIpmzC7zurE1lfTVy6KGfwjLUoFxc6kg=; b=i4kJvOEwq9acFqhzX/9+2SorNr
+	ZnB/XHF+lAHMufmI1V8ZlU3DahRA3tJBvQpcA65SePD0iMnyaAjpAOkTHYiJKCJHBPc2OuounlQTr
+	YjBlKBFUwc1AlLGpLLncrkqgUieShW83H/Tv5h5PpASwdCyGScc/8PlWi6gJlG+1RFQgVyuC6TOxN
+	DvXQNgIlI1o6JZFOK1Pag4hlllDT6SNb4j10hT6/V4BqNIXPaAGhSFSaEJcuz89fRM6WcKZyKW1zi
+	JQkVQjTA9N+Kk4ioLpVfV3Mubc78Iq2i3IKAy+jmF8tTp3m1ABaR05u7PG4mJa0xGEOdKVd0sI3if
+	WBvR/zBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfr2H-00000009bsu-07p1;
-	Tue, 22 Dec 2026 03:59:37 +0000
-Received: from sender-of-o52.zoho.in ([103.117.158.52])
+	id 1xfr2S-00000009bxQ-0MSz;
+	Tue, 22 Dec 2026 03:59:48 +0000
+Received: from sender-of-o51.zoho.in ([103.117.158.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfr1p-00000009baE-2Ksd;
+	id 1xfr1o-00000009bZ5-3fQL;
 	Tue, 22 Dec 2026 03:59:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797911905; cv=none; 
+ARC-Seal: i=1; a=rsa-sha256; t=1797911897; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=BHSRI6GF/jTsrUKfrvjl5mg8bGv9DL/YvJogD09l3wN+EaAKwrfEsBDtbJyXzKOW79IQ9N50GMxH39bqSkxIykxdkP4Hr7wlrEh7KdCd0JJD8sBo1Gt4ZRvoMySoETEmxLhye8y/KhUOalepT9SHkQRDur1eY/mLkKuq3YejDP8=
+	b=IZzD64Y+bSk02nLuYC6Ah9sNgPhjGDmqJODRZU32U4y5j6B52zzZ1hyjQdm2ASHHUFm/qv6LVdwwCubyoy9wx78PXpwu38yiLV5S8bIlLTvp+ze6pA7mdqz+bp+3+/cC5Ow6HRWnwdYEW4V2xxy6foXd+T0fRTa22cTAVDEtGkE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797911905; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=; 
-	b=UQjmohUgnOB8mym3SlwxMnHMJ8I2WaOrTvpotXKmo+lN6o+kdaLQVuvyJU3WZu1V8u4GUTquUGzgSXIgtL+ftrg9q2oEv2Od/vVJVHNaTbyN4KCZtC5unanOgzhK/xRjVFlqYuBfU9lYAQOLvN2FhCdvH/q9/B26iPpxHNBfX2w=
+	t=1797911897; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=eOP5+08ujsYHqsL/3bffYk4gIB3jDlBuMN9fpBzgmwA=; 
+	b=Iv27Nk70Fmjiel7Z/uWAUqg2BAbKnRECAG5HplnEGejbWOVwfRXYMH8vzqf/Fxjn+D8Diqcga5CtJQn6gMehD9Zp4ldjIwLt2pIHu70xy0kGf/28hsKUxNv8nV1xV/XcoWddCAUzg68j2yVWlWPgzt4DITTuRiOoafcJhklWSFQ=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=HgU0idpd/SiK6N1qnOfMtdvlf7HSAhyoyb/9xx/6Cc3EpetaYQ0fRrRfYpd5wvn3W+rXRWHq1PrL9iLzn2F78tnx/edB31vhEvsFh57BpzYDbAdzqS+C3b8FUiyQ+cC4GHPsCUuzBCLAwo3GDTlPlGt0XwBKayfmzGkhfROrU3A=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797911903967959.921592326386;
-	Tue, 22 Dec 2026 09:28:23 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=TXyfla3p/P+3HBKT2wW8hb3Zu0sP9TMHxtDvmez+d8dwLIT/hsHNrgn6obFGOx98qhsya2s+ps+WRicN4LveXUSbpqWSw+2uX4tO7gqc0eJfENdDDR62EeAREGDSfxeeCoy1WzUo18i+n20JmttGspX9syay/rpkGsQkIysLLCg=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=eOP5+08ujsYHqsL/3bffYk4gIB3jDlBuMN9fpBzgmwA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797911896325852.3737224519215;
+	Tue, 22 Dec 2026 09:28:16 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Tue, 22 Dec 2026 03:58:04 +0000
-Subject: [PATCH v4 04/21] dt-bindings: phy: qcom,snps-eusb2-phy: Document
- the Camano eUSB2 PHY
+Subject: [PATCH v4 00/21] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+Date: Tue, 22 Dec 2026 03:58:00 +0000
+Message-Id: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-sm7550-soc-id-v1-v4-4-69333fbc3230@inferno0230.in>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQzU7DMBCEXyXyGSP/1kmEEO+BenDWa2ogNthpB
+ Kry7rhuuVBxHO3stzN7IgVzwELG7kQyrqGEFKtQdx2Bg40vSIOrmggmdpxzQctstGa0JKgTunI
+ Kg0enJQ58UqSufWT04ashn/cXXY7TK8Jy5lwdGT+P9dZysZHJFqSQ5jksY2eUmEBPngMXToHtd
+ w6lU9qDlMqYnkspnNPt2Iyl2BZy7B5aRiEEBTvbmCi8v9FVUkadHYSzzPpeu6cQPeaYmJDsPsT
+ Hfyhc/VICAF1FpWjWG9UbbgdQN5Rz00MoS8rf7ZerbMWusP72bS2YlIPh/myQ+g+S7Ldt+wEqP
+ 3g9nwEAAA==
+X-Change-ID: 20261112-sm7550-soc-id-v1-c9fed53e91b4
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -79,15 +84,17 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
  linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
  linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
  linux-mmc@vger.kernel.org, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Aditya Choudhury <mail@inferno0230.in>
+ Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
+ Aditya Choudhury <mail@inferno0230.in>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_195910_133452_22549595 
-X-CRM114-Status: UNSURE (   8.21  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261221_195909_382385_8132236F 
+X-CRM114-Status: GOOD (  16.93  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,39 +108,148 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Synopsys eUSB2 PHY on the Camano SoC. It is fully
-compatible with the one on SM8550: it takes the same clock, supplies and
-reset, so use the SM8550 compatible as fallback, as Milos and Eliza do.
+This series adds initial support for the Qualcomm Camano SoC (SM7550,
+Snapdragon 7 Gen 3) and its first board, the OnePlus Nord CE 4 (benz).
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+It adds the SoC ID, the pd-mapper entry, the remaining bindings, the SoC
+dtsi and the board dts. With it the phone boots to a shell, and UFS, USB
+(peripheral), the keys, the vibrator, the flash LED, the SD card,
+battery reporting and the ADSP, CDSP, MPSS and WPSS all work.
+
+I sent the drivers as separate series. The dtsi includes the GCC and
+interconnect headers from the clock and interconnect series, so those two
+are listed below as dependencies. The pinctrl, power domain, remoteproc
+and UFS series only add the compatibles used here:
+https://patch.msgid.link/20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in
+https://patch.msgid.link/20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in
+https://patch.msgid.link/20261214-camano-remoteproc-v2-0-a04dc8dc8d0f@inferno0230.in
+https://patch.msgid.link/20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in
+
 ---
- Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v4:
+- Collect tags.
+- Drop the cpufreq-qcom-hw and qcom-ipcc bindings, already applied
+  (Viresh, Jassi)
+- qcom,snps-dwc3: Add a separate interrupt constraint for Camano with
+  exactly its five interrupts instead of sharing the Milos one
+  (Krzysztof)
+- dtsi:
+  - Route the TSENS uplow interrupts through the PDC so they can wake
+    the system (Konrad)
+  - Use 0x0 instead of 0 in reg (Konrad)
+  - Use the qcom,camano-tcsrcc compatible, as in the TCSR binding
+    (Krzysztof)
+- Link to v3: https://patch.msgid.link/20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
-index 931cd0e7d297..62dcf7ff871b 100644
---- a/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
-@@ -17,6 +17,7 @@ properties:
-     oneOf:
-       - items:
-           - enum:
-+              - qcom,camano-snps-eusb2-phy
-               - qcom,eliza-snps-eusb2-phy
-               - qcom,milos-snps-eusb2-phy
-               - qcom,nord-snps-eusb2-phy
+Changes in v3:
+- board: Use the strong internal pull-up on the vibrator I2C pins, as the
+  stock firmware does
+- arm: qcom: Explain why the compatible uses benz rather than the
+  marketing name (Krzysztof)
+- arm-smmu: Say which SMMU the compatible is for (Krzysztof)
+- qcom,snps-dwc3: Explain why Camano goes with Milos in the interrupt
+  constraints (Krzysztof)
+- New patch documenting the Camano eUSB2 PHY, used as the specific
+  compatible in the dtsi (Sashiko)
+- qcom,scm: Add Camano to the list of SoCs allowed the wait-queue
+  interrupt, as on the other recent SoCs (Sashiko)
+- qcom,sc8280xp-qmp-ufs-phy: Keep the fallback blocks sorted (Sashiko)
+- dtsi:
+  - Use 4 interrupt cells for the GIC and describe the two PMU types with
+    PPI partitions on PPI 7 (Sashiko)
+  - Drop GIC_CPU_MASK_SIMPLE from the timer interrupts (Sashiko)
+  - Drop the CPU thermal trips that sat above the critical trip (Sashiko)
+  - Move the USB PHY reference from the board to the dtsi (Sashiko)
+  - UFS: Use the Milos fallback and drop "jedec,ufs-2.0", as in the UFS
+    binding (Krzysztof)
+  - Enable QCE and its BAM, the driver is no longer marked BROKEN
+- Collect Reviewed-by tags
+- Link to v2: https://patch.msgid.link/20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in
 
--- 
-2.56.1
+Changes in v2:
+- Send the SoC ID together with the SoC support, as Krzysztof asked.
+- Use the Camano codename, as Konrad asked.
+- Drop the qcom,ids.h patch. New SoC IDs go in
+  include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
+  socinfo patch adds the define there.
+- Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
+  changed. Please take another look. Konrad's Reviewed-by was on the
+  qcom,ids.h patch, which is gone.
+- Add the bindings, the SoC dtsi and the board dts.
+- Link to v1: https://patch.msgid.link/20261112-sm7550-soc-id-v1-v1-0-57299906d81a@inferno0230.in
+
+---
+Aditya Choudhury (21):
+      soc: qcom: socinfo: Add SoC ID for SM7550
+      soc: qcom: pd-mapper: Add support for Camano
+      dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
+      dt-bindings: phy: qcom,snps-eusb2-phy: Document the Camano eUSB2 PHY
+      dt-bindings: qcom,pdc: document the Camano Power Domain Controller
+      dt-bindings: arm-smmu: document the support on Camano
+      dt-bindings: nvmem: qfprom: Add Camano compatible
+      dt-bindings: thermal: qcom-tsens: document the Camano Temperature Sensor
+      dt-bindings: crypto: qcom,prng: document Camano
+      dt-bindings: firmware: qcom,scm: document Camano SCM Firmware Interface
+      dt-bindings: soc: qcom,aoss-qmp: document the Camano Always-On Subsystem side channel
+      dt-bindings: soc: qcom: qcom,pmic-glink: document Camano compatible
+      dt-bindings: usb: qcom,snps-dwc3: Add Camano compatible
+      dt-bindings: crypto: qcom,inline-crypto-engine: document the Camano ICE
+      dt-bindings: dma: qcom,gpi: document the Camano GPI DMA Engine
+      dt-bindings: crypto: qcom-qce: Document the Camano crypto engine
+      dt-bindings: interconnect: qcom-bwmon: Document Camano BWMONs
+      dt-bindings: mmc: sdhci-msm: document the Camano SDHCI Controller
+      dt-bindings: arm: qcom: Add Camano and the OnePlus Nord CE 4
+      arm64: dts: qcom: Add initial Camano dtsi
+      arm64: dts: qcom: Add OnePlus Nord CE 4
+
+ .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
+ .../bindings/crypto/qcom,inline-crypto-engine.yaml |    1 +
+ .../devicetree/bindings/crypto/qcom,prng.yaml      |    1 +
+ .../devicetree/bindings/crypto/qcom-qce.yaml       |    1 +
+ .../devicetree/bindings/dma/qcom,gpi.yaml          |    1 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    2 +
+ .../bindings/interconnect/qcom,msm8998-bwmon.yaml  |    2 +
+ .../bindings/interrupt-controller/qcom,pdc.yaml    |    1 +
+ .../devicetree/bindings/iommu/arm,smmu.yaml        |    2 +
+ .../devicetree/bindings/mmc/qcom,sdhci-msm.yaml    |    1 +
+ .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |    1 +
+ .../bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml    |    4 +
+ .../bindings/phy/qcom,snps-eusb2-phy.yaml          |    1 +
+ .../bindings/soc/qcom/qcom,aoss-qmp.yaml           |    1 +
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml         |    1 +
+ .../devicetree/bindings/thermal/qcom-tsens.yaml    |    1 +
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |   21 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    1 +
+ arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts   |  681 ++++
+ arch/arm64/boot/dts/qcom/camano.dtsi               | 3808 ++++++++++++++++++++
+ drivers/soc/qcom/qcom_pd_mapper.c                  |    1 +
+ drivers/soc/qcom/socinfo.c                         |    1 +
+ include/linux/soc/qcom/socinfo.h                   |    1 +
+ 24 files changed, 4542 insertions(+), 2 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261112-sm7550-soc-id-v1-c9fed53e91b4
+prerequisite-message-id: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
+prerequisite-patch-id: bda43aa649ee5769e3290759e7a24c1f0c65bff3
+prerequisite-patch-id: ebbcd42847b48dfc7b3a94269c867a6bea6b0f58
+prerequisite-patch-id: 99651a92d22fbaa9a913a30bbba04ffb05634467
+prerequisite-patch-id: e5ec8e65ea24ad699acd4908fee857694d78dfd7
+prerequisite-patch-id: cc316773e7067119eb7a602dcdfb34ff48ebcd57
+prerequisite-message-id: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
+prerequisite-patch-id: 0c120428e7a159c2ffbcf6a74752d346ee0c48fb
+prerequisite-patch-id: 14a6938a25a2cf02316be330d25cec32b69354c8
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
 
 
 -- 
