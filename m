@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B558606A689
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 10:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB49606A334
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 10:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4NHxjkLG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJ4E2/vo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rfc5/rO9;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6oRTcKE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2LhArKH08DW/791vEA+uZCJ+ewCRvDD2idiQdXdgDtI=; b=4NHxjkLGYC2PF0a5BI0uIt+fB5
-	2yBaqfg5cxyLPSvciQU7tfO11WY7j5emAk5gIHMfoohVqrIb3VP8DQu8bDlmw7cNLLXWzEqgxyor9
-	dsac64d75FkD3VrjRZbj1TSFvDDCvswgFcK0kkWNm4pmK4ScWAczntE3m/byugvxZOSRSQO9p/bug
-	Sxkig2r9XEGwHYq30fMQ2TvPJer7S9JnVIBIw06TayArvQDN1mxutT5I4RoSnhEm5OCSmDUkub/nK
-	20ucZhvXuOSk1Uh8RVD6VYFl7u/Np9UWgWEJVBB+UEfxjQVjB3Kz98Lgu+T7cUN7z7it6p/w9z94M
-	zop6vKbw==;
+	bh=IsjFf5zrpEVluxsYca2Db2M+Ewr4Zd5V+7zA9+fSNsA=; b=Rfc5/rO9NdntW2orab6IHnyqfa
+	smMB4pt2x3q03/XvlftrwJEGfzUr83xqDrC5yCnitT7vFLOx+i83Wo2WyB4ft4K1xWU3xyWZ6ml4E
+	uNYdnsk8b6851O8A+5ptlVx3mj7y9VsCJFprU1Goyg/UYa2v67wG6wCR2fLorzUrs2megasaWwNvw
+	glk1iD6edo+/1RwUvfXRmT3pbvRYLZcjBZ9VM5g2f0PnaylPVumdHHFngaPgObyeDlnMdWxEwXnLA
+	ivrVym4Qc2lLpw/Hgk2q2hh0TJKM5CdmkevEnau0hWIvNc446EdG0aWAEHNLpe7HuueY6KHqtFW2P
+	KTlHjw1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwwS-0000000AN0l-2dOY;
-	Tue, 22 Dec 2026 10:18:00 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfwxO-0000000ANNG-2zls;
+	Tue, 22 Dec 2026 10:18:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwwR-0000000AN0J-2By8;
-	Tue, 22 Dec 2026 10:17:59 +0000
+	id 1xfwxN-0000000ANLi-0YjV;
+	Tue, 22 Dec 2026 10:18:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 35CD8429FC;
-	Tue, 22 Dec 2026 10:17:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7254A1F000D9;
-	Tue, 22 Dec 2026 10:17:58 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 45EE362062;
+	Tue, 22 Dec 2026 10:18:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723BF1F000D9;
+	Tue, 22 Dec 2026 10:18:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934679;
-	bh=r0k1wFc6zZNC57X9sh0ak2l1Fq8yH5cxblic1z71fBs=;
+	s=k20260515; t=1797934736;
+	bh=p2/junZIirseepf94ELMiG9sTtI887+EhfPmBZu4ZEQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SJ4E2/voVhHFGXLTHfKYjSBjNhaCdZH9cCnZcsUeoKXPToYXN/QaLwn2QR4gVpTb6
-	 dt0pSPQe7kB1YuQpQ1wvL2hTqs81EYNEYuAiI00JFpB9XRlTUXZhD8oyVyWI9gV78q
-	 rYtRQBNrYt/OiRDeqcpJXGoPyIREnAZy0ceZDe6AIq2btvv9W80uhskMRqeAk1wLwN
-	 RUOzTGpeOwcrDnGHIoq70VC7Znt97FuPDS1xlu5fqJk8vjwaUDGKqedo7E2kh0VXsT
-	 Z9HQtem2HnEiZd7U0uVkYNrcaFWl3tS0/naTYwPbp9fcd5SaqhXKC0eAf9KDIOcVPf
-	 d9yv4Z9m/BW1w==
-Date: Tue, 22 Dec 2026 11:17:56 +0100
+	b=h6oRTcKEfRcnHjo6ALrekambQLMthXHNg+6ksmyPL/Y/J27gFY0TG16l5KJuJ8lVb
+	 G9LBBII3cP5tQrNm428CxLEMW25EvCTYX+pRHxOqW6yE6PXovvx6fs3en4g3QE6Vm6
+	 xPsS3PZC3AF5hR8pdGLDeF3qO3OpJ5dMrd/AZStYDMTDuBit7KUKM6ZSaqZk5RbZ9d
+	 457gIJAPvq33QXAhEVzPsXIc9ML4oQqjn8SOOAfpZ4NBd3Zw0nJTVdszLXM7hNLYCv
+	 5i4Wf1frxEuf2s4UtI29a58SpPoCvoOjQYVRNC4uP2AEMjfQOu+ptksxHl5Nj559Ed
+	 af/c1rONCFOlw==
+Date: Tue, 22 Dec 2026 11:18:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Lucas Tanure <tanure@linux.com>
 Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
@@ -57,14 +57,14 @@ Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Jian Hu <jian.hu@amlogic.com>, Igor Velkov <iav@iav.lv>, linux-pci@vger.kernel.org, 
 	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, 
 	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH 4/7] dt-bindings: PCI: amlogic,axg-pcie: add T7
-Message-ID: <20261222-capable-elastic-coyote-0bfefe@quoll>
+Subject: Re: [PATCH 5/7] PCI: meson: add T7 support
+Message-ID: <20261222-abstract-parakeet-of-charisma-fa9ff7@quoll>
 References: <20261215230037.460215-1-tanure@linux.com>
- <20261215230037.460215-5-tanure@linux.com>
+ <20261215230037.460215-6-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261215230037.460215-5-tanure@linux.com>
+In-Reply-To: <20261215230037.460215-6-tanure@linux.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,48 +77,33 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 11:00:34PM +0000, Lucas Tanure wrote:
-> On T7 the memory controller blocks DMA from the PCIe controller,
-> except into one region that the secure firmware opens for it. All
-> device DMA must be bounced through that region, so a T7 node needs a
-> restricted DMA pool in memory-region.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  .../bindings/pci/amlogic,axg-pcie.yaml        | 19 +++++++++++++++++++
->  1 file changed, 19 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-> index d67cb7a850a3..7565371cb83d 100644
-> --- a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-> +++ b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
-> @@ -15,6 +15,17 @@ description:
->  allOf:
->    - $ref: /schemas/pci/pci-host-bridge.yaml#
->    - $ref: /schemas/pci/snps,dw-pcie-common.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: amlogic,t7-pcie
-> +    then:
-> +      required:
-> +        - memory-region
-> +    else:
-> +      properties:
-> +        memory-region: false
+On Tue, Dec 15, 2026 at 11:00:35PM +0000, Lucas Tanure wrote:
+> +	if (device_get_match_data(dev)) {
+> +		ret = meson_pcie_t7_open_dma_window(dev);
+> +		if (ret)
+> +			goto err_phy;
+> +	}
+> +
+>  	platform_set_drvdata(pdev, mp);
+>  
+>  	ret = dw_pcie_host_init(&pci->pp);
+> @@ -467,6 +513,10 @@ static const struct of_device_id meson_pcie_of_match[] = {
+>  	{
+>  		.compatible = "amlogic,g12a-pcie",
+>  	},
+> +	{
+> +		.compatible = "amlogic,t7-pcie",
+> +		.data = (void *)true,
 
-Please move entire allOf to the bottom, before
-additional/unevaluatedProps
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+This scales poor and is not really readable. Use some simple enum for
+variants recognition in match data.
 
 Best regards,
 Krzysztof
