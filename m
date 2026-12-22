@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5D3606B41C
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 04:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D5C606A686
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 04:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qV2BS9hC;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=YoYd3jCA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RFWEK99c;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Rec21Ksx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,41 +14,40 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+087bGs7Zm6RjLbWTTV0hii/W/bPl+dKpU+naqBKTBQ=; b=qV2BS9hCi4KXn2kcoTkqK+IjZ4
-	Tdu8fdrCLN/sprrFQmIcrlD+FgxcvCi+eiatiCV/x0rxWEvCVzCGkblXWXKzoG6MBOhHPNbxFTxZT
-	hl3bXXR2ck8+PTJsjYLq508IHpxezoyjyUIYf8I7zv8RgIGeVbpdZQrzKaVJpC+nyl+8WYBCMlKd5
-	5FcliMPFrlG9uVp0wUhJ6aqOSrfkvYKhnIUvSi59MxmahwY8Ip/p/a7T4FBHHHnBJRV1ROytxYhXj
-	tBcyUew3RzRWafwgL5SVyMGsMqiFfPqRLnl/XeemSBuyUcMQk8aIzc3pcN7ruVhKvUgxwGpHCPkEl
-	unewnq4w==;
+	bh=2cVOBgJHIF/IyElYf2CiTjbn+U5cos9XCfG6/e9nOJQ=; b=RFWEK99c5H9B05N9uKR520RtUs
+	Jz8WVb/zOZw1NY9MxErPmHhYhlAk9xJ+U2rzr4+xH6WjXzNCQgcoFVtUCgHtn/nsRymsP+VeA4cEn
+	dSaSLBkBsonfB54YHAFzsHC1E8vp5ouR8kZY3B457jbLELTuYtvMYSWy44FBGJWMHmLHIA9ySJvyt
+	vXQpM8fSbQNb0KKt50GkrcrYDHpFLhY7TaOB/xqHPwFbz/GIDB+FK+ZwD5Y2DPjux9CAe04MFHS0w
+	tIZDWc1v3dWJx6xOsikmNLPYw4lPCYyDdkbqpMh6U0LyPLarRCOSag7RICZqqLuTYvIqeJB8HJjh/
+	IO9mjfWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfr2g-00000009cK7-3pks;
-	Tue, 22 Dec 2026 04:00:02 +0000
-Received: from sender-of-o52.zoho.in ([103.117.158.52])
+	id 1xfr4l-00000009dZn-0Zcf;
+	Tue, 22 Dec 2026 04:02:11 +0000
+Received: from sender-of-o51.zoho.in ([103.117.158.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfr25-00000009bk1-2JhS;
-	Tue, 22 Dec 2026 03:59:27 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797911933; cv=none; 
+	id 1xfr4g-00000009dYj-1Zgt;
+	Tue, 22 Dec 2026 04:02:08 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797911899; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=Wm9HJytOH+q2yYL54ZIYoSD/sEJYGOYTYvwVJ2+qJcpE4OS31xLufIqraGMggTD9kGrFBnUqw3E6cEV4aDK9yADbdVdBIssdRNGVa6VO/eCKHjwevtAEcj9L6v8aXaNhXFjne2CgOLFeC2XdIZmVrLHy8fjRyjAjZxKMLfPD7oo=
+	b=F7V8kaO1h1yFdC/07fZYS8FZVaTihkqseLWQ02wQmbW1F/1VHes6DBxZcAZlPUekR+AzMMG96QStctEct0tERCWPBErwCeWijQenCoj3UUQzf+zL5vT44cVsKQ4FlQ0GwH5Tc7Hv/UcJyjRuHVyisWTjrSVWxSOwubAQW5dMQ7M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797911933; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=nAXnEWLqD9xIiAWkFvqvlIDugsTazz0Llj8/TOth5vI=; 
-	b=DWEOlQdb6QDjY7vC9XodgoXJrfNEtPxtPqfWsXf9nhHeEAoRwN/N4SGEKlJvqszC7oc5ndj5WZ1hd0rmCIcyc6281SwBmJrju9p2QiTcuyzDmVpA3UXEb1+Ar5OpdelraNkXDlFgZKeIrdFWhMQnoAkYRlrKFD+FPf5gJbVhDiI=
+	t=1797911899; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=; 
+	b=NNSGkBsJzTdk84jsPEJ7OlxRuRZ0/IEai8FqKNmLSrCIcORN+rCqW9r0KebKYl71u33Q+rtOxnGm4XZqsoNn80aYfgHHb9IbXGludGy9mkYX4eSXP3BQTZy5LXP2grtSgmHsFWCmwwRH1vD87QLmDb5BkYPuF3thihn8BrhA59U=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=YoYd3jCAlPgbtAmpPCAsSaW29rPaLr9t1W6YPsKzVIk1qCQTDKHtbqTskC0IKimCj3t6In9ibXfz61HSN7qzkjqfENCizRQUmq8R0e7Vc8rlz8UUnHEC2LWp6HIrt+HuUDRarQmXbeygwBZP8VdN+CHZECvg+9JKG/R0a74evTM=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=nAXnEWLqD9xIiAWkFvqvlIDugsTazz0Llj8/TOth5vI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797911930853136.73557328655227;
-	Tue, 22 Dec 2026 09:28:50 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=Rec21Ksxf9mycqRYgYFSTuojIfUCpJkv6vLi7VBaX+U+7q2cIG7vGv2C9PXOLnUvrS+8aAn+ZJtxYyvms6TRRI+xnzqOfIftfpmZOCDChlAmXE8pEYMxKE2Dr9+iXXqLy0OFYkZt5Kspxjnxm2RDg5ZMMkODuo73ZGdgyUz1smw=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797911898473658.5362331844951;
+	Tue, 22 Dec 2026 09:28:18 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Tue, 22 Dec 2026 03:58:19 +0000
-Subject: [PATCH v4 19/21] dt-bindings: arm: qcom: Add Camano and the
- OnePlus Nord CE 4
+Date: Tue, 22 Dec 2026 03:58:01 +0000
+Subject: [PATCH v4 01/21] soc: qcom: socinfo: Add SoC ID for SM7550
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-sm7550-soc-id-v1-v4-19-69333fbc3230@inferno0230.in>
+Message-Id: <20261222-sm7550-soc-id-v1-v4-1-69333fbc3230@inferno0230.in>
 References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
 In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -80,12 +79,16 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
  linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
  linux-mmc@vger.kernel.org, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
  Aditya Choudhury <mail@inferno0230.in>
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_195925_867092_90CB72E6 
-X-CRM114-Status: GOOD (  11.32  )
+X-CRM114-CacheID: sfid-20261221_200206_943136_E3FBA0E7 
+X-CRM114-Status: UNSURE (   9.99  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,59 +109,42 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
-to the SoC naming convention schema.
+Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
 
-Nord CE 4 is the marketing name; benz is the codename OnePlus uses for
-the device in its sources, so use that in the compatible, as other
-OnePlus boards do (oneplus,enchilada for the OnePlus 6, oneplus,billie2
-for the Nord N100).
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- Documentation/devicetree/bindings/arm/qcom-soc.yaml | 4 ++--
- Documentation/devicetree/bindings/arm/qcom.yaml     | 5 +++++
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/soc/qcom/socinfo.c       | 1 +
+ include/linux/soc/qcom/socinfo.h | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom-soc.yaml b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-index 179aadc86a9f..3ed34a33fbb9 100644
---- a/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-@@ -30,7 +30,7 @@ select:
-       contains:
-         oneOf:
-           - pattern: "^qcom,.*(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sar|sc|sd[amx]|sm|x1[ep])[0-9]+.*$"
--          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra).*$"
-+          - pattern: "^qcom,.*(camano|eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra).*$"
-   required:
-     - compatible
- 
-@@ -42,7 +42,7 @@ properties:
-         - pattern: "^qcom,(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sc|sd[amx]|sm|x1[ep])[0-9]+(pro)?-.*$"
-         - pattern: "^qcom,sar[0-9]+[a-z]?-.*$"
-         - pattern: "^qcom,(sa|sc)8[0-9]+[a-z][a-z]?-.*$"
--        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra)-.+$"
-+        - pattern: "^qcom,(camano|eliza|kaanapali|kuno|glymur|hawi|mahua|maili|milos|nord|shikra)-.+$"
- 
-         # Legacy namings - variations of existing patterns/compatibles are OK,
-         # but do not add completely new entries to these:
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index d659fb000036..14da356d7dfb 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -74,6 +74,11 @@ properties:
-           - const: qcom,apq8096sg
-           - const: qcom,apq8096
- 
-+      - items:
-+          - enum:
-+              - oneplus,benz
-+          - const: qcom,camano
-+
-       - items:
-           - const: qcom,eliza-cqs-evk-emmc
-           - const: qcom,eliza-cqs-evk
+diff --git a/drivers/soc/qcom/socinfo.c b/drivers/soc/qcom/socinfo.c
+index f3c689905d65..e2c276d7f101 100644
+--- a/drivers/soc/qcom/socinfo.c
++++ b/drivers/soc/qcom/socinfo.c
+@@ -548,6 +548,7 @@ static const struct soc_id soc_id[] = {
+ 	{ qcom_board_id(IPQ5302) },
+ 	{ qcom_board_id(QCS8550) },
+ 	{ qcom_board_id(QCM8550) },
++	{ qcom_board_id(SM7550) },
+ 	{ qcom_board_id(SM8750)  },
+ 	{ qcom_board_id(IPQ5300) },
+ 	{ qcom_board_id(SM7635) },
+diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
+index d1dbf2bf4ba9..101b2da9b1d8 100644
+--- a/include/linux/soc/qcom/socinfo.h
++++ b/include/linux/soc/qcom/socinfo.h
+@@ -165,6 +165,7 @@ enum qcom_socinfo_feature_code {
+ #define QCOM_ID_IPQ5302			595
+ #define QCOM_ID_QCS8550			603
+ #define QCOM_ID_QCM8550			604
++#define QCOM_ID_SM7550			608
+ #define QCOM_ID_SM8750			618
+ #define QCOM_ID_IPQ5300			624
+ #define QCOM_ID_SM7635			636
 
 -- 
 2.56.1
