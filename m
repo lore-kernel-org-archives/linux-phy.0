@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383A6606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387FA606A33B
 	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d+h8Pf26;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=14yAPV4q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wbkwc1AE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xubQ4hyq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,45 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c7Q5/rPww+cidJMzOOGOCLMIj3ydD1DkyQsRMenv7NI=; b=d+h8Pf266zU3wMWMW8i41Sr6DA
-	ftITLqFAD7UurvdamtXrMq2QIMn4WnDU4LtysbTPOfAs3HjsQW6mJCScoaWYXyQnSyezisLKD1xgU
-	q1LOBdQPF9m1NFcN2v+vUnBFqJ7IgfbiiDNojfvPs+WrDM9PIBjCmtx6czomRCLD0LAGbdhfhybyU
-	j+bczgUZo+p+t/n3EpCeljxUXy879wxqFzb8E63zAaDcxb7OM6cAMFJ7ON+LygSYgq3vLxU0iPfIX
-	gIfni73K92AWt+iBnf2HiRR6GL9FdnRWZFIJRFVthrF4MSQ3ft0UzUNCzSZEN6JI1fkjF/ifc6YzC
-	BTtLcccg==;
+	bh=R20cwP7Qh0EedCpIGxfY1YuQty9k8td5xLfCPd/OCyc=; b=wbkwc1AEVIfBEzQL7BtsV8+92I
+	JkHAy8CPrm7YO3XM3pfBmH3sQiiwBBN6XZ3DEi9+M6ccdCKIXqoFMxTj3fHaJgqbsySIwAcvA5PW0
+	AUNNHS+Tj4ZOyPZ5t9Z7/DR5+KThIVp3aJeBqkikAWKa59CxxiIhU/MkB1hT19Kufjxtnqfb4Gwad
+	Cf9i749gvfiY61TdebGZCXzHsL1C/7ddHdwxnU/ic3ccc8ykiIPUBip4ALYA39+GZ/ewjaePoyv41
+	EJRHi2bfBir0KWjNotXFDiU0Gzuq2HclrnDMnKBIR67KGpKbJsRwqDsz3kqd/DOs7D/nrYeZtJM5T
+	hRxFQDSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg30d-0000000B715-3XKL;
+	id 1xg30d-0000000B70q-3GJp;
 	Tue, 22 Dec 2026 16:46:43 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg30J-0000000B6kO-0xTM
+	id 1xg30D-0000000B6do-3PXm
 	for linux-phy@lists.infradead.org;
-	Tue, 22 Dec 2026 16:46:29 +0000
+	Tue, 22 Dec 2026 16:46:21 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B08B71A1BA4;
-	Tue, 22 Dec 2026 16:46:21 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4FFE81A1B87;
+	Tue, 22 Dec 2026 16:46:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 79585602E5;
-	Tue, 22 Dec 2026 16:46:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 405F8103C1953;
-	Tue, 22 Dec 2026 17:46:14 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 23ACE602E5;
+	Tue, 22 Dec 2026 16:46:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33082103C1A0C;
+	Tue, 22 Dec 2026 17:46:09 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797957978; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797957973; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=sUw1qcq2vrGMTxDoLUyF16V/94vUHu0q5qlkgNgT9yE=;
-	b=14yAPV4qKMqVf0sfKDdrndOe8++fhCdFR2YUU2EyKSSWnnYcByKqeEL4JQWnYBgBpKIEl2
-	1rQEoXdyPgSrHtHWHicVVQVYaaB0es08PR+Gf0zrlGe0IhM9MKyEviO4C54/3CKiIbvoNk
-	vIEW9apIlQ0491Wvgp+Xnq/czn5z7F1yyIstZODPUqinAdr1AftZ7jVxib6GDh7x0LdA5E
-	GfzpuYzF1yJha/e0ooS1NYnr/fMRSB3dmNkn6B+m4BGssOsJhS3zCi+ohqLeyNDTzANL9k
-	7MQeK4e65EofYKUC/MTBA/HgTLKRd6CIYaQUzmCdGJziuhUgqUbtOTaVy1AJBQ==
+	bh=24t+KFZ4n9MZLa8F9GHkQrPWLc5HUfjB6VcvDbZF7g8=;
+	b=xubQ4hyqlruxVRYTC6+HnmdCpT62C2Vv6te12/tLT7ubV+9ZtC7UJ3UeWjY0rQtRDuviYS
+	xGL15mKAZz3sP5pS/IcfcS2M/e2o8pE1xA5KCZwtTvCfxU4fGlC968UveJD838nIaadGu9
+	dT0gF577g/G3uoixJ9fPbFiv0EiT4rqRIM1ny1H66ugVuaWyTQn1oXHGWNcNZ9KpEfj0JT
+	cijH6cpOuVjVD5qv+vu377KAR8E4XlfEcC9+f2FaIKpPWDp+XBqwkt9uf9J2LoZBkA2kQL
+	4H4NzyF2bOb2b7/qi58zpKCIJUSDtA69+dVMrpQ/nUQ+lsG/kWQXWwAwr7B6YA==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:46 +0100
-Subject: [PATCH v4 13/22] phy: cadence-torrent: store clock and reset
- handles only on success
+Date: Tue, 22 Dec 2026 17:44:45 +0100
+Subject: [PATCH v4 12/22] phy: cadence-torrent: get the PHY reset control
+ by name
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-13-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-12-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -83,8 +83,8 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_084623_436078_F90B515A 
-X-CRM114-Status: GOOD (  12.78  )
+X-CRM114-CacheID: sfid-20261222_084618_111541_956765EA 
+X-CRM114-Status: GOOD (  12.49  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,85 +105,37 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Retrieve clock and reset handles into local variables in tp_of_get_clk()
-and tp_of_get_reset(), and store them in tp_data only after a successful
-lookup. A failed lookup then leaves the corresponding zero-initialized
-field NULL instead of storing an error pointer, simplifying subsequent
-error handling.
+In v5.10, commit 4feac940ec14 ("dt-bindings: phy: cdns,torrent-phy: add
+reset-names") made reset-names a required property, and every Torrent PHY
+node in the upstream device trees, all added after this commit, declares
+the "torrent_reset" reset.
+
+The driver currently requests the first reset of the device with
+devm_reset_control_get_exclusive_by_index(), relying on "torrent_reset"
+being the first entry of the resets/reset-names properties. Request it
+by name instead, with devm_reset_control_get_exclusive(), which is
+clearer and does not depend on the reset ordering.
 
 No functional change intended.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 42 +++++++++++++++++--------------
- 1 file changed, 23 insertions(+), 19 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index f3a875afc128..9fa904c2c550 100644
+index d3988051a74e..f3a875afc128 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -2431,38 +2431,42 @@ static int tp_clk_register(struct tp_data *tp_data)
- static int tp_of_get_reset(struct tp_data *tp_data)
+@@ -2432,7 +2432,7 @@ static int tp_of_get_reset(struct tp_data *tp_data)
  {
  	struct device *dev = tp_data->dev;
-+	struct reset_control *rst;
  
--	tp_data->phy_rst = devm_reset_control_get_exclusive(dev, "torrent_reset");
--	if (IS_ERR(tp_data->phy_rst)) {
--		dev_err(dev, "%s: failed to get reset\n",
--			dev->of_node->full_name);
--		return PTR_ERR(tp_data->phy_rst);
-+	rst = devm_reset_control_get_exclusive(dev, "torrent_reset");
-+	if (IS_ERR(rst)) {
-+		dev_err(dev, "%s: failed to get reset\n", dev->of_node->full_name);
-+		return PTR_ERR(rst);
- 	}
-+	tp_data->phy_rst = rst;
- 
--	tp_data->apb_rst = devm_reset_control_get_optional_exclusive(dev, "torrent_apb");
--	if (IS_ERR(tp_data->apb_rst)) {
--		dev_err(dev, "%s: failed to get apb reset\n",
--			dev->of_node->full_name);
--		return PTR_ERR(tp_data->apb_rst);
-+	rst = devm_reset_control_get_optional_exclusive(dev, "torrent_apb");
-+	if (IS_ERR(rst)) {
-+		dev_err(dev, "%s: failed to get apb reset\n", dev->of_node->full_name);
-+		return PTR_ERR(rst);
- 	}
--
-+	tp_data->apb_rst = rst;
- 	return 0;
- }
- 
- static int tp_of_get_clk(struct tp_data *tp_data)
- {
-+	struct device *dev = tp_data->dev;
-+	struct clk *clk;
-+
- 	/* refclk: Input reference clock for PLL0 */
--	tp_data->clk = devm_clk_get(tp_data->dev, "refclk");
--	if (IS_ERR(tp_data->clk))
--		return dev_err_probe(tp_data->dev, PTR_ERR(tp_data->clk),
--				     "phy ref clock not found\n");
-+	clk = devm_clk_get(dev, "refclk");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "phy ref clock not found\n");
-+
-+	tp_data->clk = clk;
- 
- 	/* refclk1: Input reference clock for PLL1 */
--	tp_data->clk1 = devm_clk_get_optional(tp_data->dev, "pll1_refclk");
--	if (IS_ERR(tp_data->clk1))
--		return dev_err_probe(tp_data->dev, PTR_ERR(tp_data->clk1),
--				     "phy PLL1 ref clock not found\n");
-+	clk = devm_clk_get_optional(dev, "pll1_refclk");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "phy PLL1 ref clock not found\n");
- 
-+	tp_data->clk1 = clk;
- 	return 0;
- }
- 
+-	tp_data->phy_rst = devm_reset_control_get_exclusive_by_index(dev, 0);
++	tp_data->phy_rst = devm_reset_control_get_exclusive(dev, "torrent_reset");
+ 	if (IS_ERR(tp_data->phy_rst)) {
+ 		dev_err(dev, "%s: failed to get reset\n",
+ 			dev->of_node->full_name);
 
 -- 
 2.56.1
