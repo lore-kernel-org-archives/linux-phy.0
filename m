@@ -2,154 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98727606A686
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 10:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE2F606A683
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 11:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0L0qhcEK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CwCiU138;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N7sFLnp/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Trz7aNw5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kLP+JuLX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zAu1HmHME9pWz4QRrSfpEvvSQQDZWsvXUGgWNtgJuos=; b=0L0qhcEKe70qzwgKUq+7BHC5Jp
-	XqrKPAC6ntDLhUc4apjf5uO1BwJzDdVdC+9aaXypnyi59i3M4ecWn1E3PfyV//9NLJ8jJGIuewmBt
-	FitwEp1QjBKI88KEG2p4lVY56v7qfctK8f5B5YXE7HbmvTaT6LzX4JUtasKzQo7sd5nhkOWC0+io9
-	rYofZgce7j1jkZm27cnx63VJLixVoWqmUXHxK6pQqbyovAHYVTwIvinO0EKEXQ6TuESJTDV2fSNjP
-	rhISWRS4rPMZMiTHfWhOMNFdQRltD+u5KmxSE/HCkVnPtzPOYBotqm577fw2sbdSUXVB5kEwk8/ae
-	JIh+ukyg==;
+	bh=UhAhr+SunWVxAEi856eQWcHQ0WHK+kpb0rrGkR+xs+E=; b=Trz7aNw5XuVAGOmsIOpkYfPHDV
+	2nuXqVjhe9kh6R+KF17AjX1uZR3C8kDwaaSKWj7uYfHboo10TwX3Xt1ZR2UlKj0pNkHab9vQVQ9H1
+	tS4CzrE2GqJYzD5TmKYF0Gy3pIr5JOjm+xNYhUX3fLZbrgnsJblo9JeSD6rr+snXyLGpjqY3U9LfO
+	xfVqnzeINhKYjUMfn7Cv+R72sYMJIUK5RpN30zFxI1nZxj3dNmWx6mB//dFBU3szE8s+iM3XQGf/j
+	x6XRkRJZOC9ygeAcDYm84shiu3FLMQRWbOTRlVVaXJXSR2JgMm9Lvd3BmJIzUmF1cj1uU/LiR/VON
+	sw5G6tyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxa2-0000000ASx9-0PUj;
-	Tue, 22 Dec 2026 10:58:54 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xfyJK-0000000AZyS-2uK2;
+	Tue, 22 Dec 2026 11:45:42 +0000
+Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxZz-0000000ASwk-45qV
+	id 1xfyJG-0000000AZxH-1DA4
 	for linux-phy@lists.infradead.org;
-	Tue, 22 Dec 2026 10:58:53 +0000
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9nhb03412223
-	for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 10:58:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	haobPvk3IphONj55rAPt3ALP3pO67oQk87Wa/hcHBZ0=; b=CwCiU138ve7zh7M1
-	5QkgQag4bbphPk6S93NRUZ2ii7o7ZzSvK9U0dDGGvLhFG8W92g8drlon+dmn3/CR
-	wvRnMsZnBcZOvbFvsWaspW4V1xqJLcLMjyEsrDocMAOEwsQfTllLXDSVjmej7kkT
-	6HEa5a0kyhsm2GSd8uiPmT/jB/vlxS0aIoE6UfqvrliaVqmgSlLwS8d8mnaVrxDD
-	R4/JKetaeAGei/bXUPXNa5fwJxhTxTK78FD6I4Vid0wny+0ix2UAP/rAYKzmJ4YR
-	+OYjjOcjkL5Xivo9RttQzNUg6Ttmkz1Lihm1xCdkr/vicGZiinPuGm6z7EjhpwGX
-	B7pkkw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpww07bg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 10:58:50 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1426c0ee8so11888815ad.2
-        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 02:58:50 -0800 (PST)
+	Tue, 22 Dec 2026 11:45:41 +0000
+Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c59da68672dso115806066b.3
+        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 03:45:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797937130; x=1798541930; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=haobPvk3IphONj55rAPt3ALP3pO67oQk87Wa/hcHBZ0=;
-        b=N7sFLnp/tbLKLKEzaa23xMkekvERC86OGx71+Zu4bHoJW05EXWLydggTdf0/QC/XV8
-         knZz58Mo4neVUeyiFk6+Wekgai/reKqNt2JcLv8mkJN59VCbT9MmyLK86E5MgUA6yLt6
-         a2czdQXnmp8pzgSrX0d5rqlrZEkq0/ZvS21wlug+sZYuKHjam0JP9Q9RclPdrLG/exsg
-         AZreA56CVBc4CWZ170Uy0tMN/gdrUNWRv5dttLv2KSB1xF/W+pUQYXhCtTOKyZiuIiyo
-         7FTZFkqWjuohs7xriTyqaKjYG/qw/9BMKTbGCtIqVS9XFeRZeYYL3X5hChwu5VxqvzKb
-         RdoA==
+        d=linaro.org; s=google; t=1797939936; x=1798544736; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XvjxOkjX5fARq7MKYWdtQmMxU+la7KGaIQ+FHf8gPS8=;
+        b=kLP+JuLXF8wW34CYsXrHTNH42iuIJ5ZMX7K7RXsOkqoxOyQyixaHEnEd/FNYwWCo0D
+         cBEzk8tiROPxhQMB8Q374t9NZ45jEHhTF+G38MoEb8E34Onf0zSnSzpeftN64GO6bcJ6
+         Sbm2yCOiPSV7t63WBGtAaM170pK9VjU0J4gR7y58Lt0Y6fz8qAFjDvb7J0GUfl4ZMCIZ
+         7KWGzsO4E/HvTt9pTLgQQaxy23rNgBRNRxfTj2B/E7pgkZYCHrnjDjGa4mmMTb6qFclY
+         R3TE2sW83sU0oi/knvXncxejw/4Sol/c2TBmp9Pm0wuYiKZm2KlCLxyBgbRZGYI4GpQR
+         N/jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797937130; x=1798541930;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=haobPvk3IphONj55rAPt3ALP3pO67oQk87Wa/hcHBZ0=;
-        b=gEeA0HPO0VWn29bmxJB0j7zsXG0Ugj0Es3pHHOWTbqMSmrqrnLTqkBff5g59+c7F9y
-         z2VBLCUSSChykJ4xHoMp0ZA8dR8ne1ed0SoXy2AcZAPXMKkCzEiQEYx9USW/LmqtgybX
-         4tAXx+cYUqlg4qwdl47I1GPiFGaQfDe/VuzG4s9NhUaBW+u/N1AfZVDjiDXtTjGDOnaY
-         6IjNoGmISD2GAsc6+Yyea6k2nB9Jv7eQHpSOLcgVBgBcfjRb2bPVbhMDiwKFOqlEzKzH
-         gZHalvQAATgkv8t/0fgV6nAenM5GZw9O6I9SrFReHBIPrzIcU2vugU2PWwQ7+sfAc3IC
-         +5GA==
-X-Forwarded-Encrypted: i=1; AL+hErEawfgrZhqleCO1sWOWjlCqkkGW70eJrm4K8+CJzgt6X2Y1ogh7V8VhCMTbLl9lApt0NqcLJN9o1+o=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEqe9tmyHBvInjiIBrgkdzGB8qTMIrEY8MhfNo98eNwzyjG00uq
-	qb3kf60VcqV1i0cvpIEnQo/H0ejiP907X2g/brlH12xYvbVCwoW4usjL845LhCEKw4u6xi3zLrM
-	vTq5ReNTV9b+Owl4xCAK3j2Zr+nS+oEcHKBTjSYQcA9K9Eiw2eWnC1pdq/hS+I0U7kRNt
-X-Gm-Gg: AZFdTZcJkCVEnxCyG5d4bvscjYO/LY8G91d28/fRP4ZSAVGTKKZxjSjrTLWdnd/DA99
-	XAEYhL0STb6OJyGZk1HaEyNm8GEJ8SEyxxnuAq99k1zLrJ7MBR3fbPodMe9psgy+78t2W98TgUv
-	tv/Vl5mc0wcVdhRxRflHNlgFW0PQ6wgYpQIChbOcB6GP3nVLEakhjaq/UWxmmIeuMYUNQ+rblU3
-	BkR1mrikOmdM+NMxbR0O1S44ZB6Nymhpw+GNklBc1o9HLgO6aYZhBE1/n+Sjl0+07mEPYXPfin2
-	YF0e/W2JKgySkPcUHFDBDlRP1WMIO/wsxk8dFRpvEnOl30M8E94ZzccSTyrNs4dyts5Rbdvb/7h
-	voZNDMfZebag3cW6/aS8lCaSUvG+mD/Am837y5YLKipLPKQm6wKaWiGZu5JOffls2eQpHkxts7L
-	VaHo3ZtnDBM7RhKov4
-X-Received: by 2002:a17:902:e80c:b0:2f6:ddc1:5056 with SMTP id d9443c01a7336-2f772144af7mr16572685ad.35.1797937129802;
-        Tue, 22 Dec 2026 02:58:49 -0800 (PST)
-X-Received: by 2002:a17:902:e80c:b0:2f6:ddc1:5056 with SMTP id d9443c01a7336-2f772144af7mr16572385ad.35.1797937129293;
-        Tue, 22 Dec 2026 02:58:49 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e6667esm36723925ad.62.2026.12.22.02.58.45
+        d=1e100.net; s=20260707; t=1797939936; x=1798544736;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XvjxOkjX5fARq7MKYWdtQmMxU+la7KGaIQ+FHf8gPS8=;
+        b=kyl6GgWgD+ww151Fr8ZzluZ5DUWnvlzJoHaewlIoNo5abY8Ng9sw4cyQa54KV+pkuV
+         3L8IS3Kno6996PGJ/LHRrbauRxqbPZkgouZNFUqQENV4nwTvx0iKc3okk550gYtT/QdG
+         5Aa5phXx9qbsz8PoHpf21Zv2Ri7kYfLc+QUmLY9ezk7QoC7xWDkF64Xl4mKpM0DJ6fEI
+         IaxyTpRsghgMmMCYyXzpDDGCy3PIw4m/50V7emn4MBMyy/uiR0a35LK3k82ONXGZpmJM
+         6PFdRpbShNUWvxWUzVW6hmQTU2NtRHbDZt6QTh0B8z0qrxqzDKZuCZeBnsjKmSqRfjmW
+         bjvA==
+X-Forwarded-Encrypted: i=1; AL+hErHrDi2ULjrD1ZMzojn3ys3xgzaCwsBOeBBpIdmbf003CCGOwX8nUnqZjQcLegMGkIHYdBgWvbC06c4=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEdn/+i+Z5awFB3+4O3omiGKQ6i17m5ce9nVXYJqMPdPOlSzUMG
+	LrPN91hGCK+a6/HAwlik8rm2vAHmqgR1DWFL26JgnwG+wKypbqGZfR1/zaR5UaN3eSI=
+X-Gm-Gg: AZFdTZfMEWOBwLX81c1Uw5RPzylbR0IGShNEsCWQRImI+bb5LOE1SIJtEWGFjJFpykd
+	6i9VXVYqRE72b/yqCDl4Gywsb8bDBNyMjC7xnkiEgTCgs0Eoo9XSBla3z6fc4Sr7SLO/Wi0J3wf
+	7IX9H9kdBXp+NKFvPUUZ7I7YWnwuR92kVz6aHWHTnfFO+ewK7mUoa2Cn3p6bYJRBT7+pSh/emrB
+	TDWmBOVwPBbbOGMV5zvmUmwqBCxGEkrJZXCnm4YsbEwD+n8nKpWj6EtGeey4PkN0JglG8q8C6KG
+	JFLT/QSVUgSno0VTwRgkgotKMsiAI5H02LyTLegZSIXxoWESqKS4BxloS4cEpNkGiDu9NzMZ19g
+	Arw2scaEvdr8zxsg8ccs4tG75Lk2KqiAiXWt5XHVN3ps/mjlekv4QtBBzgfccv/JolUmAqUIgdH
+	JuLPmRiVOpZ+Qd0ZXSr5IMnqKWvco7cccJn4JpwyuPWKodKkqucMrANYL6DGUHZZsH7BIa2VUXB
+	zqJkyBo12SZq34hP17PbQu3NlvpRgRSkRmhaCPkM9uAn4DGVh7bbTDVE0bkp7PIKLYnIBjrNPBJ
+	L8gLj80tsuOZCY6fDSeAp7E2akcHpnB0iWdRgctIgQ2Pmh1F8+dRTG+fhR5nVOv1P10gC7nH4n6
+	xaM1lp1p80Z/Bs9ABfx05uaJ0UM7oSsycO9PbeD8=
+X-Received: by 2002:a17:907:60d0:b0:c59:1ffd:98a3 with SMTP id a640c23a62f3a-c59ea9393bamr121506766b.46.1797939936018;
+        Tue, 22 Dec 2026 03:45:36 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a773964sm239603666b.85.2026.12.22.03.45.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:58:48 -0800 (PST)
-From: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 18:58:18 +0800
-Subject: [PATCH v3 3/3] phy: qcom: sgmii-eth-scmi: add SA8797P support
+        Tue, 22 Dec 2026 03:45:35 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Tue, 22 Dec 2026 11:45:34 +0000
+Subject: [PATCH] phy: phy-google-usb: skip continuous RX adaptation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-qcom-sgmii-scmi-sa8797p-v3-3-eed7fbaed20a@oss.qualcomm.com>
-References: <20261222-qcom-sgmii-scmi-sa8797p-v3-0-eed7fbaed20a@oss.qualcomm.com>
-In-Reply-To: <20261222-qcom-sgmii-scmi-sa8797p-v3-0-eed7fbaed20a@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        bartosz.golaszewski@oss.qualcomm.com,
-        sagar.cheluvegowda@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        hongmei.xu@oss.qualcomm.com, Jichao Zhu <jichao.zhu@oss.qualcomm.com>
+Message-Id: <20261222-lga-usbphy-rx-cca-v1-1-52555e5411ef@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAN5iKmsC/yXMQQqDQAxA0atI1gY6oVjtVcTFTEw1RaxMnGIR7
+ 96pXb7F/zuYRBWDe7FDlLeavuYMVxbAo58HQe2zgS5UOXI1ToPHZGEZPxg3ZPZIHG7XqqbehwZ
+ yt0R56HY+2+5vS+EpvP5GcBxf2oBkGHUAAAA=
+X-Change-ID: 20261218-lga-usbphy-rx-cca-2cb74682dab9
+To: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Neill Kapron <nkapron@google.com>, 
+ RD Babiera <rdbabiera@google.com>
+Cc: linux-arm-kernel@lists.infradead.org, google-soc@lists.linux.dev, 
+ linux-phy@lists.infradead.org, stable@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797937110; l=5605;
- i=jichao.zhu@oss.qualcomm.com; s=20261021; h=from:subject:message-id;
- bh=B+bWrYSDWt08URJ27NEqicTXFWKxumRsJORWqPecWsE=;
- b=swGhguaNEqg49k6APdag+mI1Twkj0PmcrhLJHIy67q8sGICSoF1l11FoFe+RvYfERJttIyRVm
- 5IVJ3Nze2aHBBXVkrCQqooZ7lhurDW3lBXbrihkp1SuFRlO+91/INku
-X-Developer-Key: i=jichao.zhu@oss.qualcomm.com; a=ed25519;
- pk=1s8jEyvQad1T6Qyynddcck8l8aRFphzV1wjxMOmG4NE=
-X-Authority-Analysis: v=2.4 cv=PZxqFShd c=1 sm=1 tr=0 ts=6b2a57ea cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=XzBgmecbsX1FsNJwgBgA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-GUID: 3DpNuA_3zTo_GLyxtKz23T_g-daVpVGG
-X-Proofpoint-ORIG-GUID: 3DpNuA_3zTo_GLyxtKz23T_g-daVpVGG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyNyBTYWx0ZWRfXzE6reBlbIJjj
- w84mG48x/FXPJVaLmrl0VK1AWIJu4BBsb66g1d+tkBMLy716KV+xkw4C8Rkba5U0TAFXXXu+RLi
- DaETUDWVJxWb+CsEt/U/+Cq9NB1AjXI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyNyBTYWx0ZWRfX2wlLFBWo6kdB
- xAmOePfKOddCq39hXVtrdw68AgNNd+baSEJudpwdDKvdk4CFkzQ0tKeRfFw5ZMOaMyd+slf1rkb
- tlCLYZM5Hg+2hn34sK5sbrKovJ7vJKrpDe+eiQQSoLneoBouSf9xwvKrUeAzM3pkOOVBTZdoeyC
- 7/UL27mc0G7wNWeN/84Q080/tlkqS5Nm9UvAlPSSFTRhoqAts4/FMdwkrNJFddE5KTOwyjZ5ryh
- DPItv2D7A9G7fC/VBtOwOib95OSGkVLqVILepK5AT2cgMoak5+05NEsPDU6aDyhVVAu8/D246td
- uT3EfbiBeF/J9MogGsl8OBx9B170AQZno5b615koDZZSndjbNpJNsILRrAsFBTttE+CcELIzTx0
- v/kdX7uHv+o45T7YIZIP0ABfWMFU8lniW7frXTz4tW1Zm/uIud5f94ZkakdpVoFrnZ+gMsusmAx
- oaVmF4v3ABXsz4tRdUA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0
- bulkscore=0 impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220027
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_025852_135642_AE4F1223 
-X-CRM114-Status: GOOD (  26.82  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261222_034538_368451_3038F250 
+X-CRM114-Status: GOOD (  13.01  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,8 +106,8 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -169,164 +116,102 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SA8797P supports only 5GBASE-R, USXGMII and 10GBASE-R. It has two
-SerDes performance domains: "serdes-5g" for 5GBASE-R and "serdes" for
-USXGMII and 10GBASE-R. Add an SA8797P config with the two domain names
-and its mode table.
-
-set_mode() takes the domain from the mode table. Switching domains
-while a level is voted is not supported and returns -EBUSY: on SA8797P
-the SerDes connects to a fixed-link switch port or to a PHY with a
-single host interface, so the mode does not cross domains at runtime.
-The first set_mode() can still pick either domain, since it may be
-called after phy_power_on().
-
-USXGMII carries 10M to 10G over the same interface. The lane rate does
-not change with the link speed, but the firmware scales its
-interconnect bandwidth vote with the level, so the level has to follow
-the link speed. set_mode() sets USXGMII to the highest level, 10000,
-and the new set_speed() op then sets the level from the link speed in
-Mbps. For other modes, set_speed() does nothing.
-
-Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
----
- drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c | 74 +++++++++++++++++++++++++-
- 1 file changed, 73 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-index 28eb55e0af56..c036a8c57e95 100644
---- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-+++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-@@ -20,6 +20,7 @@
- 
- /* Index into pds->pd_devs[], in power-domain-names order */
- #define PD_IDX_SERDES		0
-+#define PD_IDX_5G_SERDES	1
- 
- struct qcom_dwmac_sgmii_phy_scmi_mode {
- 	phy_interface_t submode;
-@@ -39,6 +40,7 @@ struct qcom_dwmac_sgmii_phy_scmi {
- 	struct dev_pm_domain_list *pds;
- 	unsigned int active_pd_idx;
- 	unsigned int perf_state;	/* 0 until set_mode() is called */
-+	int submode;
- };
- 
- static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8255p_modes[] = {
-@@ -53,6 +55,25 @@ static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8255p_cfg = {
- 	.num_modes	= ARRAY_SIZE(sa8255p_modes),
- };
- 
-+static const char * const sa8797p_pd_names[] = {
-+	"serdes",
-+	"serdes-5g",
-+};
-+
-+static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8797p_modes[] = {
-+	{ PHY_INTERFACE_MODE_5GBASER,	PD_IDX_5G_SERDES, SPEED_5000 },
-+	/* Initial level, then set by set_speed() */
-+	{ PHY_INTERFACE_MODE_USXGMII,	PD_IDX_SERDES,	  SPEED_10000 },
-+	{ PHY_INTERFACE_MODE_10GBASER,	PD_IDX_SERDES,	  SPEED_10000 },
-+};
-+
-+static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8797p_cfg = {
-+	.pd_names	= sa8797p_pd_names,
-+	.num_pds	= ARRAY_SIZE(sa8797p_pd_names),
-+	.modes		= sa8797p_modes,
-+	.num_modes	= ARRAY_SIZE(sa8797p_modes),
-+};
-+
- static struct device *qcom_dwmac_sgmii_phy_scmi_pd_dev(struct phy *phy)
- {
- 	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
-@@ -174,6 +195,8 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mod
- {
- 	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
- 	const struct qcom_dwmac_sgmii_phy_scmi_mode *m;
-+	struct device *dev = phy->dev.parent;
-+	int ret;
- 
- 	if (mode != PHY_MODE_ETHERNET)
- 		return -EINVAL;
-@@ -182,15 +205,63 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mod
- 	if (!m)
- 		return -EINVAL;
- 
-+	/*
-+	 * The SerDes is connected to a fixed-link switch port or to a PHY
-+	 * using a single host interface, so the mode never has to move to
-+	 * the other domain once a level has been voted. Before the first
-+	 * set_mode() nothing is voted, so either domain can be picked even
-+	 * if the PHY is already powered on.
-+	 */
-+	if (priv->perf_state && phy->power_count &&
-+	    m->pd_idx != priv->active_pd_idx) {
-+		dev_err(dev, "cannot change performance domain while powered on\n");
-+		return -EBUSY;
-+	}
-+
- 	priv->active_pd_idx = m->pd_idx;
- 
--	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
-+	ret = qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
-+	if (ret)
-+		return ret;
-+
-+	priv->submode = submode;
-+
-+	return 0;
-+}
-+
-+static int qcom_dwmac_sgmii_phy_scmi_set_speed(struct phy *phy, int speed)
-+{
-+	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
-+
-+	/*
-+	 * The USXGMII lane rate is the same for every link speed, but the
-+	 * firmware scales its bandwidth vote with the level, so the level
-+	 * follows the link speed. Other submodes keep the fixed level set
-+	 * by set_mode().
-+	 */
-+	if (priv->submode != PHY_INTERFACE_MODE_USXGMII)
-+		return 0;
-+
-+	switch (speed) {
-+	case SPEED_10:
-+	case SPEED_100:
-+	case SPEED_1000:
-+	case SPEED_2500:
-+	case SPEED_5000:
-+	case SPEED_10000:
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, speed);
- }
- 
- static const struct phy_ops qcom_dwmac_sgmii_phy_scmi_ops = {
- 	.power_on	= qcom_dwmac_sgmii_phy_scmi_power_on,
- 	.power_off	= qcom_dwmac_sgmii_phy_scmi_power_off,
- 	.set_mode	= qcom_dwmac_sgmii_phy_scmi_set_mode,
-+	.set_speed	= qcom_dwmac_sgmii_phy_scmi_set_speed,
- 	.validate	= qcom_dwmac_sgmii_phy_scmi_validate,
- 	.owner		= THIS_MODULE,
- };
-@@ -256,6 +327,7 @@ static int qcom_dwmac_sgmii_phy_scmi_probe(struct platform_device *pdev)
- 
- static const struct of_device_id qcom_dwmac_sgmii_phy_scmi_of_match[] = {
- 	{ .compatible = "qcom,sa8255p-dwmac-sgmii-phy", .data = &sa8255p_cfg },
-+	{ .compatible = "qcom,sa8797p-dwmac-sgmii-phy", .data = &sa8797p_cfg },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, qcom_dwmac_sgmii_phy_scmi_of_match);
-
--- 
-2.34.1
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+T24gR29vZ2xlIFRlbnNvciBHNSAoUGl4ZWwgMTAsIFJPTSBmaXJtd2FyZSB2Mi4xOC4wKSwgYSBT
+dXBlclNwZWVkIGxpbmsKZHJvcHMgaW50byBTUy5JbmFjdGl2ZSAoIkVycmF0aWMgRXJyb3IgW1Uw
+XSIpIGFmdGVyIH43NS04MCBzZWNvbmRzIGluIFUwCmJlY2F1c2UgdGhlIENvbWJvUEhZIFJPTSBm
+aXJtd2FyZSdzIG1pc3Npb24tbW9kZSBSWCBjb250aW51b3VzCmNhbGlicmF0aW9uIGFuZCBhZGFw
+dGF0aW9uIChDQ0EpIGxvb3AgcmFtcHMgVkdBX0FEUFRfQ09ERSBmcm9tIDB4MGEwIHRvCjB4MWUw
+LCB0cmlnZ2VyaW5nIFJYIDhiMTBiIGRlY29kZSBlcnJvcnMgaW4gR0RCR0xOTUNDIHVudGlsIExU
+U1NNClJlY292ZXJ5IGZhaWxzLgoKTWFwIHRoZSAidXNiM19jb3JlIiByZWdpc3RlciBibG9jayBh
+bHJlYWR5IHJlcXVpcmVkIGJ5IHRoZQpnb29nbGUsbGdhLXVzYi1waHkgYmluZGluZyBhbmQsIG9u
+Y2UgdGhlIFBIWSBleGl0cyByZXNldCBpbgpnb29nbGVfdXNiM19waHlfaW5pdCgpLCBzZXQgdGhl
+IG1pc3Npb24tbW9kZSBza2lwIGJpdHMgZm9yIFJYIHBoYXNlL0RGRQpzbGljZXIgY2FsaWJyYXRp
+b24sIFZHQS9ERkUgY29udGludW91cyBhZGFwdGF0aW9uLCBhbmQgZmlndXJlLW9mLW1lcml0CmV2
+YWx1YXRpb24gaW4gUkFXTEFORUFPTlhfRElHX1JYX0NPTlRfQUxHT19DVEwuIFRoZSBza2lwcGVk
+IHN0YWdlcyBtYXRjaAp0aGUgd29ya2Fyb3VuZCBpbiBTeW5vcHN5cyBjYXNlcyAwMTY5ODA3MiBh
+bmQgMDE3MDY0MTAgKHNsaWNlcgpjYWxpYnJhdGlvbiBhbmQgVkdBL0RGRSBhZGFwdGF0aW9uKSB0
+b2dldGhlciB3aXRoIHRoZSBmaWd1cmUtb2YtbWVyaXQKc2tpcCBpbiBDb21ib1BIWSBmaXJtd2Fy
+ZSB2Mi4yNy4gVGhlIGJyb2FkY2FzdCBhbHdheXMtb24gcmVnaXN0ZXIgY292ZXJzCmJvdGggVHlw
+ZS1DIG9yaWVudGF0aW9ucyBhbmQgcGVyc2lzdHMgYWNyb3NzIFAzIHBvd2VyIGdhdGluZywgd2hp
+bGUKc3RhcnQtdXAgUlggYWRhcHRhdGlvbiBhbmQgY29udGludW91cyBBRkUsIGR1dHktY3ljbGUt
+Y29ycmVjdGlvbiwgYW5kCnJlZmVyZW5jZS1sZXZlbCBzdGFnZXMgcmVtYWluIGVuYWJsZWQuCgpE
+V0MzIGhvbGRzIEdVU0IzUElQRUNUTC5TVVNQSFkgY2xlYXIgd2hpbGUgdGhlIFRDQSB0cmFuc2l0
+aW9ucyB0bwpOby1Db25uZWN0aW9uLCBrZWVwaW5nIHRoZSBQSFkgaW4gUDIgc28gdXNiM19jb3Jl
+IEFQQiBhY2Nlc3NlcyBhdm9pZApzdGF0aWMgcG93ZXItZ2F0aW5nIHRpbWVvdXRzLgoKRml4ZXM6
+IDhjMmIzMzFlNjMyNyAoInBoeTogQWRkIFVTQjMgUEhZIHN1cHBvcnQgdG8gR29vZ2xlIFRlbnNv
+ciBTb0MgVVNCIFBIWSBkcml2ZXIiKQpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwpTaWduZWQt
+b2ZmLWJ5OiBBbmRyw6kgRHJhc3ppayA8YW5kcmUuZHJhc3ppa0BsaW5hcm8ub3JnPgotLS0KVGVz
+dGVkIG9uIEdvb2dsZSBQaXhlbCAxMCAoZnJhbmtlbCkgYW5kIFBpeGVsIDEwIFBybyAoYmxhemVy
+KSBhdApTdXBlclNwZWVkICg1IEdiaXQvcyk6CgotIFRoZSBza2lwIGJpdHMgYXBwbHkgYXQgZXZl
+cnkgbGluayByYXRlOyB0ZXN0aW5nIGNvdmVyZWQgU3VwZXJTcGVlZAogICg1IEdiaXQvcykgb25s
+eS4KLSBBIDE1MCBzIGNvbnRpbnVvdXMtVTAgQURCIHN0cmVhbSBzb2FrIGhvbGRzIFUwIHdpdGgg
+Y29uc3RhbnQgUlggVkdBCiAgY29kZSBhbmQgemVybyBHREJHTE5NQ0MgZXJyb3JzIChwcmV2aW91
+c2x5IGRyb3BwZWQgaW50byBTUy5JbmFjdGl2ZQogIGFmdGVyIH43NS04MCBzKS4KLSBBcHBsaWVz
+IGNsZWFubHkgb24gbmV4dC0yMDI2MTIxNyBhbmQgaW5kZXBlbmRlbnRseSBvZgogICJwaHk6IHBo
+eS1nb29nbGUtdXNiOiByZXNldCBVU0IzIFBIWSBiZWZvcmUgaW5pdCIuCi0tLQogZHJpdmVycy9w
+aHkvcGh5LWdvb2dsZS11c2IuYyB8IDM5ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysrKwogMSBmaWxlIGNoYW5nZWQsIDM5IGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS9k
+cml2ZXJzL3BoeS9waHktZ29vZ2xlLXVzYi5jIGIvZHJpdmVycy9waHkvcGh5LWdvb2dsZS11c2Iu
+YwppbmRleCAyYWNkYjJiMGU1MzQuLmU4ZTNlZmNjMmU5MyAxMDA2NDQKLS0tIGEvZHJpdmVycy9w
+aHkvcGh5LWdvb2dsZS11c2IuYworKysgYi9kcml2ZXJzL3BoeS9waHktZ29vZ2xlLXVzYi5jCkBA
+IC02LDggKzYsMTAgQEAKICAqLwogCiAjaW5jbHVkZSA8bGludXgvYml0ZmllbGQuaD4KKyNpbmNs
+dWRlIDxsaW51eC9iaXRzLmg+CiAjaW5jbHVkZSA8bGludXgvY2xlYW51cC5oPgogI2luY2x1ZGUg
+PGxpbnV4L2Nsay5oPgorI2luY2x1ZGUgPGxpbnV4L2Vyci5oPgogI2luY2x1ZGUgPGxpbnV4L2lv
+Lmg+CiAjaW5jbHVkZSA8bGludXgvaW9wb2xsLmg+CiAjaW5jbHVkZSA8bGludXgva2VybmVsLmg+
+CkBAIC0yMCw2ICsyMiw3IEBACiAjaW5jbHVkZSA8bGludXgvcG1fcnVudGltZS5oPgogI2luY2x1
+ZGUgPGxpbnV4L3JlZ21hcC5oPgogI2luY2x1ZGUgPGxpbnV4L3Jlc2V0Lmg+CisjaW5jbHVkZSA8
+bGludXgvdHlwZXMuaD4KICNpbmNsdWRlIDxsaW51eC91c2IvdHlwZWNfbXV4Lmg+CiAKIC8qIFVT
+Ql9DRkdfQ1NSICovCkBAIC00OSw2ICs1MiwxNSBAQAogI2RlZmluZSBVUENTX1BJUEVfQ09ORklH
+X1BHX01PREVfU1RBVElDIEJJVCg2KQogI2RlZmluZSBVUENTX1BJUEVfQ09ORklHX0xBTkVfUkVT
+RVRfTk9fUEdfRVhJVCBCSVQoOSkKIAorLyogVVNCM19DT1JFICovCisjZGVmaW5lIFJBV0xBTkVB
+T05YX0RJR19SWF9DT05UX0FMR09fQ1RMX09GRlNFVCAweGUyMDYKKyNkZWZpbmUgUlhfQ09OVF9B
+TEdPX0NUTF9TS0lQX1JYX1BIU19DQUxfQ09OVCBCSVQoMSkKKyNkZWZpbmUgUlhfQ09OVF9BTEdP
+X0NUTF9TS0lQX1JYX0RGRV9DQUxfQ09OVCBCSVQoMikKKyNkZWZpbmUgUlhfQ09OVF9BTEdPX0NU
+TF9TS0lQX1JYX1ZHQV9BREFQVF9DT05UIEJJVCg1KQorI2RlZmluZSBSWF9DT05UX0FMR09fQ1RM
+X1NLSVBfUlhfREZFX0FEQVBUX1RBUDFfQ09OVCBCSVQoNikKKyNkZWZpbmUgUlhfQ09OVF9BTEdP
+X0NUTF9TS0lQX1JYX0RGRV9BREFQVF9UQVAyNV9DT05UIEJJVCg3KQorI2RlZmluZSBSWF9DT05U
+X0FMR09fQ1RMX1NLSVBfUlhfRk9NX0NPTlQgQklUKDgpCisKIC8qIFVTQjNfVENBICovCiAjZGVm
+aW5lIFRDQV9JTlRSX1NUU19PRkZTRVQgMHg4CiAjZGVmaW5lIFRDQV9JTlRSX1NUU19YQV9BQ1Rf
+RVZUIEJJVCgwKQpAQCAtMTU3LDYgKzE2OSw3IEBAIHN0cnVjdCBnb29nbGVfdXNiX3BoeSB7CiAJ
+c3RydWN0IHJlZ21hcCAqdXNiX2NmZ19yZWdtYXA7CiAJdW5zaWduZWQgaW50IHVzYjJfY2ZnX29m
+ZnNldDsKIAl2b2lkIF9faW9tZW0gKnVzYmRwX3RvcF9iYXNlOworCXZvaWQgX19pb21lbSAqdXNi
+M19jb3JlX2Jhc2U7CiAJdm9pZCBfX2lvbWVtICp1c2IzX3RjYV9iYXNlOwogCXN0cnVjdCBnb29n
+bGVfdXNiX3BoeV9pbnN0YW5jZSAqaW5zdHM7CiAJLyoKQEAgLTM1NSw2ICszNjgsNyBAQCBzdGF0
+aWMgaW50IGdvb2dsZV91c2IzX3BoeV9pbml0KHN0cnVjdCBwaHkgKl9waHkpCiAJc3RydWN0IGdv
+b2dsZV91c2JfcGh5X2luc3RhbmNlICppbnN0ID0gcGh5X2dldF9kcnZkYXRhKF9waHkpOwogCXN0
+cnVjdCBnb29nbGVfdXNiX3BoeSAqZ3BoeSA9IGluc3QtPnBhcmVudDsKIAlpbnQgcmV0ID0gMDsK
+Kwl1MTYgcmVnMTY7CiAJdTMyIHJlZzsKIAogCWRldl9kYmcoZ3BoeS0+ZGV2LCAiaW5pdGlhbGl6
+aW5nIHVzYjMgcGh5XG4iKTsKQEAgLTQxMCw2ICs0MjQsMjUgQEAgc3RhdGljIGludCBnb29nbGVf
+dXNiM19waHlfaW5pdChzdHJ1Y3QgcGh5ICpfcGh5KQogCQlyZXR1cm4gcmV0OwogCX0KIAorCS8q
+CisJICogT24gVGVuc29yIEc1IFJPTSBmaXJtd2FyZSAodjIuMTguMCksIG1pc3Npb24tbW9kZSBS
+WCBjb250aW51b3VzCisJICogY2FsaWJyYXRpb24gYW5kIGFkYXB0YXRpb24gKENDQSkgZHJpdmVz
+IFZHQSBnYWluIHVwIGFmdGVyIH43NXMgaW4KKwkgKiBVMCwgY2F1c2luZyA4YjEwYiBkZWNvZGUg
+ZXJyb3JzIGFuZCBkcm9wcGluZyB0aGUgbGluayBpbnRvCisJICogU1MuSW5hY3RpdmUuIFNraXAg
+dGhlIG1pc3Npb24tbW9kZSBSWCBzbGljZXIgY2FsaWJyYXRpb24sIFZHQS9ERkUKKwkgKiBhZGFw
+dGF0aW9uLCBhbmQgRk9NIHN0YWdlcyB3aGlsZSBrZWVwaW5nIHN0YXJ0LXVwIGFkYXB0YXRpb24g
+YW5kCisJICogY29udGludW91cyBBRkUsIERDQywgYW5kIHJlZmVyZW5jZS1sZXZlbCBzdGFnZXMg
+ZW5hYmxlZC4KKwkgKi8KKwlyZWcxNiA9IHJlYWR3KGdwaHktPnVzYjNfY29yZV9iYXNlICsKKwkJ
+ICAgICAgUkFXTEFORUFPTlhfRElHX1JYX0NPTlRfQUxHT19DVExfT0ZGU0VUKTsKKwlyZWcxNiB8
+PSBSWF9DT05UX0FMR09fQ1RMX1NLSVBfUlhfUEhTX0NBTF9DT05UIHwKKwkJIFJYX0NPTlRfQUxH
+T19DVExfU0tJUF9SWF9ERkVfQ0FMX0NPTlQgfAorCQkgUlhfQ09OVF9BTEdPX0NUTF9TS0lQX1JY
+X1ZHQV9BREFQVF9DT05UIHwKKwkJIFJYX0NPTlRfQUxHT19DVExfU0tJUF9SWF9ERkVfQURBUFRf
+VEFQMV9DT05UIHwKKwkJIFJYX0NPTlRfQUxHT19DVExfU0tJUF9SWF9ERkVfQURBUFRfVEFQMjVf
+Q09OVCB8CisJCSBSWF9DT05UX0FMR09fQ1RMX1NLSVBfUlhfRk9NX0NPTlQ7CisJd3JpdGV3KHJl
+ZzE2LCBncGh5LT51c2IzX2NvcmVfYmFzZSArCisJCSAgICAgIFJBV0xBTkVBT05YX0RJR19SWF9D
+T05UX0FMR09fQ1RMX09GRlNFVCk7CisKIAlncGh5LT5waHlfc3RhdGUgPSBDT01CT19QSFlfSU5J
+VF9ET05FOwogCiAJcmV0YWluX2FuZF9udWxsX3B0cihyc3RfZGV2KTsKQEAgLTU3MCw2ICs2MDMs
+MTIgQEAgc3RhdGljIGludCBnb29nbGVfdXNiX3BoeV9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2
+aWNlICpwZGV2KQogCQlyZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIFBUUl9FUlIoZ3BoeS0+dXNi
+ZHBfdG9wX2Jhc2UpLAogCQkJCSAgICAiaW52YWxpZCB1c2JkcCB0b3BcbiIpOwogCisJZ3BoeS0+
+dXNiM19jb3JlX2Jhc2UgPSBkZXZtX3BsYXRmb3JtX2lvcmVtYXBfcmVzb3VyY2VfYnluYW1lKHBk
+ZXYsCisJCQkJCQkJCSAgICAgInVzYjNfY29yZSIpOworCWlmIChJU19FUlIoZ3BoeS0+dXNiM19j
+b3JlX2Jhc2UpKQorCQlyZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIFBUUl9FUlIoZ3BoeS0+dXNi
+M19jb3JlX2Jhc2UpLAorCQkJCSAgICAgImludmFsaWQgdXNiMyBjb3JlXG4iKTsKKwogCWdwaHkt
+PnVzYjNfdGNhX2Jhc2UgPSBkZXZtX3BsYXRmb3JtX2lvcmVtYXBfcmVzb3VyY2VfYnluYW1lKHBk
+ZXYsCiAJCQkJCQkJCSAgICAidXNiM190Y2EiKTsKIAlpZiAoSVNfRVJSKGdwaHktPnVzYjNfdGNh
+X2Jhc2UpKQoKLS0tCmJhc2UtY29tbWl0OiA0ZWM2YmM4MGNjZTE1MzRmZTAyYWQxMGYwMzFhNDc5
+NTJiN2FmZmE3CmNoYW5nZS1pZDogMjAyNjEyMTgtbGdhLXVzYnBoeS1yeC1jY2EtMmNiNzQ2ODJk
+YWI5CgpCZXN0IHJlZ2FyZHMsCi0tICAKQW5kcsOpIERyYXN6aWsgPGFuZHJlLmRyYXN6aWtAbGlu
+YXJvLm9yZz4KCgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5m
+cmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9s
+aW51eC1waHkK
