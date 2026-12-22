@@ -2,93 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E59606A333
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 05:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E03606A338
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 05:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JtCSBkFg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d4Le/Zrm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rr55EvUtEq0S/UaNJbbXje/L2lrYNBIvrcdEXm50amE=; b=JtCSBkFgFGwiJuYGEYMvaYUQF6
-	b7JyqsrmR9bB9W+7x9YpkvYcvTX+Fhqb9JUA8krxvFOoc1aJUnGIZj6cnEVFFgbFCu5Hr+ZRnExpU
-	URAuRgpRSBN44uqQovJEIW19RIm5zK9W2Etdg2xA3CXbQ8gtHLVmfkswUOzl1/sjr3KsRAob8fcm/
-	Ic6sjueaXN8KvdYeULeh1lcEv/furMmHndmdLsl/5S0wWCK6ALsHK/MT3f6sAWyTjkMKpdXtINQ+X
-	BxGT61Mfsov+5W+nLwStC+JtZWCxWdXYPvgAxp57pn3WzwU4CXTjlymsKglpeBNNH3ZMTqCfAGBQP
-	AT6EKVuw==;
+	bh=SHiuB2NehGByvSWEefg1f4Ehw+FaobgtJXQ2Ok2FBaY=; b=d4Le/Zrmpag0FeFtDKvXeFxwOh
+	z0fuWmAITTAdyKCI9kTvYC/peGyCRNszttwcVqsaQ0fpl3zxlZts8tddPkOUoQsMp4KFC5eA+lffb
+	GaDyWd3gAhWvJwHpk3v0qs6zM8eUMs/3H92Rz/mbf6xenAw460XJae9bH8F2vftSPG88cV+YmksT6
+	KrRIpSza3DOCDMYvyaXfFCY2OY66LY3sGXW7H6TG0kzzNCf3WzVfqstAVIAICPixD/JwHcf/u9bek
+	Iyk32Nn7u865Vv0AJ7baA1vjSfJHNVYCmISBwPjVEIgeprOIu34zUORwcCVlL5U1Z1055KKqBzaiq
+	eBPEivng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsds-00000009myM-1uWG;
-	Tue, 22 Dec 2026 05:42:32 +0000
-Received: from smtpbgeu1.qq.com ([52.59.177.22])
+	id 1xfsec-00000009n3E-2Gfq;
+	Tue, 22 Dec 2026 05:43:18 +0000
+Received: from sonic312-48.consmr.mail.sg3.yahoo.com ([106.10.244.238])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsdm-00000009mu6-2gS4
+	id 1xfsea-00000009n2S-0nrz
 	for linux-phy@lists.infradead.org;
-	Tue, 22 Dec 2026 05:42:31 +0000
-X-QQ-mid: zesmtpip3t1797918126tfcf12d8f
-X-QQ-Originating-IP: g9SsMf0SdoettqHkc3dpVmJEj5yySQoTcYNfHrjNFaQ=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:42:04 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14534319116868052644
-EX-QQ-RecipientCnt: 16
-From: Xilin Wu <sophon@radxa.com>
-Date: Tue, 22 Dec 2026 13:41:48 +0800
-Subject: [PATCH v2 2/3] phy: qcom: qmp-combo: Add Milos support
+	Tue, 22 Dec 2026 05:43:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797918193; bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=qGv1tv2ZIwMq0FXzfDMoNAbP2usa7OOiFSHCODDQ66flsD7xccwzzDDrIxv7DqgsKOiQXUvaoxV
+ 8W+NjNZBcEmMcQp1JZjKDmMHMNle1n/DoYUzQxQQyhx6NpwLZrIj/zeXp5C8kshEq5/m7duwAtkvU
+ Scgihjg5JkM2fLsdiaqfYHWUG78Im6/30uVsIs5PGq/VFar7XvOkwk67BHNBqf+2AIX17m64MfXrG
+ iDNfVz7C4UCvXfdP4SC8fOeAU8BdpV7bGptXhiSnRTFtQPLDoe9gz1ud1nMQGREmae67EAeSzxk1M
+ N9j88uzqJkms8SnyhxK4nCrJtcS3BrlyRM0g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797918193; bh=hMTgUsWi4Ra2sp/yyZnjRAh+APSjKWad4YKLQFdsHdS=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=AIfFbz2t2CUL8gUh53iG2P3y0Sp
+ JPECO6Fw29C+yS81aQzxYPW7teM32ehHYXlGCY7NxKf0bfyRhUmaoxYBIncc8aVU4nezVMY2DC0D7
+ oBZd+HndGAkFzrhNXyIkfL1iRVQgX7JDp51MV4i15NPvr3T+j5S5r2bZZPLKmEgtDXgdDdmqPZfpU
+ Y+K8jpCvDXEqr/612WdIQR3ZHU7rpgGBFBZtrPbJjO0WkoDS4JhaJdMDuM9pFLnHB0xtd415aXxDl
+ 9/dFifPMyas/UqPdwco3PovGGz7t2JO0jCFAO2dVDMy0tGFCFRRzikOh+kfklpIOD3JvJ4j6wUErV
+ ruiDiaA==
+X-YMail-OSG: RvBzc6UVM1mnjF06PMU3cQ2XS8QqA2NuBniYy21CTgZr5bVcmIjGfXlUUs5sKLS
+ yuRkk4xqfmw.klQaWTI_FWA5pzN_SRSVK2jQ9qPNna3mj3fP8Q7tyUf4QFAePM67TsM4b0XFmzCe
+ doWtDbf6D.odK6W6yHxigVIwQro9PvrrVWgdl_HYgaAs0A9h5xZG5xiG.cT2ITrDoSvpRUI1dg86
+ QbkdqZzQnfchQuz1M9x8HF9tnD40FyPdLBgKNrjozXR_nA5JVl.6Uvcabe_.oucvwQPIviVZqWiG
+ P6gOTrYRq.4B5xHU63T07DLRyfg_jonOVBz9SGTdHxmoDlg_uBh.i1yGOgX6Gn3m2cs_9xhw6lPx
+ PxrfPM1y3CoI.hIliohWI64.1FRn8NT4GFjZ.pKXgNmKhCeyz_c2ZsDP61zfgxMJcSxPMMjlBEar
+ moDkiI7VqgyFJuAfDp5o7U0ZN16YQrUPmx6A_9tKi1GVzNuIiSXYnCbOLXUHJv1OEMp_v0ePY2ix
+ .AdqJDCtVOEQTvmWFC1w9VGl7pf.iOvX18JfZ3ohwR989I1Bt49ZOG7OYLytWE2bTOJ078bKTc3M
+ 9tieEEX_SiJGDwK.n7.XMb4yef6Re1RF6rZehHYs7qCu66q9uhrEq0nj69HHDjp8MS.6E6h7lwId
+ x3COiq0fkRHZGvpiCfNaIDJSRDaOGSEH3KbFNr63iD_6yMfI6DbJEWZiIb0maWsVIuzzVvBn0p0C
+ GpW4jlOFABIvQpb9nxP_ZEUGK1tL2HXiLUhH1PrM6xaL4frkQDJVSjkX3LuGupXsHSSaY.zDIcH.
+ DaBbMxYPvNNlaKpEI2.75LHg4TGr4MU2ogDsutzWw1BMI1wQYF37xl.NhFRtz6wOPVP9JGQMo6s6
+ RsA1eTOUQarBbBb1uiFeXfPHnW4Jpuc.RHr86jaMo_WDLbHJVRomUmI2QfUqX_VKRRqs5KeyeahL
+ hnOP579rRiL_0_se11HsUpBZCRifpALoLa3RPasxhlZii45Hdm27F5CgVB.QlnV5A_doK.S7egYQ
+ QVw6PnohegrVmT0T3eUhhEkHo9LCBuW5wnfshT5pu1sE1g1VjjkzUyaWhHihqkYPz_hLy9K4gHwv
+ Xfy8eNbOO.F2bOE3yqbTGWzOEWuDVXRY8yUqc2bSa1CWT5_U3xsmaf_R6HZZo_zvgY02FOODkHqk
+ zQdR3U.UFT3IT2Vsgz8wQ43aq3zr8vWzDLaRWh5jD1SABaoML36kQsjztzwRRbZ_AlgAMGo1E_YQ
+ O6Axczt3JZq6360UxT1e7TMgaIrSvozBhnBZ5OYtvLQuHSvoLOVdoByeNcfmwMdelcT46qOu2f9e
+ kjpYBncC59cWoSEebeUx0TfyfN.Z9V6hBYGY31RqzSO8FyxAggmbn8mY7s9Wk3r3deVVMqy4UcqL
+ ECYCY6pDngFMuU1PDzNpKL04KzjNWHymiMqbo3oT2pPLWJPYfD6dEBFigo66qTqaAhj5mEEmHR_3
+ P2jGf9Wp7lAnINeFmW1XWcKC51oozr5yw2QVIO.cJ1sUKZttKtVpDf7zHzPvL_Re8bwkD29sXCJc
+ toO2OEymVblGRtOI5nnaWXNkfHE_FdsdleCieqVs15Lm3lZa.bbeBLR40wwd3BJVVnFrbJCykCf6
+ Hd_J9mtWSrItO_4nxcnkfidZ1ZK6WM0E6eXluSK42YD4bOssdCd_pW4NA1VOgb3cMMmquep05tTC
+ aX_B.TKG2aBoQG4eNC702iWT.xM5D1S3IKAY1Ngfw1qfyayczGHO4YOM7v2IecWUSzilMnOSBSfm
+ kkl_ip9c1Znn9qzJ8fJrWOcfddIHwD5ZwXChHL2vPWcCU51xCw5XJNGGsDdJXJjPN49JQA4B7eo9
+ 3kpxzcKKmctAgzJG7sUbchscOOA1zNimKhfT2pAwkJFXZ73x2ekCoU0e999O8lKM3ICOor6nbaQ8
+ atVG5pEoUMjZY1D82rJCWiiY1q.8Eqf7de1f.i9RPI1lNeOliVbh_B6Lj_kEwRy.uAFA0M4nefPs
+ _zRAnlku0v._4zBmxfLCYgs8oRI2Fvxs0zzKHLFHnDTz4GTKccNj0R.7SvrWcaapmwIH5UY6VQ8L
+ AxCIqyYd8Ua.it590.srmajhUZDUAmA8pb6J1sarUO69xEnOZ0V9oND9jb7F0HCOTExjsG_Yxnfx
+ EfRuyEr.dVcI_x8TGX1YPSHVz.baH6Z8rNdrWiEL9kqs.AQivmcHSl04BDDKdE6lR0WSGSjD0DQN
+ OieJN0RTx6V7j3tJa2UY1o2PQTHIKDFBelAX2jxwlpKrSMKA1LpmeglcLm5rVtayL15imnGsC9Rz
+ vDzIpIjTKNUUSPka_331hJNE-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: b808cf59-7841-42c0-a592-b263c8902e03
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 05:43:13 +0000
+Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID c2433d5a2063a9d5ae71f214afbe0e8d;
+          Tue, 22 Dec 2026 05:41:11 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Roman Vivchar <rva333@protonmail.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+Date: Tue, 22 Dec 2026 11:10:59 +0530
+Message-ID: <20261222054106.34228-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com> <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-milos-combo-phy-v2-2-b9c41cd57e46@radxa.com>
-References: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
-In-Reply-To: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
- dragon@radxa.com, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Xilin Wu <sophon@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3509; i=sophon@radxa.com;
- h=from:subject:message-id; bh=seZgQuI5qkwh7ZGSjkNoo9Pu+fzPPhpZ9GoIiXyE1Ls=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMtKfmxWUmH7dZ898exuxrPKh7ZHu32pfPvClm35s
- s/MUzL7OkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEwkfA4jw6rEbWeK3m0+uVfl
- xN554iv3uzOnLuEJuX6sTqbR6cHC6G5Ghn0TfVdwsMffjjrzL91vw7PdvEdO52vOfnrkX/qyOen
- 6kvwA
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: OSjQccS6YHkHao5KD9EIagVs16Jr+hq9vNsd08UZzo6Hyu9mapKZXALk
-	m/mwGP7xDSa4z/GRRY5RB1nE2STUupv6NKxM/FyoGybGoX1e4/Txk1OiSvMjagA+jwK1qy7
-	dvIc8/uMjAAZVfIuM9JIaERdCVcOK5Ow4Vra0vIK16X4z0xMnrq/2hUrkxa1V3JhSmRs9fX
-	a4Xf/+c4PXNSQrqdHXtpfTJD+7J7LIRrOePgje8oqiWPf6jPAMKjiB34SzjjycjBRY1PdSB
-	rRJ6lZvZAa+xW51OYkoCqeUSa4a8KnBL1OTOxz+EPB3dmTdFeZsP5aKsBN/JmllNHR++fvX
-	stf7kF+o7WfwTqpoMbF/UfU+Og28q9XuBiBtpg5OawD76LR87mjUdDx/X0fOqZRfYo6O80v
-	kqkSICnv7JzcC8Oneu36IBIBfWqPanaYoqQGVS5Y77EXoulxVBdv6OdgKMc1nVw3AFAEE6O
-	8rs8gucAc7H+ymy5BLmo35Ez/pzckmeLrqqnibNz/DSV7X7Sgil7FBhF+TwXHEam2DVZgt5
-	JnPY0f2tbkShXoh0QiYtEawUsRahrkUPIpP8lEBCw5MaR5H7D5X30Fi7A9peWhWh3br1pYZ
-	Q0N4+RWd4+55B3VwVfTfmWbovTvq2f/mu6QMiMD/vhinfFh6JMavl0xtJW8X57fFPIHD+Am
-	MMuakqNCXOzqfSAgYZztvboFry9XgBkproyOZdmvzs6/rJzU2QiejsC74BmrIuBgEpeVtwg
-	GnxpcV3KK2QrffxeG/eTtBLHvMs0ZjFVFOrcUm0/c1NgvJ/miBkvgKh8V8TqOLNxuobb+l7
-	wIlg7gMkinHVwR5mcGXLQ7lXQOxQEdKrL6SZH0nKOTp3FeswLaddA49puNCvFveLoS++ddD
-	aTW+x9+EKWJSwm/1he8GuKuW1kRCcqIURZFnUk7YNOYrTepXww9xzZgjZt1lPBEeyTwafad
-	5nBuy+/PRmCzRS/IXj4mGSds+mBfpPoW2XCoaXY1jsp7Xuia2alIR44tHVjlS9MlGweWN8S
-	911alNFZ+xEdj31BtivT5ZWEYtkUw=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_214227_218187_59E742F1 
-X-CRM114-Status: UNSURE (   9.34  )
+X-CRM114-CacheID: sfid-20261221_214316_413892_DC7D80D4 
+X-CRM114-Status: UNSURE (   7.83  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,102 +127,36 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Qualcomm Milos has a 4nm QMP USB3/DP combo PHY with a 19.2 MHz reference
-clock, using the V6 register layout and resource offsets.
+Hi Angelo,
 
-Its USB3 initialization sequence is a combination of existing tables:
-the SAR2130P SerDes, the SM8475 RX and the SM8550 TX, PCS and PCS_USB
-tables. This only differs from SM8475 in also programming
-POWER_STATE_CONFIG1 from the SM8550 PCS_USB table, so add a separate
-configuration for it.
+On Mon, 21 Dec 2026 13:01:51 +0100, AngeloGioacchino Del Regno wrote:
+> Roman, you got it mostly right - and I can confirm that the
+> mediatek,force-vbus property is a hack for making right the multiple
+> wrongs in the downstream kernel.
 
-The DisplayPort side uses the v6 v1 PLL tables together with the same
-voltage swing and pre-emphasis settings as SM8550.
+v2 [1] moves this from MTU3 to the XS-PHY: MTU3 only sets the PHY mode
+with the role, and the PHY forces a valid session in host and device
+modes, and an ended one in OTG mode.
+It still has mediatek,force-vbus, on the PHY port, for boards that don't
+wire VBUS to the SoC. On this one only the MT6375 senses it, and its
+TCPC driver sets the role switch.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
----
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 49 +++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+What would be the proper way here? I could drop the property and always
+force the session from set_mode(), but then ports with VBUS wired would
+no longer use the real signal.
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-index cd3b30b99335..35ee44f91ab4 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-@@ -2778,6 +2778,51 @@ static const struct qmp_combo_offsets qmp_combo_usb43dp_offsets_v8 = {
- 	.txb		= 0x5000,
- };
- 
-+static const struct qmp_phy_cfg milos_usb3dpphy_cfg = {
-+	.offsets		= &qmp_combo_offsets_v6,
-+
-+	.serdes_tbl		= sar2130p_usb3_serdes_tbl,
-+	.serdes_tbl_num		= ARRAY_SIZE(sar2130p_usb3_serdes_tbl),
-+	.tx_tbl			= sm8550_usb3_tx_tbl,
-+	.tx_tbl_num		= ARRAY_SIZE(sm8550_usb3_tx_tbl),
-+	.rx_tbl			= sm8475_usb3_rx_tbl,
-+	.rx_tbl_num		= ARRAY_SIZE(sm8475_usb3_rx_tbl),
-+	.pcs_tbl		= sm8550_usb3_pcs_tbl,
-+	.pcs_tbl_num		= ARRAY_SIZE(sm8550_usb3_pcs_tbl),
-+	.pcs_usb_tbl		= sm8550_usb3_pcs_usb_tbl,
-+	.pcs_usb_tbl_num	= ARRAY_SIZE(sm8550_usb3_pcs_usb_tbl),
-+
-+	.dp_serdes_tbl		= qmp_v6_dp_v1_serdes_tbl,
-+	.dp_serdes_tbl_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl),
-+	.dp_tx_tbl		= qmp_v6_dp_tx_tbl,
-+	.dp_tx_tbl_num		= ARRAY_SIZE(qmp_v6_dp_tx_tbl),
-+
-+	.serdes_tbl_rbr		= qmp_v6_dp_v1_serdes_tbl_rbr,
-+	.serdes_tbl_rbr_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_rbr),
-+	.serdes_tbl_hbr		= qmp_v6_dp_v1_serdes_tbl_hbr,
-+	.serdes_tbl_hbr_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_hbr),
-+	.serdes_tbl_hbr2	= qmp_v6_dp_v1_serdes_tbl_hbr2,
-+	.serdes_tbl_hbr2_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_hbr2),
-+	.serdes_tbl_hbr3	= qmp_v6_dp_v1_serdes_tbl_hbr3,
-+	.serdes_tbl_hbr3_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_hbr3),
-+
-+	.swing_hbr_rbr		= &qmp_dp_v5_voltage_swing_hbr_rbr,
-+	.pre_emphasis_hbr_rbr	= &qmp_dp_v6_pre_emphasis_hbr_rbr,
-+	.swing_hbr3_hbr2	= &qmp_dp_v5_voltage_swing_hbr3_hbr2,
-+	.pre_emphasis_hbr3_hbr2 = &qmp_dp_v5_pre_emphasis_hbr3_hbr2,
-+
-+	.dp_aux_init		= qmp_v4_dp_aux_init,
-+	.configure_dp_tx	= qmp_v4_configure_dp_tx,
-+	.configure_dp_clocks	= qmp_v3_configure_dp_clocks,
-+	.configure_dp_phy	= qmp_v4_configure_dp_phy,
-+
-+	.regs			= qmp_v6_usb3phy_regs_layout,
-+	.reset_list		= msm8996_usb3phy_reset_l,
-+	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
-+	.vreg_list		= qmp_phy_vreg_l,
-+	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
-+};
-+
- static const struct qmp_phy_cfg sar2130p_usb3dpphy_cfg = {
- 	.offsets		= &qmp_combo_offsets_v6,
- 
-@@ -5681,6 +5726,10 @@ static const struct of_device_id qmp_combo_of_match_table[] = {
- 		.compatible = "qcom,hawi-qmp-usb3-dp-phy",
- 		.data = &hawi_usb3dpphy_cfg,
- 	},
-+	{
-+		.compatible = "qcom,milos-qmp-usb3-dp-phy",
-+		.data = &milos_usb3dpphy_cfg,
-+	},
- 	{
- 		.compatible = "qcom,nord-qmp-usb3-dp-phy",
- 		.data = &nord_usb3dpphy_cfg,
+[1] https://lore.kernel.org/all/20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com/
 
--- 
-2.56.1
-
+Thanks,
+Venkat
 
 -- 
 linux-phy mailing list
