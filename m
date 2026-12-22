@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39DB606A31A
-	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 05:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50AC606A31A
+	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 05:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mUyzs8nU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wUeUYSIb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,37 +13,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4TdjY7mnsPZeDv0Lacn9/mreCZo0BloGHrt1LG+FFog=; b=mUyzs8nUIG8ZhdpyEo278crJC3
-	MPYdEuSFxMyTWSu6iadPU8hmzjiF/+SY320K9TSLag0bwg6w+wdtCuARhyY0G/iJsVujPwYv7T3K7
-	GvhUEbIKie5SPa8pTb4JqFvqQXe8CGW9eYb2xo1UhsgjUMYdjZYmcy6FAIpLXJ14ZscVBOXy5yVVS
-	/y40cXYm/YFpVnVb7kJPGJZI/gs24k4yM6q4eWfdwmBTO3SzN8SybPu+Aae7Fkii8Bbi2jU75PWUb
-	ME/MtX9s1NDGoy6nx/Kx870OtpGykNSqXuNTn+IE2nkyHqedixwse5A8/srQX0WRmKtIRA/a6vQ/a
-	htpNRX/w==;
+	bh=xfd2gwyix25r7lH43g70x+f0QUswDwRBx4oJGJWVH9k=; b=wUeUYSIbKbiEhcXKizg+g3btjx
+	0zFjsM5gVFocolO39AfhIvDCl1fD4zyRR38wxULJWakMbVFN0pQs6/8f9M4iU20K3eMckNTEH+oUC
+	QvkwRVfy72YhD2vGQSnLMxXU2rD9NtzP3tUjaKZ4MIevxjEPOXk8KQ1rNYbAk+UXcOuFejFGS/8y2
+	/qiYtNNvzQOulNMy/lPQvJrPAXsEGQfvH6pijoaJwAiiAbLHA6PPAlIu99x7L4aIE0BHeAtdUZIYQ
+	WSiD2gztMj9TdIakZ10e9A6l4y+CfU03HyZyRs89dW5nsxRbXNU6UW2W7PoSiE2DX/4HP7H2XWGRD
+	nOUIn4Kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsdm-00000009mvn-1Knz;
-	Tue, 22 Dec 2026 05:42:26 +0000
-Received: from smtpbgjp3.qq.com ([54.92.39.34])
+	id 1xfsds-00000009myG-1ktN;
+	Tue, 22 Dec 2026 05:42:32 +0000
+Received: from smtpbgeu1.qq.com ([52.59.177.22])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsdi-00000009mtY-1NxJ
+	id 1xfsdm-00000009mu0-3B5A
 	for linux-phy@lists.infradead.org;
-	Tue, 22 Dec 2026 05:42:25 +0000
-X-QQ-mid: zesmtpip3t1797918123tb848c9b9
-X-QQ-Originating-IP: AobC/7jhMmHt5nKsw2XH1ps4s8wrubyc9pGjuMVlMeA=
+	Tue, 22 Dec 2026 05:42:31 +0000
+X-QQ-mid: zesmtpip3t1797918129t8403bb37
+X-QQ-Originating-IP: NCqw0UyxXnxwdPEo09EUzmX8ktSi9oORSJRsAsS7Ysk=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:42:02 +0800 (CST)
+	id ; Tue, 22 Dec 2026 13:42:07 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4379656784128421767
-EX-QQ-RecipientCnt: 16
+X-BIZMAIL-ID: 15352304454108161371
+EX-QQ-RecipientCnt: 17
 From: Xilin Wu <sophon@radxa.com>
-Date: Tue, 22 Dec 2026 13:41:47 +0800
-Subject: [PATCH v2 1/3] dt-bindings: phy: qcom,sc8280xp-qmp-usb43dp: Add
- Milos
+Date: Tue, 22 Dec 2026 13:41:49 +0800
+Subject: [PATCH v2 3/3] arm64: dts: qcom: milos: Add the USB3/DP combo PHY
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-milos-combo-phy-v2-1-b9c41cd57e46@radxa.com>
+Message-Id: <20261222-milos-combo-phy-v2-3-b9c41cd57e46@radxa.com>
 References: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
 In-Reply-To: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -56,39 +55,39 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
  devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
  dragon@radxa.com, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Xilin Wu <sophon@radxa.com>
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1386; i=sophon@radxa.com;
- h=from:subject:message-id; bh=tOPi9k1BvZhC4JQCqgi0EpdrI/Una3BRPmJ4otDvxAs=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMvqSnQclRPFxGtWLqhmrdK82FjXwfkv0q75QtnNn
- C0fC9o6SlkYxLgYZMUUWRTiGeayV+ZeeypWqgczh5UJZAgDF6cATGTaY4Y/fGwyywK+2u3Od/L8
- +frOhKeFUz5YzT+3/03ghat/fRZpX2f4Kyd31vzrnqwPIX+ZG+7OX54cnv1wW+/3r6VqVXsM5x0
- 4xwwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4816; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=v+aasuSsW/ikj4TfHgB25m28Tz+/nUnSfolcYQTxgBg=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMvcyl9YXWDZY5PcwP6+zPWPf9z8PftYlkw8rNdo0
+ aA1/+2tjlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABMJ4GdkePV3z/ol7Yqpc4UP
+ zK7MOSq0VWx+7f85J+8sL5m1PeC1jAIjw4Hd8kWKj3Y/eqfm/nlb+/+Vq5WUlI7uPmYs9Ezyx6Z
+ ab3YA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MCpIt8sC5WWoZaeP66xEf7Z1Mz6iuHaDYkxRPoKvy+FWNzhZDVO5mUY5
-	cQNiU7dnf1Z+jCZi2d0CGakuNsHS866WCb80y4tItEy6PXldjipducziRc5MoP6wmfNjOJI
-	y6V0aCeYBsXYFvvPNngYgOosVjpSaeDXkKKMXqO+3sE4n69DXFLdV0c9sUuRIDXx1S5TXvR
-	/CRV8HQ3lPYq79diCq8O9AElvabiHS+Fl34SE1kW1zcB4fDv68AYaL5hpipN3cjm4fiHjNO
-	nukvzCeNM/XX0wK87UIQxzHZeD0MlmfQiDPpKC4hyfrLrVx3+trowX4TFhKvsmmehLo7Q0y
-	tcSDxPlXT1RYqOa5OQPsrqLN6PSyDB5Yy4lQ+Tly1/wO50eTccL5V2vmPVXuWuYSg91fRwH
-	bfp/kvhVD0v5ljoPBpf3UPiaLL2SgyhxVa/vu6RFqzjPsEtl2KkWVoKGN6QVGfScG0XFTdz
-	Bl0kZP6t+LN9f20bGFNN6pZepkRbtCQ2QGU7CRHgZAi3Bbyf+RiIfU+6Y0o7BgugYPRSuAZ
-	Jop9HRTbGW2WrJYbKsNx7WVc/iXTpKmRF/gJ8clfJriKjz4zk0PspeHpsivP2nwCrCjAxVu
-	o+tK0j2mmdJ5J0ztI0nL3vUAz8Fh6aBbw3yKAnPHAQn/u0Kyx7Hi3kBJnaMIBxMnko10tpU
-	ZEKigPGb57bsy4uInyvzIx8GZTsmODI2ma04nX63miesr4U8aGcX+PWAwjipqlbUfRf8OKH
-	JCjabS1eEboTgN0sFqWlOVpr6yZj9xbmgru+tPAtrCung5cphuSa17pn3+L6r/eHxOw5lRk
-	zQsxz5ylTvQzj6UeClLgI83nGPOxu1/PdmyEzbLWPsdJCMUjM9aUTzf081Yj0HuvDCfTRc9
-	m1tT+jhA/EyfYtGbClFFSlHp1LTU6pBXlCSkTx6mA/j4StIp+Ngj4YD7sOP5lh6xK2matCG
-	6y+cb4lSLBxEi54adWApziJEXQadr+15Q7m6qsgP6qXBZcGOe+LiJyTFDngIItbU+osc=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-XMAILINFO: MYcyYH/A/+tCnB1+iHAR2bgbVdGQ0Irm4JEPTNeBPwQxMKNTHv0qlc5h
+	L53ILrBnXuJZByhPWeIi/KcL/jHa0hDgJh1AIm4/S0Pc0K4d9Zupr2v7fo+pqUa39MYBcmZ
+	LvhP2dT7550n8qeGGEeCRsTe+XBqFNqQHfObCQVR79cYStbqZc1V9t6/ZYP/VFub34mXyxA
+	jo6mCucCK0LQtTiTkzS9ufoSUmq3XzJnJiwSe4IEimqcVdwPGJRIHyID+WFk+fFXRVLIxJ3
+	VKOk14c1QDDdDYVnliuZi1GfAD6zRtshVDlwak+yFk7IvnJ0Jr37FNGRC0NKivXMeSWpINY
+	7DZJ00VYNRA8ga+zNv1QpDgWDtshlrh8OFu9SIH0L7uABxDPLSoV9lhf9mSRnLz7mZKyVIe
+	pWKetQryWMxWPM8hiYhLNDPZ58TiVzTdu1uD/VSixSGTGW8J1EgNdqy9vRXDLpkKWIew6N4
+	26L0AjXLGgZ9hBP7PawBZ6B9sZyM6C4CYAbjzHFvc3pqLlgrYzRZDiEJr30EbMp6bD4IegH
+	N6M+53QUZZT0qlAldVvbr1R0xzAVSxx4H0oNAlLabVSQ9XJUEq4zwsXDWFWOMijnNy9qf1d
+	f33UARLbudFjwaFx1s7eXDpM7/jZQeMlm5ZIrgwb4/liUUoq5G3tJNAQ95xp8BJRJhV12B0
+	/7/tsQJBqy9/4zynwKpYMyMc4FQGjorwFLcCDNzLtjjPirb9nNlHgndJMDpPMnEGkuosSRM
+	15D8f5i+ccSu9SwZ8N9SV/mXuZ40w8Db2LkMXUnks/QMikCkRF9mT6xw/3HF/DDC52nxFw0
+	+aFnB5+JEMbxZos6LGdH9Ys4DpLahjntQ7uHSsk8OyJ7mB3Gp/BpzwV6OFRHcFrZ5Gigp+d
+	MSSRt5TzZpo6Bmdla2AhPV6UduHRJiUEiJ/o7iTtn2P57JapoiojcKScq6FfEfJ6tExL2NS
+	pvHeiEiSyFLlthMIzonTMRQfrWCWgOgLgOneVhPh+0jznFbXvRpQmiOXMGooYuz5XftWqvN
+	O6xtL7JZ7h0suIEVHimMSJ/Mj7RYtt/TSoB6EtDg==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_214222_919408_A35BB212 
-X-CRM114-Status: UNSURE (   6.62  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261221_214227_673414_66D597DF 
+X-CRM114-Status: GOOD (  10.93  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,35 +108,164 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the compatible for the QMP USB3/DP combo PHY found on Qualcomm Milos.
-Require its power domain, which is controlled by the GCC USB3 PHY GDSC.
+Describe the QMP USB3/DP combo PHY on Milos, including its clocks, resets
+and power domain. Connect its PIPE clock output to GCC and provide graph
+endpoints for the connector, USB and DisplayPort controllers.
+
+Add the USB3 PHY to the USB controller and connect their SuperSpeed graph
+endpoints. Leave the combo PHY disabled for boards to provide supplies and
+external port routing.
+
+Override the PHY list on the Fairphone 6 and Nothing Phone (3a) to retain
+their USB2-only configuration without depending on the disabled combo PHY.
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- .../devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml          | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |  2 +
+ .../boot/dts/qcom/milos-nothing-asteroids.dts      |  2 +
+ arch/arm64/boot/dts/qcom/milos.dtsi                | 73 +++++++++++++++++++++-
+ 3 files changed, 74 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml
-index 13e64fe510b8..92d21e87d229 100644
---- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml
-@@ -31,6 +31,7 @@ properties:
-       - enum:
-           - qcom,glymur-qmp-usb3-dp-phy
-           - qcom,hawi-qmp-usb3-dp-phy
-+          - qcom,milos-qmp-usb3-dp-phy
-           - qcom,nord-qmp-usb3-dp-phy
-           - qcom,sar2130p-qmp-usb3-dp-phy
-           - qcom,sc7180-qmp-usb3-dp-phy
-@@ -250,6 +251,7 @@ allOf:
-             enum:
-               - qcom,glymur-qmp-usb3-dp-phy
-               - qcom,hawi-qmp-usb3-dp-phy
-+              - qcom,milos-qmp-usb3-dp-phy
-               - qcom,nord-qmp-usb3-dp-phy
-               - qcom,sar2130p-qmp-usb3-dp-phy
-               - qcom,sc8280xp-qmp-usb43dp-phy
+diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+index 0799645a4380..fe699bbe68e7 100644
+--- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
++++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+@@ -1148,6 +1148,8 @@ &usb_1 {
+ 	dr_mode = "otg";
+ 
+ 	/* USB 2.0 only, HW does not support USB 3.x */
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
+ 	qcom,select-utmi-as-pipe-clk;
+ 
+ 	status = "okay";
+diff --git a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
+index 1ffd0aedfa0a..7e13c7143ca4 100644
+--- a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
++++ b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
+@@ -1210,6 +1210,8 @@ &ufs_mem_phy {
+ 
+ &usb_1 {
+ 	/* USB 2.0 only, HW does not support USB 3.x */
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
+ 	qcom,select-utmi-as-pipe-clk;
+ 
+ 	status = "okay";
+diff --git a/arch/arm64/boot/dts/qcom/milos.dtsi b/arch/arm64/boot/dts/qcom/milos.dtsi
+index 216254b51903..05913a38de14 100644
+--- a/arch/arm64/boot/dts/qcom/milos.dtsi
++++ b/arch/arm64/boot/dts/qcom/milos.dtsi
+@@ -20,6 +20,7 @@
+ #include <dt-bindings/interconnect/qcom,osm-l3.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
++#include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+ #include <dt-bindings/soc/qcom,gpr.h>
+ #include <dt-bindings/soc/qcom,rpmh-rsc.h>
+@@ -1136,7 +1137,7 @@ gcc: clock-controller@100000 {
+ 				 <&ufs_mem_phy 0>,
+ 				 <&ufs_mem_phy 1>,
+ 				 <&ufs_mem_phy 2>,
+-				 <0>; /* usb3_phy_wrapper_gcc_usb30_pipe_clk */
++				 <&usb_dp_qmpphy QMP_USB43DP_USB3_PIPE_CLK>;
+ 
+ 			power-domains = <&rpmhpd RPMHPD_CX>;
+ 
+@@ -2319,6 +2320,62 @@ usb_1_hsphy: phy@88e3000 {
+ 			status = "disabled";
+ 		};
+ 
++		usb_dp_qmpphy: phy@88e8000 {
++			compatible = "qcom,milos-qmp-usb3-dp-phy";
++			reg = <0x0 0x088e8000 0x0 0x3000>;
++
++			clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
++				 <&rpmhcc RPMH_CXO_CLK>,
++				 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>,
++				 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
++			clock-names = "aux",
++				      "ref",
++				      "com_aux",
++				      "usb3_pipe";
++
++			power-domains = <&gcc USB3_PHY_GDSC>;
++
++			resets = <&gcc GCC_USB3_PHY_PRIM_BCR>,
++				 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
++			reset-names = "phy",
++				      "common";
++
++			#clock-cells = <1>;
++			#phy-cells = <1>;
++
++			mode-switch;
++			orientation-switch;
++
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					usb_dp_qmpphy_out: endpoint {
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					usb_dp_qmpphy_usb_ss_in: endpoint {
++						remote-endpoint = <&usb_1_dwc3_ss>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					usb_dp_qmpphy_dp_in: endpoint {
++					};
++				};
++			};
++		};
++
+ 		remoteproc_wpss: remoteproc@8a00000 {
+ 			compatible = "qcom,milos-wpss-pas";
+ 			reg = <0x0 0x08a00000 0x0 0x10000>;
+@@ -2409,8 +2466,10 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+ 					 &cnoc_cfg SLAVE_USB3_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			interconnect-names = "usb-ddr", "apps-usb";
+ 
+-			phys = <&usb_1_hsphy>;
+-			phy-names = "usb2-phy";
++			phys = <&usb_1_hsphy>,
++			       <&usb_dp_qmpphy QMP_USB43DP_USB3_PHY>;
++			phy-names = "usb2-phy",
++				    "usb3-phy";
+ 
+ 			snps,dis-u1-entry-quirk;
+ 			snps,dis-u2-entry-quirk;
+@@ -2437,6 +2496,14 @@ port@0 {
+ 					usb_1_dwc3_hs: endpoint {
+ 					};
+ 				};
++
++				port@1 {
++					reg = <1>;
++
++					usb_1_dwc3_ss: endpoint {
++						remote-endpoint = <&usb_dp_qmpphy_usb_ss_in>;
++					};
++				};
+ 			};
+ 		};
+ 
 
 -- 
 2.56.1
