@@ -2,52 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4127606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39DB606A31A
 	for <linux-phy@archiver.kernel.org>; Tue, 22 Dec 2026 05:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lQGl1Q39
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mUyzs8nU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F6c+6jtB1MoGpZlzHA3UaXihjJMTb/FBEwmtO8Ft/zc=; b=lQGl1Q39EajXCb1FXdwQQHOY8E
-	kqbxfcSc0caRQHpnd/gBo1aoh2vZteLhyRLVVji7ie/qE56Pbmmu6zVrULaZosCeROSjxVl3bsaTa
-	t1+LE7tOf0B1zNEGIVKCBQ9SdtWYxq5FMO4nb1iJel5yb8PNc/8CrkUWnZ/XJ9EF1QPCdd95ySbXi
-	VRgMBpw/hfSQa183PTITn4jT2NHIz9kIH+8NhZCtPQ88m5pDM9dJcs2kKRmQAUQivC7UWXShy5TG7
-	ZEL5VJy1TNnq3Z/uEzc6gd2tYKYRDvo5WYpGAjy1/05yy9+97ru0KD/OXQUn8uocKsym46fAbSe1v
-	upn5+W/A==;
+	bh=4TdjY7mnsPZeDv0Lacn9/mreCZo0BloGHrt1LG+FFog=; b=mUyzs8nUIG8ZhdpyEo278crJC3
+	MPYdEuSFxMyTWSu6iadPU8hmzjiF/+SY320K9TSLag0bwg6w+wdtCuARhyY0G/iJsVujPwYv7T3K7
+	GvhUEbIKie5SPa8pTb4JqFvqQXe8CGW9eYb2xo1UhsgjUMYdjZYmcy6FAIpLXJ14ZscVBOXy5yVVS
+	/y40cXYm/YFpVnVb7kJPGJZI/gs24k4yM6q4eWfdwmBTO3SzN8SybPu+Aae7Fkii8Bbi2jU75PWUb
+	ME/MtX9s1NDGoy6nx/Kx870OtpGykNSqXuNTn+IE2nkyHqedixwse5A8/srQX0WRmKtIRA/a6vQ/a
+	htpNRX/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsdm-00000009mvi-15MR;
+	id 1xfsdm-00000009mvn-1Knz;
 	Tue, 22 Dec 2026 05:42:26 +0000
-Received: from smtpbgsg1.qq.com ([54.254.200.92])
+Received: from smtpbgjp3.qq.com ([54.92.39.34])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsdg-00000009mt2-3CMP
+	id 1xfsdi-00000009mtY-1NxJ
 	for linux-phy@lists.infradead.org;
-	Tue, 22 Dec 2026 05:42:24 +0000
-X-QQ-mid: zesmtpip3t1797918121t70a99781
-X-QQ-Originating-IP: /TEiodXrmOiXPTx+e5Mwpr1tIf44QwawxxzSumaK5Xg=
+	Tue, 22 Dec 2026 05:42:25 +0000
+X-QQ-mid: zesmtpip3t1797918123tb848c9b9
+X-QQ-Originating-IP: AobC/7jhMmHt5nKsw2XH1ps4s8wrubyc9pGjuMVlMeA=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:41:53 +0800 (CST)
+	id ; Tue, 22 Dec 2026 13:42:02 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6863271244871601384
-EX-QQ-RecipientCnt: 17
+X-BIZMAIL-ID: 4379656784128421767
+EX-QQ-RecipientCnt: 16
 From: Xilin Wu <sophon@radxa.com>
-Subject: [PATCH v2 0/3] Add USB3/DP combo PHY support for Milos
-Date: Tue, 22 Dec 2026 13:41:46 +0800
-Message-Id: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
+Date: Tue, 22 Dec 2026 13:41:47 +0800
+Subject: [PATCH v2 1/3] dt-bindings: phy: qcom,sc8280xp-qmp-usb43dp: Add
+ Milos
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0Jm7ZhOVbSsvIdh0UIrY4SSFgmEc
- HcLrl2+5P33F4g2sI1QZAsEO3Jk3yWQhwyqRndPi1wnBilkTpIIW377iJVvjce+mfGshHEXpxT
- dDKRVH6zjaS8+yh/Hj3nZatgym9FwHHyY98uRNu9/fSQUqE/5NdfCGRLqHnQ96WMyoFzX9Qsxd
- UUxwAAAAA==
-X-Change-ID: 20261211-milos-combo-phy-490bf5f9918b
+Message-Id: <20261222-milos-combo-phy-v2-1-b9c41cd57e46@radxa.com>
+References: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
+In-Reply-To: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -58,39 +56,38 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
  devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
  dragon@radxa.com, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Xilin Wu <sophon@radxa.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2122; i=sophon@radxa.com;
- h=from:subject:message-id; bh=c3iZFAKzfU5K94kK2fBQqMnYCHjv0vUmssZl5c/ji4U=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavIvi9z/6/L767fJf25dX1K9MFdJ3rtnryyOeeUli7
- tpzGvOSOkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEzkpz4jw8SqkvoZr29XTGHM
- mN/yaJJQ7RP1pcJuC9TcJsvsaj0k5cnw3y/wmKKTXfP5P6EVC+xcmGffEsysPWyr9uaIgOXbrqa
- PbAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1386; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=tOPi9k1BvZhC4JQCqgi0EpdrI/Una3BRPmJ4otDvxAs=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMvqSnQclRPFxGtWLqhmrdK82FjXwfkv0q75QtnNn
+ C0fC9o6SlkYxLgYZMUUWRTiGeayV+ZeeypWqgczh5UJZAgDF6cATGTaY4Y/fGwyywK+2u3Od/L8
+ +frOhKeFUz5YzT+3/03ghat/fRZpX2f4Kyd31vzrnqwPIX+ZG+7OX54cnv1wW+/3r6VqVXsM5x0
+ 4xwwA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MCg5+ArSTX6cLLV1fwUsUsHtiVs3GP0UWrq6hoyGoR8rQn48md/5yVJL
-	pAc8+evZm3VCKbL9GYIJwXahYqcli23GW0ht4zu/+YfQVHPMQDpKKhrz6/QDL6bpbxbrrZE
-	SHReYUVTsWErlHrkDe1j2zM2/wq+PLuflkkE+0RFv5tpU0X0vnxAlMZp+q79oMmT59c9xju
-	eP/PRNsl769wR07dNeW2wM7F90kvBx4S5PO/ZngGp3iXfb1BistNt49thqwqlA8NX22wJOG
-	MS2Ys3XYB+8Y9h83LaI56q5ZYkAQiXVLYK7KFt6Po/I41Ju03LH2jnotW2YtnYEArO0M2rj
-	ASe7A83Yr1j3YPSJuWlYxjvz6+tvpKR7aIN2H18yteJHes4R8gCRh2g3aBFVEuDUpfTNOuq
-	K73kAcbQMjE4YDreJTS66t6BKeKcgDfT4jkBeT0Ft4awAcPFcV3pXs4MhLRKldb8DbausSx
-	PaWIPymc5sO7JUueVs3FZsOqv08fcq3zFkkfa7ZK443efyP89anbsPkRZuUaNlEfO9+fTdd
-	06/rZ+oqUbLDz1BoJrqg+wqT9p1MyTYOp2pWb/my9G74g1RrgYxpMk9iXDAh5p7PGPfk27W
-	w4Hk/mQikTVtEI2rMkdlobDrylGKNsql77QoxxMtTOsPVn+vq4b5ytMETgb1tRSVgPjywhp
-	OP4yL9Nelh6fwJFVEfHpT91Me77+2y8eAupqCNcKcsZ/sYqxhdP9B0VRsQiYTn7jFQVQDKd
-	3DdBuLc3REyI/o/UDrT09oYWBXoTbxfWbp7bW8b/uyR8yXrw/gyIbgBbb1ytRJvbM2D/swg
-	gLxXuGd/4/mztWS7ywcI0vDvE9e5phhEtK+iZgdFGa5OvXTvZV53oaQSj6EcEldxkMVn+Up
-	NGTYyVQJiYFZe89zeZi41TH7+OvZ6QEAkBoRVBQPmdrKwac+d7yI4i3UszyPg7CSoT4U+ie
-	LgHr18wD8n5ZV9xiuOYXrxdRiTQqtGRYPmcZyEsvrBO4sfc0yVVZVAtfe1bf6inKjb48Avb
-	myCTrLoSTaARpe2GNoBMIylEf47Qk=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-XMAILINFO: MCpIt8sC5WWoZaeP66xEf7Z1Mz6iuHaDYkxRPoKvy+FWNzhZDVO5mUY5
+	cQNiU7dnf1Z+jCZi2d0CGakuNsHS866WCb80y4tItEy6PXldjipducziRc5MoP6wmfNjOJI
+	y6V0aCeYBsXYFvvPNngYgOosVjpSaeDXkKKMXqO+3sE4n69DXFLdV0c9sUuRIDXx1S5TXvR
+	/CRV8HQ3lPYq79diCq8O9AElvabiHS+Fl34SE1kW1zcB4fDv68AYaL5hpipN3cjm4fiHjNO
+	nukvzCeNM/XX0wK87UIQxzHZeD0MlmfQiDPpKC4hyfrLrVx3+trowX4TFhKvsmmehLo7Q0y
+	tcSDxPlXT1RYqOa5OQPsrqLN6PSyDB5Yy4lQ+Tly1/wO50eTccL5V2vmPVXuWuYSg91fRwH
+	bfp/kvhVD0v5ljoPBpf3UPiaLL2SgyhxVa/vu6RFqzjPsEtl2KkWVoKGN6QVGfScG0XFTdz
+	Bl0kZP6t+LN9f20bGFNN6pZepkRbtCQ2QGU7CRHgZAi3Bbyf+RiIfU+6Y0o7BgugYPRSuAZ
+	Jop9HRTbGW2WrJYbKsNx7WVc/iXTpKmRF/gJ8clfJriKjz4zk0PspeHpsivP2nwCrCjAxVu
+	o+tK0j2mmdJ5J0ztI0nL3vUAz8Fh6aBbw3yKAnPHAQn/u0Kyx7Hi3kBJnaMIBxMnko10tpU
+	ZEKigPGb57bsy4uInyvzIx8GZTsmODI2ma04nX63miesr4U8aGcX+PWAwjipqlbUfRf8OKH
+	JCjabS1eEboTgN0sFqWlOVpr6yZj9xbmgru+tPAtrCung5cphuSa17pn3+L6r/eHxOw5lRk
+	zQsxz5ylTvQzj6UeClLgI83nGPOxu1/PdmyEzbLWPsdJCMUjM9aUTzf081Yj0HuvDCfTRc9
+	m1tT+jhA/EyfYtGbClFFSlHp1LTU6pBXlCSkTx6mA/j4StIp+Ngj4YD7sOP5lh6xK2matCG
+	6y+cb4lSLBxEi54adWApziJEXQadr+15Q7m6qsgP6qXBZcGOe+LiJyTFDngIItbU+osc=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_214221_198045_1800ACAA 
-X-CRM114-Status: UNSURE (   7.74  )
+X-CRM114-CacheID: sfid-20261221_214222_919408_A35BB212 
+X-CRM114-Status: UNSURE (   6.62  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -105,68 +102,45 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Qualcomm Milos has a QMP USB3/DP combo PHY at 0x088e8000. So far the
-SoC devicetree only describes the USB2 PHY, leaving the USB controller
-limited to high speed.
+Add the compatible for the QMP USB3/DP combo PHY found on Qualcomm Milos.
+Require its power domain, which is controlled by the GCC USB3 PHY GDSC.
 
-Add the compatible to the bindings, a driver configuration made of
-existing V6 tables, and the devicetree node. The PHY is wired to the
-GCC USB3 PIPE clock input and to the USB controller graph, and is left
-disabled for boards to enable together with their supplies and port
-routing.
-
-The Fairphone 6 and Nothing Phone (3a) do not support USB 3, so keep
-them on the USB2 PHY only.
-
-Tested on the Radxa Dragon Q5E (QCS6690) with a USB 3 Ethernet adapter
-on its USB-A port.
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
-Changes in v2:
-- Put each clock-names, reset-names and phy-names entry on its own line
-  in milos.dtsi (Konrad Dybcio).
-- Collect Reviewed-by tags.
-- Link to v1: https://patch.msgid.link/20261211-milos-combo-phy-v1-0-a3676a0fb109@radxa.com
+ .../devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml          | 2 ++
+ 1 file changed, 2 insertions(+)
 
-To: Vinod Koul <vkoul@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Manivannan Sadhasivam <mani@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-phy@lists.infradead.org
-Cc: devicetree@vger.kernel.org
+diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml
+index 13e64fe510b8..92d21e87d229 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml
+@@ -31,6 +31,7 @@ properties:
+       - enum:
+           - qcom,glymur-qmp-usb3-dp-phy
+           - qcom,hawi-qmp-usb3-dp-phy
++          - qcom,milos-qmp-usb3-dp-phy
+           - qcom,nord-qmp-usb3-dp-phy
+           - qcom,sar2130p-qmp-usb3-dp-phy
+           - qcom,sc7180-qmp-usb3-dp-phy
+@@ -250,6 +251,7 @@ allOf:
+             enum:
+               - qcom,glymur-qmp-usb3-dp-phy
+               - qcom,hawi-qmp-usb3-dp-phy
++              - qcom,milos-qmp-usb3-dp-phy
+               - qcom,nord-qmp-usb3-dp-phy
+               - qcom,sar2130p-qmp-usb3-dp-phy
+               - qcom,sc8280xp-qmp-usb43dp-phy
 
----
-Xilin Wu (3):
-      dt-bindings: phy: qcom,sc8280xp-qmp-usb43dp: Add Milos
-      phy: qcom: qmp-combo: Add Milos support
-      arm64: dts: qcom: milos: Add the USB3/DP combo PHY
-
- .../phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml         |  2 +
- arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |  2 +
- .../boot/dts/qcom/milos-nothing-asteroids.dts      |  2 +
- arch/arm64/boot/dts/qcom/milos.dtsi                | 73 +++++++++++++++++++++-
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c          | 49 +++++++++++++++
- 5 files changed, 125 insertions(+), 3 deletions(-)
----
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-change-id: 20261211-milos-combo-phy-490bf5f9918b
-
-Best regards,
---  
-Xilin Wu <sophon@radxa.com>
+-- 
+2.56.1
 
 
 -- 
