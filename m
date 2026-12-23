@@ -2,113 +2,142 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A31606A333
-	for <linux-phy@archiver.kernel.org>; Wed, 23 Dec 2026 03:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611B7606A680
+	for <linux-phy@archiver.kernel.org>; Wed, 23 Dec 2026 03:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bc8qeFH/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=U2hk4Sq6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZpBMNxa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MJixA2vz;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IzuRDLVk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MdtHC4b7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BJ0GnWLFPucfpDaeCFdRMKCVGILE6JEDkheRQsoQEv4=; b=bc8qeFH/WLroXAO9kHCmEnt3QH
-	AR7x6tvqrsCaSLBynWuePwTMHX6lrc5nZPF1Vo86Pa5utw1QA3y9dxBspadDVkslD9IvM3BwXuxoz
-	ZPCBPBldZLquT9BpLS/i/NrkK4D290ptSK41/q9dk3cGS3u87xhJScs0RBDm7u4DfJeKTRMYG7Eqa
-	d6DFtztFE4MNf2qS8JDs4GTWtWfSqSztCV/ILBm3NOoUfowLWQYE5YDY/9xubeBHCvMzJzumOTXkN
-	Iz+jeyYdzPleTXnL31t3F1WbKCqyR0RROa7Hsv5jX06UiWV3L/E80z5s838VqEU0758q2kQfjs8GB
-	N8ILPAYQ==;
+	bh=c4inXAoqYSS2FVtEqKyFxddsT0wcVRcVq1DbleRLN9w=; b=MJixA2vzqOi7nhwQlSOFRQ6Bbh
+	ZzeyVayo7S8cygSvdbkbBkKi9gZw+4YG52Xy8dF4dU7EmpPyyc3KOsTnd6FUdSc2aTaRZZEjuyEcr
+	7KoaCVVw7i61IfjcN61g1XCyusrnfs8fZIkmE4YDwW5dM2e1Jk3/cM79rVrvc+8WRd0FjhQTMTXQR
+	+rVs7o9cpYBF865kMqtjC5MndzMZ+HwjMsDkfyvdr4wXKx3YOyFoG3ss4RY62vtk+xV+3r4yjBnqX
+	bIhsBSxM9bLsM/cjun9Wm4tDOj8TeeonFTpdDwFrg4pqsMRQ5d5vODVGAUSxY7OnVg9q6IxP6bH7J
+	XwiGvrgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCbt-0000000C1M5-1xEK;
-	Wed, 23 Dec 2026 03:01:49 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xgDD5-0000000CBEw-2v43;
+	Wed, 23 Dec 2026 03:40:15 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCbr-0000000C1DT-2Psi
-	for linux-phy@bombadil.infradead.org;
-	Wed, 23 Dec 2026 03:01:47 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=; b=U2hk4Sq6uPtIxyLFJrMkXRaL17
-	6rZmt7e1+s4tohI6G3caSis0Kr6+WIn1Y5OzmD6D2Hgibamb08XlmMU4S543xY2Eb3ZWFcKvgGzzO
-	RzNoSBmz4xz4MkSGrG2AQEFhjZVxE8mfA3ZJLf9cXbLtj8486PoqY2HjFE2KcgDLmmQ294p7f0a50
-	nwxrvCFCgKQ8w3QLULW6Vpar75HmppdMn5+Z2+fM2np18yo8qbQpvsX40JANV0rNw7FdmBy0zWets
-	o/nhVwuekVVu99TmzlKJekjSR4bY6QMAdXqi/ZVw6EWLQRTGjlMLqGaBZ7RY+jEFuoQnAkTlRkhnc
-	ZuggD8Lw==;
-Received: from mail-ot1-x335.google.com ([2607:f8b0:4864:20::335])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCbL-0000000Bq5N-1Xjr
+	id 1xgD7Y-0000000C7um-1rnE
 	for linux-phy@lists.infradead.org;
-	Wed, 23 Dec 2026 03:01:35 +0000
-Received: by mail-ot1-x335.google.com with SMTP id 46e09a7af769-866259bd6eeso983766a34.0
-        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 19:01:14 -0800 (PST)
+	Wed, 23 Dec 2026 03:34:45 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN0kSw92686615
+	for <linux-phy@lists.infradead.org>; Wed, 23 Dec 2026 03:34:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=eg41LCSDPLKCVOWYBOnsAOonKN9IL9aCCGwkMK4WFzo=; b=Iz
+	uRDLVkQcH0KIk7IrP3Y9CmbKXXjFywz1HPU6NRgt36wYW1WyYjUbUO7EnMpxgFTv
+	zzLQpArfmMsEj01yOaKFXjhVr8QmykcEuP8JX7IhZ6lygZA+ShJhqY7ztDeTWN2/
+	3Fb1BEDtTEqxokgyfd2FsTJo7hPUeMooH+LE11LYh7tSIhsgoe1ZFntIGY4QY8bj
+	Hl0A5kBxJNoQO40jc6BPMHgc2kDrIXuxCPxHxEQPGpEpdVzTWRwmKxPUGlImkObp
+	uxDkVEeEbaOwwr1on7pPnmaLwT2dqD92oDxk2zdjvQzNofAr8JkFrCRs2zrOZ5+S
+	eINiZb4IwAI2Iw3tP/aA==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr3jp0k6r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-phy@lists.infradead.org>; Wed, 23 Dec 2026 03:34:30 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b0cfe694c3so20932847b3.2
+        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 19:34:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797994873; x=1798599673; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
-        b=HZpBMNxaV1MHkJITqZiWNtRekIAFNYGwH7omeZUHn7H1z+bTYfpCYCjdZ9DB0zwV5U
-         cxvB7ozAqmo0PgV1pSI9EQv44qOO0OPxC1+//ZDFcV8VoGJUrUyL5AfXMOXJt17cpSf1
-         fjhrfkc1dF56+6O6bo+OR2+26vQQfEmOZLDgw9NFG+RxdxEUXuZo0Y/PYU9+6ZOLN0wZ
-         JAMSjqFLujd0AVrNVcc4GbRZoEID/NIjn2Zp+G8AOyMsqqIoMirQ0PJiFGNW/oG8GaaM
-         m8l+vpgqY/znzMt/6EPgoyQ53I5Bj9iGNpc70mkwSPT+XQUnYxXxG3QCzFo2xeBatu6x
-         E+Ew==
+        d=oss.qualcomm.com; s=google; t=1797996869; x=1798601669; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=eg41LCSDPLKCVOWYBOnsAOonKN9IL9aCCGwkMK4WFzo=;
+        b=MdtHC4b7KATWitjoaJPfTuO5NBrFkB3GdzfQP4WUGDOTMvwXKSiV/6x/y9/aAuRRNA
+         yYNIR8w6IGZxfEZtkZkxm0IJdQOKorZUMatH7m5wEpKWjrR2MkrnbQE6DJRRG8++A+W4
+         onJ07YzFSYNsBKdsWOSEX4EBRwpMuhzqlEqx/H7SQBxHdlqr/jUiQKgu+0g9xfRLyDHH
+         7ANuWdxdXGWG4kdbATuvaOoJOiZEi6mB8t+kEkpW/ZdGfQKYLyD/x1dvH9nWjY67QhOu
+         UBXmD2QXzEr7E59e1j8dhfFbh3WuiN/4daCs4Jlog818RM5lUn8xxlpgHKn9ylIB+dnA
+         +RXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797994873; x=1798599673;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OKyxny6ECN1x5wzZxSd5C1AiAfycvL0vdF1UJiQ4qrs=;
-        b=YYr8Lt+EMNmF+EDLMrQgg5OLZ5/uzOKru5KK22JP3MW5IwdOxvfc75aH/Z9WA+r40O
-         f4f9v3Nkoz+c7MkGFc47IISyR1DJJOSd/53XIVOoowC4k08xj4MQOKC6eS8UD80/L9IR
-         a+kjqljP4XDrkaSsl/aFAHJfpKcDNY7UGP2OZsGV5Fwh28zXq1D7MdlTedo7pArDhd12
-         kAZePW4cpIQpfzxNZxifk2tb3WLUodhaZo2QX3EQkdB+QdNpoAq7INbzPk8BetbImrug
-         qo91abNcZYByDkAK77HTsy+c3wvOVUe1r7BZOfMNKSFC2A62Gz/m57MirIepUAbKJsr6
-         z9qQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXNpI8wFuUc4OV/8DbQMXKoylI0lQjZivwojcVD4ZCzzd2OznbpYgXUZWCaZBWmtNO6qPbgJc4iic=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFXM/5AQk/oDRDr89sIBvMlnUfyDENPbei2sRP6HEBNxCaBsqI/
-	eNDpBhofKVRFXuRhgIcEG94qPtpUySAd/OCMemsPt3b+tEEqk3mh7kuI
-X-Gm-Gg: AZFdTZeNjlrueH/i+32iUVtseHSmuSHPrlWmnWlNaILo0UWtcnzGrPneaHzTH2V2UdH
-	sECXWwYg+8lduRC89lY90dLgcHGOmpT6/rSwJEhiD7OiaYUR2J6AVgPQMWPXs+BuCIiSGj6srcz
-	bXi+cf6fu7VndyouNiSXIp/yNjbHSo8YKhuhAf+5Y6YeUCwQ0mgN7Yw/Rn2b5l5ZOcIvfFGqpYR
-	W3Und1ivHMApg+VYH/Td/prJA0qf/e3w2H55Onu8JhvGKHz5Bsvt6XIjzcE9mtdAz256lQfvFCu
-	3wcQS78EbP0kBSRdeWNoKsbE+a5UeP+66OcNMWR8Up1pRxEEns8u386k0BL42hHRghKVgQAiCMQ
-	i9PR3uM8kU10bXu5R7pFHQYtCaswdqmCphDT03ugWHgcXlVCyFpjMsX9H5XvksEs1vV+SOUYPEq
-	KKcZefNa6FxATPW5Bg0hv63W0TMclii/AWGVbMlSKRA9AGz4T9h1WGTunZl9cDy9EbUBxA0iPAp
-	Z5pBeKvnXu4g/DwIiYTd0FCLJsnso2XagBXs7TnujKn8r0HV5yuHOMmbJXngDnNU66Q4jjgvb4h
-	YOTYs0RzMGIfSGJcEPATAfCbsWp5/Huhs3vXfzXofpbAMz0ESgLqb6/Zin1Dt1gJJdhit+0M
-X-Received: by 2002:a05:6830:4c0d:b0:866:13c6:1fb4 with SMTP id 46e09a7af769-86683d6fd93mr3576674a34.0.1797994872663;
-        Tue, 22 Dec 2026 19:01:12 -0800 (PST)
-Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665745946fsm11020201a34.14.2026.12.22.19.01.11
+        d=1e100.net; s=20260707; t=1797996869; x=1798601669;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eg41LCSDPLKCVOWYBOnsAOonKN9IL9aCCGwkMK4WFzo=;
+        b=YIMbfQ3AC4S5uAsMIv+JOtuDwOeAKHdlfm2uuYnkngZ5p2Vh+Aw2c7AG81QFKMsi+P
+         awB7hr/JpGJh2X6Flo3n6/mP1iLrdYtna0ddOgqd4MxNyXnhVbPiFsfeESXEMHobltNK
+         Fg133Nkvr0D9AbOI/PtoTsXvO0vd3cjdKygcvrdBu4Punw3KudL1au3ZgzshRjVIbXTY
+         YUxUuWLViUEwwuMABVGwmlRz7CJWuvFkdFimDF9RF/UtGdeScgjnJsV0FA+wAl+mSSnY
+         gHdKlr4SHlJdiRSaBpyleLONFk78KkE9cpm0xAC4AwKru1wOLlJgL/Z5np+6MKv5jpPs
+         WsIw==
+X-Forwarded-Encrypted: i=1; AL+hErGmUjQZHzbQ1Iee8niPByuwytX0LIEk/3CC1P1MFurWvDv3qemlFuEYn3V8eICN8TnySD1PN/oHpQE=@lists.infradead.org
+X-Gm-Message-State: AB4q+uF4yvbHt/WU9PKdl/GjpCJF+mfNCQiO6dIIsgECNEJ5DuQzxGg7
+	SQ393uAa29iYuEbnYFsGLm7t74dIMkvFxXMglPpUYnd61LpFyb2HOfMbJmrVoBht+cMpEMRGhjo
+	a1sa7LkvI6c+QmEuCITTbXXZLCwy9TOyQDKcjeIhbxextonXZVRXusG5UmKK2qJTjMVwX
+X-Gm-Gg: AZFdTZdIkhG8Ck8mtcqoKAjwQsjpPuA2o3H6pbxN+jKkjOmRfFgnRlqXi+8BEIvMBnF
+	UDYnHZF8qjRTbJoDKqOH26jyszCZEKbzZfQ2UqifT58SQDeS2N80W9t7ozY8se0Uil3UNvzlUy7
+	aJFDmXw6xit24UyD9XU6CnTjd6KdIYAGJizASASK8j0kANmw25PapMnKb4D8U69aeQr9CggsMNr
+	zDi/FWf5aIuG/NNfbnwGugwPX60nlarhJGyh+GvXSLM0yyAKAzyUndjs115/5oXPeCGcyaKsUyy
+	6ApF7wMp5q3Eir3iKNjWyONel4fHSWS/vG/T453tHXkTleeoj5Qc25SczA2PzxL98reurF4Rg0e
+	hrVeZI5ag+imxOBcKnfqOwvYBKRrSIyRUz4Pe4n6jxKb5rdmiP/MoSbwp25alhaQMoZsSMrTYhj
+	cQcNOi8O18CQEsSKt6nneNEcqo/JxYQ/rRRAZ8J8i5QWXxUqQJkIQkhHg=
+X-Received: by 2002:a05:690e:1488:b0:682:1d76:e858 with SMTP id 956f58d0204a3-6821d76f48amr721232d50.74.1797996869288;
+        Tue, 22 Dec 2026 19:34:29 -0800 (PST)
+X-Received: by 2002:a05:690e:1488:b0:682:1d76:e858 with SMTP id 956f58d0204a3-6821d76f48amr721220d50.74.1797996868769;
+        Tue, 22 Dec 2026 19:34:28 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94a5ff0sm5012461d50.4.2026.12.22.19.34.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:01:12 -0800 (PST)
-From: Michael Peterson <madmathmike@gmail.com>
-X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Michael Peterson <MadMathMike@gmail.com>,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
-Date: Tue, 22 Dec 2026 20:00:53 -0700
-Message-ID: <20261223030054.604314-1-MadMathMike@gmail.com>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+        Tue, 22 Dec 2026 19:34:28 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-phy@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/3] phy: qcom: qmp-pcie: Add vdda-qref supply for Nord PCIe PHY
+In-Reply-To: <20261222-nord-pcie-vdda-qref-v1-0-3c60d7d560c5@oss.qualcomm.com>
+References: <20261222-nord-pcie-vdda-qref-v1-0-3c60d7d560c5@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 22:34:27 -0500
+Message-ID: <179799686729.33362.13800699289377438563@oss.qualcomm.com>
+X-Authority-Analysis: v=2.4 cv=X5bHu2Te c=1 sm=1 tr=0 ts=6b2b4146 cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=v90EuWOTxZkzZNTN5RMA:9
+ a=MFSWADHSvvjO3QEy5MdX:22
+X-Proofpoint-GUID: HPWTD3MBfrVTX2C5rTdEAalIqIbPo2vR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAxMSBTYWx0ZWRfXyarF4KQoP4/3
+ iDqhSP9p3fUCQJxN8kiUhYtwJUGrtXUVaqgXGWalC3BlFdGGf0Yar6GKKVR+ZgkXJ74h9if1iux
+ 8KAuYfAfMAbFFdhC+J2wlNvijnRlS7Y=
+X-Proofpoint-ORIG-GUID: HPWTD3MBfrVTX2C5rTdEAalIqIbPo2vR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAxMSBTYWx0ZWRfX0lKVjbXCUsc6
+ yC3T0AXhCfRwd2qYEeSMEXMwG84rIfAXrV+NIS6BlMPkW4fB17TjV17eXjejFUSY37E4nbU029V
+ J2w20jr9N93nw7zt+lqVy4QCpFA5I+qeeId0nhTo18YQ6/uuu4J3voKSSRBJG4lnPvqIzpOZCPl
+ LeXQ4cMv1wcivt9kg46T82KiHUrNwvvSwmDhFVOUGcRWm1xoetKmvedw2gazSvEKIaSq+llh5N2
+ 0/RP97joYIJiXaWlNDjcK2+0CnkOpSCXxtCBe3xp8/YXKd0xOQG5SAknHhz2OHE2VuUP6QEpj5Z
+ H7BrH7XBc2K6a6ti9pGEKGCUuuCOWeRQEhs3YJyDR4fBltGZx3EYBUlTnn1qY6/Lk/nqzzz50Ie
+ MFcz2R39TYTgiptGq1VRd2N3u5fmK/MQm6IjoK9Jtm0iP78OQKl6X+P1zOH9EbnOwn3WbUVZRoY
+ l+cjIGcmxysn51RyU9g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_01,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ lowpriorityscore=0 impostorscore=0 malwarescore=0 bulkscore=0 spamscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230011
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_030123_027711_BDD78492 
-X-CRM114-Status: GOOD (  14.77  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261222_193432_653468_26A7150C 
+X-CRM114-Status: GOOD (  10.01  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,92 +147,46 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some 12.3" 1920x720 bar displays advertise these preferred timings in
-their EDID:
+On Tue, Dec 22, 2026 at 02:21:16PM +0530, Hariharan Sreedhar wrote:
 
-  1920x720@60: 93.24 MHz, htotal 2100, vtotal 740
-  1680x720@60: 82.58 MHz, htotal 1860, vtotal 740
+[...]
 
-The RK3328 pre-pll only accepts pixel clocks listed in
-pre_pll_cfg_table, so dw_hdmi_rockchip_mode_valid() rejects both modes
-with MODE_NOCLOCK, and these displays fall back to a scaled 1920x1080.
+>   separate from the per-port PHY and PLL supplies. The supply is currently
+>   neither described nor voted for, so the refclk is generated only if the
+>   bootloader happened to leave QREF powered.
 
-Add 8-bit and 10-bit entries for both clocks. They reuse the divider
-settings of the existing 94.5 MHz (8-bit) and 88.75 MHz (10-bit)
-entries and use the fractional divider to reach the exact rate. That
-puts the VCO at 1321.28, 1491.84, 2477.40 and 2797.20 MHz, inside the
-range the existing entries already use. The resulting pixel and TMDS
-clocks are within 0.1 Hz of the requested rates.
+This missing vote also breaks s2idle on the Ride Embedded board. PCIe1
+to PCIe3 bring vreg_l2e_0p9 back up through vdda-pll, while PCIe0 uses
+vreg_l1e_0p9 and doesn't. If PCIe0 resumes first there is no refclk and
+the board hangs:
 
-The RK3228 skips fractional entries, so it is not affected.
+  qcom-qmp-pcie-multiphy 1b00000.phy: PHY power on timed-out (port_a): -110
+  qcom-pcie 1b80000.pci: PM: failed to resume noirq: error -110
 
-The table entries were derived with the help of an AI coding assistant:
-it inferred the divider formula from
-inno_hdmi_phy_rk3328_clk_recalc_rate(), verified it against the
-existing table rows, and calculated the new fbdiv/fracdiv values. The
-rows and resulting clocks were reviewed and tested by me.
+Resume order follows probe order, so not every boot hits this. The other
+posted fix ("Fix missing shared vdda-phy-a/vdda-pll-a votes on Nord")
+doesn't help here.
 
-Tested on a Libre Computer ROC-RK3328-CC with a 12.3" 1920x720 HDMI
-display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
-equal to the pixel clock). The 10-bit entries were calculated with the
-same method but not tested on hardware.
+I tested patches 2 and 3 on next-20261221 on top of that fix, with PCIe0
+forced to resume first. Without patch 3 the first suspend hangs (4 of 4
+boots on two boards); with it, 4 of 4 resume.
 
-Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
----
-
-Notes:
-    Changes in v2:
-    - Drop the Assisted-by line in the commit message (per review comment)
-    - Move request for stable out of the commit message (per review comment)
-    
-    Please consider this patch for stable (6.18.y, 7.3.y). I was able to
-    test both 6.18 and 7.3 using patched versions of Armbian on my v1 Renegade.
-    I was only able to test the 8-bit rows though, so I'm happy to drop the
-    entries for 10-bit if that is more appropriate for stable.
-    
-    Thanks for looking at this!
-    
-    v1: https://lore.kernel.org/linux-phy/20261223010925.312258-1-MadMathMike@gmail.com/
-
- drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-index c3d257a0f..9d51694a7 100644
---- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-+++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-@@ -338,6 +338,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
- 	{ 78750000,  98437500,  1,  164, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
- 	{ 79500000,  79500000,  1,   53, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
- 	{ 79500000,  99375000,  1,  199, 2, 2, 2, 15, 0, 2,  2, 0,      0x0},
-+	{ 82580000,  82580000,  1,   55, 0, 2, 2,  1, 0, 3,  4, 0,  0xda741},
-+	{ 82580000, 103225000,  1,  103, 2, 1, 1, 15, 0, 1,  1, 0, 0x39999a},
- 	{ 83500000,  83500000,  2,  167, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
- 	{ 83500000, 104375000,  1,  104, 2, 1, 1, 15, 0, 1,  1, 0, 0x600000},
- 	{ 85500000,  85500000,  1,   57, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
-@@ -346,6 +348,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
- 	{ 85750000, 107187500,  1,  143, 0, 3, 3,  1, 3, 3,  4, 0,      0x0},
- 	{ 88750000,  88750000,  3,  355, 0, 3, 3,  1, 2, 3,  4, 0,      0x0},
- 	{ 88750000, 110937500,  1,  110, 2, 1, 1, 15, 0, 1,  1, 0, 0xf00000},
-+	{ 93240000,  93240000,  1,   62, 0, 2, 2,  1, 0, 3,  4, 0, 0x28f5c3},
-+	{ 93240000, 116550000,  1,  116, 2, 1, 1, 15, 0, 1,  1, 0, 0x8ccccd},
- 	{ 94500000,  94500000,  1,   63, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
- 	{ 94500000, 118125000,  1,  197, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
- 	{101000000, 101000000,  1,  101, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
--- 
-2.56.1
-
+Krzysztof noted the supply is in the wrong place. Nord already has
+TCSR_PCIE_CLKREF_EN in its TCSR clock controller, so it could go there
+like the QREF supplies in qcom,glymur-tcsr.yaml. Happy to run the same
+test on v2.
 
 -- 
 linux-phy mailing list
