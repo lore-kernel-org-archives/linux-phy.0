@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8137606A685
-	for <linux-phy@archiver.kernel.org>; Wed, 23 Dec 2026 14:14:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5578E606A33C
+	for <linux-phy@archiver.kernel.org>; Wed, 23 Dec 2026 14:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kaYe8rxA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBqUsUgO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H3WOJouO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9BABFBc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,50 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zZHWvAJztH6UYHzBeqljY2c5VenJLxf6omMEj3Cc1i8=; b=kaYe8rxAXKqitXkAOW3N/QbPvG
-	zpSLkcTgf2LhZfWGgLj7CRCaJAUR+mmsfZ6z04LKtQbAx/NBPYTvfjEUwU81Wfz48qyuqir4NDTIF
-	LxHrjb8JecjBKC/jfuF3EDljpiDEwut/i7Ff0vqZKs1PVhEX1OZg0Tey/z+MioZTivm9D76FKhowN
-	xwpsn1pkSeQsvOxLVP5wxmwkaNTwsTCw8QvEza2ONy0TWjTQhqNrbR0X8VVDfWTCmSeR2SG1afGYN
-	rSfcFYAj9h/xdxx8vYTJz3CrKnObzK7xM05ssUMp6rEbZMxfUrLTDjALn+ENg032vW7aQjJGQ6dMI
-	mV3Vc2TA==;
+	bh=ET2PNRJVRzC2uln5e8lEruCMrmv6NXNG7dUVx/jBDnY=; b=H3WOJouOXOWdF04P11+1Q26GCB
+	07iaASGePoJe8pl1O/1Pz82NqRP5ZOvEjbPa+EzYFloMDMkPqYo3xezsYAIaZNCYLIw/xA5Jeee7+
+	ZKgnYSgXYw2BFROPirx54vEmwPLFs8ORDMipXlb7+AINyBsb3zy/PLBWB/e/Y3ksGE0fXtndupXzy
+	ddbsmljN0CE31KGhnVEl70V8ZHCCK6WT61mA7Pqmgm/vfxGRj8G1fiE5gaa5mf29SiOcfL081yZ6d
+	d466yF1lHzSK4WCSklDjxinasjdvvjPwIsi9Xq+wN+UEvYlD+Khab7C98c97Wm7dNBN032h6te89v
+	RrctUnKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgN7E-0000000DbWf-2mXD;
-	Wed, 23 Dec 2026 14:14:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgN7g-0000000Dbjb-0M3B;
+	Wed, 23 Dec 2026 14:15:20 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgN7C-0000000DbVb-3XSH;
-	Wed, 23 Dec 2026 14:14:50 +0000
+	id 1xgN7f-0000000Dbif-14Wa;
+	Wed, 23 Dec 2026 14:15:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 34C1F61F6C;
-	Wed, 23 Dec 2026 14:14:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9AA1F000DA;
-	Wed, 23 Dec 2026 14:14:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AC91D44092;
+	Wed, 23 Dec 2026 14:15:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88C261F000D9;
+	Wed, 23 Dec 2026 14:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798035289;
-	bh=LXm2xswHonivIQuR7VJE32CZUoABP/vsueApD5dtJnw=;
+	s=k20260515; t=1798035318;
+	bh=sJ014y4hrzmd1e22EhOe+BxP1/EkGt6G1cKRdhuEvLc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oBqUsUgOtBd+6Np+L/ypDAtGpgjTU68mryPnyXMRu1/3Hpkt7HZAY1onEdQyOVYaG
-	 majxVZHiM+TqLEELuS4B1NkFYAHYXWFFcel9J2HzD0VML5TsIh2UyIXeiRett9vTL7
-	 6AsqYxSOF6W2GFO7GiMCNXt+jNrL8t4pdjKlOlSxDjcOnPZ7HUULESIg81VSl3FVEO
-	 Ac+pEztM7d74vY6AyXvwTCA870YYzACLp+WfjUtnV66CgSBv4TuUsB0tUmkiESSjvl
-	 HdnjRDZ8jHlTyyi1f+ufiRQRXoOlAxHgYTumJMl/KYyS79BanyehZ1WGQA+0ithxT8
-	 z+p7aPUKnqJvg==
-Date: Wed, 23 Dec 2026 19:44:40 +0530
+	b=W9BABFBcncuIA2XEdohEnc+p/Twky13WhA+FInHPdhINeXkm8L9tOrFk3GHrP8uVA
+	 S9Avf4rOioF1kHS7xYUDqs+BulQ1dvcvuN/W7KXxcC28oHnRzQeoljQlRjtU4iTo2S
+	 2wwHsR1MtV4BOxuG4MMzNdBXsMpTzpcFt3O7k+je3w7sYhBZG0GGtRWQ4sfmSwhDvl
+	 cjUjpyK+zxOTjZ7J9icEHUsGZZxQUvwxwMc/zTuXRIs6a+ay92+p8Uy3XgmF3P2n2e
+	 Jmg7VFQW8PyrQUsdgIFkh9JLo+ywyYgmhsgve0BVCwOGmqACJyk/+h8uMvz4UfLKab
+	 MhMP1wyy/4k6A==
+Date: Wed, 23 Dec 2026 19:45:11 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
 To: Pengpeng Hou <hppiscas@163.com>
-Cc: chunfeng.yun@mediatek.com, vkoul@kernel.org, neil.armstrong@linaro.org, 
-	chunkuang.hu@kernel.org, p.zabel@pengutronix.de, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: mediatek: dp: select REGMAP_MMIO
-Message-ID: <ayvXAk3qpo7eAMG0@debian>
-References: <20261130133459.85739-1-hppiscas@163.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, heiko@sntech.de, 
+	linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] phy: rockchip: inno-hdmi: select REGMAP_MMIO
+Message-ID: <ayvXX4UYhk4kosx3@debian>
+References: <20261130131307.80770-1-hppiscas@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261130133459.85739-1-hppiscas@163.com>
+In-Reply-To: <20261130131307.80770-1-hppiscas@163.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,21 +75,20 @@ X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCBOb3YgMzAsIDIwMjYgYXQgMDk6MzQ6NTlQTSArMDgwMCwgUGVuZ3BlbmcgSG91IHdy
-b3RlOgo+IFRoZSBkZXZpY2UtdHJlZSBwcm9iZSBwYXRoIGNyZWF0ZXMgaXRzIG93biByZWdpc3Rl
-ciBtYXAgd2l0aAo+IGRldm1fcmVnbWFwX2luaXRfbW1pbygpLCBidXQgUEhZX01US19EUCBkb2Vz
-IG5vdCBzZWxlY3QgUkVHTUFQX01NSU8uCj4gVGhlIGxlZ2FjeSBwbGF0Zm9ybS1kYXRhIHBhdGgg
-cmVjZWl2ZXMgYSByZWdtYXAgZnJvbSBpdHMgcGFyZW50LCBidXQKPiB0aGF0IHJ1bnRpbWUgYWx0
-ZXJuYXRpdmUgZG9lcyBub3QgcmVtb3ZlIHRoZSBNTUlPIGluaXRpYWxpemF0aW9uCj4gcmVmZXJl
-bmNlIGZyb20gdGhlIGRyaXZlciBvYmplY3QuCj4gCj4gU2VsZWN0IFJFR01BUF9NTUlPIHNvIHRo
-ZSBQSFkgZHJpdmVyIGhhcyB0aGUgYmFja2VuZCByZXF1aXJlZCBieSBpdHMKPiBkZXZpY2UtdHJl
-ZSBwcm9iZSBwYXRoIHdpdGhvdXQgcmVseWluZyBvbiBhbm90aGVyIGRyaXZlciB0byBlbmFibGUK
-PiBpdC4KPiAKPiBUaGUgaXNzdWUgd2FzIGZvdW5kIGJ5IG91ciBzdGF0aWMtYW5hbHlzaXMgdG9v
-bCBhbmQgbWFudWFsbHkgcmV2aWV3ZWQuCj4gCj4gRml4ZXM6IDVjYmEyZTgxNzdmYSAoInBoeTog
-cGh5LW10ay1kcDogQWxsb3cgcHJvYmluZyB3aXRoIGRldmljZXRyZWUgbWF0Y2giKQo+IFNpZ25l
-ZC1vZmYtYnk6IFBlbmdwZW5nIEhvdSA8aHBwaXNjYXNAMTYzLmNvbT4KClJldmlld2VkLWJ5OiBN
-YW5pdmFubmFuIFNhZGhhc2l2YW0gPG1hbml2YW5uYW4uc2FkaGFzaXZhbUBvc3MucXVhbGNvbW0u
-Y29tPgoKLSBNYW5pCgotLSAK4K6u4K6j4K6/4K614K6j4K+N4K6j4K6p4K+NIOCumuCupOCuvuCu
-muCuv+CuteCuruCvjQoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3Rz
-LmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
-Zm8vbGludXgtcGh5Cg==
+T24gTW9uLCBOb3YgMzAsIDIwMjYgYXQgMDk6MTM6MDdQTSArMDgwMCwgUGVuZ3BlbmcgSG91IHdy
+b3RlOgo+IHBoeS1yb2NrY2hpcC1pbm5vLWhkbWkuYyBpbml0aWFsaXplcyBhbiBNTUlPIHJlZ21h
+cCB1c2luZwo+IGRldm1fcmVnbWFwX2luaXRfbW1pbygpLCBidXQgUEhZX1JPQ0tDSElQX0lOTk9f
+SERNSSBkb2VzIG5vdCBzZWxlY3QKPiBSRUdNQVBfTU1JTy4gVGhlIGRyaXZlciBjYW4gdGhlcmVm
+b3JlIGJlIGVuYWJsZWQgd2l0aG91dCB0aGUKPiByZXF1aXJlZCByZWdpc3Rlci10cmFuc3BvcnQg
+aW1wbGVtZW50YXRpb24gYW5kIGZhaWwgdG8gYnVpbGQuCj4gCj4gU2VsZWN0IFJFR01BUF9NTUlP
+IHNvIHRoZSBiYWNrZW5kIGlzIGVuYWJsZWQgYXQgdGhlIGxpbmthZ2UgbGV2ZWwKPiByZXF1aXJl
+ZCBieSB0aGlzIGNvbnN1bWVyLCByYXRoZXIgdGhhbiByZWx5aW5nIG9uIGFub3RoZXIgZHJpdmVy
+IHRvCj4gcHVsbCBpdCBpbi4KPiAKPiBUaGUgaXNzdWUgd2FzIGZvdW5kIGJ5IG91ciBzdGF0aWMt
+YW5hbHlzaXMgdG9vbCBhbmQgbWFudWFsbHkgcmV2aWV3ZWQuCj4gCj4gRml4ZXM6IDUzNzA2YTEx
+Njg2MyAoInBoeTogYWRkIFJvY2tjaGlwIElubm9zaWxpY29uIGhkbWkgcGh5IikKPiBTaWduZWQt
+b2ZmLWJ5OiBQZW5ncGVuZyBIb3UgPGhwcGlzY2FzQDE2My5jb20+CgpSZXZpZXdlZC1ieTogTWFu
+aXZhbm5hbiBTYWRoYXNpdmFtIDxtYW5pdmFubmFuLnNhZGhhc2l2YW1Ab3NzLnF1YWxjb21tLmNv
+bT4KCi0gTWFuaQoKLS0gCuCuruCuo+Cuv+CuteCuo+CvjeCuo+CuqeCvjSDgrprgrqTgrr7grprg
+rr/grrXgrq7gr40KCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5p
+bmZyYWRlYWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZv
+L2xpbnV4LXBoeQo=
