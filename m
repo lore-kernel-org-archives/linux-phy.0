@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D78606A31A
-	for <linux-phy@archiver.kernel.org>; Wed, 23 Dec 2026 00:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4F7606A333
+	for <linux-phy@archiver.kernel.org>; Wed, 23 Dec 2026 01:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f9dVNmuF;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RUU+S8lI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l0nlbjGq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQUmDT5k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,56 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wkq+8e8olzz+jUH6vReEUwrFTbbigdruSeyPUCmiXgc=; b=f9dVNmuF1yt9uoZS5Y7OE4Simq
-	zmkKR7PGURZ4njf/Bh7sV1lN3JxgGAKp3u40yFXnV1UrIvRl7p80+jojslsG+6c5lnc6FJ96TDDZq
-	vkm57DiFD/XcFhhhJoNjfW342DbOIhX9ofMgrDYAng5oOaFMYv/0ApqQxjVAeBrjZafIG+WAWFOQM
-	HoB167hy/Tn/GGXxZDzR7OT1SBAgZHkY0Tmym/KkwvSwdQ2fx0WZ2cYJzwwhQfleUWPXdrZdTQxFe
-	BspAI9Pp6hsyo2aZKuShc6LQXeL4EBSGNyfSIojjX/QGsrCXWJLo1fbrE14AsmNBx+7zZCS5oYr6t
-	1jeOZTWw==;
+	bh=TOt5I1pp/CuZbOiTds06dku7Q9m8VQzv8PAqW8iOvAI=; b=l0nlbjGqeYAlDxI3RkNPVSAOTG
+	KOg6M3O5hqK9u1lqW98xEk0De8CbR7rlHEKDZIjmzyyPTv5oAOv7Nw1x42awez46XoSd2O6Jwrk6D
+	utonERVFUT21IOfiBQrNHuso7wiYcv/IGDeMSs831JWoG/YppcPcOUCKBZwpcAn73JiZlN15t94lj
+	45UAA8C0Fp3BrgbhT5OXDzvrZecS2ZiFDOrQG0V85K+kpZa76FpDxNdn3rXqpLSJlZSoayUkvNB6p
+	JaJ3y9CnFJR54NDDf1MG+8mGpt5+m4EktXjofpGhSKA2YSMn9v2NpGpDEYL3qZLWwyenBasYCupH2
+	HrZnwuMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAC1-0000000Br5g-37bi;
-	Wed, 23 Dec 2026 00:26:57 +0000
-Received: from m16.mail.163.com ([117.135.210.2])
+	id 1xgAry-0000000BuUU-2cGO;
+	Wed, 23 Dec 2026 01:10:18 +0000
+Received: from mail-ot1-x32a.google.com ([2607:f8b0:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgABr-0000000Br5D-1OtC;
-	Wed, 23 Dec 2026 00:26:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=I7
-	cIYjSMt6drHVY/eNGt2cC7Uy8Yv6H1nqNE49umDwQ=; b=RUU+S8lIxgXSyQnjL2
-	TYMKwd9XqlrLZkfFd+tqbRm6t+s+ulvVUtK70iWuhqnL/hVPfBVLCnHFASgkntY0
-	k7V7GSEZzW4D84GS4aACMPuZ/Px6KwaS2HzpSS2cwoJTE0n3lPhcsDcKbG6Vf2Me
-	hJfLkKnw/fPM8E8HBEbOS+Ivo=
-Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1gyFStriynuRg--.46555S2;
-	Wed, 23 Dec 2026 08:26:27 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	id 1xgArv-0000000BuTK-47Wm
+	for linux-phy@lists.infradead.org;
+	Wed, 23 Dec 2026 01:10:17 +0000
+Received: by mail-ot1-x32a.google.com with SMTP id 46e09a7af769-86448194350so847865a34.0
+        for <linux-phy@lists.infradead.org>; Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797988214; x=1798593014; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
+        b=GQUmDT5k2OB21wyuvIXmicFjZMO7zA4cud5ek8mVgHUOHw9o7+5WtNYW3PnPinVemw
+         REkJesvwCjp+/PA4Y8z9Jqph9uqalYQjxJZ4PsXtX1krHTumnaRZsXNzhWHdgAr7Jy02
+         kqbD9VxZCO5n4iRu3li4hP48vyuup2jbC6/sVzwdYGk0/cBZ41RNC8Rnhn3PVPKyb5kI
+         kxlbgEWCUUpyusUse5F1h2J7ZONws2jNjB4Iu0UAtx5cFKRvkv9XS8yKmukXfDiPRQ8K
+         OQcSq/ILkSJ6GL+iFf9nqbbequsDbnWpmECgPGVrsjJ0YXFFw+w4/6n6F1EWHoOwjr4Q
+         eqLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797988214; x=1798593014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
+        b=xSqyRpCYHG7P0cxg13EIpt6//4FwUVNHJHmjFDRPpVTuMOWQLRf/Ww7kVYP15AEQ4G
+         /jKFK/LhisYMYffheA8HK1ig3FfeYv2299L4HudcKdT1Ee+YzLJTEOWN0UThLM2RZUSU
+         GHqW0L22mygFsrlzNYr/9DPKO4CKnmHCmm8FGyB74S2bKtkzeHW2qOz8Pmaxqn/h7EqM
+         mp4EEzRnyigfE+1SliqVVNBPsCwT6Ujcnhv02PApwHeugS8MWRjNBzuSJ1WAvY7XQGJJ
+         at4TZNAhLYlVub9qGKh2X295ovUsswcHNr8cp5IvloECvf+zxTXkBXf8STcPpbxSJKcG
+         8RsA==
+X-Forwarded-Encrypted: i=1; AL+hErGqoxFobFJu2ZTuWgvEkP++SRRRAv1MtIYRYYTQ1OP6/GU04L1UGyfxSlQcpmHt9IdxIEaqBb8eDkc=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlX/XL8yeyV5/3Djioc/QASlREbOv+lvhrPbBbwO9q/NKNkZ7H
+	O0rnUr5lCoe8SCWdYIkBBMO1r9Oxn2xOZiOVn2zgBcxH4xcGhYmSUsy3
+X-Gm-Gg: AZFdTZfcDCQcve5WDCeLo4aO3u3LvgazjtsgHxu39P7h1mO7LRah9BLwo8dBIigX0sA
+	GDCryYoAs1+0hyXO8brMn/cJl7WZgGpZtxBVbmcLwsgc8AfXf7vYL0NttQPjNUobULzZij0qqP0
+	CW1Z8nJvqKRqVGcLvjL+ucIi0HD/Hx6NGetFRA9cb4jPsD2OMkUp0Mro+lBv7ZgG9QarNLzlKdq
+	3j3rppZK68ZL63NDYyJpa8LykRqvYw+BJkjaQi6Sr/rn/BrxSI2gdVA9+Ej1qhLbucRAFpZ0CYt
+	H769YVvYBWYqkY/T7MIGGDixaH98RQbIkF6LB/mUuKj7/TcSXb5VTKnW/BaRIU2knTrrGrnwjPf
+	MmJx0T7UQJPvrhMbuabuGOuPSwrGDsqTa/rs8hIk3kfX2Gt+ohIC7EpTUyph0PZ3+Zd6355ZjMU
+	U/1c6XcDOv45xZvpm4tPHNuJRajwp80CZvin5DP7BimH1uvL3CKUj2MjKg8+EM/wMYgxCt6ts2F
+	BHZbos5/YsRCE03QzCWlgNZGTykkau1H//STyoGh4iu5iF3C69tmCURTeo7fUwOYzfbTX7se/Qe
+	8hpsWETr1JR3VizM1fx55t17NmZpXddBsagEcORpSwaqNk8yaPi4Jo5eXi/s2CK+0uTMwCz8
+X-Received: by 2002:a05:6830:4407:b0:866:67be:e167 with SMTP id 46e09a7af769-86683ff3995mr3185510a34.8.1797988214088;
+        Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm10299853a34.9.2026.12.22.17.10.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:10:13 -0800 (PST)
+From: Michael Peterson <madmathmike@gmail.com>
+X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Michael Peterson <MadMathMike@gmail.com>,
 	linux-phy@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] phy: sun4i-usb: use dev_err_probe for reset and vbus regulator
-Date: Wed, 23 Dec 2026 08:26:18 +0800
-Message-ID: <20261223002618.1899012-1-hsyysy@163.com>
+Subject: [PATCH] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
+Date: Tue, 22 Dec 2026 17:52:21 -0700
+Message-ID: <20261223010925.312258-1-MadMathMike@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD3H1gyFStriynuRg--.46555S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7trW3XF4UWr48uw48uFy7Awb_yoW8Ar15pF
-	4DKF12yF9ayrySqrW7J347Z3WrKw1DKF4xKr48Gwn3XF1DXFsrur43Ka1j9FZ0kr1kGFZ5
-	JFZ3Xa4jkFZYqrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0WlkUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hP2K2srFTNzhwAA3y
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_162650_509690_0BB7270D 
-X-CRM114-Status: UNSURE (   8.79  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261222_171016_029409_317FD015 
+X-CRM114-Status: GOOD (  10.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,58 +105,75 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Suppress misleading "failed to get reset usb0_reset" and "Couldn't get
-regulator usbN_vbus" error messages during deferred probe. The PHY
-driver correctly defers and succeeds on retry, but the bare dev_err()
-prints an error at KERN_ERR level even for EPROBE_DEFER.
+Some 12.3" 1920x720 bar displays advertise these preferred timings in
+their EDID:
 
-Switch to dev_err_probe() which demotes EPROBE_DEFER to debug level
-while preserving error messages for real failures.
+  1920x720@60: 93.24 MHz, htotal 2100, vtotal 740
+  1680x720@60: 82.58 MHz, htotal 1860, vtotal 740
 
-AI assistance: the code change and commit message were drafted with
-the help of an AI coding assistant (Claude), then reviewed and edited
-by the submitter.  Compile-tested for arm64 (phy-sun4i-usb.o) with GCC.
+The RK3328 pre-pll only accepts pixel clocks listed in
+pre_pll_cfg_table, so dw_hdmi_rockchip_mode_valid() rejects both modes
+with MODE_NOCLOCK, and these displays fall back to a scaled 1920x1080.
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
+Add 8-bit and 10-bit entries for both clocks. They reuse the divider
+settings of the existing 94.5 MHz (8-bit) and 88.75 MHz (10-bit)
+entries and use the fractional divider to reach the exact rate. That
+puts the VCO at 1321.28, 1491.84, 2477.40 and 2797.20 MHz, inside the
+range the existing entries already use. The resulting pixel and TMDS
+clocks are within 0.1 Hz of the requested rates.
+
+The RK3228 skips fractional entries, so it is not affected.
+
+The table entries were derived with the help of an AI coding assistant:
+it inferred the divider formula from
+inno_hdmi_phy_rk3328_clk_recalc_rate(), verified it against the
+existing table rows, and calculated the new fbdiv/fracdiv values. The
+rows and resulting clocks were reviewed and tested by me.
+
+Tested on a Libre Computer ROC-RK3328-CC with a 12.3" 1920x720 HDMI
+display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
+equal to the pixel clock). The 10-bit entries were calculated with the
+same method but not tested on hardware.
+
+If this is accepted, can this be marked for stable? I'd love to see 
+this in 6.18 and 7.3, if possible.
+
+Assisted-by: LLM
+Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
 ---
-diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index f26eed0..dc69e6d 100644
---- a/drivers/phy/allwinner/phy-sun4i-usb.c
-+++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -791,19 +791,16 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
- 		if (IS_ERR(phy->reset)) {
- 			if (PTR_ERR(phy->reset) == -ENOENT)
- 				break;
--			dev_err(dev, "failed to get reset %s\n", name);
--			return PTR_ERR(phy->reset);
-+			return dev_err_probe(dev, PTR_ERR(phy->reset),
-+					     "failed to get reset %s\n", name);
- 		}
- 
- 		snprintf(name, sizeof(name), "usb%d_vbus", i);
- 		phy->vbus = devm_regulator_get_optional(dev, name);
- 		if (IS_ERR(phy->vbus)) {
--			if (PTR_ERR(phy->vbus) == -EPROBE_DEFER) {
--				dev_err(dev,
--					"Couldn't get regulator %s... Deferring probe\n",
--					name);
--				return -EPROBE_DEFER;
--			}
-+			if (PTR_ERR(phy->vbus) == -EPROBE_DEFER)
-+				return dev_err_probe(dev, -EPROBE_DEFER,
-+					"Couldn't get regulator %s\n", name);
- 
- 			phy->vbus = NULL;
- 		}
+ drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+index c3d257a0f..9d51694a7 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+@@ -338,6 +338,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
+ 	{ 78750000,  98437500,  1,  164, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
+ 	{ 79500000,  79500000,  1,   53, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+ 	{ 79500000,  99375000,  1,  199, 2, 2, 2, 15, 0, 2,  2, 0,      0x0},
++	{ 82580000,  82580000,  1,   55, 0, 2, 2,  1, 0, 3,  4, 0,  0xda741},
++	{ 82580000, 103225000,  1,  103, 2, 1, 1, 15, 0, 1,  1, 0, 0x39999a},
+ 	{ 83500000,  83500000,  2,  167, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
+ 	{ 83500000, 104375000,  1,  104, 2, 1, 1, 15, 0, 1,  1, 0, 0x600000},
+ 	{ 85500000,  85500000,  1,   57, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+@@ -346,6 +348,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
+ 	{ 85750000, 107187500,  1,  143, 0, 3, 3,  1, 3, 3,  4, 0,      0x0},
+ 	{ 88750000,  88750000,  3,  355, 0, 3, 3,  1, 2, 3,  4, 0,      0x0},
+ 	{ 88750000, 110937500,  1,  110, 2, 1, 1, 15, 0, 1,  1, 0, 0xf00000},
++	{ 93240000,  93240000,  1,   62, 0, 2, 2,  1, 0, 3,  4, 0, 0x28f5c3},
++	{ 93240000, 116550000,  1,  116, 2, 1, 1, 15, 0, 1,  1, 0, 0x8ccccd},
+ 	{ 94500000,  94500000,  1,   63, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+ 	{ 94500000, 118125000,  1,  197, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
+ 	{101000000, 101000000,  1,  101, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
 -- 
 2.56.1
 
