@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CA0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC001606A320
 	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 11:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KriimBo+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEoBhOUA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NoGzhnvj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/oeIQce
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1Tf8crDIF0PWj0oC/oBwRKPAGtPXI87pOXq8v82EiAg=; b=KriimBo+c8BvbjqR5h+j4/BduS
-	R6rGD7mGNUwjE1xxBK+/lY28XKBH871ixD16cv9ux9hcwh2pGS9fH8SuNt5fOTnHFzMlmGPx201HU
-	3vl3hBmVWIbYieqnhczjiAt27Qb1UUO1SWMk9R+weZGKxe4VcIoKpedSISDEwc5prpKIO+ke69Qgm
-	Ug+bYYf8TcZJqY3E2sn1VgwVTkuBH8M1kQODDfFA7IWFAxp/1fTcELDPLmPc0G2DYdmnWOWyqw0PU
-	jGfAwWeTNfewAl/ilRmc2X+cN2IKleU5d5k5z0jnYs2hUIRsf19os9IyD1Oi+f+/larBr5C7m+tYw
-	ChVnIMmQ==;
+	bh=oKJeaL/8YvJNqg60cOM+TFMxFdDyf9D+4jzzfR8Vdrg=; b=NoGzhnvjYeu7ov1poiLZdZxoGn
+	mP2D3MHDrllb70tUKQMzngFxuagfZO50wYs6cp4OyvY/m4Bhw07GbB2SRytED0d0q2qLfEAakccZc
+	b6HaEWzbn2HwizVTjq5LwyTAQPtsSrEJw30MzO9BnJSDWg53wG6YGtEQU3BNU9JC/pyeaGEFQR3/z
+	DjNfSzp0nLg5Da1gW10YZzX4ZntmfZZmBnBoIHg2Oi+gIw/wAky+G9xGlMPxCVgdpJqboupPyHCwv
+	aZytJJzPnqgbEndBnsefJ55hX3LvxATjcDUlWnMOqy+H7y3roF4BJw4PdWeupwKsQZMi/SP6Yv3al
+	+sB+2+/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgh6h-0000000EzUU-1uVf;
+	id 1xgh6h-0000000EzUd-2Iix;
 	Thu, 24 Dec 2026 11:35:39 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgh6U-0000000EzND-1lWZ;
+	id 1xgh6U-0000000EzNF-24uX;
 	Thu, 24 Dec 2026 11:35:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E867343B80;
-	Thu, 24 Dec 2026 11:35:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2DC804499C;
+	Thu, 24 Dec 2026 11:35:26 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798112125;
-	b=0wMlZRrOE5kyMQXfxZhXMnsETIbrydKF+mO4yAjNaTE9GCx/+6pxL9z4zLV62HROQKcp
-	 sxO/23YXP13mF6rv80HzPLsZJ/dRCjb8LpWkXLk4HhxvcIL2rt5cOgVg8+YMxd+1VZ6eu
-	 gOgW/dbTmXEMsIfdqLstyyREfkPI5VRmlr9rsDmWdbwBk/PYw7dqZyTho2UpiYqGvkiKv
-	 RYOrVWqivz6QaeZTiXMM+L2FXJGO4ndSQTksmcHToDOQPlVpNNElftz3T5IJ2QZpMyhkl
-	 64CxrjhK0KfFPTA3lz0TzBNTMlBkPk5hJnuyn67FR7k7CxB69e9v9y+TAnWLwa0ZlMg==
+	t=1798112126;
+	b=ppxCuBgRajQdQLES27sa7Oe6SsVl3oQOiae4GrUnNrN2e/8aVF0L6wRYcd0tRYzrm2mE
+	 RAyz4/8Vn3IPiqGPPdrCxRV9sJZbx7TPcwyUwWygtCuuhwmpCMLuGc8TEdJzowop7XD+O
+	 FTiK3dWrnfjXhC5hKBd5jQTdNe8F5gwBU3QJBUlD6Et3OdWn0UjzriKU+co9sWOVgkYcA
+	 koYpvxWI5ac6SVJtLvyjX3t1pBXbWamozrCGPOfS3ub0bhXcvhMMZ1MVaABPJirvcsBT/
+	 5vhXjxtno/ZGFJ9hMfq45sBBm6X9kAqIgE1BI2fSDlu18VZ5x+nR0sacfEw9sPvDJpw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798112125;
+	c=relaxed/relaxed; t=1798112126;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=op0saHtB19+3sgEC6weHO9Q43JK6rouUNr0WcAfWZwA=;
-	b=qivUgeJPIzLu3kF7krAU+7feGgCleGZbtfpFn6hhY2SlG6muW3r+egLtkO4V0yBHpC7d
-	 a0PqZlhgSPVxhYm6y7di8IIfgJus36QRZMMAUULOlL7/iQi5iwnbhKqvZ+ZwN6rkpMfEv
-	 hNp55Nn6Tocgk3tv5VM9GV/NXlRSwlsnYXcawH+iYHr4DsJR1279WsFigyrb1NJPw/SFI
-	 DRFG/HG9TSACWOK+tWk5W3mfr+va6AXdeCq9BvsWDkIhOVtnExizxT/WS/+Wi94W+8X0v
-	 dURjNM/MgsHvH5tJW2bfTKtbeTYWsjKVAsFdgFEx6pSQ4NZxBRoXw9BueyD6h/ydF6g==
+	bh=Z4ARcMyEw7ec8jOJgFcHzYvfYqgUca7+KukF/DSLfQg=;
+	b=0liXd6vKAOay66CE6M29aS0LhKbapVXUzSua0mnN426VTbhrHuY05pNNPB1NLhvaC340
+	 /eSzP6KwOX3OuvKBf77P/ojOOgtNesStNJ6jBwJ39VSUATP3iir2BJ8+EXtuKMkoS5r+i
+	 wBg/VKP7cQlwXsGmkeJUCuI1QS/BehAkqbiFJFragEt0I7JNvGrUgk8fxY6DyJj05t4Cr
+	 LQYsTyy7s8hJvkpua6AqE4dturmFMd8aPKxJBpEOtedJuaPtHgsNioUXQsPt3wbPG49Bt
+	 S8Wq346gK/xpcPo4f6jemC9TqgP7+qP8Z6vK+/NLCbX7RmjHb3DxhIzXDb5C1sv3hFg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2FD271F000E4;
-	Thu, 24 Dec 2026 11:35:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EB21A1F000DD;
+	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112125;
-	bh=op0saHtB19+3sgEC6weHO9Q43JK6rouUNr0WcAfWZwA=;
+	s=k20260515; t=1798112126;
+	bh=Z4ARcMyEw7ec8jOJgFcHzYvfYqgUca7+KukF/DSLfQg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iEoBhOUAxgviaDuJnEsX+fIF7p+8iBlNaoXOgpgyKkKujV7Ms2zpcBvbdsv79SRJo
-	 gCFDfWp6Wy9Up4mcaS9t1KojC43MDFEi4JjzGzWxmmnhz3o9b2eULRabi9cmGzBS1e
-	 LVNb1qCzLxdpgtPR6UpNtn4KUhUrXMutCwcynmU6rWhywKcBDDt1KcngT+uNZraMhK
-	 MXn7k0ICxkhPpAP3PI3fLD51k5BvQ5daLQuwgPmR77WHo8j3yk9QYUbtw/huN7Xc3F
-	 c8meV2rYSx9EB/tpBtjoiCEVmj2J4lg/ZLGaUQTSiXAfPO0DxmYACyAbiHydJiEO3Z
-	 LMnJ43je9GLVg==
+	b=N/oeIQceDWR9wZPEC9qouu2gvWJdZiwG7fVHmtGF6Sv95PmjVbdXio8i14yVzQNnQ
+	 hIFzPspUQb78oBVb2b4LNQ2fqW9ExMtvFu6bP921IeH8A7xoe3fLFDVU60fqOrCzub
+	 N/jgl5fxPv67EppSfzadWQeJ0a8ka7eq6XJyKX6shOTr80WOh64x2TSO8E5RwY2ND5
+	 qvxEw607d8EnqjGQjymkpswV13JG/qnrRSdpenNYys+tlUXUfNQG1bLsnxAsDyLcut
+	 ScdYNFgI7EPmIB+beGgLalPY8QpRPdpUY9a/zbZGUx2wBB4B/slDTtn+0N44R50QBQ
+	 nTJC2SOWTjmcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B19B157504;
+	by lkml.kernel.org (Postfix) with ESMTP id 7B12F57500;
 	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
 From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
-Date: Thu, 24 Dec 2026 22:36:34 +1100
-Subject: [PATCH v4 3/3] phy: sun4i-usb: Fix phy2->clk2 reference imbalance
- in sun4i_usb_phy_init()
+Date: Thu, 24 Dec 2026 22:36:33 +1100
+Subject: [PATCH v4 2/3] phy: sun4i-usb: Assert PHY resets in
+ sun4i_usb_phy_probe()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261224-usb-sunxi-reset-fix-v4-3-efb9ae349374@roadbobek.com>
+Message-Id: <20261224-usb-sunxi-reset-fix-v4-2-efb9ae349374@roadbobek.com>
 References: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
 In-Reply-To: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
 To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -93,14 +93,13 @@ To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
  linux-phy@lists.infradead.org, 
- Bobek Brzeczyszczykiewicz <admin@roadbobek.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+ Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112191; l=1226;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112191; l=1976;
  i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
- bh=GLxa3Fjus1j6ZfHOPQlZuxkiaGTAMM5sFRXCFjcZrKs=;
- b=fNGLiqwaOXFOfWIYi92CkXwrB68kwN0Ck30uLqhVHK1e4hyyQWWlLeH6k9tbmOntKcGTbr9wF
- PHXHIneMVOWCCLpvrrvW2oc1O0yFnSuFbce6U0JlVitfZKd+6hx6Ufn
+ bh=Jk67JGfwsiTmSjZoKbf36Sv7TFnLCu1BtW4YMaWyuNw=;
+ b=2CcFySDXWFiMKtgQPgQ07yWiM6sR2LPjNrINIv88uOeuBAbVC1fM3RamLCRnbIzOZX9TvP44p
+ WOg5VN41tuqA0MQyJHRzkiWHJhSq1Z/kzUL4AjSJN6X0W67ItN6/jA+
 X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
  pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
 X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
@@ -128,36 +127,57 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 
-In sun4i_usb_phy_init(), the needs_phy2_siddq path enables phy2->clk2
-to access the REG_HCI_PHY_CTL PMU register for PHY2, but then disables
-phy->clk2 instead of phy2->clk2.
+When a bootloader initializes USB before booting Linux without first
+tearing down the controller, phy->reset may already be deasserted when
+Linux probes the USB PHY driver.
 
-This leaks a prepare/enable reference on phy2->clk2 while prematurely
-disabling phy->clk2, causing a clock disable/unprepare underflow when
-sun4i_usb_phy_exit() later runs.
+Because reset_control_deassert() alone is a no-op on an already
+deasserted reset line, stale USB PHY state can persist across the
+bootloader-to-kernel handoff. Asserting phy->reset inside
+sun4i_usb_phy_init(), however, could disrupt active PHYs on SoCs with
+needs_phy2_siddq (such as the Allwinner H616), where PHY0, PHY1, and
+PHY3 depend on PHY2 remaining out of reset once enabled.
 
-Disable and unprepare phy2->clk2 instead of phy->clk2.
+Assert all PHY resets in sun4i_usb_phy_probe() before registering the
+PHY provider so every PHY starts from a clean reset state before any
+consumer calls sun4i_usb_phy_init().
 
-Fixes: b45c6d80325b ("phy: sun4i-usb: Introduce port2 SIDDQ quirk")
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
+
+Fixes: ba4bdc9e1dc0 ("PHY: sunxi: Add driver for sunxi usb phy")
 Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 ---
- drivers/phy/allwinner/phy-sun4i-usb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/phy/allwinner/phy-sun4i-usb.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index 0e9593b8de59..be84c799237b 100644
+index f26eed0db17e..0e9593b8de59 100644
 --- a/drivers/phy/allwinner/phy-sun4i-usb.c
 +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -318,7 +318,7 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 			writel(val, phy2->pmu + REG_HCI_PHY_CTL);
- 		}
- 
--		clk_disable_unprepare(phy->clk2);
-+		clk_disable_unprepare(phy2->clk2);
+@@ -855,6 +855,23 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
  	}
+ 	data->num_phys = i;
  
- 	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
++	/*
++	 * Assert reset on each PHY before they get deasserted in
++	 * sun4i_usb_phy_init(), in case the bootloader left them active.
++	 */
++	for (i = 0; i < data->num_phys; i++) {
++		struct sun4i_usb_phy *phy = data->phys + i;
++
++		if (data->cfg->missing_phys & BIT(i))
++			continue;
++
++		ret = reset_control_assert(phy->reset);
++		if (ret) {
++			dev_err(dev, "Error asserting PHY reset: %d\n", ret);
++			return ret;
++		}
++	}
++
+ 	data->id_det_irq = gpiod_to_irq(data->id_det_gpio);
+ 	if (data->id_det_irq > 0) {
+ 		ret = devm_request_irq(dev, data->id_det_irq,
 
 -- 
 2.53.0
