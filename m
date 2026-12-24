@@ -2,120 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237FC606A33A
-	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 03:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2649C606A320
+	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 07:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rS6bslwO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyT09D/P
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1b/ulY+M;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKskrE3q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6vPeTekvEXBQf1Cu4g7FN8nDEasEkJ+sfSmrpMzT7G0=; b=rS6bslwOD5dUtePOCqOgQjugKK
-	eBHBO8/qZaCWKgegtRKI92/Cyconl20uuC5FzPlEPGrWcP3D24yDUiU7gLt53ERA//YyaTdD4IV4U
-	asUoSMZSh/r0QWRYQPt/PHBFJnct63xdwQSD7S5JfGYZJcThI/F8+eG+7rf/bTiyszpTe+dPKqrHi
-	hniLeQvdWqJRQzNdq8ZjkofVhQnJbEgkQMB2+HUaDoSEZmhYoZ3NQGuOMM6DHpCnR1URV5TGixSmO
-	FXw8uvqdFiXnObFP1UyyFxqBDNiT7iCWXNMw4XGP6BRpKu1IvZOrAKfEMHq3i6nAzTwSTnzHKB9Rk
-	NEASxIpg==;
+	bh=w9Kin/OtASVkFsAB8nBPHVpkn4izW7LcMRB9endM3sQ=; b=1b/ulY+MLbSR6Ztf7hWr34YV32
+	UsdwhjqXYXzUpTJ6AZ66NyBx6EiJd1P+XHUQ5Zw1R6iPjJqAfhaSuQFaaN6IxW9huZHM+fKf7ap/o
+	khutZaNcNp8DMZj/8c0ugcRgO7XBQTpolSv0e1XWdeLiXaUcmzEWtGTbzPtIGGhcWRfHPkUYK5+W+
+	Z6OJhoBPRhcZGyrtT81Z+9Xiu5yXPJ0pf3GBpN7gX25tSO/h1CG5WZIdr2NfwVbUzmRDbvDOq/LEV
+	MmNpebGFBiVmQgSAACWldWa+KGZ/cx87mAiPfwwnUGrvFVcsz4ia37xKComctlkXarpcPxUemcSs0
+	RkV3KyPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgZm0-0000000EONa-3hKf;
-	Thu, 24 Dec 2026 03:45:48 +0000
-Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c])
+	id 1xgdHs-0000000EcAz-39l6;
+	Thu, 24 Dec 2026 07:30:56 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgZlt-0000000EOLu-22vU
-	for linux-phy@lists.infradead.org;
-	Thu, 24 Dec 2026 03:45:44 +0000
-Received: by mail-ed1-x52c.google.com with SMTP id 4fb4d7f45d1cf-6b87040a20bso317943a12.2
-        for <linux-phy@lists.infradead.org>; Wed, 23 Dec 2026 19:45:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798083938; cv=none;
-        d=google.com; s=arc-20260327;
-        b=f2wrh2rXjmmp8sFDZh7vnq6UGQ9hkhXtYk+91ot1dvyIGMX51g7FhemvZEEzi5ZSBS
-         fsJ/7kApSfj0SAL7i7/Ytqdol36sZyU5yJPElCcyonFSzxC4WJAR/9jujyx/rBFdsLuU
-         cmjWFw0wTo9WSkyL2gD6KLlvF0yRJrTL2yWeE3obLKVbLdvUhWUleg8gC4i+R1Tqqk7z
-         U9f2CdbxcVHqOGSAzuCGUYqcjouA5MFiEX/R07zjnA74SsLn25Swb26iU2+h1Gsb0jy7
-         Gkmfy97F6J7KvAbzBbuoJlm9FnBW14oPQEWxrkbVqOIRHVJaZI2O4ZugtHYXrJIKq/w/
-         28bw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=gMPTCkAy+JIBypDS3tWrNmTMHzjGs6JW1YUy1VG2zs0=;
-        fh=75e0GgTkOiBM9r8tDqdmoTVnle5JzHYvepNDhQw9p6o=;
-        b=Di2UtTExSwKzhJ1K+0Q1lh+zxXKXnWiz0iBVe0mhkvvqKy+Wjf/qEERy9HAKGjgcsE
-         mwJPr89aACfvxcUQq7l7MDxGcLIdp0qkCB62ilWLZXvFw3CJhhoPGQqsQ4ufzt0b1+w0
-         EJdPJOGGy2rlHstqByiyA7o4QX+GyVcfrsb+KLl6FfWWjmRBc7awSLJLB1GxkFxuL1x6
-         uWXmVuPLtUmV9fS56lP+2xR6RFen5tEDwRy6Whn5lWPFsr3p27sBOl0ncdlpaQEmaR7/
-         AMdtSB9U9xkWdCR2G2+ztMXj41NPwV3LAUcL6qB7B7fErFol9LhGj/S58FtC6/URfxU4
-         4XTg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798083938; x=1798688738; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gMPTCkAy+JIBypDS3tWrNmTMHzjGs6JW1YUy1VG2zs0=;
-        b=zyT09D/PM/xOQkSHHONaaP1bvGnuvc65PJxLEGCysPpg7dPoi5SOUC+RPm8SVd3tC/
-         vC8C3g4+cNgIb+C0mNm3Voev1iNFypndzWsDSgwvwi/nEGGfORuSVe2/CCTZ2M+urTCi
-         AQO3WTLqCG0d4I85SDcRF0FokxZAG4HxAfAd8LJasfR6XnUmd5EecO6cr62/LZ6llt0L
-         SFWMN2gpLqFGjWyubXrjqpBybnoFXTXttetrX0GQ09CRS77Kd763N+ckgZdN/Juebjr5
-         s+J0ZGQr+OaQS4ue4bGu39JY/D+as+FgQRDDUUOJGsfyo+kA5N35Ewpd/UpqUBC8fxHq
-         aGqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798083938; x=1798688738;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gMPTCkAy+JIBypDS3tWrNmTMHzjGs6JW1YUy1VG2zs0=;
-        b=HvxNGXWDDhLjmUJXARCrJbAx1IA+1B7O8JftvEjOE0x0WYuK/w3adKFOsfI7OI5Z3C
-         /MbUwg2SKKV4b3IpSGAP9iJVTeiDu+fpGJDtonxtmzw6MfbVH7y75kYOZPwa4hSLNxYR
-         CgtGLwbVkKX8eA9sIqtsGdML+uhfbG+aEwf5FrQRzQNRtO415/jLbGyUgnDBbSLio39G
-         3m2U77H5VtgyYVRvofVzRJIs5zXnk20/zTg9zf3lKMuUURFSbMrEuJZSkqKQSsrKW0SD
-         EupwAMJ6OwRQAip1JanWwmKRErJPA/KbR5d3Pz6bXE0aKcJpEKv9/DO0KC77l1WOj2Ai
-         kfQg==
-X-Forwarded-Encrypted: i=1; AL+hErEiJ1bgUuHCWX3bcXIFfgYsmAqrkExWdTwyrDquRQMjHaN3j89kDKiabeSAH7lqJS386JqXfVyAxUw=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFkSL+C7TNtKBWw0tKaqg+nOwte5xVdXxrx2Mf2ZZ1EKLMWHt7Z
-	fTEVpi5za5pkg8UMauclF6ieMRLx0aVrXnrpSUc4Ygs4LKAPhfRfBbNL1LQxyM98C4zDcOFRHT/
-	92snHyWILH4JYim/9uLK5PXmsRBAwyZc=
-X-Gm-Gg: AZFdTZd7GmCHYi8uaZuH4NqRf/hLmaiVzTT4f1mpsJM+IIKxyKJY02GCmrNonRmlyrn
-	ot/l+RuAUsV4BygNhTsVSUQGRMsAaepxHWNkIPpuv/HU3acTBJ2rZ7hCZOgolkgqNzGtXXY/cFR
-	rZxwsVzM6iJAjTZK2gtwp03M+zv/byOPWouNFTB+O4bdT7gx0ShW2jv6GE+B4xZP4H5R/utst7R
-	3QeuVPYD0QTTj63FmO6YT8hy7yr0t1eFPCnWoKaewCW4pSHNSQpdJmE2UTOIi2rmyAkiiaEq522
-	CcUZ2bfK4tA9oOL5xfHA9kZKCS/b9ILfFnarrqWnvizDg4nn2+EBsjFx4C8RHwfSLwX1K7dxkc+
-	9pTQYmldT1P6IFKiSeJsiQjkmamek6fNkCQQ2luyeu5eXv8kmsjctPyBW+aL3K6LEpsWwPzxMC1
-	3hNfwmgBwu7O/odi1k1g==
-X-Received: by 2002:a05:6402:c4c1:20b0:6b7:c8fb:53cc with SMTP id
- 4fb4d7f45d1cf-6d2fcc6013bmr4811301a12.1.1798083937951; Wed, 23 Dec 2026
- 19:45:37 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
- <20261204-dcphy-rx-v1-v9-8-fad1cfe7f536@gmail.com> <ayv7V6zJ4fMbToWq@debian>
-In-Reply-To: <ayv7V6zJ4fMbToWq@debian>
-From: =?UTF-8?B?5qWK5pm65oiQ?= <jason98166@gmail.com>
-Date: Thu, 24 Dec 2026 11:45:25 +0800
-X-Gm-Features: Aa3M54rurr894B-XTDe9dPlPauAj21FPcUa5FlveJyt_JWgwAXdMZgw5oZNwJr4
-Message-ID: <CAPwA33+ejvFMgDmzwk3+4hZELTry6SxqTePT=4GWQeYn_if15g@mail.gmail.com>
-Subject: Re: [PATCH v9 08/10] phy: rockchip-samsung-dcphy: Support the new
- phy-type and direction binding
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	id 1xgdHr-0000000EcAh-1kcH;
+	Thu, 24 Dec 2026 07:30:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C800D4097E;
+	Thu, 24 Dec 2026 07:30:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F51E1F000D9;
+	Thu, 24 Dec 2026 07:30:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798097454;
+	bh=SFc05MqFFS0hNajyU6mDDUqpKEqQSeWOFYaha29NM8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IKskrE3qMM2cY2pQjiJg7AIhK16I59ZSHR/6PaBTnx2il6er6VumqZnZhQa5O/TCT
+	 ylFiMf0mZs0D4W6xpqlOA0JIpNjK8N+T7vYGLGP+sX8btVV4asG8Zp566SzP0SXABv
+	 LSE3HJ8pMJl+QelYAxmlc70at+XyqZXkfUb67YH4s3R4UbWcHSC9A3CT5XIVSUQsds
+	 X6qEiCzfFh4oLfBcYNmgfYSlyAhKnWGQI59Ly/88fVJiYP5lNI+uV7Dau4m5gDdk5n
+	 cDCz3u1PXp1tFf+47KoCVfeic8Bv29NQ5dBwc0Iwp6WtHMDq6fXuIn99OKLcMgvykO
+	 u1s2MITbMPVfA==
+Date: Thu, 24 Dec 2026 13:00:44 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: =?utf-8?B?5qWK5pm65oiQ?= <jason98166@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
 	Heiko Stuebner <heiko@sntech.de>, Guochun Huang <hero.huang@rock-chips.com>, 
 	Philipp Zabel <p.zabel@pengutronix.de>, Michael Riesch <michael.riesch@collabora.com>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>, 
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, Quentin Schulz <quentin.schulz@cherry.de>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_194541_545633_FC826A84 
-X-CRM114-Status: UNSURE (   9.14  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+	Sebastian Reichel <sebastian.reichel@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 08/10] phy: rockchip-samsung-dcphy: Support the new
+ phy-type and direction binding
+Message-ID: <ayzJz1ROTuDeNhDG@debian>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+ <20261204-dcphy-rx-v1-v9-8-fad1cfe7f536@gmail.com>
+ <ayv7V6zJ4fMbToWq@debian>
+ <CAPwA33+ejvFMgDmzwk3+4hZELTry6SxqTePT=4GWQeYn_if15g@mail.gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <CAPwA33+ejvFMgDmzwk3+4hZELTry6SxqTePT=4GWQeYn_if15g@mail.gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,43 +74,33 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mani,
-
-On Wed, Dec 23, 2026 at 10:18:52PM +0530, Manivannan Sadhasivam wrote:
-> > + bool legacy_mismatch;
->
-> How about 'type_mismatch' or something more descriptive?
-
-The design comes from the v5 discussion [1]: phy-type defaults to D-PHY
-so that the existing DTS do not need any change.
-
-This is also what leads to the mismatch case: a new DTS that uses the
-PHY_TYPE_CPHY cell without setting phy-type.
-
-I would prefer to keep "legacy" in the name, so that anyone reading
-only the driver can tell the mismatch comes from mixing the old and
-new forms, and switch to the new form by setting phy-type and the
-direction.
-
-How about legacy_type_mismatch? It keeps both meanings: the mismatch
-comes from the old cell, and it is a type mismatch.
-
-[1] https://lore.kernel.org/r/94d47cab-10c6-4ec3-84a0-3bddc9d67f5f@collabora.com
-
-Thanks,
-Jason
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+T24gVGh1LCBEZWMgMjQsIDIwMjYgYXQgMTE6NDU6MjVBTSArMDgwMCwg5qWK5pm65oiQIHdyb3Rl
+Ogo+IEhpIE1hbmksCj4gCj4gT24gV2VkLCBEZWMgMjMsIDIwMjYgYXQgMTA6MTg6NTJQTSArMDUz
+MCwgTWFuaXZhbm5hbiBTYWRoYXNpdmFtIHdyb3RlOgo+ID4gPiArIGJvb2wgbGVnYWN5X21pc21h
+dGNoOwo+ID4KPiA+IEhvdyBhYm91dCAndHlwZV9taXNtYXRjaCcgb3Igc29tZXRoaW5nIG1vcmUg
+ZGVzY3JpcHRpdmU/Cj4gCj4gVGhlIGRlc2lnbiBjb21lcyBmcm9tIHRoZSB2NSBkaXNjdXNzaW9u
+IFsxXTogcGh5LXR5cGUgZGVmYXVsdHMgdG8gRC1QSFkKPiBzbyB0aGF0IHRoZSBleGlzdGluZyBE
+VFMgZG8gbm90IG5lZWQgYW55IGNoYW5nZS4KPiAKPiBUaGlzIGlzIGFsc28gd2hhdCBsZWFkcyB0
+byB0aGUgbWlzbWF0Y2ggY2FzZTogYSBuZXcgRFRTIHRoYXQgdXNlcyB0aGUKPiBQSFlfVFlQRV9D
+UEhZIGNlbGwgd2l0aG91dCBzZXR0aW5nIHBoeS10eXBlLgo+IAo+IEkgd291bGQgcHJlZmVyIHRv
+IGtlZXAgImxlZ2FjeSIgaW4gdGhlIG5hbWUsIHNvIHRoYXQgYW55b25lIHJlYWRpbmcKPiBvbmx5
+IHRoZSBkcml2ZXIgY2FuIHRlbGwgdGhlIG1pc21hdGNoIGNvbWVzIGZyb20gbWl4aW5nIHRoZSBv
+bGQgYW5kCj4gbmV3IGZvcm1zLCBhbmQgc3dpdGNoIHRvIHRoZSBuZXcgZm9ybSBieSBzZXR0aW5n
+IHBoeS10eXBlIGFuZCB0aGUKPiBkaXJlY3Rpb24uCj4gCj4gSG93IGFib3V0IGxlZ2FjeV90eXBl
+X21pc21hdGNoPyBJdCBrZWVwcyBib3RoIG1lYW5pbmdzOiB0aGUgbWlzbWF0Y2gKPiBjb21lcyBm
+cm9tIHRoZSBvbGQgY2VsbCwgYW5kIGl0IGlzIGEgdHlwZSBtaXNtYXRjaC4KPiAKCidsZWdhY3kn
+IGRvZXNuJ3QgZ2l2ZSBjb250ZXh0IGFib3V0ICdsZWdhY3kgRFQnLiBTbyB1c2UgJ2xlZ2FjeV9k
+dF9waHlfdHlwZScKbWF5YmU/CgotIE1hbmkKCi0tIArgrq7grqPgrr/grrXgrqPgr43grqPgrqng
+r40g4K6a4K6k4K6+4K6a4K6/4K614K6u4K+NCgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdAps
+aW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcv
+bWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
