@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58DD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBEF606A31F
 	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OLT3GhAx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=xu4sw+9m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kiIbSl1X;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=UJ8A0UtB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,72 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OeQQZOmcQH1WMjQsA9SDRXC+f6L1FTIlPIOYfbAf/Ws=; b=OLT3GhAx+5fYBmINfnZNAzcXkQ
-	UNLKhgnRSgYGEG07F8m2F3xj0T0bpJINvBmccDpmYIfk6QD+TzTpZvZ0J1125en4baG1a+GjoPKE+
-	vBY52MFktxn497FHqwH3aIbzY1HtU2bd4AszccOcH99LLA6QcM1EQCFLTBeBJS+yBozpgsVLb0nM9
-	trgna3r4Bt71oIyshzH12zE7cAYUxKoK3Pl77y+BK2POhfVDuCTfLb6YDlcAwf1mPArT7WTmc7/Ed
-	GkFYYS2DRvgUAmepLrXxjN1j6qvzeusGu1gHvvzYnECLx+HYa1X3Shozm331Bl+1ww0CHZIcKMZyi
-	N7e5OHSQ==;
+	bh=TGOL0oEQkEaDdn5hV6vN7mnQSmp9GEIY0jya0fUFKws=; b=kiIbSl1XWNC0cZxrghJdsElW2f
+	gCFP9exUEXFNt+H7YIvAanFTMmRE+rofKolRJ3IU21k/Jx7dIZDx4sNP4h70wyPZb5JEZv3BCXnn2
+	5uTKnSyvp00sJVTMeGkUAC1dMkApj+Z2dzQo2VayHRbpaQH1RlVYMfo7auqO4xeCxC/qR72owKI9B
+	nbrn4T93tuZP2JkNLzoh9Jrad3fVttSkGUo+lGzI7kiSbE1WX+9X3eV7eeqrAgHC/xudYQYtdluED
+	rDlezk6vCuMT1KKsoDskO5FSXiXEJ3GUtqNFFFhlnvi5m1VgGvlMWATxNKBLg6/1qI9v9smDDHm5o
+	IQE9qpzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiXZ-0000000FAd0-20wW;
+	id 1xgiXZ-0000000FAdE-2JbS;
 	Thu, 24 Dec 2026 13:07:29 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiXL-0000000FAOd-0mLK
+	id 1xgiXO-0000000FATH-3hMe
 	for linux-phy@lists.infradead.org;
-	Thu, 24 Dec 2026 13:07:17 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso1711173f8f.0
-        for <linux-phy@lists.infradead.org>; Thu, 24 Dec 2026 05:07:14 -0800 (PST)
+	Thu, 24 Dec 2026 13:07:19 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1348687f8f.2
+        for <linux-phy@lists.infradead.org>; Thu, 24 Dec 2026 05:07:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1798117633; x=1798722433; darn=lists.infradead.org;
+        d=flipper.net; s=google; t=1798117637; x=1798722437; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EY+ngGNHpqRCHoztdLyXs/pWl+tcyD/I3x5/pVOtuP0=;
-        b=xu4sw+9mneCEpUFINqciBTZjGX8M/wahfPSRwznIONbzKBRv4Zif2O5IQj/edufDNL
-         KlJiGKp0xGTen4U4W3AlldP9ZG2xOVeW/HBJD6S1GqTycp2/Be0T3+0z/97znqs78Ujj
-         Or0/H4/FTZjVre0vWnoesb6SqvoFR4MyJSbBApwmdGOz4DLbAJHq8gO+DDznxVusUacB
-         qTvdNkWNAggsCwycGI/GlAvmh0xsLr/z+TJLS2gs3JMJZiEjVq50BgoPw+Fn5DokNYa8
-         /Wh0MwBH3i0NnFuZJnQYkKcMoxPxpq9Fmqov00xQQiG3yyJxxkiKq+BHXjI4yA5kaoie
-         Se7A==
+        bh=UOrNUSTakEp1KF6V5LxLDZgcBiYkn+M/757M5VubhLs=;
+        b=UJ8A0UtB5vpEEUk2+vL+PofrZEdR0n+/VB05VyG+2SBOlOmdDJVrcRgV1rYhGrpjLm
+         nX7WCh76xzbj8mIo+OOQc6AMOChmGBPWvI63GiFgB9Vp1uO4lRqv6SavPpC1wnmQf9sy
+         hcnGMyhpNEpI8tLc9IYiGvdB5plrSAotCDMNmDoFReHmxL90Bwn4g9zsFWzbR3xeo2Jc
+         eVejlNX1cWk6W5Usmq0r9PqzfMKwCMxcZtuqyFF+BB5hLJuI5E2IW7hPeXIe0rV0k6L+
+         PHGrSrgVBpm9SCAfVLdFsZsP2VCFuCfzVUytUctnrKsL6n1ctevxF6Sst7AJ0URSo2Dd
+         ALxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117633; x=1798722433;
+        d=1e100.net; s=20260707; t=1798117637; x=1798722437;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EY+ngGNHpqRCHoztdLyXs/pWl+tcyD/I3x5/pVOtuP0=;
-        b=pU6+mdn2XPhzxtsVYJRC+cz4CgREdGSJL6hputy+2A5TlFiiKM/8M1LezzmA8ejlAZ
-         Ka+uFJS06JhGi5DhijTLw0nKAJhcaheU15pfZC+7rIkRWl6WDs2Myoo9Z7G5hFqkJSac
-         DR5F5ee3yjDIxMYlpgJYpVIvGeWjKEwcksJsj2ELUKatZUuWpVqvQhPmu2O5h1Ua93vG
-         ieEgNJ15snltXePXJ10ReOxivq3xAGKJummEaGR1wLhCGY2hoWASq9EqGoHfLLCsV6T2
-         IHpXFEu5IqFRNKdZNogPn3Af6us0xOW1CqaV+NM65jgOU6LWILeudFevINUgqn2pG0iw
-         1K+Q==
-X-Gm-Message-State: AB4q+uEk0ij3CYvCKxIBuTTj4y5cNVBs2ymTYpRumX7kBWF64qhvW8pi
-	stgsVnASjuX9L8kuGS5yPvxTEF8zf5ywqJdsamXaoOpQSNk4jg+hD6wnZLJ/qtLR10I=
-X-Gm-Gg: AZFdTZc1Apmz+hR/SavByr2Nj7CqOx7YSnqqMlXpuypQxDzJPw7TIuQqznIzljhi5eG
-	itfHpbnUBSPYs4Nnr0ZQ0+Q52wCf7s4EWyDrstdai4ycMRhz4qPu5ec7HM3fEoNK5KbxupRZsXS
-	ug2/Jdc6y8GO/VaFnsITsX/EoReGgU+59YKe28NTy1s3No57MUkN41LpmHpFRxYTZTG+6aiF974
-	mZJ5shJA74KJC3tXDrxoua3Wsn0paIXjxLzNUob5x7SxV6yM1wC/1xjPL/yfXm60cuYNS9gor51
-	a8hz3pO96BGayYjL8Er4EEljwj9/ovOckMcERi08IyKv/vyxJ4AMk21DecpDwP84D3mHcFlsCWb
-	MWzRFaNU/BDDPmfEG3L/7k23onxYeIiXC5MLKVpw+qrVrQ/hlMDA13KzpD7eSkpk6vgFzWfT/NZ
-	S5M2Rk3PR8Y/U5gjVW/tKKs8sDhbyIWU0TxhE9QoCZcsqSG3Yoq7GuWDFGl9+JIG3tm83pb2NKc
-	JycBq5lRz6bNkphEaPNhc2s32LemgbVluPPElFRicoYh9yKAt3sQ1NR2FUm2ShbgBrkuklZUz0s
-	nA2o0WHk89ftwIOTo19Iw498laolRwqhFDVpZkaZLjc4QDnZzOjAWKyQMhqdrcVIreU=
-X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr15535888f8f.33.1798117633274;
-        Thu, 24 Dec 2026 05:07:13 -0800 (PST)
+        bh=UOrNUSTakEp1KF6V5LxLDZgcBiYkn+M/757M5VubhLs=;
+        b=yJL3Oa2W4bbnimpP++XtBbhcSA3rsJoA28KHxiT9XnJUj+6p2/Std8PpFpH1cUQNA9
+         pc4kzpVTk+NwkkWxki3+3EUHxAd7czfjPc8u2AjcHXhJj5AiT0VsDGXkqjqNuxTJlitp
+         +x096dt0G4ItnD0saOXsIK3QgjfZwaAhTYNl2V61tJ6Ai7CDP52Gns+S/NrHUGndkjLe
+         zb4vbJlrdG83sUuaN0fS21jSWiPJvY9N03xVAfshEoYExQgtPIwGw+IFkEbEqB8RvypO
+         Yjeu9Hib9VZprYFZ5DuLMGqUuh8N2hZW6/EGsfHBCdL9b9xKTThZxpnqYDDJNZT20sLV
+         KofA==
+X-Gm-Message-State: AB4q+uGqAUyFQwPhJgvYVs3yOV3B4CxJ9KLxfj8bpR698i91mtrfG0vp
+	7jH2tZF4pFK6T8HANAfeW6ie5aS+SxNEvuDoM07VxBSMFybLmzY4MNhYvkhP6dhMhcU=
+X-Gm-Gg: AZFdTZeoh5CbNeSbCebTyPqJkqoZL7IVwHwpIHxEzR+fIKMPWGZGga2QHgUmvBzGZi2
+	t0Oggc7DG0Pmw+K9ztxqo1sx4+bzdEBVVpyQlH5nS6WeqsQtfxKRGtJd/NW9gL7i3OG+6sk95Qc
+	oZnuzCbZ5uy4nzDxzhpw0CdxM63+KCg67JYuL1H0csy4LhKZV0+XIXX8qYZn4Si7FnbA5pWJ5Zl
+	IdNHAmOVBx4hiCixr2uAf1h4V0CZSL6ITjZfQmyfzszmh4inFkJDLVOBijDwLyi59kFnVaIwVyQ
+	bIhgTTRRJYXN004/Y420sGb0E5+V7FnZ6G6ybp3yEOMHB4UAHuT+VJ/oSRf//Rk5GHYKdUxvhU/
+	HTS3X/hLMkFkLASjUb3vf/PfY1kRXoUfgSxtAgi2xNnDKVzCeJ241xcUMTBnPDuZPk/YrNCbtxU
+	LswAg8EK9T3bIA41+wMd1lrb1lUEBchU76Z3Ygw74C+3Sff/s+48Cq6Ssw5HYzPdJNgIIZ6Cs7W
+	y4/cFtWlQsN5N2/vJJU0+CGlaMU3E4/Mo9l/38n6A+9nCmYpghxNP7Z9pOHpNSShq2K1ACocuIf
+	TfRH72kx8laUxVIshqNV31vkS5mtQfL1pi55YvX2q3vC0HYhvoZNwKNZY4xfVTunGzMV4BpXYuG
+	Gp6hlbUIkEVG5
+X-Received: by 2002:a05:6000:4283:b0:4e9:2d8a:31ff with SMTP id ffacd0b85a97d-4effbcc8640mr14498160f8f.25.1798117637290;
+        Thu, 24 Dec 2026 05:07:17 -0800 (PST)
 Received: from alchark-surface.localdomain ([5.194.92.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.07.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.07.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:07:13 -0800 (PST)
+        Thu, 24 Dec 2026 05:07:17 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 24 Dec 2026 17:06:49 +0400
-Subject: [PATCH 4/6] arm64: dts: rockchip: Add HDMI PHY supplies to RK3576
- EVB1
+Date: Thu, 24 Dec 2026 17:06:50 +0400
+Subject: [PATCH 5/6] arm64: dts: rockchip: Add HDMI PHY supplies to RK3576
+ EVB2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261224-rk3576-hdmi-supplies-v1-4-de2670cf7eb9@flipper.net>
+Message-Id: <20261224-rk3576-hdmi-supplies-v1-5-de2670cf7eb9@flipper.net>
 References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -99,15 +100,15 @@ Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  dri-devel@lists.freedesktop.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
 X-Developer-Signature: v=1; a=openpgp-sha256; l=729; i=alchark@flipper.net;
- h=from:subject:message-id; bh=AyeFRfuoezOh5w7CKsmhdBF/X3mHUwHcYpJxEDHHLUk=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSry5/SXFaM3RvOPBywrXn1BmZZ5oOFtafxuDUlD7x
- +VXVk2J6ZjIwiDGxWAppsgy99sS26lGfLN2eXh8hZnDygQyRFqkgQEIWBj4chPzSo10jPRMtQ31
- DI10jHWMGLg4BWCq60wZ/qmn6JXeTou0+fTa3jg+juuzcmHyebnGTd9TL6z45m99W4vhf6RhgpD
- InwXb85aerfD/lykRvHu/0r7zeW8es3K/uZnuywMA
+ h=from:subject:message-id; bh=d21QaPM3uPRoqI4HQvIXbsgxVEz2xpUmDZzxU3Z3nsY=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSryZ9KDSK0krL/Zwy5/4x/dn+Tw802IvVWKx1Smf9
+ ZbkmjLDjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKY6pZ3hv/9a/s7ft3sPb3A3+aXd96/8XfhR9Tm9SseufC0XW2yQO4OR4W2PUWy
+ t3dfpF5kc2I2VOxnatul7be8KsHrawJ+luPEKAwA=
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_050715_236611_6B549A3F 
+X-CRM114-CacheID: sfid-20261224_050718_946347_2E8CDF87 
 X-CRM114-Status: UNSURE (   8.12  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
@@ -130,19 +131,19 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The HDMI/eDP TX PHY on RK3576 EVB1 is powered from vdda0v75_hdmi_s0
+The HDMI/eDP TX PHY on RK3576 EVB2 is powered from vdda0v75_hdmi_s0
 (0.75V) and vcca_1v8_s0 (1.8V). Describe these supplies.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts | 2 ++
+ arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts b/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts
-index a9b27cdb2dfa..6ffd03771b01 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts
-@@ -410,6 +410,8 @@ &hdmi_sound {
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts b/arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts
+index dfc756d5ec5e..ecd55c5d93c1 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts
+@@ -398,6 +398,8 @@ &hdmi_sound {
  };
  
  &hdptxphy {
