@@ -2,60 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA62606A684
-	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 09:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE412606A31A
+	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 09:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xty27aBZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUhMpgfk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aCQeJoOo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbGVi3kJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=C4WSd00ZQ/4gnU3iOER8vbwIWYuSmj22SNMgRo7ea5w=; b=Xty27aBZLmppgKRS2Npf7dTtv/
-	LaiIimUlvdY85KMWc9W67BPNHaVf1/vSXbeHHeruXsok9y/YpCFxBW8ubJ97wgLrXFnrIJMqfEsNP
-	ArhOfikAUuEqz53xjKKyyBjofF2K/T0kjpwUIs9ubFu55Na0Rx+p0X/WgRS8JRWerlWhPPW8vjVcb
-	9GnTJSnRdmCWc0Hbqqz7fwjxQ3LDYpe1nqsuqqxqacUtns84rQ9O0n31e6HWN7saHt2Aa6piIp9GW
-	mpMb8H4VYfPS00zkPG5ppEtIuZIv69jhrP/rllDcHIzHf8kBQdpHeVK4/yfJyTB3jZ9jNXXKNX/bd
-	PLlrEO+w==;
+	bh=Qt5wZleMEc+xTHqSsq7Gf/x1q0EEkcJEJLx19Ty+3Uw=; b=aCQeJoOo7R43qMxbdIK7aTzHIy
+	+BO+kbExR7nz0QrYmaQcSGBifTk8FWxyYuma+I3brDQHSAjsj3nJtAUFF7dV5smxcJNdOdO3DcZS7
+	lOhrzjsTS4AyeHqUXWrTI0z1EA4cUV+CtGVHh1503KeOAX3Q+zX9kggltSTNmA6Rz9YyErsIyMVex
+	wHf6z5TiMoUW2slNAuSDnr6aQIfzqA8PQHubvX9iL3Q7x09I8iwXq52y7fEoabxQrq21GCP/EDyCp
+	Rak1GV9l6/+bZvXN5KFqZOkAgDUKTBX/DmI4Ienf1J149r/xTTNvSn9BeV1jkNZUIPLczBz3JNmoz
+	ojLVATKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfMA-0000000EoYS-0kVp;
-	Thu, 24 Dec 2026 09:43:30 +0000
+	id 1xgfSO-0000000EpkZ-2Cfk;
+	Thu, 24 Dec 2026 09:49:56 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfM8-0000000EoXL-3OmF
+	id 1xgfSM-0000000EpkH-1L5s
 	for linux-phy@lists.infradead.org;
-	Thu, 24 Dec 2026 09:43:28 +0000
+	Thu, 24 Dec 2026 09:49:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8F21E4345C;
-	Thu, 24 Dec 2026 09:43:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F721F000E8;
-	Thu, 24 Dec 2026 09:43:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D17F040881;
+	Thu, 24 Dec 2026 09:49:53 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798105793;
+	b=g6xtyxtzViLnzAVatp17MG5oqEtJi0NqzJUmc+zJ+P5o5kUyUWa9YUiIBjMoOdpGh+OA
+	 juZj2PmYbiPJy9yhg4lTCod8SiIxZ/5cVkjR81D9jCjP6myHXR/SGXdc0og7MZ6l0w1Ru
+	 8oZsbrLZEn/4APmm9JfCunieqXQxp/kkanDKz02w5MTl8185K4qm0g/ihQc2CSa6zySau
+	 GCNpWE8psqAvpwlMEM+awHICXiFFz8OxgXI5NyP4PNkZhWZOvltCgp/rYfq3bRU7YS2bb
+	 I02nhwMEM33BtGwPgfCyHTxqG/q8af7PX7xOuuMquaWlEBRQscjJ1+2loA38/KN9Vpw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798105793;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fJ4DdBg9qL/GmMuoXNdxdepgtDgx9TIv1pSwjXPMXKc=;
+	b=h1WbOmTU2IsA5817rIXdFecpTJ/7d9lZ1cPFHYpwWpSHRztTbmC/aI88Pd7qa8s+jN17
+	 /Wudwa/50ZqVZ1CITpuYDCRc0nehu8mBPzsMBuSZ51xL0ZseZVokfDu0ypfInFGiyAdBz
+	 Ftn0jQwHPCcmc3iVInGzF63rV2b1DL70wHmIr1rxReiRx+9OQropY4bKi+4he3cT9e2Uv
+	 ttLfjxHKTIPl2HqZuZmSLp+D0NaCELP8By3Z9xQRa+EqjkeFcFk7BEY4vYi5IyXaWV3oR
+	 WZ54qo10SNLmkql2VcJ6gmjUQi7Ikyzusd1CPUQ8PzBdWueToXwcltlD/sbLVsNeiYQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 401611F000D9;
+	Thu, 24 Dec 2026 09:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798105408;
-	bh=EmXnxxRC4iPqlPOJWO+nWjkVUIa48NHaNE879/trwwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XUhMpgfk9Wmo2iJSqTEZ08AVp4nOkydrE0cBRuz8HP4QGuTG93cUsfj5xViUrrvnt
-	 ugvlmALaVXKqSd0+hA3VwR3c5qkkt+mgcqfyf7lHSvelFM0dEiNAbJD/phibYKds4y
-	 0cfVfuoX0YUsq/5KI4YUX0AognbuAvulglnM7MPnFCj9POU93RrTs3DbYjUVscNxLL
-	 Hny8Hx7En0L2pgg5NVaE1K7vYwojISXO041t1ZP3MIgpZzme4zNtUlZ6wndNuHFaWz
-	 UqKuUqtucEAsFNoac0IFNiD1LhmMGK42cLRoBaLLlQeNOwHbPr8lTtPO4MgYY/Adof
-	 0Ryy2j+jhC7dg==
-Message-ID: <sashiko-outbox-287154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 08/10] phy: rockchip-samsung-dcphy: Support the new
- phy-type and direction binding
-To: "Jason Yang" <jason98166@gmail.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261224-dcphy-rx-v1-v10-8-cbec238464e8@gmail.com>
-References: <20261224-dcphy-rx-v1-v10-0-cbec238464e8@gmail.com>
- <20261224-dcphy-rx-v1-v10-8-cbec238464e8@gmail.com>
+	s=k20260515; t=1798105793;
+	bh=fJ4DdBg9qL/GmMuoXNdxdepgtDgx9TIv1pSwjXPMXKc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hbGVi3kJ4I19jK1qu5XkQW57d+2kDh+XdPYCBwXgqHKTIssViE57EB8R1Ijp5MWne
+	 MPkj7M5OzVrMqK3HlCjCftLtNFctPLQd9AYDyvtrDGBNTxHU39ue/ue5roiTnUN3jn
+	 XzETxk96M3bhSKA1JdxdVtStv/c805HtJD4IFMoOpUSKDq8uKiZMn88fYuG9hWv4CH
+	 Ot0uA6jUHc8xXXPDSnJpN+A+SXimteV2yPtqpMTnkUAYc6Ou5gCK4KhVrtFEIYrVTf
+	 CEIEgMpGXKlZkuquP+fpzaDhW12yKK3RWulSaVFfqSvqxyk35yl+p4+DVNOROXCzDu
+	 Z74Nwt+9+O4Wg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9538A57252;
+	Thu, 24 Dec 2026 09:49:52 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Thu, 24 Dec 2026 09:49:51 +0000
+Subject: [PATCH v2] phy: xgene: Disable and release the optional clock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 09:43:22 +0000
+Message-Id: <20261224-xgene-phy-v2-1-eb1f7f86ba0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAL7qLGsC/yXMwQ5EMBRG4VeRu9aES5B5FZkF7Y9r0ZF2SEW8u
+ 2L5JSfnIA8n8PRJDnLYxMvPRnCakJ46O0KJiSbOuMqZSxVGWKhl2lVhauYGbIzOKfaLwyDhebX
+ f137tZ+j/PaDzvAC03s0ZbQAAAA==
+X-Change-ID: 20261224-xgene-phy-3d7228e2ddc1
+To: vkoul@kernel.org
+Cc: olteanv@gmail.com, linux-kernel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, mani@kernel.org, neil.armstrong@linaro.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798105791; l=3202;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=rKEqyukngxG7W6YV8gEhNwOr5bOgQo7eJP30W9yQVyI=;
+ b=MR5bSbVZPRWhJ5rV4U50bpXNehYaT3O2sXbShqKX0GG65IIqFe+PyKIi8F6pM1xs0HJsdpe6d
+ 03r1D//QZ74BSkFnWyXevd4V/OAuFPukzSkKST07KHxaRqcQEstgKWN
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,81 +106,112 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: shyckless@gmail.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtMb3ddIHBoeTogcm9ja2NoaXAtc2Ft
-c3VuZy1kY3BoeTogc3RpY2t5IGxlZ2FjeSBtaXNtYXRjaCBsYXRjaCBpbgogIHhsYXRlKCkKLSBb
-TG93XSBwaHk6IHJvY2tjaGlwLXNhbXN1bmctZGNwaHk6IGRhdGEgcmFjZSBvbgogIGxlZ2FjeV9k
-dF9waHlzX21pc21hdGNoCi0tCgpjb21taXQgN2UzZDM2MDRmZDM1NDJiMGQzOWMxZjg3NDBiNWEw
-ZDMzYzM4NDdiNgpBdXRob3I6IEphc29uIFlhbmcgPGphc29uOTgxNjZAZ21haWwuY29tPgoKcGh5
-OiByb2NrY2hpcC1zYW1zdW5nLWRjcGh5OiBTdXBwb3J0IHRoZSBuZXcgcGh5LXR5cGUgYW5kIGRp
-cmVjdGlvbiBiaW5kaW5nCgpUaGlzIGNvbW1pdCByZWFkcyB0aGUgcGh5LXR5cGUgcHJvcGVydHkg
-ZHVyaW5nIHByb2JlLCBhY2NlcHRzClBIWV9ESVJFQ1RJT05fVFggaW4gc2Ftc3VuZ19taXBpX2Rj
-cGh5X3hsYXRlKCksIGFuZCByZWplY3RzIHRyYW5zbWl0dGVyCnBvd2VyLW9uIHdoZW4gYSBkZXBy
-ZWNhdGVkIGNlbGwgdmFsdWUgbWlzbWF0Y2hlcyBwaHktdHlwZS4KCj4gZGlmZiAtLWdpdCBhL2Ry
-aXZlcnMvcGh5L3JvY2tjaGlwL3BoeS1yb2NrY2hpcC1zYW1zdW5nLWRjcGh5LmMgYi9kcml2ZXJz
-L3BoeS9yb2NrY2hpcC9waHktcm9ja2NoaXAtc2Ftc3VuZy1kY3BoeS5jCj4gaW5kZXggNzUxN2Nm
-NGQ0MDY4Ny4uMDFiMmM4MWE3OGE0NCAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BoeS9yb2NrY2hp
-cC9waHktcm9ja2NoaXAtc2Ftc3VuZy1kY3BoeS5jCj4gKysrIGIvZHJpdmVycy9waHkvcm9ja2No
-aXAvcGh5LXJvY2tjaGlwLXNhbXN1bmctZGNwaHkuYwoKWyAuLi4gXQoKPiBAQCAtMTM4NCw2ICsx
-Mzg1LDkgQEAgc3RhdGljIGludCBzYW1zdW5nX21pcGlfZGNwaHlfdHhfcG93ZXJfb24oc3RydWN0
-IHBoeSAqcGh5KQo+ICB7Cj4gIAlzdHJ1Y3Qgc2Ftc3VuZ19taXBpX2RjcGh5ICpzYW1zdW5nID0g
-cGh5X2dldF9kcnZkYXRhKHBoeSk7Cj4gIAo+ICsJaWYgKHNhbXN1bmctPmxlZ2FjeV9kdF9waHlz
-X21pc21hdGNoKQo+ICsJCXJldHVybiAtRU9QTk9UU1VQUDsKPiArCj4gIAlzd2l0Y2ggKHNhbXN1
-bmctPnR5cGUpIHsKPiAgCWNhc2UgUEhZX1RZUEVfRFBIWToKPiAgCQlyZXR1cm4gc2Ftc3VuZ19t
-aXBpX2RwaHlfdHhfcG93ZXJfb24oc2Ftc3VuZyk7CgpbU2V2ZXJpdHk6IExvd10KQ2FuIHNhbXN1
-bmctPmxlZ2FjeV9kdF9waHlzX21pc21hdGNoIHJhY2UgYmV0d2VlbgpzYW1zdW5nX21pcGlfZGNw
-aHlfdHhfcG93ZXJfb24oKSBhbmQgc2Ftc3VuZ19taXBpX2RjcGh5X3hsYXRlKCk/CgpwaHlfcG93
-ZXJfb24oKSBob2xkcyBwaHktPm11dGV4IHdoaWxlIF9vZl9waHlfZ2V0X3dpdGhfYXJncygpIGhv
-bGRzCnBoeV9wcm92aWRlcl9tdXRleCwgc28gdGhlIHJlYWQgYW5kIHdyaXRlIHNoYXJlIG5vIGNv
-bW1vbiBsb2NrOgoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgQ1BVMQpwaHlf
-cG93ZXJfb24oKSAgICAgICAgICAgICAgICAgICAgICBfb2ZfcGh5X2dldF93aXRoX2FyZ3MoKQog
-IG11dGV4X2xvY2soJnBoeS0+bXV0ZXgpICAgICAgICAgICAgIC8qIGhvbGRzIHBoeV9wcm92aWRl
-cl9tdXRleCAqLwogIHNhbXN1bmdfbWlwaV9kY3BoeV90eF9wb3dlcl9vbigpICAgIHNhbXN1bmdf
-bWlwaV9kY3BoeV94bGF0ZSgpCiAgICByZWFkIGxlZ2FjeV9kdF9waHlzX21pc21hdGNoICAgICAg
-ICBsZWdhY3lfZHRfcGh5c19taXNtYXRjaCA9IHRydWUKICAgICAgPC0tIGRhdGEgcmFjZQoKQSBj
-b25jdXJyZW50IGxvb2t1cCB3aXRoIGEgbWlzbWF0Y2hlZCBkZXByZWNhdGVkIGNlbGwgd2hpbGUg
-YW5vdGhlcgpjb25zdW1lciBpcyBwb3dlcmluZyBvbiB0aGUgdHJhbnNtaXR0ZXIgdHJpZ2dlcnMg
-YSBkYXRhIHJhY2UuICBVc2luZwpSRUFEX09OQ0UoKS9XUklURV9PTkNFKCksIG9yIGF2b2lkaW5n
-IG11dGF0aW5nIHNoYXJlZCBzdGF0ZSBpbgpvZl94bGF0ZSgpLCB3b3VsZCBhdm9pZCB0aGlzLgoK
-PiBAQCAtMTU1NywxMyArMTU2MSwyMSBAQCBzdGF0aWMgc3RydWN0IHBoeSAqc2Ftc3VuZ19taXBp
-X2RjcGh5X3hsYXRlKHN0cnVjdCBkZXZpY2UgKmRldiwKPiAgCQlyZXR1cm4gRVJSX1BUUigtRUlO
-VkFMKTsKPiAgCX0KPiAgCj4gLQlpZiAoc2Ftc3VuZy0+dHlwZSAhPSBQSFlfTk9ORSAmJiBzYW1z
-dW5nLT50eXBlICE9IGFyZ3MtPmFyZ3NbMF0pCj4gLQkJZGV2X3dhcm4oZGV2LCAicGh5IHR5cGUg
-c2VsZWN0ICVkIG92ZXJ3cml0aW5nIHR5cGUgJWRcbiIsCj4gLQkJCSBhcmdzLT5hcmdzWzBdLCBz
-YW1zdW5nLT50eXBlKTsKPiAtCj4gLQlzYW1zdW5nLT50eXBlID0gYXJncy0+YXJnc1swXTsKPiAt
-Cj4gLQlyZXR1cm4gc2Ftc3VuZy0+dHgucGh5Owo+ICsJc3dpdGNoIChhcmdzLT5hcmdzWzBdKSB7
-Cj4gKwljYXNlIFBIWV9ESVJFQ1RJT05fVFg6Cj4gKwkJcmV0dXJuIHNhbXN1bmctPnR4LnBoeTsK
-PiArCWNhc2UgUEhZX1RZUEVfRFBIWToKPiArCWNhc2UgUEhZX1RZUEVfQ1BIWToKPiArCQlpZiAo
-YXJncy0+YXJnc1swXSAhPSBzYW1zdW5nLT50eXBlKSB7Cj4gKwkJCWRldl93YXJuKGRldiwgInVu
-c3VwcG9ydGVkIHBoeSBjZWxsICV1IHdpdGggcGh5LXR5cGUgJXVcbiIsCj4gKwkJCQkgYXJncy0+
-YXJnc1swXSwgc2Ftc3VuZy0+dHlwZSk7Cj4gKwkJCXNhbXN1bmctPmxlZ2FjeV9kdF9waHlzX21p
-c21hdGNoID0gdHJ1ZTsKPiArCQl9Cj4gKwkJcmV0dXJuIHNhbXN1bmctPnR4LnBoeTsKPiArCWRl
-ZmF1bHQ6Cj4gKwkJZGV2X2VycihkZXYsICJpbnZhbGlkIHBoeSBjZWxsICV1XG4iLCBhcmdzLT5h
-cmdzWzBdKTsKPiArCQlyZXR1cm4gRVJSX1BUUigtRUlOVkFMKTsKPiArCX0KPiAgfQoKW1NldmVy
-aXR5OiBMb3ddClNob3VsZCBzYW1zdW5nLT5sZWdhY3lfZHRfcGh5c19taXNtYXRjaCBiZSBjbGVh
-cmVkIG9uIHZhbGlkIGxvb2t1cHMsCmluc3RlYWQgb2Ygc3RheWluZyBsYXRjaGVkIHBlcm1hbmVu
-dGx5PwoKT25jZSBhIG1pc21hdGNoZWQgZGVwcmVjYXRlZCBjZWxsIHNldHMgbGVnYWN5X2R0X3Bo
-eXNfbWlzbWF0Y2gsIG5laXRoZXIKUEhZX0RJUkVDVElPTl9UWCBub3IgYSBtYXRjaGluZyBsZWdh
-Y3kgY2VsbCBjbGVhcnMgaXQuICBPbmUgbWlzbWF0Y2hlZApsb29rdXAgdGhlcmVmb3JlIG1ha2Vz
-IHNhbXN1bmdfbWlwaV9kY3BoeV90eF9wb3dlcl9vbigpIHJldHVybgotRU9QTk9UU1VQUCBmb3Ig
-YWxsIGxhdGVyIHZhbGlkIFRYIGNvbnN1bWVycyB1bnRpbCB0aGUgUEhZIGlzIHJlcHJvYmVkLgoK
-QWxzbywgd2hlbiBwaHktdHlwZSBpcyBvbWl0dGVkLCBzYW1zdW5nX21pcGlfZGNwaHlfcHJvYmUo
-KSBkZWZhdWx0cwpzYW1zdW5nLT50eXBlIHRvIFBIWV9UWVBFX0RQSFkuICBBIGxlZ2FjeSBEVCB3
-aXRoIFBIWV9UWVBFX0NQSFkgdGhlbgp3YXJucyBhbmQgbGF0Y2hlcyBhIG1pc21hdGNoLCBjb250
-cmFkaWN0aW5nIHJvY2tjaGlwLHJrMzU4OC1taXBpLWRjcGh5LnlhbWwsCndoaWNoIHNheXMgZGVw
-cmVjYXRlZCBQSFlfVFlQRV9DUEhZIGltcGxpZXMgcGh5LXR5cGUgPSA8UEhZX1RZUEVfQ1BIWT4u
-CgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0
-LzIwMjYxMjI0LWRjcGh5LXJ4LXYxLXYxMC0wLWNiZWMyMzg0NjRlOEBnbWFpbC5jb20/cGFydD04
-CgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9y
-ZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
+From: Suyuan Wang <stevewong@hust.edu.cn>
+
+xgene_phy_hw_init() enables the optional clock, but nothing disables
+it: the driver has no .exit callback, so the clock stays enabled after
+phy_exit(), and repeated init and exit cycles keep increasing its
+enable count. The clock is also never released, since
+xgene_phy_probe() gets it with clk_get() and has no remove callback.
+
+Add an .exit callback that disables the clock, and use devm_clk_get()
+so the clock is put on probe failure and on unbind. Check the return
+value of clk_prepare_enable() in xgene_phy_hw_init(), so that .exit
+only disables a clock that was enabled. A missing clock still returns
+an error pointer that the driver ignores, as before.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 88e670fe9d24 ("PHY: add APM X-Gene SoC 15Gbps Multi-purpose PHY driver")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Changes in v2:
+- Add an .exit callback that disables the clock, and check the return
+  value of clk_prepare_enable(). With only the devm_clk_get() change of
+  v1, unbind would put the clock while it is still enabled (Sashiko,
+  Mani).
+- Change the subject and commit message to match.
+
+I kept ignoring errors from getting the clock, as the driver does
+today. Using devm_clk_get_optional() and failing the probe on a real
+error (such as -EPROBE_DEFER) would be better, but it changes the
+behaviour on boards I can't test, so I left it for a separate patch.
+
+Compile tested only (arm64, W=1); I don't have X-Gene hardware.
+
+v1: https://lore.kernel.org/linux-phy/20261207-xgene-phy-v1-1-1ebfb7eedc49@gmail.com/
+---
+ drivers/phy/phy-xgene.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/phy/phy-xgene.c b/drivers/phy/phy-xgene.c
+index 615e9fca97a2..45bdb489c8ae 100644
+--- a/drivers/phy/phy-xgene.c
++++ b/drivers/phy/phy-xgene.c
+@@ -1592,9 +1592,13 @@ static int xgene_phy_hw_init(struct phy *phy)
+ 	/* Setup clock properly after PHY configuration */
+ 	if (!IS_ERR(ctx->clk)) {
+ 		/* HW requires an toggle of the clock */
+-		clk_prepare_enable(ctx->clk);
++		rc = clk_prepare_enable(ctx->clk);
++		if (rc)
++			return rc;
+ 		clk_disable_unprepare(ctx->clk);
+-		clk_prepare_enable(ctx->clk);
++		rc = clk_prepare_enable(ctx->clk);
++		if (rc)
++			return rc;
+ 	}
+ 
+ 	/* Compute average value */
+@@ -1605,8 +1609,19 @@ static int xgene_phy_hw_init(struct phy *phy)
+ 	return 0;
+ }
+ 
++static int xgene_phy_hw_exit(struct phy *phy)
++{
++	struct xgene_phy_ctx *ctx = phy_get_drvdata(phy);
++
++	if (!IS_ERR(ctx->clk))
++		clk_disable_unprepare(ctx->clk);
++
++	return 0;
++}
++
+ static const struct phy_ops xgene_phy_ops = {
+ 	.init		= xgene_phy_hw_init,
++	.exit		= xgene_phy_hw_exit,
+ 	.owner		= THIS_MODULE,
+ };
+ 
+@@ -1667,7 +1682,7 @@ static int xgene_phy_probe(struct platform_device *pdev)
+ 		return PTR_ERR(ctx->sds_base);
+ 
+ 	/* Retrieve optional clock */
+-	ctx->clk = clk_get(&pdev->dev, NULL);
++	ctx->clk = devm_clk_get(&pdev->dev, NULL);
+ 
+ 	/* Load override parameters */
+ 	xgene_phy_get_param(pdev, "apm,tx-eye-tuning",
+
+
+
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
