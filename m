@@ -2,58 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CB4606A31F
-	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 05:31:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B9B606A324
+	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 13:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D0FnZSvE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/hN1XZX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4UJqNd57;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWSyGbZV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SY4hRiDAcT9hbVGyfuXnb7M5WpYlciObxsY57U2tpj4=; b=D0FnZSvEQ10Xw4fi5Ddaj6yCHk
-	v0UxC3YwfzaKZxf+k/Z1F0ezzVnXIrH5oV8fQe9Qhp4XavmxVtnF0Pps/s/iXHooXTnjchAhignKF
-	hrjJvgf6RwAsbOdazZESn25hHOdxl2SQm7C0GAs62ZZIBdi7yvJ2WeImrWS+76zjy10Ebg8RscVnF
-	NL7g0FljrZ7urI+ExYC9nV3Go0Ghi3gYZzFIvaTtyTewqB2JGzANtNNUpvdqzPPBwceU+YrMYaWBJ
-	Mf5KhsIKqpPK/HE0eldN721q5R7EIifB1+IVwPeL1UVhJseGCVwUu+c2ZqEZFr6l2dkWj6Ka+Y4B/
-	EoOm0flA==;
+	bh=V16MfwJdoxSBPLnYMqujPgheOrFPI9NOPhWHzX7hQPs=; b=4UJqNd57Dj9xB4yp9VTHcdV+HC
+	I1ygjkL+JMQwIOHZCwxx20D/2BV22Hkwz+OmNTkIVl2zpAEkRB5LXzu2IQ3PvpNbmB5BTeu/YZ9S8
+	oHygB2qC3apEhSLMij3e2KDESr/dx/qCkdvIDwOZiBTgAhjrtdA+8mNXnDwZ+rhXz0z72Ty1lqNEJ
+	KoHmHZx1G39uL6PYZawcFYftUnhhWAIeDSmggAr8CynTvmvHDW3jP2yYQkYNI0BBrzPC+sOr924M2
+	T7YPirUGQXrkaiOuyAt2xLuSKnKX9qRKNx5uzjitcpDxbA7GSU7xVZ5gUdIIYrfC+2OP9ICYJULWp
+	2Z1gnhMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgxtL-0000000G3FQ-3SQw;
-	Fri, 25 Dec 2026 05:30:59 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xh5kU-0000000GQQc-16yv;
+	Fri, 25 Dec 2026 13:54:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgxtK-0000000G3Ez-3wBa;
-	Fri, 25 Dec 2026 05:30:59 +0000
+	id 1xh5kS-0000000GQQM-2nyx;
+	Fri, 25 Dec 2026 13:54:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 638D960DEF;
-	Fri, 25 Dec 2026 05:30:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0ED1F000D9;
-	Fri, 25 Dec 2026 05:30:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A215E600B9;
+	Fri, 25 Dec 2026 13:54:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798206859;
+	b=zj42DswDJF3XJwJhAGrc52EXu0w2fepNb0R+ZeJvtCBWrLt78350uYT17ZbK4Klk+L2l
+	 kqUTUHho9WdFsEMpnvEHbyz1buJygDuM+ZNvrrIqzZqWez8r+2AB8LRDt7RZz4hSg35Zf
+	 EUecsiiKlNUNjrTvwBc1cjnEOEYwrDe3aIz44/1NWqSZxYS7ic/te+r4YV8v/V3/kGC3x
+	 5ax3qM124rfWBq3n0vsvDFWOffMK5//yEgX6FWMSBZqGfKgS4xMW2LH5TnmDdPt+ph65a
+	 qJ53xDoFq0/Sb4uVfgwqOvDgcJoJ7H8K3aE/ZRSxtDiI6AQLr+FjXH5oGTc2WZQ2hrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798206859;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Pq+n7uyBCiifG9YiH8Wf3j8ymsof/29wk8oamKNIQyE=;
+	b=jSAdDgaRj0bKzjSZftLHAnkBUqgPL9EdMlBIX5fss3oKA4unM5EoDSn4TjlpL+LkhOwR
+	 xt9B03Aoqhwh9bG+pEYDqNc2Wq8V8iaCefd9ttNTrvh3iuD0QePSZozGQLlcs0SXWSfAT
+	 YYJ92+bsjfmuehAMkqDSVMUM9YxOE74NjV+otF1/QXIwQtSWJ03vuHQbCS+Q42Ra/QqCf
+	 U4NvZMVUfSFy6Xv8ar+choZ0P7iSbqpc5DQbFJhdKe9Ws7VjzGEMq7rynUAced3JMXPFc
+	 KSV9bhPdahhSPdBEqY5+QkygUjfllOixdfeMgBB4d2paoMOjR32m6uWrcEn+tVILhlw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D0A9D1F000DA;
+	Fri, 25 Dec 2026 13:54:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798176658;
-	bh=6LeqzFTRJJ4rJvkYXVptj0Zz40m0YRTt+PDj4M7KKGQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f/hN1XZXb7DYG6Lux/a7M1rP4aId8ZHd/gireBnSrVl8Ye577F3KbedoQF45S5ZhP
-	 Ps/W9ouwc71jVKZrGUoYoAf6tLFgehBFYleu8zkFKDdJzg07WZYcCN1mYcjF9UbO8T
-	 tabKxsGOXZvmjzEGXXuWJq7i3JaQTHVcT3lkBW89sum/5Sg0Mt2seEAkUCe5mFwvV3
-	 ZXKkgjC2RJpZiHauZi7g4Jt/7gRDsCHJJxBQ7oslXenKmyJ3HUV7b2Chi3Dks22/E5
-	 nAC2360+LFkATZ5kb5LSan8EY8iDcvojhmvfDNoKEbcnNImu2kax16NGaAd1YE2Q+N
-	 UK3CaNHWdNHyw==
-Message-ID: <sashiko-outbox-287928@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
-To: "Cheng Li" <cheng.li@amlogic.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261225044953.2099654-1-cheng.li@amlogic.com>
-References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225044953.2099654-1-cheng.li@amlogic.com>
+	s=k20260515; t=1798206859;
+	bh=Pq+n7uyBCiifG9YiH8Wf3j8ymsof/29wk8oamKNIQyE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oWSyGbZVAqjnGRMDOIbizo6b+mSmIAmFjRqtCOWErWN2lKxS2VKcFDU9O4nxPjcLN
+	 F74esa1Fd3viWSqDwnX+WFP49xZomyiAGtRNQBqFLLfytCDwKR0wlZ8pqlFuM/AGVb
+	 1CXGnr5rysM+AIx0AIHqm90+eyjgK/zRpqI5hvOX3+BEoCv4sOuHvKlFJtuZZIzRjd
+	 AMv9W9nx4W5whaU9BWGag+RhTB6PjNTq1aaaVbsIqPR0kc+35BZWuOTzYqGGPJ3RxO
+	 SkyMTnYiJ6hzKQm7knV5gfO4zCtZqQhWfYZJhJqyr+S2M9ly+qcLXikCPksY+8tbGg
+	 5EOezRB1S4+nw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 31093579A1;
+	Fri, 25 Dec 2026 13:54:18 +0000 (UTC)
+From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
+Date: Sat, 26 Dec 2026 00:55:28 +1100
+Subject: [PATCH] phy: sun4i-usb: Check regulator_is_enabled() before
+ skipping VBUS enable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:30:57 +0000
+Message-Id: <20261226-usb-sunxi-vbus-fix-pr-v1-1-7367da0c100b@roadbobek.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avErBsog4KuEi3UxpoWFk5GIN09q
+ +XH4/0JhAKTQF8kCHSy8OYz6rIAu2g/E/KUDapSba1Ui1EMSvQX42mioOML94Cm051rtHWTdZC
+ /e6C8fN1h/C3RrGSPNwb3/QAj6D/XeQAAAA==
+X-Change-ID: 20261226-usb-sunxi-vbus-fix-pr-b7a7f3acfdcf
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Hans de Goede <hansg@kernel.org>, 
+ Kishon Vijay Abraham I <kishon@kernel.org>
+Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798206927; l=2354;
+ i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
+ bh=7eEXPGnmp7M4YWY5XViPxA/SsBEYj4tPL1yKcGKddcM=;
+ b=tum5Y+ge9X3MkjT5HZTyBW28CBx78QfdLDttOCmSTW7JFDxt6PU805Gp+rDN1Zyz9kYNjKi96
+ Vvv7HnJbyagBoKBdcc0k5C9I9Mc996pZ3wF34poGHeD1HSEAdNm2ZJU
+X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
+ pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
+X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
+ auth_id=1548
+X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,125 +112,79 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: admin@roadbobek.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBhcm02NDogZHRzOiBhbWxv
-Z2ljOiB1bmNvbmRpdGlvbmFsIHZwdSBwaHlzIGJyZWFrcyBkaXNwbGF5CiAgd2l0aG91dCBDVkJT
-IFBIWQotIFtIaWdoXSBkcm0vbWVzb246IHVuZGVjbGFyZWQgcHJpdiBpbgogIG1lc29uX2VuY29k
-ZXJfY3Zic19hdG9taWNfZGlzYWJsZSgpCi0gW0hpZ2hdIGRybS9tZXNvbjogVUFGIG9mIGN0eC0+
-cGh5IGluIG1lc29uX2VuY29kZXJfY3Zic19waHlfcmVsZWFzZSgpCi0gW01lZGl1bV0gYXJtNjQ6
-IGR0czogYW1sb2dpYzogY3Zic19kYWMgNC1jZWxsIHJlZyB1bmRlciBoaGkgdHJpZ2dlcnMKICBE
-VEMgYW5kIGJvb3QgV0FSTnMKLSBbTWVkaXVtXSBwaHk6IGFtbG9naWM6IFBIWV9NRVNPTl9DVkJT
-X0RBQyBtaXNzaW5nIHNlbGVjdCBHRU5FUklDX1BIWQotIFtMb3ddIGFybTY0OiBkdHM6IGFtbG9n
-aWM6IHZpZGVvLWRhY0AyZWMgdmlvbGF0ZXMKICBtZXNvbi1neC1oaGktc3lzY3RybC55YW1sIHNj
-aGVtYQotIFtMb3ddIGFybTY0OiBkdHM6IGFtbG9naWM6IHJlZHVuZGFudCB1MjAwIGN2YnNfZGFj
-IHN0YXR1cyBhbmQgY29tbWl0CiAgc2NvcGUgbWlzbWF0Y2gKLS0KCmNvbW1pdCA0MDZkNTI2Mjhm
-ZjFjY2VmNmRlZTZhYTkzZTg3MmU0OWRjYWQ3ODEwCkF1dGhvcjogQ2hlbmcgTGkgPGNoZW5nLmxp
-QGFtbG9naWMuY29tPgoKYXJtNjQ6IGR0czogYW1sb2dpYzogZzEyYTogYWRkIENWQlMgREFDIFBI
-WSBzdXBwb3J0CgpUaGlzIGNvbW1pdCBhZGRzIHRoZSBjdmJzX2RhYyBub2RlIHVuZGVyIHRoZSBI
-SEkgc3lzY29uIGFuZCB3aXJlcyBpdCB0bwp0aGUgVlBVIG5vZGUgaW4gbWVzb24tZzEyLWNvbW1v
-bi5kdHNpLCBhbmQgZW5hYmxlcyBpdCBpbgptZXNvbi1nMTJhLXUyMDAuZHRzLgoKPiBkaWZmIC0t
-Z2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxvZ2ljL21lc29uLWcxMi1jb21tb24uZHRzaSBi
-L2FyY2gvYXJtNjQvYm9vdC9kdHMvYW1sb2dpYy9tZXNvbi1nMTItY29tbW9uLmR0c2kKPiBpbmRl
-eCA0MzRkZjI1ZjYyNDdlLi44N2I4ZTc0MjdlMjY3IDEwMDY0NAo+IC0tLSBhL2FyY2gvYXJtNjQv
-Ym9vdC9kdHMvYW1sb2dpYy9tZXNvbi1nMTItY29tbW9uLmR0c2kKPiArKysgYi9hcmNoL2FybTY0
-L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tZzEyLWNvbW1vbi5kdHNpCj4gQEAgLTE2ODMsNiArMTY4
-MywxMyBAQCBtaXBpX2FuYWxvZ19kcGh5OiBwaHkgewo+ICAJCQkJCQkjcGh5LWNlbGxzID0gPDA+
-Owo+ICAJCQkJCQlzdGF0dXMgPSAiZGlzYWJsZWQiOwo+ICAJCQkJCX07Cj4gKwo+ICsJCQkJCWN2
-YnNfZGFjOiB2aWRlby1kYWNAMmVjIHsKPiArCQkJCQkJY29tcGF0aWJsZSA9ICJhbWxvZ2ljLG1l
-c29uLWcxMmEtY3Zicy1kYWMiLAo+ICsJCQkJCQkJICAgICAiYW1sb2dpYyxtZXNvbi1jdmJzLWRh
-YyI7Cj4gKwkJCQkJCXJlZyA9IDwweDAgMHgyZWMgMHgwIDB4OD47Cj4gKwkJCQkJCSNwaHktY2Vs
-bHMgPSA8MD47Cj4gKwkJCQkJfTsKPiAgCQkJCX07Cj4gIAkJCX07CgpbU2V2ZXJpdHk6IE1lZGl1
-bV0KQ2FuIHRoZSA0LWNlbGwgcmVnIHByb3BlcnR5IHVuZGVyIGhoaSBiZSB0cmFuc2xhdGVkIHdo
-ZW4gaGhpIGRlZmluZXMgbm8KI2FkZHJlc3MtY2VsbHMsICNzaXplLWNlbGxzLCBvciByYW5nZXM/
-CgpVbmRlciBkZWZhdWx0IG1ha2UgZHRicywgZHRjIGZhbGxzIGJhY2sgdG8gI2FkZHJlc3MtY2Vs
-bHMgPSAyIGFuZAojc2l6ZS1jZWxscyA9IDEgKDEyIGJ5dGVzIHBlciBlbnRyeSksIHNvIHRoZSAx
-Ni1ieXRlIHJlZyB0cmlnZ2VycwpyZWdfZm9ybWF0IGFuZCBhdm9pZF9kZWZhdWx0X2FkZHJfc2l6
-ZSB3YXJuaW5ncyBvbiBldmVyeSBHMTJBLCBHMTJCLCBhbmQKU00xIERUQi4KCkF0IGJvb3Qgb24g
-YXJtNjQsIG9mX2RldmljZV9hbGxvYygpIC0+IG9mX2FkZHJlc3NfY291bnQoKSBoaXRzIHR3bwpX
-QVJOX09OQ0Ugc3RhY2sgdHJhY2VzIGluIGRyaXZlcnMvb2YvYmFzZS5jIGZvciB0aGUgbWlzc2lu
-ZwojYWRkcmVzcy1jZWxscyBhbmQgI3NpemUtY2VsbHMsIGFuZCBvZl90cmFuc2xhdGVfb25lKCkg
-ZmFpbHMgd2l0aG91dApyYW5nZXMsIGxlYXZpbmcgY3Zic19kYWMgd2l0aCB6ZXJvIElPIHJlc291
-cmNlcy4KCltTZXZlcml0eTogTG93XQpEb2VzIHZpZGVvLWRhY0AyZWMgcGFzcyBkdGJzX2NoZWNr
-IGFnYWluc3QgYW1sb2dpYyxtZXNvbi1neC1oaGktc3lzY3RybC55YW1sPwoKVGhhdCBiaW5kaW5n
-IHNldHMgYWRkaXRpb25hbFByb3BlcnRpZXM6IGZhbHNlIGFuZCBkb2VzIG5vdCBhbGxvdyBhCnZp
-ZGVvLWRhY0AuLi4gY2hpbGQgbm9kZSAob3IgI2FkZHJlc3MtY2VsbHMsICNzaXplLWNlbGxzLCBh
-bmQgcmFuZ2VzIG9uCmhoaSksIHNvIHNjaGVtYSB2YWxpZGF0aW9uIGZhaWxzIG9uIGFsbCBHMTJB
-LCBHMTJCLCBhbmQgU00xIERUQnMuCgpbU2V2ZXJpdHk6IE1lZGl1bV0KSW4gdGhlIGVhcmxpZXIg
-Y29tbWl0ICJwaHk6IGFtbG9naWM6IEFkZCBhIG5ldyBkcml2ZXIgZm9yIHRoZSBDVkJTIERBQwoo
-Q1ZCUyBQSFkpIiwgaXMgY29uZmlnIFBIWV9NRVNPTl9DVkJTX0RBQyBpbiBkcml2ZXJzL3BoeS9h
-bWxvZ2ljL0tjb25maWcKbWlzc2luZyBzZWxlY3QgR0VORVJJQ19QSFk/CgpCZWNhdXNlIGRyaXZl
-cnMvcGh5L2FtbG9naWMvS2NvbmZpZyBpcyBzb3VyY2VkIG91dHNpZGUgYW55IEdFTkVSSUNfUEhZ
-Cmd1YXJkLCBidWlsZGluZyB3aXRoIENPTkZJR19QSFlfTUVTT05fQ1ZCU19EQUMgZW5hYmxlZCBh
-bmQKQ09ORklHX0dFTkVSSUNfUEhZPW4gY29tcGlsZXMgZGV2bV9waHlfY3JlYXRlKCkgdG8gYSBz
-dHViIHJldHVybmluZwotRU5PU1lTLCBjYXVzaW5nIHBoeV9tZXNvbl9jdmJzX2RhY19wcm9iZSgp
-IHRvIGZhaWwgdW5jb25kaXRpb25hbGx5LgoKPiBAQCAtMjE3Niw2ICsyMTgzLDggQEAgdnB1OiB2
-cHVAZmY5MDAwMDAgewo+ICAJCQkjYWRkcmVzcy1jZWxscyA9IDwxPjsKPiAgCQkJI3NpemUtY2Vs
-bHMgPSA8MD47Cj4gIAkJCWFtbG9naWMsY2FudmFzID0gPCZjYW52YXM+Owo+ICsJCQlwaHlzID0g
-PCZjdmJzX2RhYz47Cj4gKwkJCXBoeS1uYW1lcyA9ICJjdmJzLWRhYyI7Cj4gIAo+ICAJCQkvKiBD
-VkJTIFZEQUMgb3V0cHV0IHBvcnQgKi8KPiAgCQkJY3Zic192ZGFjX3BvcnQ6IHBvcnRAMCB7Cgpb
-U2V2ZXJpdHk6IEhpZ2hdCkRvZXMgYWRkaW5nIHBoeXMgPSA8JmN2YnNfZGFjPiB1bmNvbmRpdGlv
-bmFsbHkgdG8gdnB1IGJyZWFrIGFsbCBkaXNwbGF5Cm91dHB1dHMgd2hlbiBDT05GSUdfUEhZX01F
-U09OX0NWQlNfREFDIGlzIGRpc2FibGVkPwoKQ09ORklHX0RSTV9NRVNPTiBvbmx5IGltcGxpZXMg
-UEhZX01FU09OX0NWQlNfREFDLCBhbmQgUEhZX01FU09OX0NWQlNfREFDCmhhcyBubyBkZWZhdWx0
-IEFSQ0hfTUVTT04gYW5kIGlzIGFic2VudCBmcm9tIGFybTY0IGRlZmNvbmZpZywgc28gYnVpbGRz
-CndpdGggQ09ORklHX0RSTV9NRVNPTiBlbmFibGVkIGFuZCBDT05GSUdfUEhZX01FU09OX0NWQlNf
-REFDPW4gYXJlIHZhbGlkCihhcyBhcmUgb2xkZXIga2VybmVscyBib290aW5nIHRoaXMgRFRCKS4K
-CldpdGhvdXQgYSBkcml2ZXIgYm91bmQgdG8gY3Zic19kYWMsIHBhcnNlX3BoeXMgaW4gZHJpdmVy
-cy9vZi9wcm9wZXJ0eS5jCmNyZWF0ZXMgYSBtYW5kYXRvcnkgZndfZGV2bGluayBkZXBlbmRlbmN5
-IHRoYXQgc3RhbGxzIHZwdSBwcm9iaW5nIGFjcm9zcwphbGwgRzEyQSwgRzEyQiwgYW5kIFNNMSBi
-b2FyZHMuCgpPbiBib2FyZHMgd2l0aCBhIENWQlMgY29ubmVjdG9yLCBtZXNvbl9lbmNvZGVyX2N2
-YnNfZ2V0X3BoeSgpIC0+CmRldm1fcGh5X29wdGlvbmFsX2dldCgpIC0+IF9vZl9waHlfZ2V0X3dp
-dGhfYXJncygpIHRoZW4gcmV0dXJucwotRVBST0JFX0RFRkVSIHBlcm1hbmVudGx5IGluc3RlYWQg
-b2YgLUVOT0RFViwgY2F1c2luZwptZXNvbl9kcnZfYmluZF9tYXN0ZXIoKSB0byBhYm9ydCBhbmQg
-YnJlYWtpbmcgSERNSSBhbmQgRFNJIGFzIHdlbGwuCgpbU2V2ZXJpdHk6IEhpZ2hdCkluIHRoZSBl
-YXJsaWVyIGNvbW1pdCAiZHJtL21lc29uOiBjdmJzOiBzd2l0Y2ggdG8gUEhZIGNvbnN1bWVyIEFQ
-SSIsCmRvZXMgbWVzb25fZW5jb2Rlcl9jdmJzX2F0b21pY19kaXNhYmxlKCkgZmFpbCB0byBjb21w
-aWxlIGJlY2F1c2UgcHJpdiBpcwp1bmRlY2xhcmVkPwoKVGhhdCBjb21taXQgcmVtb3ZlZCB0aGUg
-bG9jYWwgc3RydWN0IG1lc29uX2RybSAqcHJpdiBkZWNsYXJhdGlvbiBpbgpkcml2ZXJzL2dwdS9k
-cm0vbWVzb24vbWVzb25fZW5jb2Rlcl9jdmJzLmMgd2hpbGUgbGVhdmluZyBwcml2LT5pb19iYXNl
-CmFuZCBwcml2LT52ZW5jLmN1cnJlbnRfbW9kZSBpbiB1c2UsIGJyZWFraW5nIGJ1aWxkcyB3aXRo
-CkNPTkZJR19EUk1fTUVTT04gZW5hYmxlZC4KCltTZXZlcml0eTogSGlnaF0KSW4gdGhlIGVhcmxp
-ZXIgY29tbWl0ICJkcm0vbWVzb246IGN2YnM6IHN3aXRjaCB0byBQSFkgY29uc3VtZXIgQVBJIiwK
-ZG9lcyBtZXNvbl9lbmNvZGVyX2N2YnNfcGh5X3JlbGVhc2UoKSB1c2UgY3R4LT5waHkgYWZ0ZXIg
-ZnJlZT8KCmRyaXZlcnMvZ3B1L2RybS9tZXNvbi9tZXNvbl9lbmNvZGVyX2N2YnMuYzptZXNvbl9l
-bmNvZGVyX2N2YnNfcGh5X3JlbGVhc2UoKSB7CglpZiAoY3R4LT5wZGV2KQoJCXBsYXRmb3JtX2Rl
-dmljZV91bnJlZ2lzdGVyKGN0eC0+cGRldik7CgoJaWYgKGN0eC0+cGh5KQoJCW1vZHVsZV9wdXQo
-Y3R4LT5waHktPm9wcy0+b3duZXIpOwp9CgptZXNvbl9lbmNvZGVyX2N2YnNfZ2V0X3BkZXZfcGh5
-KCkgdGFrZXMgbm8gZGV2aWNlIHJlZmVyZW5jZSBvbiBjdHgtPnBoeS4KRHVyaW5nIHVuYmluZCBv
-ciBiaW5kIGVycm9yIHVud2luZCwgcGxhdGZvcm1fZGV2aWNlX3VucmVnaXN0ZXIoY3R4LT5wZGV2
-KQpzeW5jaHJvbm91c2x5IGZyZWVzIGN0eC0+cGh5IHZpYSBkZXZtX3BoeV9jb25zdW1lKCkgLT4g
-cGh5X3JlbGVhc2UoKSwgc28KZGVyZWZlcmVuY2luZyBjdHgtPnBoeS0+b3BzLT5vd25lciBpcyBh
-IHVzZS1hZnRlci1mcmVlLgoKPiBkaWZmIC0tZ2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxv
-Z2ljL21lc29uLWcxMmEtdTIwMC5kdHMgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVz
-b24tZzEyYS11MjAwLmR0cwo+IGluZGV4IDkxZGY0NzkzZGQ2ZTkuLmFiODI5OTcwZjk5OGEgMTAw
-NjQ0Cj4gLS0tIGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxvZ2ljL21lc29uLWcxMmEtdTIwMC5k
-dHMKPiArKysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tZzEyYS11MjAwLmR0
-cwo+IEBAIC00MjgsNiArNDI4LDEwIEBAIGN2YnNfdmRhY19vdXQ6IGVuZHBvaW50IHsKPiAgCX07
-Cj4gIH07Cj4gIAo+ICsmY3Zic19kYWMgewo+ICsJc3RhdHVzID0gIm9rYXkiOwo+ICt9Owo+ICsK
-PiAgJmV0aG1hYyB7Cj4gIAlzdGF0dXMgPSAib2theSI7Cj4gIAlwaHktaGFuZGxlID0gPCZpbnRl
-cm5hbF9lcGh5PjsKCltTZXZlcml0eTogTG93XQpJcyB0aGlzICZjdmJzX2RhYyBvdmVycmlkZSBy
-ZWR1bmRhbnQgd2l0aCBtZXNvbi1nMTItY29tbW9uLmR0c2k/CgpjdmJzX2RhYyBoYXMgbm8gc3Rh
-dHVzID0gImRpc2FibGVkIiBpbiBtZXNvbi1nMTItY29tbW9uLmR0c2ksIHNvIGl0IGlzCmFscmVh
-ZHkgZW5hYmxlZCBvbiBldmVyeSBHMTJBLCBHMTJCLCBhbmQgU00xIGJvYXJkLCBjb250cmFkaWN0
-aW5nIHRoZQpjb21taXQgbWVzc2FnZSB3aGljaCBzY29wZXMgdGhlIFZQVSByZWZlcmVuY2UgdG8g
-RzEyQSBhbmQgdGhlIFUyMDAgYm9hcmQuCgpOb3RlIHRoYXQgYWRkaW5nIHN0YXR1cyA9ICJkaXNh
-YmxlZCIgdG8gY3Zic19kYWMgd2hpbGUga2VlcGluZyBwaHlzID0KPCZjdmJzX2RhYz4gaW4gbWVz
-b24tZzEyLWNvbW1vbi5kdHNpIHdvdWxkIGNhdXNlIHBlcm1hbmVudCAtRVBST0JFX0RFRkVSCm9u
-IHRoZSBvdGhlciBDVkJTLWVxdWlwcGVkIGJvYXJkcywgYmVjYXVzZSBfb2ZfcGh5X2dldF93aXRo
-X2FyZ3MoKSBsb29rcwp1cCB0aGUgcHJvdmlkZXIgYmVmb3JlIGNoZWNraW5nIG9mX2RldmljZV9p
-c19hdmFpbGFibGUoKS4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28u
-ZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMjUtY3Zicy1jb21tdW5pdHktdjEtMC1kNjcyOTI5Y2UyNmZA
-YW1sb2dpYy5jb20/cGFydD01CgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlA
-bGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9s
-aXN0aW5mby9saW51eC1waHkK
+From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+
+When a bootloader such as U-Boot (for example with
+CONFIG_USB_MUSB_HOST=y and CONFIG_REGULATOR_AXP_DRIVEVBUS=y) enables
+the PHY0 VBUS regulator and boots Linux without disabling it first,
+the regulator is already active in hardware while its kernel use count
+is still 0.
+
+Because our own VBUS output is driving 5V onto the shared Micro-USB
+VBUS pin, data->vbus_det reports VBUS as present. In
+sun4i_usb_phy_power_on(), checking only data->vbus_det mistakes this
+bootloader-enabled regulator for an external VBUS supply and skips
+regulator_enable(phy->vbus), leaving the regulator's kernel use count
+at 0 until regulator_late_cleanup() disables it and cuts VBUS power.
+
+When data->vbus_det is set, check regulator_is_enabled(phy->vbus)
+first: propagate any error, only skip enabling for external VBUS when
+our own regulator is disabled, and otherwise fall through to
+regulator_enable(phy->vbus) to adopt the bootloader-enabled regulator.
+
+Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
+
+Fixes: d2332303efc0 ("phy-sun4i-usb: Add id and vbus detection support for the otg phy (phy0)")
+Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+---
+ drivers/phy/allwinner/phy-sun4i-usb.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index f26eed0db17e..c974a45d7db1 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -470,8 +470,15 @@ static int sun4i_usb_phy_power_on(struct phy *_phy)
+ 	/* For phy0 only turn on Vbus if we don't have an ext. Vbus */
+ 	if (phy->index == 0 && sun4i_usb_phy0_have_vbus_det(data) &&
+ 				data->vbus_det) {
+-		dev_warn(&_phy->dev, "External vbus detected, not enabling our own vbus\n");
+-		return 0;
++		ret = regulator_is_enabled(phy->vbus);
++		if (ret < 0) {
++			dev_err(&_phy->dev, "Error checking VBUS regulator state: %d\n", ret);
++			return ret;
++		}
++		if (ret == 0) {
++			dev_warn(&_phy->dev, "External vbus detected, not enabling our own vbus\n");
++			return 0;
++		}
+ 	}
+ 
+ 	ret = regulator_enable(phy->vbus);
+
+---
+base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+change-id: 20261226-usb-sunxi-vbus-fix-pr-b7a7f3acfdcf
+
+Best regards,
+--  
+Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
