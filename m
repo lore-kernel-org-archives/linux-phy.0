@@ -2,96 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64185606A327
-	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 16:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD85606A31A
+	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 18:23:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AnUq7OcR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OlFauv0k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1NN20f4N;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OJQN/pI+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DmFwVfH0vEwQlMan7+dRGwGZ60hksd/OzvKCAmoAPaw=; b=AnUq7OcRdw2cJdzOeTQ4++ZcLR
-	UTnbolL6QQEOp9XqA3kFXyGOTu3hRPDUbSNV1CpY/v8FzxgGd6Ff/9q/7G4yVm7SgnHG/lxOnCFmi
-	eRxO3rVKqo+n6DFzPbi2EJ7jG5g1+IelXEg4eSxkFaZBI+4q6LQXSVLiPA80bn3LF59F5brgwlYAs
-	86Qni1ruzzKPeLDM7TdmSEF0AKhN0ysA0/KYodRi9jbEO14JYIbU48w4I6vNfbTBtxr7y/c4EMO7F
-	nDdSjLwMwG7hoRbLAs/rZhCDYksqlepUD5+rcqTOpfChDzhKfmxMdGuK+UH+iV+5mnPcPvzVMwlB4
-	5zYWjh7w==;
+	bh=DgcpAnLpfozEWXMup/6UcBtrwTwmqK1l54JKGDEHYGo=; b=1NN20f4NWMMkEsl+eZSmeyupsd
+	stldEUU36Dd/wRgt/3ZEgKdvaExE8K2Ma19Er1D7jEeEyScJmCGRg1YsAxtSevq5dy84I9dw4Lr48
+	BWGEtigWKmT0P1j37jDhV+CYgvUWQ7wZvaTbkH3gKBa0ZyEAxvKj/eDJSnjW3883Y9Z1Jdew9QSdz
+	nJeidV9F/8sA/zOuPcGToQnwZpX6pTpMVjhQFTal61Fs8BbgIbqmHLbNkyYFQ+pQFOUqBQE2h++G+
+	gBd6yQ1TFDeyi1gz4BDQiXXzjw55DGqOLoR03EFdjiVibaiELz6Uq0DJM3PTqrkkgRRmnksEMw8F7
+	+cMiOEKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh8Yl-0000000GZIC-00Ap;
-	Fri, 25 Dec 2026 16:54:27 +0000
-Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
+	id 1xh9wW-0000000GeSn-3ot3;
+	Fri, 25 Dec 2026 18:23:05 +0000
+Received: from mgamail.intel.com ([192.198.163.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh8Yi-0000000GZHp-1X4f
-	for linux-phy@lists.infradead.org;
-	Fri, 25 Dec 2026 16:54:26 +0000
-Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-55eafee7931so50400561cf.3
-        for <linux-phy@lists.infradead.org>; Fri, 25 Dec 2026 08:54:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798217663; x=1798822463; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ewkUC6g5sd+nQioZ3O1NwnwL/QDPCaQYUBBsJJZF/RQ=;
-        b=OlFauv0kUl714jQ6Dj2B5H4Bmj52+OD8y+ooVfx2D0lu4wMvDMADL3tOgNov2RbxWk
-         DBYqSo5+JyAFCOPZeXQRyikISgbbfibBhImQF1NxT9WAfMVnYbY6lBwYLknF6QqXAw5+
-         OPCDn67CMolKE/Bs++lwQkB4lEY5rIg8wwrlreGJcOwKc8Al1Cy78O+se7Mq4/aLtLUP
-         y5QgbVgTTg2ETYysrVa8TIri7Iji4Ykdr7PHZ8wIaw916+Ci4O/HF04tSM7Fm+9nxdSX
-         ++1eoe/uo8OY303O0LWQbekrjz3qqjFsstdXfFNabOCI50ExYtVD+aWMlOqv6lgDoQny
-         rb9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217663; x=1798822463;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ewkUC6g5sd+nQioZ3O1NwnwL/QDPCaQYUBBsJJZF/RQ=;
-        b=FT9aIvysK63Oah0+DV4DJROrsCqLTIsmgFitUK2Qg+7n/EC0NGcoB9zYif2qFxclC6
-         9LsGcNT21/DMTsRg4mddi/3qXXWmfNyUPT/A4SycerlUW1pM+kTSE/LWL4DZ9fvOVX+1
-         rol3/jcHv1X6nqYdVs0TkwsukgZcT8LJk0XP8lVpOvscedEc2W0kPhrmIU7/Rv/L0P3m
-         1bxuW/RA0HZTfNlNY0pPJPDl8AcIZVAJJg58/iL6utFv1aOQo4BnBPY76zqpmjd2+sJg
-         MrSzmu4qDtOkE9bZW4eMEIQtqn+KmDnCgmVv+aDakUqCNZM6UFwzJOhYUJ0XHc1cWS52
-         Ciww==
-X-Forwarded-Encrypted: i=1; AL+hErEmtbdIm2DRPk/gPSVa0JXvwW3q/Mu+x7lrTED56VFytPnpxZ1Gk6DJLOLOL1SM2RCOAE0zZppPlBk=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEmHUztaGVvLbJVkxs04MRxqyRJjquTTZoXuzn4CWFfmsKrtcCf
-	dUKKSGZbcQWwyydeDKfGJgYT5g9+4FnxkZ4OfCiuCz0Ag+7anM9BCWFCKyvak1d6czw=
-X-Gm-Gg: AZFdTZe1QFxVZCX9vA5hnQnexXw0qnTHE+fqy5IDgAUjACg9TF4OIq6Gfo7KfDUqFH0
-	pNpNDAogMZ1Iz3SMzDvvSK3BQUQNW96MRq3ZC2bd0Ak65JCpuRpnVVH3b/I2HDN88CjKij5Q79i
-	WKSnN/Tm7oa5Eikfd1vnzpdhPwyAQxt3/TMabCXrDEWC1kTlIESSiZ7tJF1rO+DFi4LXgmyKNaG
-	MTWy0/kTAeTpM1nDcO0wcNcskgN0rbmTeeFT1lO8MwQplm1DsJmi2sgRqufWA9yhnfvQOjp44B8
-	dnDYoS7H0uiFFAcrF2Df3wUo2o5X5WO38XOeP+liPzVQfc95egBAJ2bJHIjeH1TjqxchojnFY28
-	rJAPJD2nvAzQAMjzbqIcAI55h+2r2Zo/iYgXJxHkFOJMqzg8hcBVHs8iyIkrtLyJZS3cGGZQBBl
-	blMG4s9NqOZmArC/HQd5rKFQQ4LeW/hFbHyqQyK8EZVkM1Sow0LC/VDPMpJbVx2eHqzQRaxO2hJ
-	CTSXxL/vW69sPQJcyirP/sJsTUdPj1Wx/bMIMoTgRom374GhnZNeZJFbGKTsNBsoguMF+2fhf7p
-	qnhiESQ9tn9HO4Coq2BPfGAGng8=
-X-Received: by 2002:ac8:5a43:0:b0:560:2e99:1d92 with SMTP id d75a77b69052e-5608f42f2bemr221489581cf.1.1798217663013;
-        Fri, 25 Dec 2026 08:54:23 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm168273171cf.2.2026.12.25.08.54.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 08:54:22 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	id 1xh9wT-0000000GeSB-0gec;
+	Fri, 25 Dec 2026 18:23:03 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798222981; x=1829758981;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hEO8jUemYj7yLBrTlsmLWKrhABDeg6jtH+hk/RZZI0c=;
+  b=OJQN/pI+5VRMukCsx84LDdQFHl51PfUOuu5bpXxWpWW4ZWZPzn6rS8IY
+   Ws25jDoWKmx77NHcoANUJCMA1B2wuhKUBUr3B/pNTWmkEk++QonUfrlUp
+   NrPB2tjGOkI0qW/BXYDMsK04u7ejQZtX8P8sXqPYp6I5Wszk7LE1zKhnh
+   ulrn2K9+OMZIOdFK3+ZwuinXrXNPcoJ9VxIXtzr2PjcCXqP8DKVtWoAiH
+   yRIGrkE/xnO1ejT2p9hUrEIl5+WOhkco+9AJjJmPwzY5+DWe56uyyz0Ic
+   Hah6j20UJKuTEL9XdxpO1FaUxhJ1K8CPigfTC6CLMaAdBvySj2bNt0/WO
+   w==;
+X-CSE-ConnectionGUID: 61yBqXdaQ/23Nei5cCpXsg==
+X-CSE-MsgGUID: yS2Z6FGySmmMf1U+uRZo1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="1130942"
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="1130942"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:23:00 -0800
+X-CSE-ConnectionGUID: b9E1YRvuS9elNRxzOiX3Bg==
+X-CSE-MsgGUID: 8FfXto4yQry1oXXkgB66BQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="19471659"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa005.jf.intel.com with ESMTP; 25 Dec 2026 10:22:54 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xh9wK-000000002Y7-1BsH;
+	Fri, 25 Dec 2026 18:22:52 +0000
+Date: Fri, 25 Dec 2026 19:22:48 +0100
+From: kernel test robot <lkp@intel.com>
+To: Cheng Li <cheng.li@amlogic.com>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	linux-phy@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] phy: qcom: qmp-combo: read DP_TUNNELING_CLOCK_GEN_EN from DP_COM_PHY_MODE_CTRL
-Date: Fri, 25 Dec 2026 11:54:17 -0500
-Message-ID: <20261225165417.14840-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: oe-kbuild-all@lists.linux.dev, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, Cheng Li <cheng.li@amlogic.com>
+Subject: Re: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
+Message-ID: <20261225191938.GiH26aIl-lkp@intel.com>
+References: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_085425_093105_69D5B31A 
-X-CRM114-Status: GOOD (  13.49  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261225_102301_214212_3C196147 
+X-CRM114-Status: GOOD (  12.40  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,61 +101,62 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DP_TUNNELING_CLOCK_GEN_EN (BIT(3)) is a bit of
-QPHY_V3_DP_COM_PHY_MODE_CTRL, not QPHY_V3_DP_COM_RESET_OVRD_CTRL (where
-BIT(3) is SW_USB3PHY_RESET_MUX).
+Hi Cheng,
 
-Read QPHY_V3_DP_COM_PHY_MODE_CTRL when checking for an active DP tunnel
-in qmp_combo_com_init().
+kernel test robot noticed the following build errors:
 
-Fixes: 89563a152973 ("phy: qualcomm: qmp-combo: Add preliminary USB4 support")
-Assisted-by: LLM
-Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
----
-Apologies for sending a compile-tested-only patch -- I do not have a
-USB4 host-router setup here (nor is there an upstream QMP_USB43DP_USB4_PHY
-consumer in next/master yet to exercise QMPPHY_MODE_USB4), and I only
-spotted this by inspection while chasing an unrelated Type-C mode-switch
-issue.  Since the register mismatch is clear from the bit definitions, I
-figured it was better to send the one-liner than sit on it; please feel
-free to drop or fold it if it is already fixed in an out-of-tree USB4
-branch.
+[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
 
-While looking at the same QMPPHY_MODE_USB4 block, two other things caught
-my eye that I deliberately left alone without hardware to test:
-1. Both the pcs_aon clamp write and this DP_COM read happen before
-   regulator_bulk_enable() / clk_bulk_prepare_enable() in
-   qmp_combo_com_init().
-2. When DP_TUNNELING_CLOCK_GEN_EN is set, clearing SW_DPPHY_RESET_MUX
-   leaves SW_DPPHY_RESET set (hardware-controlled rather than held out
-   of reset), and the subsequent writel(USB4_MODE, ...) overwrites
-   DP_TUNNELING_CLOCK_GEN_EN.
+url:    https://github.com/intel-lab-lkp/linux/commits/Cheng-Li/dt-bindings-phy-Add-bindings-for-the-Amlogic-Meson-CVBS-DAC/20261225-044153
+base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
+patch link:    https://lore.kernel.org/r/20261225-cvbs-community-v1-4-d672929ce26f%40amlogic.com
+patch subject: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
+config: sparc-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225191938.GiH26aIl-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 15.3.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225191938.GiH26aIl-lkp@intel.com/reproduce)
 
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225191938.GiH26aIl-lkp@intel.com/
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-index cd3b30b99335..25020d853a6e 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-@@ -4113,7 +4113,7 @@ static int qmp_combo_com_init(struct qmp_combo *qmp, bool force)
- 		qphy_setbits(pcs_aon, cfg->regs[QPHY_PCS_USB4_CLAMP_ENABLE], CLAMP_EN);
- 
- 		/* Do not disturb the DP PLL in case there's an active DP tunnel */
--		if (readl(com + QPHY_V3_DP_COM_RESET_OVRD_CTRL) & DP_TUNNELING_CLOCK_GEN_EN)
-+		if (readl(com + QPHY_V3_DP_COM_PHY_MODE_CTRL) & DP_TUNNELING_CLOCK_GEN_EN)
- 			dp_reset_val &= ~SW_DPPHY_RESET_MUX;
- 	}
- 
+All errors (new ones prefixed by >>):
+
+   drivers/gpu/drm/meson/meson_encoder_cvbs.c: In function 'meson_encoder_cvbs_atomic_disable':
+>> drivers/gpu/drm/meson/meson_encoder_cvbs.c:225:27: error: 'priv' undeclared (first use in this function)
+     225 |         writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
+         |                           ^~~~
+   drivers/gpu/drm/meson/meson_encoder_cvbs.c:225:27: note: each undeclared identifier is reported only once for each function it appears in
+
+
+vim +/priv +225 drivers/gpu/drm/meson/meson_encoder_cvbs.c
+
+bbbe775ec5b5dac drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  215  
+318ba02cd8a8bac drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  216  static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
+5164f7e7ff8ec7d drivers/gpu/drm/meson/meson_encoder_cvbs.c Maxime Ripard      2026-04-27  217  					      struct drm_atomic_commit *state)
+bbbe775ec5b5dac drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  218  {
+94356b48fe63d58 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  219  	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
+bbbe775ec5b5dac drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  220  
+318ba02cd8a8bac drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  221  	/* Disable CVBS VDAC */
+94356b48fe63d58 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  222  	if (encoder_cvbs->phy)
+94356b48fe63d58 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  223  		phy_power_off(encoder_cvbs->phy);
+031cb26cef49408 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  224  
+031cb26cef49408 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07 @225  	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
+031cb26cef49408 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  226  	priv->venc.current_mode = MESON_VENC_MODE_NONE;
+bbbe775ec5b5dac drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  227  }
+bbbe775ec5b5dac drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  228  
+
 -- 
-2.56.1
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
 -- 
 linux-phy mailing list
