@@ -2,94 +2,162 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1054606A320
-	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 18:44:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC02606A31A
+	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 20:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xXxamSTn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VZzWuUb3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t5LrqbRo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KBq1p88q;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M1cpknrH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MHLRsPHDSgvqwW6U5XMdZhlWdfbhHoabydh9dpwiIB0=; b=xXxamSTnrieAM7lqOe+zQsRxAR
-	St+7YGCm+jx8XBSCGCuxWZwf5CIPzi+kWrv83R6gbb8QO8hLc/x6f+LE8sfiuPb7NePrBt2Yg7esM
-	1RzqyohM+N/qJJTi7Lh0CWt8+i/rwDyNo3Y+l7sNVfQLqlp2CgrltFcisdTzGVGy5eahGoBV9pm3a
-	iagt88s0V2lTecydtln023ibr7sJgZSR4OWxpiQDnzhZzbfHNQOQ1CCTymGnq/Dg2h9H1jBSwaj9U
-	gqIkEOkibaNIkQ7LPTRf4MUpZ7spnZ3VWzPkHa9QsJbRQ+mmlH3XrpTnlHhEA5rS0niXunSjmnd8c
-	9yacNbDQ==;
+	bh=JLX0x5yv/miolXaswBtbLcl/nAmjv3QNMfkXpn/P0yY=; b=t5LrqbRoopVdNR2SNHvz9p+uAb
+	KHki1RGIeU4pTnqttXrwrWcoygK4ykir4D6xOU2TvzDOQyVadkhedw7eZziBEYa2+rGNGIgPKc/3w
+	5dawxLpRA4GnyNjWoJTv6lfkqM0WpbEjtHLIxq+ywd264GTQSm4VSvNnRMdp/tZN3x7DIY3fkWTSb
+	s5FhmsfLd2fheIYLefdE9PwVWpBYlo884Rylf+EFTFKhZrIuhnU4pQhcH+g0Z+0+ZlzzSZo4TpwTP
+	4VlYRxW+DwmsuZ6QaTQRP/EirRq6O5SHoUQjmhVIV1pQwlNOlJAW9cKz+BVx0Z6AdPlc67lTU8QMo
+	89G7E7DA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhAGp-0000000Gg2U-2jTq;
-	Fri, 25 Dec 2026 18:44:03 +0000
-Received: from mgamail.intel.com ([192.198.163.14])
+	id 1xhBZw-0000000Gja2-3Tdl;
+	Fri, 25 Dec 2026 20:07:52 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhAGm-0000000Gg1e-2p8q;
-	Fri, 25 Dec 2026 18:44:02 +0000
+	id 1xhBZt-0000000GjZf-2t0P
+	for linux-phy@lists.infradead.org;
+	Fri, 25 Dec 2026 20:07:51 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPK16iU289091
+	for <linux-phy@lists.infradead.org>; Fri, 25 Dec 2026 20:07:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	D25DQ5v4sWMC/ZbjQrrsW84tS+XoEeJ+J6hzAk5h1/k=; b=KBq1p88qy5Ai2kfw
+	2XTN6/OmwmyD+BIeC2NL8r5QvpLAlFwp1/a2GSM9HuQf68xzwYLPL+zfLah5Vd/R
+	uDb2dPffGkp+M4YOpm8S4naSeSDThK1M/b0V15XpLBWejQeGix6xwnfbK+dAfaVJ
+	Vn3aKcwHZjFRekNLjhOd+QYyFyT/rImUuph6MbYYwG4Z4dqjwaCvdCXT1T8VWZi5
+	1FhOmQYtXTTXvb9X60fk7Z5cCjMzdgDEVgebaVcbhg6Mt2Q6ZZszAw89XWu44gY9
+	H73wXa0gTblZPszaDEM+/4s++jBJdpuf8PDVA6sLCFcD7z3PT3ubJPgaLrvEY+qd
+	V0FXyg==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js9g02hjr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-phy@lists.infradead.org>; Fri, 25 Dec 2026 20:07:48 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e273be9b1aso3414001b3a.0
+        for <linux-phy@lists.infradead.org>; Fri, 25 Dec 2026 12:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798224241; x=1829760241;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=VYKnZACxHRb50tP/QUWJFogAKozDktQYfLDbkOSvznA=;
-  b=VZzWuUb3txyr1ea4rJXcM3tZIrpoFPfO9iM4eBWtu7ZEpePpwt9otauD
-   STmmGIW6ZZJjihe4HNPAA6+HZJWbf8LBNFiFRDsxhPpVzV9r3lTaeaa06
-   vY8P+/yl7oPno/iYU4+iMv2PWlFCLIjdKqeMhVzEnZJsy3826FWdApS3y
-   plWq0J7xXMV1MtDTmqDZiYzSzt10Q6pAj1XV4wCm3vuV2oUThRjrncMSI
-   lXHJFppUee5UVyDfP0dxOn42opn/mvS/MX1W3xKrJG9Dc0u7sryNx60c0
-   EQsGumeO4SnTt0/bGWoi1jZHykmeIoYghWyP9IUVLCOkkpLjfLqTxtFFw
-   w==;
-X-CSE-ConnectionGUID: I6MLvxwJSYCkD3FjBHAEKA==
-X-CSE-MsgGUID: Vz8f2zU8RFmbFq+1iqaNvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7259279"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7259279"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:44:00 -0800
-X-CSE-ConnectionGUID: RUpbMYRnSfGI0Y14onLSAw==
-X-CSE-MsgGUID: fEx3cS5vRr2UqrhGTIeRjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19840259"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 25 Dec 2026 10:43:55 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhAGe-000000002YR-2D8n;
-	Fri, 25 Dec 2026 18:43:52 +0000
-Date: Fri, 25 Dec 2026 19:43:42 +0100
-From: kernel test robot <lkp@intel.com>
-To: Cheng Li <cheng.li@amlogic.com>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: oe-kbuild-all@lists.linux.dev, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, Cheng Li <cheng.li@amlogic.com>
-Subject: Re: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
-Message-ID: <20261225193234.dEWXXS03-lkp@intel.com>
-References: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+        d=oss.qualcomm.com; s=google; t=1798229267; x=1798834067; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D25DQ5v4sWMC/ZbjQrrsW84tS+XoEeJ+J6hzAk5h1/k=;
+        b=M1cpknrHXfZF5dYmCfqgH/dPaybO79RU5XC0HjVKn1Xa1IR5YaDN+gUgV92T+5M1bQ
+         p5eXKsFToPKnwG2Al4Wq/QnD0aoG5Th+BQvH6KpoD+z2lxFls10P09AND0nXayUOeapc
+         /UZ3FhD9DAfX02BxDT2X4HsaUIBdXLif06KemGprI+i7vWG8xlQClvrmo9RenFjbjxO6
+         P52IIaIy9VdC5zbiPw3sTj4GHxW2YcFt8XDFNY1TMp0zxPzuZEyLDK3uM84bmdQwLUPR
+         O5sMDZmRGDnpfAih+l/CqqYDJjYQdecM4PDUNRXiNqczOWpmUQbiKUN80QSYUdjOO/OE
+         /LMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798229267; x=1798834067;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D25DQ5v4sWMC/ZbjQrrsW84tS+XoEeJ+J6hzAk5h1/k=;
+        b=Gt0ZvIkHMbcw9SbVN3tDgR+8mSWJWm+pAV/f31h+MpYmg8umO2VqQ8e+4CR9e8eS7Q
+         W2v3bAWCU9WEUh592aOWWass30sTyY9jeK2BZztsoNY4aa1qXR44rC+CfUM22lFtRmfV
+         6mNA1ANZYADRxmPnxXX6R9JE4BG+TqRmlnm7uZqtTutNsqM8soFp40clrRrmFjCRVLNH
+         hwLoahBaqWRns1xN54bHgW1ea1NsLC6lRMzjEjBUHTHKeB0F/JXp5JR5MLoNxk/jWFMk
+         iGvDn+SqcG2UcBxBhs7GPbUk5w7fUP2jMjR0NP5b5O2ctVLiY/iBtNSF8DqiakPCHSey
+         KR6A==
+X-Forwarded-Encrypted: i=1; AL+hErGp1pw3gZjmAQJSi3uwU5kt3nVWPcU/WXOhm38GMT/+M4DD+kAXGEwrFpmnghxcYA9tlMzYUDCI798=@lists.infradead.org
+X-Gm-Message-State: AB4q+uG/UM4c/UXfpwuNQoT8YqiW0MX1lmxSMmCP9f5HAkKNKzUPLrxg
+	re9SLmZrPhb3CH5gD3XPmdMRDwQsKREm2Vz+QlnGN8bf0zYfNXloTKfwIVFArsuyKkAksgWVOae
+	TMTSH2O+Fj2H0lJB4S8G1YspUCccX6trfx9cY1lmIkIopm+Dg7m9zFmBrSwMNIn99YRyK
+X-Gm-Gg: AZFdTZejv8byQlXY1lJEXndmTRlr3Yy8QuIx1jySh6oO/oWH53P/G8I+5mKRf62wRRi
+	2AlVced0e7lSsEMxRDNpdKlvVKSOqq+YQoYizvV7yHjXjZnTsJCTLlPqE+9Xl9OvDqt5+tvS2MC
+	rvjrp8Vd5sHkwJmZTTVIIyuzpHhjyh9YZZf7JJIB7KSC71ZfPTV6avTOcFmFze046NTxg2Qlnhn
+	VQNPRINQI9qDNgYYOOJQ8uu3KQWTRGZZdi69I/A/q+xUq+JSre75sm15+8d25Tx5C0nRes81xRy
+	85qDmDkOCHGX9VpxPixgGDJO7+sKgJgkann4oSUBJFoz+n72EGRFxM0k/b0JSMD/+8+4koT0jJh
+	mnIqljiHk5LxkOZaYz5vi6Oc6ySqiYsURQw6BrhRwgTmu8FbKas2UvNVFArVolrtLtyFpUMzPhC
+	dWgsJaSp99t0ESoG0RJYgim55aJBAkcJKlGgNa2PZ3l/ZNd34uWpQ=
+X-Received: by 2002:a17:90b:1b02:b0:3b5:dd3e:9299 with SMTP id 98e67ed59e1d1-3bbbb443274mr7460887a91.10.1798229267024;
+        Fri, 25 Dec 2026 12:07:47 -0800 (PST)
+X-Received: by 2002:a17:90b:1b02:b0:3b5:dd3e:9299 with SMTP id 98e67ed59e1d1-3bbbb443274mr7460866a91.10.1798229266549;
+        Fri, 25 Dec 2026 12:07:46 -0800 (PST)
+Received: from ?IPV6:2401:4900:88f6:17a8:9108:4bbd:966:445a? ([2401:4900:88f6:17a8:9108:4bbd:966:445a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm17206508a91.1.2026.12.25.12.07.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 25 Dec 2026 12:07:46 -0800 (PST)
+Message-ID: <69ada3d3-ef3d-4633-a417-30bbd7314a73@oss.qualcomm.com>
+Date: Sat, 26 Dec 2026 01:37:38 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/9] clk: qcom: gcc-glymur: Register set_hwmode_dev
+ callback for USB, PCIe GDSCs
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-pci@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>
+References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-2-9d9ef2e48434@oss.qualcomm.com>
+ <29a3f090-14e5-4018-bb3e-2256d3e8fb5c@oss.qualcomm.com>
+Content-Language: en-US
+From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+In-Reply-To: <29a3f090-14e5-4018-bb3e-2256d3e8fb5c@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA4MCBTYWx0ZWRfX4b+DKnkQV6J/
+ aqu9XohkLGMidpc0OsLep/nlNRAiab80i+yQDr/+vc8p+a5Bnzqyh18dCe9HD5XHgtjsz53290C
+ Wf+NO1vDeI4VYxBkXhk03B0cv33kbVWGAwvZwQCs0ayzTKy9RhAxiIu8/iA6laB2F0NH46r5l7O
+ N+kYyKTTrexowE0rEZd6kPtL9jct7VSWEXwqG/rL5Y9FOpagGqtY1auv0W4Ep4TWnIbdyOQJgbf
+ SSMAmaOmq7AskWVPfAGZDk18H7VZQaIjTxDzEWKuDA9p7tFiD4fr9gHYn4SsqyVek1BmcofzBZN
+ totikaG1NHKPJHa/1Ic2PtJLmMNRv/rZjAJcDFu34qmoy/oKX4SblT3qlkrBFhWOPQ8X73TXQSj
+ l7qGitFdGLt1G4T67lP8MGERASDJsM6PAxLzQXf0JPItk2X8eCQaDEdxEFRXgd3bStbow4l+uOo
+ MFEuV+QNMRCCy6gj3wg==
+X-Proofpoint-GUID: 4JtBHSLbn2wSOTMTPr7_vPGVk8PEQYIR
+X-Proofpoint-ORIG-GUID: 4JtBHSLbn2wSOTMTPr7_vPGVk8PEQYIR
+X-Authority-Analysis: v=2.4 cv=E7ZYNqdl c=1 sm=1 tr=0 ts=6b2ecd14 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=VwQbUJbxAAAA:8 a=CuXeBNVtSJWaSE-dq1kA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA4MCBTYWx0ZWRfX7CgJa8LsUAS5
+ pGTyY8B04Jxxl2w2uQ8CgkJdi8kBFdbuyQyvfaivWgj1jnS13UwxERN8admU2L9B2P5C7chPTxN
+ VQw3QwBWHB75kf5UmIf4ftz9vW05iDk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_06,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250080
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_104400_752457_E75895BF 
-X-CRM114-Status: UNSURE (   9.12  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -5.2 (-----)
+X-CRM114-CacheID: sfid-20261225_120749_877103_E7CB17C8 
+X-CRM114-Status: GOOD (  19.79  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,64 +170,55 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cheng,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Cheng-Li/dt-bindings-phy-Add-bindings-for-the-Amlogic-Meson-CVBS-DAC/20261225-044153
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225-cvbs-community-v1-4-d672929ce26f%40amlogic.com
-patch subject: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
-config: arm64-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225193234.dEWXXS03-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225193234.dEWXXS03-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225193234.dEWXXS03-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/gpu/drm/meson/meson_encoder_cvbs.c:225:20: error: use of undeclared identifier 'priv'
-     225 |         writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-         |                           ^~~~
-   drivers/gpu/drm/meson/meson_encoder_cvbs.c:226:2: error: use of undeclared identifier 'priv'
-     226 |         priv->venc.current_mode = MESON_VENC_MODE_NONE;
-         |         ^~~~
-   2 errors generated.
 
 
-vim +/priv +225 drivers/gpu/drm/meson/meson_encoder_cvbs.c
+On 12/11/2026 6:28 PM, Konrad Dybcio wrote:
+> On 12/8/26 4:45 AM, Jagadeesh Kona wrote:
+>> Register gdsc_set_hw_stay_on as set_hwmode_dev callback for USB & PCIe
+>> GDSCs to allow the USB & PCIe consumer drivers to keep the GDSC ON based on
+>> the requirement in USB host mode and PCIe non-D3 cold usecases. Also drop
+>> the PWRSTS_RET_ON flag for USB GDSC's.
+>>
+>> Reviewed-by: Taniya Das <taniya.das@oss.qualcomm.com>
+>> Reviewed-by: Ulf Hansson <ulfh@kernel.org>
+>> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+>> ---
+> 
+> Please fix this for all affected SoCs, perhaps at once
+> 
+> I believe this concerns the GDSCs that are in front of any
+> autonomous-mode-capable QMP PHYs (which is not necessarily
+> separate from the associated controller GDSC on all,
+> particularly older platforms) - so perhaps MSM8994 and
+> anything newer (or 20nm and lower), it seems
+> 
+> It also seems like the UFS PHY has a similar low-power mode
+> ("hibernate", perhaps the same hibern8 that the UFS driver
+> refers to?), although 14nm docs claim that anything that's
+> not msm8996 should be able to retain state just fine as they
+> hang off of MX..
+> 
+> I think the story rhymes for all PCIe PHYs that can do L1ss
+> 
+> I'm not sure about the tunneled ports and I think USB4 GDSCs
+> aren't covered by this usecase
 
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  215  
-318ba02cd8a8ba drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  216  static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
-5164f7e7ff8ec7 drivers/gpu/drm/meson/meson_encoder_cvbs.c Maxime Ripard      2026-04-27  217  					      struct drm_atomic_commit *state)
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  218  {
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  219  	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  220  
-318ba02cd8a8ba drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  221  	/* Disable CVBS VDAC */
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  222  	if (encoder_cvbs->phy)
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  223  		phy_power_off(encoder_cvbs->phy);
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  224  
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07 @225  	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  226  	priv->venc.current_mode = MESON_VENC_MODE_NONE;
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  227  }
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  228  
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks Konrad for your review.
+
+I agree that we should cover the other affected SoCs as well. I will
+evaluate the GDSCs requiring this support across other SoCs and address
+them in a separate follow-up series once the current changes are merged.
+
+Thanks,
+Jagadeesh
 
 -- 
 linux-phy mailing list
