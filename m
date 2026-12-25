@@ -2,65 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B536E606A31A
-	for <linux-phy@archiver.kernel.org>; Thu, 24 Dec 2026 16:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221BE606A321
+	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 04:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WWIpExdK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lMokFCe7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	List-Archive:List-Unsubscribe:List-Id:CC:To:MIME-Version:Message-ID:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6hXpnUDwIVpCWDhv/N/0m614bwp8kbomca2DTYD3nxM=; b=WWIpExdKOy50yBXTcwH15hIQ+g
-	FPA+Z54uwukmLXBwWjJq1HCUFD/GvakxjXgdcB1RT4ZEskHAe/W9MPRoJYARCl+S1iarMng2R8Ysu
-	HWqgALjF1OJptgXqk4LZbMO4byZ7y4RokQ/B3uTe5O9mb0tdr2h5yVDdEZZLgCwOzbDobtYVpyJAT
-	3lpoDFx2hTFR5KQQKnbsmIi+JgNYIvsWrV95xG/xjb/zdnBv2H6McrEdVweX6KPFg+Z7DctaeiG4P
-	e3kfJJSwFA27ZEzIKb+vXUvogHTqnqMp60JxRN3pGjlloPaD3z34W5rjcegYXb3WH7UzTHtqKJDJo
-	CWqfEtsQ==;
+	bh=4JLmTfX9Xwxuu+nEYJJyjIhTJBA2ryMyXbFg3wHd0/c=; b=lMokFCe7RGB2A4YI3Ic4erXiY/
+	/qelPt8qJs45JjVpsDT7KCAZf/wvXnowRLaQV7Sy8bmmVKrNSa2D10Mkc7pu/jENp5VTI7+DdLKZu
+	QG0xKdRh89wf8c63rBhQJ7bsvlL+Gp2XKTTgOj24kEnYAOuw5cplBqXMO668xNSlmqja80JXaekKJ
+	Bqy2Zwrt2iRyjxCx7il+JA/sZZ7D2aJDb8TCl8IpFshOvmgkZw2u9kM0/oFv2DN8vREf/o5AcQE2x
+	wvLOx1z+4OOVhsj2WzkgWs+mSxYigYJ1A7gNBL1xDLCjYfxm48nXFvE+SW8swu0UxxkHjdQZdrpQr
+	xSCUUNcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglFL-0000000FQ8C-1E3i;
-	Thu, 24 Dec 2026 16:00:51 +0000
-Received: from out28-170.mail.aliyun.com ([115.124.28.170])
+	id 1xgx89-0000000Fzoo-2gNP;
+	Fri, 25 Dec 2026 04:42:13 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglFH-0000000FQ5p-1QBX
-	for linux-phy@lists.infradead.org;
-	Thu, 24 Dec 2026 16:00:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798128039; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
-	b=dmOjzqtOmgwUZOUGxg/GddpjOuFSTJfziQ3B2xU/dmRXIguc/uBEwhw9/G22B8in0PweT03E08asfwoL5mHePjeP9J/OrxavghmdCWD2YNr79ruX9EX/aBeAi1YK++045Yyu3rVs3j6G1R3G62MPCB0aBl7+5E4siIp6zFgWEuo=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07454472|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.342189-0.000706034-0.657105;FP=9458336669431817078|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVNlj.K_1798128038;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kVNlj.K_1798128038 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 00:00:38 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Val Packett <val@packett.cool>,
-	linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] phy: qcom-edp: bound the DP voltage and pre-emphasis levels
-Date: Fri, 25 Dec 2026 00:00:37 +0800
-Message-ID: <20261224160037.3257691-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	id 1xgx86-0000000Fzns-3v06;
+	Fri, 25 Dec 2026 04:42:12 +0000
+Received: from [127.0.1.1] (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 20:42:03 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+Subject: [PATCH 0/6] drm/meson: add CVBS DAC PHY support for Amlogic Meson
+ SoCs
+Date: Fri, 25 Dec 2026 04:41:52 +0000
+Message-ID: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIABD0LWsC/yXMQQqDMBBA0avIrBvQQYv2KtJFMk50BGPJqFjEu
+ zfa5Vv8f4ByFFZ4ZQdE3kRlDgnFIwMabOjZSJcMmOOzQKwMbU4NzdO0Blm+Bj3a0tWNr8hDij6
+ Rvez3sH3/rasbmZbrAuf5AyWs8qtyAAAA
+X-Change-ID: 20261225-cvbs-community-2f2a4b89f5cf
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>, Cheng Li
+	<cheng.li@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798173722; l=2298;
+ i=cheng.li@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=hHIU74bt7Z9Zy1OTYvLLvZRIymeRhZtLvfrdtO7bIqA=;
+ b=bmVyKTswDY9KmZdkXnKuARzPHTz9FHT7Zw5U4NHS5xqCp0l8e2Zr7sL8gZLro3NwBqdQImRMy
+ 2daQYlO6miBDDr1CjNLjbiLEzDMVJ6u4MNCco7+/DxN+a2zdHyxezEV
+X-Developer-Key: i=cheng.li@amlogic.com; a=ed25519;
+ pk=aGSOUsaIf18Sbfp4kxgJ0e38kjTNc5/OEzdkoGNMvyM=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_080047_933684_1127505F 
-X-CRM114-Status: GOOD (  11.18  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_204210_990914_695CA8B6 
+X-CRM114-Status: UNSURE (   8.77  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,89 +81,63 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qcom_edp_set_voltages() indexes 4x4 lookup tables with the maximum per-
-lane voltage and pre-emphasis levels from dp_opts, and walks
-dp_opts->lanes entries of the four-element voltage[] and pre[] arrays.
-Out-of-range lanes or levels cause out-of-bounds reads.
+Amlogic Meson SoCs embed a CVBS DAC which converts the digital video
+signal from the VPU into the analog composite video baseband signal.
 
-Bound dp_opts->lanes and both levels before use, selecting the table set
-for the requested link rate and checking both dimensions.
+This series models the CVBS DAC as a generic PHY:
+patches 1/2 add the dt-bindings and the phy driver for the CVBS DAC,
+covering Meson8, Meson8b, GXBB, GXL, GXM, G12A/G12B/SM1 and S4.
+patch 3 adds the phy and phy-names properties to the meson-vpu
+binding, and patch 4 switches the DRM CVBS encoder to the generic
+PHY consumer API, moving all SoC-specific VDAC register handling
+into the dedicated PHY driver.
+patches 5/6 add the CVBS DAC nodes for the G12A and GXBB/GXL SoCs.
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+The PHY driver keeps backwards compatibility with old .dtbs through
+a platform_device_id table, so boards with old device trees keep
+working CVBS output.
 
-Fixes: 2300d1cb24b3 ("phy: qcom: edp: Introduce support for DisplayPort")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
 ---
+Cheng Li (3):
+      drm/meson: cvbs: switch to PHY consumer API
+      arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+      arm64: dts: amlogic: gx: add CVBS DAC PHY support
 
-v2:
- - select the RBR/HBR or HBR2/HBR3 table set before validation
- - check both axes of the selected lookup tables
+Martin Blumenstingl (3):
+      dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+      phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
+      dt-bindings: display: meson-vpu: Add the CVBS DAC properties
 
- drivers/phy/qualcomm/phy-qcom-edp.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ .../bindings/display/amlogic,meson-vpu.yaml        |  12 +
+ .../bindings/phy/amlogic,meson-cvbs-dac-phy.yaml   |  85 ++++
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   9 +
+ arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts    |   4 +
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   7 +
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   4 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   4 +
+ drivers/gpu/drm/meson/Kconfig                      |   1 +
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c         | 179 +++++++--
+ drivers/gpu/drm/meson/meson_venc.c                 |  13 -
+ drivers/phy/amlogic/Kconfig                        |  15 +
+ drivers/phy/amlogic/Makefile                       |   1 +
+ drivers/phy/amlogic/phy-meson-cvbs-dac.c           | 444 +++++++++++++++++++++
+ 13 files changed, 737 insertions(+), 41 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261225-cvbs-community-2f2a4b89f5cf
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
-index 5e773843d6e6..d3fa5f18ff7e 100644
---- a/drivers/phy/qualcomm/phy-qcom-edp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-@@ -351,6 +351,8 @@ out_disable_supplies:
- static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configure_opts_dp *dp_opts)
- {
- 	const struct qcom_edp_swing_pre_emph_cfg *cfg;
-+	const u8 (*swing_table)[4][4];
-+	const u8 (*pre_emph_table)[4][4];
- 	unsigned int v_level = 0;
- 	unsigned int p_level = 0;
- 	int ret;
-@@ -363,19 +365,31 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
- 	else
- 		cfg = edp->cfg->dp_swing_pre_emph_cfg;
- 
-+	if (dp_opts->lanes > ARRAY_SIZE(dp_opts->voltage))
-+		return -EINVAL;
-+
- 	for (i = 0; i < dp_opts->lanes; i++) {
- 		v_level = max(v_level, dp_opts->voltage[i]);
- 		p_level = max(p_level, dp_opts->pre[i]);
- 	}
- 
- 	if (dp_opts->link_rate <= 2700) {
--		swing = (*cfg->swing_hbr_rbr)[v_level][p_level];
--		emph = (*cfg->pre_emphasis_hbr_rbr)[v_level][p_level];
-+		swing_table = cfg->swing_hbr_rbr;
-+		pre_emph_table = cfg->pre_emphasis_hbr_rbr;
- 	} else {
--		swing = (*cfg->swing_hbr3_hbr2)[v_level][p_level];
--		emph = (*cfg->pre_emphasis_hbr3_hbr2)[v_level][p_level];
-+		swing_table = cfg->swing_hbr3_hbr2;
-+		pre_emph_table = cfg->pre_emphasis_hbr3_hbr2;
- 	}
- 
-+	if (v_level >= ARRAY_SIZE(*swing_table) ||
-+	    p_level >= ARRAY_SIZE((*swing_table)[0]) ||
-+	    v_level >= ARRAY_SIZE(*pre_emph_table) ||
-+	    p_level >= ARRAY_SIZE((*pre_emph_table)[0]))
-+		return -EINVAL;
-+
-+	swing = (*swing_table)[v_level][p_level];
-+	emph = (*pre_emph_table)[v_level][p_level];
-+
- 	if (swing == 0xff || emph == 0xff)
- 		return -EINVAL;
- 
--- 
-2.50.1
+Best regards,
+--  
+Cheng Li <cheng.li@amlogic.com>
+
 
 -- 
 linux-phy mailing list
