@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194A1606A31A
-	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 14:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D09606A68E
+	for <linux-phy@archiver.kernel.org>; Fri, 25 Dec 2026 14:15:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aIt2DFOH;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=asImXXJW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bouTIGhI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=admTrArG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PLD+YbC6ktZxXVGTzyysRDz9808NWOWRSofwH7UHCTc=; b=aIt2DFOHXSigev/jAiABlnF9CV
-	3nLWop6aIp8D7+yU1kp4BeE3//VtbqQ3tDpjZz/dJ77nb6twoWmzJFEcHal0/PfzsKt0H0/V0G+r3
-	tUqXbsjSNYxwuez7J4wEZ57ooNst9AXuZmkZfCfScE864guWWD1t9PvEd9BX/A9ZnPmQoOsvlTMXL
-	WHp6fYTdzv2+Lqsh5JAIUaj0B9GAMgjcZoz1PGZ1ddPdGK4SOngXR5LaT3S1WpNRNNS1nSV86zwz6
-	2DXYyGjokLfHtUqxevo9HSfoY0y21s35OyHh4oHVrkggi/DMQCKJcN6AthNJQVMQ/EpaxVdXkukGk
-	alY9R/1Q==;
+	bh=BwLaYEhCqqMB1J9XWnZbeP+QE1DZYbWPSJ4Z5B8zMdg=; b=bouTIGhIpm4KnhkoNi1KRCxlEy
+	eKQo3Vees/L6TvjfybG3IctNNvs+lqSr3ZSnpEJ1yiOJpJuDfgLTGTF1oVvyJ/qQ4hxmQhuldOlTl
+	qHUat7NaYhjrscxFH7z07fTqCOJsRK1sPUz1EOypbobd0z6uftKQuSAbWbNlqdrkBzXSEKgyJgvX3
+	fHBQJQHdt5Kgf6aRQeAYccxDQQAasuxvCowqx/KaTYcVv52/+EzLMTNz9/8bu6gvZwsSFFhtk32dt
+	b0l36xzU5mUvp1At1xf7z2RiTHn/U6rIKBM/7iURjvb5B9RDrbtIQJ2wEXOWUUSs1Az/kdlhkSD1w
+	f8abqy4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh64p-0000000GROa-3UBQ;
-	Fri, 25 Dec 2026 14:15:23 +0000
-Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734])
+	id 1xh64s-0000000GRPp-3gYj;
+	Fri, 25 Dec 2026 14:15:26 +0000
+Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh64m-0000000GRO4-2sPL
+	id 1xh64q-0000000GROZ-1Vc3
 	for linux-phy@lists.infradead.org;
-	Fri, 25 Dec 2026 14:15:21 +0000
-Received: by mail-qk1-x734.google.com with SMTP id af79cd13be357-94c71ef500aso281679485a.2
-        for <linux-phy@lists.infradead.org>; Fri, 25 Dec 2026 06:15:20 -0800 (PST)
+	Fri, 25 Dec 2026 14:15:25 +0000
+Received: by mail-qv1-xf2f.google.com with SMTP id 6a1803df08f44-9264e17585dso27847856d6.2
+        for <linux-phy@lists.infradead.org>; Fri, 25 Dec 2026 06:15:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798208119; x=1798812919; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DRq8R9dAjcPo91tznbPTyt84IlkVIpuQYbY+bpr+r+E=;
-        b=asImXXJWnf/MilBCg4ftx9KuveB4aKaeAvIiPHd+lVL+KTAIzVzL8KaB3U3WSVh4X1
-         61XPUrlIoHP/Fn90aYxtKSZJO1NaNGSs9op8VTYtu0SJ8uDw4Wi0fQSzxVI5BzO95+N0
-         H1Q5sbgg44u5Zrw54Tkf3ya1k6r7lu7LX1y9vRahLrheHaSHsSBsAOohEi7DIiyoQ7ag
-         tvWyYg7c6cpiD8JPEs6KkOBTe2xZEwtHgXJMBMDOf24hF7TER6RFVYYeAGsqXQ3UBRlH
-         S67v2p2Z9dAUSo4IGpNncCqnI4KLQjzXhGn3p+13bqqwfI2hPjTGZnrltNrV0wlDB/ep
-         NBqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798208119; x=1798812919;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798208123; x=1798812923; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DRq8R9dAjcPo91tznbPTyt84IlkVIpuQYbY+bpr+r+E=;
-        b=fzR1+NqwCq2Si/Cv6BdSyXSFVI0aU07ZSebZGz8sSUa4cbMz7q2/X0FZBvtolsKoab
-         hGkUiR9am7P3C9LduBWkuGXMee9DB/01vjs3LgLx1oyHAl33Mdq5Z8EFXN9d/SzmZZvY
-         GEgGDahM29737vnp1N0CuXlJaJFGeI3kBZTXADfxEwhSUJxuURZ5dMFHLRGTq14hlaAC
-         4h3+I1o+7MuWv7Hm8ybWUvSYMWKin1QvWwaAk3evYn3Oht5JaeseJzTzD7ncUjcUB2py
-         bCwnrTIZKsNcrR+HswxxSIvzcw1JWaervdAm2YEySeXMjfCuPdgqYz5xzLO7BJ4vwg5+
-         ywTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYCwggOojrMKHsY7Djw8mJYRGX8e0Fo2vpYyJz5oZOFE15uJ8vv7uM7KepwvwQG5Xbe2uArohjonA=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGgCOWFCdAIUxGC8U+qhCLSvOkAX3qxVDJ7wt0WELF4eUiu+vDw
-	hg4qLw19eRo68C0hNnWoKJ7C7KRGVUdFWKmxKyrQq71k9lPShorgNLXQ+FCnOUuTAFlkEztjw8K
-	EU4jJOjlCDXZ5
-X-Gm-Gg: AZFdTZdge1OvLhRC/ZkKGhnuKFa5x1X+9fb3/BHlyeQVn5AVuwfFIJrkR743vMxkMDx
-	xDud+9wGrAloUZs0kojjDjnGY2w8golEDh7KbH88Y1gi0hM2tMOLKe9B1LryelXU1MDAvE7704K
-	JeeyFvEZLf/zh3EKKmWK7fngzPSl/SAlOSY6GT3KHrIupkHEfGjMYv+tr+EhOEBsUd8cEl8KYqG
-	AAoly1hCUW9lY7J8M1Rvwks+hHdBQUvURpogYe2Q++8e7zoGYS2Phz8rz7cZplben5KfH8McwBH
-	S5gjDwRZH7p68tMuSA0QcR40toP9iHFaFh0MYGe/k9LjLscuDjEz6H5PuPx19VVyZHb6ZbqjlkY
-	9Iirp/nW+iDHUH994tRS6qA7vZAfjLEEWdQQyBIZlk3dbbZlybaklJHrHaehsbxo3gxdQaqGcLV
-	2TaRwUJ2tTE/9RQ/quGTpIQoVoiJ44wClRt6sXdDcBMYIep7vtxMF44IXnCXPUDupCUWrvC5AZf
-	jQ6Wpt24Xr+fxxyOpi87JXPxLG1EBt45YfHSQeZnTAEIFwdMJNWNY7b3nAmXYLsyzgXWY6Vacdj
-	TQXO9qEjUkfDr5m8FLIcsGvblp3f4XQtcJdGXWW5xX8w/HIr
-X-Received: by 2002:a05:6214:c27:b0:924:3044:757e with SMTP id 6a1803df08f44-9249fc330fdmr203302266d6.5.1798208119041;
-        Fri, 25 Dec 2026 06:15:19 -0800 (PST)
+        bh=EbDRjqAdop+XgPVreWo69r8an6OuKfDP2YyFgJlHWNA=;
+        b=admTrArGlVdw/4qmMoRQBwcuetjjY2pKt/LO3Pc+ayf0hGauhi/AMYLajqJNUtOVUX
+         ez2ZxopevPq+hUgW5Z2TQahX6vapV4hxvgezqw7eGHIZ3eQvYCgvXDW2csal9SklLdLq
+         SoRV2iIOFflO8uNrxGosvewPqPfs8twBDs5O+SdKoRdnVvd1NCbWSqMxto1EahIpYJl6
+         TZrsueNX0J9bY70vdJglSCv1OC/TNGAKAlrdO+Y3m8ONm/qfo7RFGey4yGsVmy+7xjJa
+         /1BhjMKUEGMowY54N/DZ5a/lpwAQqi0xGuvwumFVyVEn5QrCkVLjvjxsWc54xTEft1Rm
+         3ROg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798208123; x=1798812923;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EbDRjqAdop+XgPVreWo69r8an6OuKfDP2YyFgJlHWNA=;
+        b=wILQtLJYX86JHUbc9C4dJU5+z7f1NLTjoPfw8retJ6J9LnNR91WdhI9MFMEbMUpNVG
+         ZlRSwaFKWiMecqmGB+9ro+XUioq5qHJwNR4ifOu8r4pfNfC6C8sUCMpQxNys3MHvavPr
+         N80U8CCIgrvMU4H/BwuUXCV04es+b8gW67eSgJHRwxYsl6wfbqzjwct0iQ6Iej9D6X9O
+         X0AfCTxq99gR5E4JcQjJKyagL9ezpyOOaykegsAa05pLImNKz5J/R/sSsGzoWjvGEfVC
+         JbhvGp6o5UyLVRxg0O2c0Crok34BiylLT8D6CDZj7vfU9l7VoXZPWGfzKCgQbDWHhDa1
+         Eu+Q==
+X-Forwarded-Encrypted: i=1; AL+hErG8vKBbB6IFyAH+Us0wEKyJnm8D2VCwHzkg2n71dcnuMorV7KqGepHx11KC803QMMqFCk5ACDS4Fkc=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEyrDz8qhe3vzw5NH+19s9Srr8gxHAucLJo878RXszZQaDtOCYj
+	ISKXHGVVJsW9JCrYCOZl7KLJ351DwBlRLcv0GvP3I0uoENIZHIN1qvtqDSpg6iCqXV0=
+X-Gm-Gg: AZFdTZf4nzupwxk8YfbnEkICfmQhNUUsmQjcgfrwlT6yj+Gf7Xo9HT08uUWG97p9gEd
+	8va3GwTRnSUDeznLCrkl6vB2lhstMxRa2PJoB8hll9pcx7YkOynoiOl8U5pVqX+teqhFXKVdVTz
+	PLFTNygeBaN9BlScmONPgJB17Yq0Z9iEHFaRBDTLOnI8xjGVwsVm22kefZpQ3LQMQH2rqTmJuGd
+	/YXp5DAPs0x03tDc5vTtz3RFyggiJrupENFbiqTJh75JC4BcpIxXDXdflv/we89NDnTCfuVEkXs
+	Tgsv9Z8nMe6779elHKUe/7Su9mLv8L7ZnHeLlXKfga1EYPQYy4WHBOlSnEpFnH4Cp40tn8CqwEK
+	p5YIXD8qYSkQLXBb8r1vs87JLF5VPbOJqrbxzCGyahKJLgW4uBKCZj54ly9vJfiRU8+2+V0nAN5
+	hI9ueQPurdhXesO2paBmlrJv8Q9GejiI+NOFd+kwdMjUM4DHWsKkaQDWedxuBv9YYa5vQL78nJz
+	BOii+1zhjDDaC8JML88eWsktfoJQ61GtB7C5yyFkP1hisyhWo+WOkDBrDmCfRzO47f5VJuwiVRS
+	49jUmxx+0qZyqZTl9M9Oy5dD5du/VGiiN1Bed87rxtawW0v8
+X-Received: by 2002:a05:6214:c88:b0:924:81f0:39c3 with SMTP id 6a1803df08f44-9249fe7b624mr234067026d6.47.1798208123045;
+        Fri, 25 Dec 2026 06:15:23 -0800 (PST)
 Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm27158566d6.11.2026.12.25.06.15.18
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm27158566d6.11.2026.12.25.06.15.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:15:18 -0800 (PST)
+        Fri, 25 Dec 2026 06:15:22 -0800 (PST)
 From: Liviu Nicoara <lnicoara@thinkoid.org>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>,
@@ -84,15 +84,17 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
 	linux-phy@lists.infradead.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] phy: qcom: qmp-combo: fix DP-only orientation flip timeout and pipe_clk warning
-Date: Fri, 25 Dec 2026 09:15:05 -0500
-Message-ID: <20261225141507.27527-1-lnicoara@thinkoid.org>
+Subject: [PATCH 1/2] phy: qcom: qmp-combo: drop stale pipe_clk disable in qmp_combo_usb_power_on()
+Date: Fri, 25 Dec 2026 09:15:06 -0500
+Message-ID: <20261225141507.27527-2-lnicoara@thinkoid.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225141507.27527-1-lnicoara@thinkoid.org>
+References: <20261225141507.27527-1-lnicoara@thinkoid.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_061520_773741_07FA9C48 
-X-CRM114-Status: UNSURE (   5.36  )
+X-CRM114-CacheID: sfid-20261225_061524_403491_D67D9166 
+X-CRM114-Status: UNSURE (   8.12  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -107,50 +109,55 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Flipping a Type-C cable 180 degrees after a 4-lane DisplayPort session
-on Snapdragon X1E80100 (Dell XPS 13 9345) reproducibly triggers a PHY
-initialization timeout followed by clk_core_disable() and
-clk_core_unprepare() warnings on gcc_usb3_sec_phy_pipe_clk:
+Commit f546912bcac6 ("phy: qcom: qmp-combo: Move pipe_clk on/off to
+common") moved clk_prepare_enable(qmp->pipe_clk) out of
+qmp_combo_usb_power_on() into qmp_combo_com_init() and its matching
+clk_disable_unprepare() into qmp_combo_com_exit(), but left behind
+the err_disable_pipe_clk error path in qmp_combo_usb_power_on().
 
-1. qmp_combo_typec_switch_set() runs before qmp_combo_typec_mux_set()
-   while qmp->qmpphy_mode is still QMPPHY_MODE_DP_ONLY, and
-   unconditionally calls qmp_combo_usb_power_on(), which always times
-   out polling PHYSTATUS on a DP-only PHY.
-2. On timeout, qmp_combo_usb_power_on()'s stale err_disable_pipe_clk
-   path disables and unprepares qmp->pipe_clk (which now belongs to
-   qmp_combo_com_init() since f546912bcac6), causing the subsequent
-   qmp_combo_com_exit() to double-disable it.
+If qmp_combo_usb_power_on() times out waiting for PHYSTATUS, it
+disables and unprepares qmp->pipe_clk that belongs to
+qmp_combo_com_init(), causing the subsequent qmp_combo_com_exit() to
+trigger clk_core_disable() and clk_core_unprepare() warnings for
+gcc_usb3_*_phy_pipe_clk.
 
-Patch 1 removes the stale pipe_clk disable in qmp_combo_usb_power_on().
-Patch 2 reuses qmp_combo_reconfigure_phy() in
-qmp_combo_typec_switch_set() so orientation flips honor
-QMPPHY_MODE_DP_ONLY.
+Remove the stale err_disable_pipe_clk label and return ret directly.
 
-Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) across live
-180-degree Type-C cable flips in both directions (reverse -> normal
-and normal -> reverse) with a Dell U2720QM 4K60 DisplayPort monitor:
-zero PHY initialization timeouts and zero gcc_usb3_sec_phy_pipe_clk
-warnings. Build-tested at W=1 on linux-next.
+Fixes: f546912bcac6 ("phy: qcom: qmp-combo: Move pipe_clk on/off to common")
+Assisted-by: LLM
+Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+---
+ drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-Best,
-Liviu
-
-Liviu Nicoara (2):
-  phy: qcom: qmp-combo: drop stale pipe_clk disable in
-    qmp_combo_usb_power_on()
-  phy: qcom: qmp-combo: reuse qmp_combo_reconfigure_phy() in
-    typec_switch_set()
-
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 21 +++------------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
-
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+index cd3b30b99335..d859557faca4 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+@@ -4410,15 +4410,10 @@ static int qmp_combo_usb_power_on(struct phy *phy)
+ 			PHY_INIT_COMPLETE_TIMEOUT);
+ 	if (ret) {
+ 		dev_err(qmp->dev, "phy initialization timed-out\n");
+-		goto err_disable_pipe_clk;
++		return ret;
+ 	}
+ 
+ 	return 0;
+-
+-err_disable_pipe_clk:
+-	clk_disable_unprepare(qmp->pipe_clk);
+-
+-	return ret;
+ }
+ 
+ static int qmp_combo_usb_power_off(struct phy *phy)
 -- 
 2.56.1
 
