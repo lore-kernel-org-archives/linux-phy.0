@@ -2,60 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F403606A31A
-	for <linux-phy@archiver.kernel.org>; Sat, 26 Dec 2026 12:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47247606A326
+	for <linux-phy@archiver.kernel.org>; Sat, 26 Dec 2026 14:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PpzirT91;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=By98FKvC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jZVBOrJb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jGRr9gmp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=PGl2AqyYaJukfhgvIttu6XZuptv/L9wItuwRwj0d6YE=; b=PpzirT910BpYLi7tIWziYq2SC+
-	1DYYf0YiRcydTASroN9qWAHlDTiQuQkVc+x0ZOkmikteE97D7ZisjIeyx0btTBT1icCRwUbCBT+Kw
-	wsezU2JyNxviZA9fol5Cwm/DJ1c04QfKcpyslDBUgspChD9mL01kIu5mPOcBLCGTzxNnNLxvHKdDk
-	UQDd1ezApCyUTLaYdc2BrnRxJkFEky5JQbH5hfgu1O/J1YrXk+D2tWbsetYeH30IcCZX2o0EjmRTR
-	EXHW81jPGD5e5N75aqzWgK6x7K4W5SQfF76nOAOunYjAHufASS6fwDsdZEhf/UBXOaL9JnXjSnJtp
-	O6DaYcKA==;
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=Tl1jziwgwUSnz2YY945e+WkQwror2vGKUBXQryP3n5s=; b=jZVBOrJbnBQ46THw/UcnRYLWad
+	Lk/IBZCOnrUkYpSFVmKPOMy2bm86mufc9au8NXb7h4O7J7Yav2gbhRlia/bm/2U9zsFjSvve03OWN
+	uJD3z86Thnllx9N5I/U+Ijq1aBRH08pw1cHJDF+8Vq3IH3wPR3rCaRux+6zuoNVaVEXTXCpx4RBgT
+	Znr4PLvx23KbDyYFf3/fXOPPWKHYkJKRjld4pC3H9qx1KpORV7v83LVuBFj/etWQu3t7LMIOS/R8o
+	bUBypVl+0CtAKKraTPSb/eNgr9/nSqfgHtOzRrh/1grM4UcUHmZ8PWXqkYZobcTNnkRBaq8ceVnZ5
+	F2elYgFA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQfX-0000000HQO0-1YUZ;
-	Sat, 26 Dec 2026 12:14:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xhTCQ-0000000HWxJ-3mhe;
+	Sat, 26 Dec 2026 14:56:47 +0000
+Received: from out203-205-221-202.mail.qq.com ([203.205.221.202])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQfV-0000000HQNu-1diC
-	for linux-phy@lists.infradead.org;
-	Sat, 26 Dec 2026 12:14:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BEB6B41A9B;
-	Sat, 26 Dec 2026 12:14:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BFF81F000D9;
-	Sat, 26 Dec 2026 12:14:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798287276;
-	bh=Gx4OF+IxcGgSMFLG2/v2UsICWOFeowDKRxTMHQWK5bU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=By98FKvCGwEXECnutT2CtYcM+oHUNfzmMNpP4RjesPG09wyMkZ6HHNjhDXRv/F3yb
-	 OuJt8ph5KvrwhPjqJtBtq3LdXgMDgjFQeCNaRaTHuqYyFRFH73iRedoqP+e0Gt4J+s
-	 ZGTtvzOLqc2SJyi2P4mSPZMCh2bFTpe0Xy/h9m1V+0uEPaMcxycuVGJMStfxdkGd/2
-	 d1z8RzSQcCzEAXAYzlW6ttW5m4esQTkP/PEB9mttioET6/z0i6H86FEPjlS5/pnrIf
-	 emNOv/Pr5sFCoxh2JBgbA2Iu19xNEZmQNUirhLJdDfecRl33nhq30biNh6lxDqC/VD
-	 1aa6aaOdFzcrQ==
-Message-ID: <sashiko-outbox-288920@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/5] phy: samsung-usb2: Support additional clocks and
- rate checks
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-3-e116e4d745e1@gmail.com>
-References: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
- <20261226-phy-samsung-usb2-exynos7420-hsic-v5-3-e116e4d745e1@gmail.com>
+	id 1xhTCN-0000000HWwK-0Cs6;
+	Sat, 26 Dec 2026 14:56:45 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798296996;
+	bh=M4UfwpyarKx6zKhOOrgY5xK0Jzyp/g5ZgxzvSThnq0w=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=jGRr9gmpuiYwNsKngYHxD1LrZSG9J5DDgbomDeBYRLrgL6M61+ceqJONQSZjDINfV
+	 UbYljQGdnaZCIZ/bTfQCGUIBULOFxwStHd4GZgdpy+t7g+pAGelRGj+JrnKfVQXmY4
+	 GiEVblz4kPC48i5NjvxZYUrfXhgg1tUzzthdqgrM=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id E223F0DB; Sat, 26 Dec 2026 22:56:34 +0800
+X-QQ-mid: xmsmtpt1798296994ta34uif09
+Message-ID: <tencent_EB85B560133A5DE6A55D7AB24AC4168F8C09@qq.com>
+X-QQ-XMAILINFO: Ny8TND1S5Qyde3Uly+0Dr01vM6KYq8rDmR1/5wvN2iKmd9l/TTA2BzTAGfZ93U
+	 hBfbxHWovsDLW5pG0scRXM1XtvSNM0oeFiESHE9+JUYg3n6A4GLRk2tRHGxD8YBQT9Z2adVIPBY9
+	 vtHwty0+qx3N/VNPhD+hrBxJ7Psv55/pVjEs7KTo3Wh7ZLrAsnqoQJsm//wkPvT4QXpzjs5/8O8z
+	 iOJYfOhfg1EZCmKCBnPydh4FtdP1N57SK10w1IN0bwWN0iDuDTlvulzYhdnpSPdHEWZ8CUrVTtya
+	 JXo83hAq6ZIhy/fKsZndiz97CqX5hSPQhJfUWgbLQDK55LCs3FZcIxhafYv5IkeZH65TuA6vw0yW
+	 +UHzrCjVxvU9P+dLSkw77zLYFdv5Xwu+3oDtXhEdsGiukkbzW7GASwzdfl+hLmPxrDPZ0i9hzClZ
+	 vxvsDUlkCD33lNbpsGSmmKunKZ8GHMmH8cSrpDqnL83oMPZdJTY/hx3MnARx5RKbf6pj8jPPVsxZ
+	 31fhWsEBfr1sX+KDDw5ogqqQYSQZrBtDE0CQGFmpzJPwkMGB4Hi59nQqaEn57drobf4Xk8W+jm4f
+	 k7g7XN/ITWWcJyLnvNNgPZCYta+Zmo2idwUOLU5Tkh/BDhsPCsqkL6I2J9HhI57cz5T1IoAW4+mS
+	 4u5gX0IlMo9pkNU3C+czMPmow2dH3pOin5MndlG2BlsJvCU8i1Uo2+RkGi7JbmTy7NGweop725Sl
+	 0VOQvjnfkEP4APqX9xp39tVXcLEN53WUv8tx+6qyMDVXPtSPebIuvKzkAkiistdgMVxG9OYPdfns
+	 /rvlwKMDgLUDPfoShR15eu/i80XwuA8EXtKL9F54XsYk2o6DpuyuPT2dDcjueIn2PT4tK6cQeU0J
+	 H05k/Ap3Gml3BWkABNjfAP1voyQTjYQTJJOiNXeYaq37e4fSoc8cOvOs5TX0LPlD8KMmtXN5tffD
+	 JKOMDfIso2R1Qb1xPZCNVAOADmyjcXtx+64I5PBi+/DHfknWMN3T9V+foyYaAs5PisgrsG3N7aEo
+	 DYc9rbNvPhcjxuQ5ivEAl22CRfLRDP8ElxWaKyR86PmmJ0wsGRTvndebcUbfhZIkpKCoA8kt2weZ
+	 BEypJCMVTFJVGW1HkDbJ/2UTRE+w==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-OQ-MSGID: <d56e95013991d3fa9fadd50e9c14fd05@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Vinod Koul <vkoul@kernel.org>, linux-phy@lists.infradead.org,
+    linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/6] phy: rockchip: inno-usb2: ensure PHY is running
+ when clock is requested
+In-Reply-To: <20261110-phy-rockchip-inno-usb2-clock-fix-v5-0-d2e24582ab22@collabora.com>
+References: <20261110-phy-rockchip-inno-usb2-clock-fix-v5-0-d2e24582ab22@collabora.com>
+Date: Sat, 26 Dec 2026 22:56:14 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:14:35 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_065644_037223_F7F79C07 
+X-CRM114-Status: UNSURE (   7.29  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,93 +83,44 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIHBoeTogc2Ftc3VuZy11
-c2IyOiByZXN0b3JpbmcgY2xvY2sgcmF0ZXMgaW4gcG93ZXJfb2ZmKCkKICBkaXNydXB0cyBjby1j
-b25zdW1lcnMKLSBbTWVkaXVtXSBwaHk6IHNhbXN1bmctdXNiMjogc2Ftc3VuZ191c2IyX3BoeV9y
-ZXN0b3JlX2Nsa19yYXRlcygpCiAgbWlzc2VzIHBhcmVudCBjaGFuZ2VzCi0tCgpjb21taXQgNjll
-OTBmNWVkMmM5NTdjNWE1NWJiMGMzNzk5MWI2ZDhkZjFlMGIzOQpBdXRob3I6IEppYW5nIFRpYW55
-b3UgPGppYW5ndGlhbnlvdTE4OUBnbWFpbC5jb20+CgpwaHk6IHNhbXN1bmctdXNiMjogU3VwcG9y
-dCBhZGRpdGlvbmFsIGNsb2NrcyBhbmQgcmF0ZSBjaGVja3MKClRoaXMgY29tbWl0IGFkZHMgb3B0
-aW9uYWwgZXh0cmEgY2xvY2sgYW5kIHJlZmVyZW5jZSByYXRlIGNvbmZpZ3VyYXRpb24Kc3VwcG9y
-dCB0byB0aGUgU2Ftc3VuZyBVU0IgMi4wIFBIWSBkcml2ZXIsIGluY2x1ZGluZyBzbmFwc2hvdHRp
-bmcsIHNldHRpbmcsCmNoZWNraW5nLCBhbmQgcmVzdG9yaW5nIGV4dHJhIGNsb2NrIHJhdGVzIGFj
-cm9zcyBwb3dlcl9vbigpIGFuZCBwb3dlcl9vZmYoKS4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMv
-cGh5L3NhbXN1bmcvcGh5LXNhbXN1bmctdXNiMi5jIGIvZHJpdmVycy9waHkvc2Ftc3VuZy9waHkt
-c2Ftc3VuZy11c2IyLmMKPiBpbmRleCAxZDJkMzY0OWM5NDFhLi5mNzg2ZDliOWExOTE2IDEwMDY0
-NAo+IC0tLSBhL2RyaXZlcnMvcGh5L3NhbXN1bmcvcGh5LXNhbXN1bmctdXNiMi5jCj4gKysrIGIv
-ZHJpdmVycy9waHkvc2Ftc3VuZy9waHktc2Ftc3VuZy11c2IyLmMKPiBAQCAtMTUsMTAgKzE1LDE1
-MiBAQAoKWyAuLi4gXQoKPiArLyogQ2FsbGVyIG11c3QgaG9sZCBkcnYtPmxvY2suIFJlc3RvcmUg
-cGFyZW50cyBiZWZvcmUgY2hpbGQgZGl2aWRlcnMuICovCj4gK3N0YXRpYyB2b2lkIHNhbXN1bmdf
-dXNiMl9waHlfcmVzdG9yZV9jbGtfcmF0ZXMoc3RydWN0IHNhbXN1bmdfdXNiMl9waHlfZHJpdmVy
-ICpkcnYpCj4gK3sKPiArCWNvbnN0IHN0cnVjdCBzYW1zdW5nX3VzYjJfcGh5X2NvbmZpZyAqY2Zn
-ID0gZHJ2LT5jZmc7Cj4gKwlib29sIGFsbF9yZXN0b3JlZCA9IHRydWU7Cj4gKwl1bnNpZ25lZCBp
-bnQgaTsKPiArCj4gKwlpZiAoIWRydi0+cmF0ZXNfY2hhbmdlZCkKPiArCQlyZXR1cm47Cj4gKwo+
-ICsJLyoKPiArCSAqIC5yYXRlID09IDAgZW50cmllcyBhcmUgZ2F0ZS1vbmx5IGNsb2NrcyB3aG9z
-ZSByYXRlcyBhcmUgbm90IG1hbmFnZWQKPiArCSAqIGJ5IHRoaXMgZHJpdmVyLiBTa2lwIDAgSHog
-cHJlLWNoYW5nZSBzbmFwc2hvdHMgcmF0aGVyIHRoYW4gcGFzc2luZwo+ICsJICogMCB0byBjbGtf
-c2V0X3JhdGUoKS4KPiArCSAqLwo+ICsJZm9yIChpID0gMDsgaSA8IGNmZy0+bnVtX2V4dHJhX2Ns
-a3M7IGkrKykgewo+ICsJCXVuc2lnbmVkIGxvbmcgc2F2ZWQgPSBkcnYtPnNhdmVkX3JhdGVzW2ld
-Owo+ICsJCXVuc2lnbmVkIGxvbmcgYWN0dWFsOwo+ICsJCXN0cnVjdCBjbGsgKmNsazsKPiArCQlp
-bnQgcmV0Owo+ICsKPiArCQlpZiAoIWNmZy0+ZXh0cmFfY2xrc1tpXS5yYXRlIHx8ICFzYXZlZCkK
-PiArCQkJY29udGludWU7Cj4gKwo+ICsJCWNsayA9IGRydi0+ZXh0cmFfY2xrc1tpXS5jbGs7Cj4g
-KwkJaWYgKGNsa19nZXRfcmF0ZShjbGspID09IHNhdmVkKQo+ICsJCQljb250aW51ZTsKPiArCj4g
-KwkJcmV0ID0gY2xrX3NldF9yYXRlKGNsaywgc2F2ZWQpOwo+ICsJCWFjdHVhbCA9IGNsa19nZXRf
-cmF0ZShjbGspOwo+ICsJCWlmIChyZXQgfHwgYWN0dWFsICE9IHNhdmVkKSB7Cj4gKwkJCWRldl93
-YXJuKGRydi0+ZGV2LAo+ICsJCQkJICJGYWlsZWQgdG8gcmVzdG9yZSBjbG9jayAlcyByYXRlIHRv
-ICVsdSBIeiAoYWN0dWFsICVsdSBIeik6ICVkXG4iLAo+ICsJCQkJIGNmZy0+ZXh0cmFfY2xrc1tp
-XS5uYW1lLCBzYXZlZCwgYWN0dWFsLCByZXQpOwo+ICsJCQlhbGxfcmVzdG9yZWQgPSBmYWxzZTsK
-PiArCQl9Cj4gKwl9Cj4gKwo+ICsJaWYgKGFsbF9yZXN0b3JlZCkKPiArCQlkcnYtPnJhdGVzX2No
-YW5nZWQgPSBmYWxzZTsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiByZXN0b3JpbmcgYSBs
-YXRlciBleHRyYSBjbG9jayBzaWxlbnRseSBzaGlmdCBhbiBlYXJsaWVyIGNsb2NrIGF3YXkgZnJv
-bQppdHMgc2F2ZWQgcmF0ZT8KCklmIGEgbGF0ZXIgY2xvY2sgaW4gZXh0cmFfY2xrc1tdIGhhcyBD
-TEtfU0VUX1JBVEVfUEFSRU5UIHNldCwgY2xrX3NldF9yYXRlKCkKY2FuIHByb3BhZ2F0ZSB0byBh
-IHNoYXJlZCBwYXJlbnQgYW5kIGFsdGVyIGFuIGVhcmxpZXIgc2libGluZy4gIFVubGlrZQpzYW1z
-dW5nX3VzYjJfcGh5X3NldF9jbGtfcmF0ZXMoKSwgd2hpY2ggY2hlY2tzIGFsbCBjbG9ja3MgYWZ0
-ZXIgdGhlIGxvb3AsCnRoaXMgZnVuY3Rpb24gb25seSB2ZXJpZmllcyBlYWNoIGNsb2NrIHJpZ2h0
-IGFmdGVyIGl0cyBvd24gY2xrX3NldF9yYXRlKCkuCgpObyB3YXJuaW5nIGlzIGxvZ2dlZCBmb3Ig
-dGhlIHBlcnR1cmJlZCBjbG9jaywgZHJ2LT5yYXRlc19jaGFuZ2VkIGlzIGNsZWFyZWQsCmFuZCB0
-aGUgbmV4dCBwb3dlcl9vbigpIG92ZXJ3cml0ZXMgZHJ2LT5zYXZlZF9yYXRlc1tdIHdpdGggdGhl
-IHBlcnR1cmJlZApyYXRlLiAgVmVyaWZ5aW5nIGFsbCByYXRlLWNvbmZpZ3VyZWQgY2xvY2tzIGFn
-YWluc3QgZHJ2LT5zYXZlZF9yYXRlc1tdIGluIGEKc2Vjb25kIHBhc3MgYmVmb3JlIGNsZWFyaW5n
-IGRydi0+cmF0ZXNfY2hhbmdlZCB3b3VsZCBjYXRjaCB0aGlzLgoKWyAuLi4gXQoKPiBAQCAtNjUs
-MTUgKzIyNSwyMCBAQCBzdGF0aWMgaW50IHNhbXN1bmdfdXNiMl9waHlfcG93ZXJfb2ZmKHN0cnVj
-dCBwaHkgKnBoeSkKPiAgCj4gIAlkZXZfZGJnKGRydi0+ZGV2LCAiUmVxdWVzdCB0byBwb3dlcl9v
-ZmYgXCIlc1wiIHVzYiBwaHlcbiIsCj4gIAkJaW5zdC0+Y2ZnLT5sYWJlbCk7Cj4gKwltdXRleF9s
-b2NrKCZkcnYtPmxvY2spOwo+ICAJaWYgKGluc3QtPmNmZy0+cG93ZXJfb2ZmKSB7Cj4gLQkJbXV0
-ZXhfbG9jaygmZHJ2LT5sb2NrKTsKPiAgCQlyZXQgPSBpbnN0LT5jZmctPnBvd2VyX29mZihpbnN0
-KTsKPiAtCQltdXRleF91bmxvY2soJmRydi0+bG9jayk7Cj4gLQkJaWYgKHJldCkKPiArCQlpZiAo
-cmV0KSB7Cj4gKwkJCW11dGV4X3VubG9jaygmZHJ2LT5sb2NrKTsKPiAgCQkJcmV0dXJuIHJldDsK
-PiArCQl9Cj4gIAl9Cj4gKwljbGtfYnVsa19kaXNhYmxlX3VucHJlcGFyZShkcnYtPmNmZy0+bnVt
-X2V4dHJhX2Nsa3MsIGRydi0+ZXh0cmFfY2xrcyk7Cj4gIAljbGtfZGlzYWJsZV91bnByZXBhcmUo
-ZHJ2LT5yZWZfY2xrKTsKPiAgCWNsa19kaXNhYmxlX3VucHJlcGFyZShkcnYtPmNsayk7Cj4gKwlp
-ZiAoZHJ2LT5wb3dlcl9jb3VudCAmJiAtLWRydi0+cG93ZXJfY291bnQgPT0gMCkKPiArCQlzYW1z
-dW5nX3VzYjJfcGh5X3Jlc3RvcmVfY2xrX3JhdGVzKGRydik7Cj4gKwltdXRleF91bmxvY2soJmRy
-di0+bG9jayk7CgpbU2V2ZXJpdHk6IE1lZGl1bV0KRG9lcyB1bmNvbmRpdGlvbmFsbHkgcmVzdG9y
-aW5nIGV4dHJhX2Nsa3MgcmF0ZXMgaGVyZSBkaXNydXB0IG90aGVyIGNvbnN1bWVycwpzaGFyaW5n
-IHRob3NlIGNsb2NrcyBvciBhIGNvbW1vbiBwYXJlbnQ/CgpJbi10cmVlIGNhbGxlcnMgc3VjaCBh
-cyBleHlub3NfZWhjaV9zdXNwZW5kKCkgYW5kIGV4eW5vc19vaGNpX3N1c3BlbmQoKQppbnZva2Ug
-cGh5X3Bvd2VyX29mZigpIHdoaWxlIHN0aWxsIGhvbGRpbmcgdGhlaXIgc2hhcmVkIHVzYmhvc3Qg
-Y2xvY2sKZW5hYmxlZC4gIFJldmVydGluZyB1c2Job3N0IG9yIGEgc2hhcmVkIHBhcmVudCBiYWNr
-IHRvIGEgcHJlLXBvd2VyLW9uCnNuYXBzaG90IGNhbiBnbGl0Y2ggYWN0aXZlIGNvLWNvbnN1bWVy
-cyBvciBmYWlsIHVuZGVyIENMS19TRVRfUkFURV9HQVRFLgoKV2hlbiByZXN0b3JhdGlvbiBmYWls
-cywgZHJ2LT5yYXRlc19jaGFuZ2VkIHN0YXlzIGxhdGNoZWQgdHJ1ZSB3aXRoIHRoZSBzdGFsZQpz
-bmFwc2hvdCwgY2F1c2luZyB3YXJuaW5ncyBhbmQgcmVwZWF0ZWQgcmVzdG9yZSBhdHRlbXB0cyBv
-biBldmVyeSBsYXRlcgpwb3dlci1vZmYuICBGaXhlZCBTb0MgY2xvY2sgcmF0ZXMgYXJlIG5vcm1h
-bGx5IGNvbmZpZ3VyZWQgdmlhIERUCmFzc2lnbmVkLWNsb2NrLXJhdGVzIG9yIHNldCBvbiBwb3dl
-ci1vbiB3aXRob3V0IHJldmVydGluZyBzaGFyZWQgY2xvY2tzLgoKLS0gClNhc2hpa28gQUkgcmV2
-aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyNi1waHktc2Ftc3Vu
-Zy11c2IyLWV4eW5vczc0MjAtaHNpYy12NS0wLWUxMTZlNGQ3NDVlMUBnbWFpbC5jb20/cGFydD0z
-CgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFkLm9y
-ZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1waHkK
+Hi Sebastian,
+
+I saw that v5 is already queued in linux-phy/next. Here is one more
+board result from a Cool Pi CM5 GenBook (RK3588) running an
+Armbian-based 7.3.10 kernel with all six patches.
+
+With v5 the previously failing platform suspend test completed, both
+on a fresh boot and with wakeup disabled on the USB keyboard device.
+After RTC wake from s2idle both OHCI and both EHCI controllers
+returned 0 from resume. The USB camera (uvcvideo), Bluetooth (btusb)
+and keyboard (usbhid) were all bound again. I checked enumeration only.
+I did not test video streaming or a Bluetooth connection.
+
+Lid-open wake from s2idle also worked. With deep selected, the
+processors and core pm_test runs both returned 0, although I saw a
+Bluetooth opcode 0x0c5a timeout during the core test. I don't have
+per-device USB confirmation for those tests or the lid wake.
+
+Further full deep-sleep tests are on hold pending SMMUv3 system PM
+support for PCIe on this platform.
+
+Tool assistance: Antigravity CLI (Gemini Neon) coordinated the plan.
+OpenAI Codex (GPT-6) checked the test logs and drafted this reply.
+A separate Antigravity CLI (Gemini Neon) session completed independent
+blind verification of this report against the original test logs.
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
