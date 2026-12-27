@@ -2,77 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47247606A326
-	for <linux-phy@archiver.kernel.org>; Sat, 26 Dec 2026 14:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72FA606A31F
+	for <linux-phy@archiver.kernel.org>; Sun, 27 Dec 2026 12:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jZVBOrJb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jGRr9gmp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S1sxlthQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pCJ/wN1Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:References:
-	In-Reply-To:Subject:Cc:To:From:Message-ID:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=Tl1jziwgwUSnz2YY945e+WkQwror2vGKUBXQryP3n5s=; b=jZVBOrJbnBQ46THw/UcnRYLWad
-	Lk/IBZCOnrUkYpSFVmKPOMy2bm86mufc9au8NXb7h4O7J7Yav2gbhRlia/bm/2U9zsFjSvve03OWN
-	uJD3z86Thnllx9N5I/U+Ijq1aBRH08pw1cHJDF+8Vq3IH3wPR3rCaRux+6zuoNVaVEXTXCpx4RBgT
-	Znr4PLvx23KbDyYFf3/fXOPPWKHYkJKRjld4pC3H9qx1KpORV7v83LVuBFj/etWQu3t7LMIOS/R8o
-	bUBypVl+0CtAKKraTPSb/eNgr9/nSqfgHtOzRrh/1grM4UcUHmZ8PWXqkYZobcTNnkRBaq8ceVnZ5
-	F2elYgFA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=13ZuvqJm3Gv/xweGUZ1s4TfS/Jw5XqplsVGYi8xxLAk=; b=S1sxlthQHwUBXTHXajhni/Plj4
+	g9CUgoOnCo3LUobK/O+0dDcNjLy1dntVjd/7fKSdrY5LRfxoBvQogi+xPQl6PZ/zulKLnyETH669G
+	0bZnieMknOh1Ub54y3ZWrAqhroLw5dhyGf860ewRC+htiH5U+rBNaX5u6gvjzc4sWv5PMootKd4e7
+	pJ99UuDIyfhx+pkJ9z65UFiZDKiiW7SWKUz78ETkju+o6Z6ycDJoVAvezrdV5VDzbtcnjglp4xO0P
+	Vg1IfJbW6bfNKsg7YLK2Od5w/Ml9WS1YZ5ifqNpOpcfsaZHIhkHapGuMQojNBvCvsz6Q6Xq8jD2XD
+	B8ol95Cg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhTCQ-0000000HWxJ-3mhe;
-	Sat, 26 Dec 2026 14:56:47 +0000
-Received: from out203-205-221-202.mail.qq.com ([203.205.221.202])
+	id 1xhn67-00000000do4-33NB;
+	Sun, 27 Dec 2026 12:11:37 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhTCN-0000000HWwK-0Cs6;
-	Sat, 26 Dec 2026 14:56:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798296996;
-	bh=M4UfwpyarKx6zKhOOrgY5xK0Jzyp/g5ZgxzvSThnq0w=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jGRr9gmpuiYwNsKngYHxD1LrZSG9J5DDgbomDeBYRLrgL6M61+ceqJONQSZjDINfV
-	 UbYljQGdnaZCIZ/bTfQCGUIBULOFxwStHd4GZgdpy+t7g+pAGelRGj+JrnKfVQXmY4
-	 GiEVblz4kPC48i5NjvxZYUrfXhgg1tUzzthdqgrM=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id E223F0DB; Sat, 26 Dec 2026 22:56:34 +0800
-X-QQ-mid: xmsmtpt1798296994ta34uif09
-Message-ID: <tencent_EB85B560133A5DE6A55D7AB24AC4168F8C09@qq.com>
-X-QQ-XMAILINFO: Ny8TND1S5Qyde3Uly+0Dr01vM6KYq8rDmR1/5wvN2iKmd9l/TTA2BzTAGfZ93U
-	 hBfbxHWovsDLW5pG0scRXM1XtvSNM0oeFiESHE9+JUYg3n6A4GLRk2tRHGxD8YBQT9Z2adVIPBY9
-	 vtHwty0+qx3N/VNPhD+hrBxJ7Psv55/pVjEs7KTo3Wh7ZLrAsnqoQJsm//wkPvT4QXpzjs5/8O8z
-	 iOJYfOhfg1EZCmKCBnPydh4FtdP1N57SK10w1IN0bwWN0iDuDTlvulzYhdnpSPdHEWZ8CUrVTtya
-	 JXo83hAq6ZIhy/fKsZndiz97CqX5hSPQhJfUWgbLQDK55LCs3FZcIxhafYv5IkeZH65TuA6vw0yW
-	 +UHzrCjVxvU9P+dLSkw77zLYFdv5Xwu+3oDtXhEdsGiukkbzW7GASwzdfl+hLmPxrDPZ0i9hzClZ
-	 vxvsDUlkCD33lNbpsGSmmKunKZ8GHMmH8cSrpDqnL83oMPZdJTY/hx3MnARx5RKbf6pj8jPPVsxZ
-	 31fhWsEBfr1sX+KDDw5ogqqQYSQZrBtDE0CQGFmpzJPwkMGB4Hi59nQqaEn57drobf4Xk8W+jm4f
-	 k7g7XN/ITWWcJyLnvNNgPZCYta+Zmo2idwUOLU5Tkh/BDhsPCsqkL6I2J9HhI57cz5T1IoAW4+mS
-	 4u5gX0IlMo9pkNU3C+czMPmow2dH3pOin5MndlG2BlsJvCU8i1Uo2+RkGi7JbmTy7NGweop725Sl
-	 0VOQvjnfkEP4APqX9xp39tVXcLEN53WUv8tx+6qyMDVXPtSPebIuvKzkAkiistdgMVxG9OYPdfns
-	 /rvlwKMDgLUDPfoShR15eu/i80XwuA8EXtKL9F54XsYk2o6DpuyuPT2dDcjueIn2PT4tK6cQeU0J
-	 H05k/Ap3Gml3BWkABNjfAP1voyQTjYQTJJOiNXeYaq37e4fSoc8cOvOs5TX0LPlD8KMmtXN5tffD
-	 JKOMDfIso2R1Qb1xPZCNVAOADmyjcXtx+64I5PBi+/DHfknWMN3T9V+foyYaAs5PisgrsG3N7aEo
-	 DYc9rbNvPhcjxuQ5ivEAl22CRfLRDP8ElxWaKyR86PmmJ0wsGRTvndebcUbfhZIkpKCoA8kt2weZ
-	 BEypJCMVTFJVGW1HkDbJ/2UTRE+w==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-OQ-MSGID: <d56e95013991d3fa9fadd50e9c14fd05@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Vinod Koul <vkoul@kernel.org>, linux-phy@lists.infradead.org,
-    linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 0/6] phy: rockchip: inno-usb2: ensure PHY is running
- when clock is requested
-In-Reply-To: <20261110-phy-rockchip-inno-usb2-clock-fix-v5-0-d2e24582ab22@collabora.com>
-References: <20261110-phy-rockchip-inno-usb2-clock-fix-v5-0-d2e24582ab22@collabora.com>
-Date: Sat, 26 Dec 2026 22:56:14 +0800
+	id 1xhn64-00000000dn2-3yye
+	for linux-phy@lists.infradead.org;
+	Sun, 27 Dec 2026 12:11:34 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso1051624f8f.3
+        for <linux-phy@lists.infradead.org>; Sun, 27 Dec 2026 04:11:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798373491; x=1798978291; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VAY4h5GitnP22wUyPPGCc4aI8LTwvlZqMGb/F2e9Bbk=;
+        b=pCJ/wN1YDdNXAHMnSvWCM3fieby4++170zKIQS6bVggiAZWcbcu+PwgEPBxqi1BTUM
+         wkhLBc1D3OEWm6ibX20Z5KCDnlpns4aZilMf/JG5meK9pD+lbQphFO+n014iZC+QoP+A
+         EXIHH+TSch9qsM9s7Jp43E7pcpDPZXDMqFTATLZ7N4ZIE18jwy3gdHJ7hN7d3dnWpaB1
+         ZO0bfbkW4fE9iB/2cS5Aj8vgo+zeVcwB1oLe4juLddHbx0v1Wbl/IyKl5+3zRaow4MRW
+         64oTcntFeDZhw1vE1nllYqRtMq6DKYubHfqbJTSrRLT63f9Ll2KJYwwiq6zKYCeQd0ud
+         X9sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798373491; x=1798978291;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VAY4h5GitnP22wUyPPGCc4aI8LTwvlZqMGb/F2e9Bbk=;
+        b=Al9/JnovVZnnrfD3k1qw3ouxfnK2JLb+22qODVJXP3/jmTm7VH/PetBI5Szl17Ry7J
+         eLJRL+mpAL3nyB2KBoXCOt+n9hL1HzZoMBE0twRpzVRKMSPDUq5k3awVkzUl7UfAKk+0
+         I/hW9i23PGMZ5UF12Lk8YCpB2uOeReYnR9z8Alv3ojnIDKJxVn4ACJYv2ze3yGRbpFeM
+         F/NNy7T3Xm+WyoFNdYG+PKCw10V1aCqu6mkQZiI1hMT97RB9nEJr4Hsya4FLj//1psEY
+         GwBvCJe6aacQemRlNXyGPYkFrOhNuYRImiGzGOI/Myw4e/gNU/DMkG1bdaxnhiqGEwtN
+         b5Jg==
+X-Gm-Message-State: AB4q+uGTa68SQM6JLQvJYZjAcEJohOivbn3r1mex6KBvkYvoldx+A/pv
+	+IjUh+OMKmAgxXLa68GmjmTUDV1NAOSTTFycZN2RWr5zfr4RsLDqwUpXGkxL7mMtHME=
+X-Gm-Gg: AZFdTZdGLBdok5XosDcJkAzQ31AQ4qRkdetPUIVJ/Z2UlImBey4L01eUQv8Qh7qsXSd
+	upNty9bYBJXvnjL6wFFP5asce66GeQnQuSoRdMRfIUpFzexESv5+bHcgymEbBsQwpX2nRfWPOJB
+	WEY1eyMDIPtIuImec/I7J81IQhPpyBcB1UrLcQ69wPmaopG1xyltgbCTQmHKInSb2JJC9Tsolj4
+	0vnv25nregZ9IUxCBokERX5b6qv9r7aBwwaYjSb6VAup1e3Twml98/eqwZ0n37EwCVWTCAnqssX
+	EgnUbBd8CVlEBH+5XkooEeCtzwDfi3VQFFVT59VgsezAXs1paFbGI+cHqCQMJDTDgT1EvyexoUI
+	zbW6JDz7riaIu4JjyeugMVbuYcza3J1gn466E9nIitdMR0y9fsSPq4ooSc/VKWyiPrtksOb7B7f
+	Cnq3r/W5fFbOoF7wRQl8InnzHLaxMNBTC5MFJuyzmTocB/Lv1GZ8XvEExVwn7vufwDtU9oyQ37n
+	Tlo35GfOFs2ppWwhGvYk5LirHqhgEGQoi2fRgOoRoKeN4Zj1ow3JGqdFjhGr7KhX87qacQg5obX
+	nlxwDnCfijSOdIn3G75dzI5FTxIBD5xg7UD64maUioPpkBaSemzRo14zdM2iC90=
+X-Received: by 2002:a05:6000:41d1:b0:4ef:df7b:223e with SMTP id ffacd0b85a97d-4f00e1d6275mr27632024f8f.48.1798373490522;
+        Sun, 27 Dec 2026 04:11:30 -0800 (PST)
+Received: from [192.168.0.163] ([51.37.238.74])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm28312562f8f.35.2026.12.27.04.11.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 04:11:30 -0800 (PST)
+Message-ID: <b26ec966-be95-40dd-97ef-32f0705d23b4@linaro.org>
+Date: Sun, 27 Dec 2026 12:11:28 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 08/23] media: qcom: camss: csid: Scale the clocks with
+ the CSI-2 link rate
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Robert Foss
+ <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+ <20261202-add-support-for-camss-on-sm8750-v8-8-a07210023c55@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-8-a07210023c55@oss.qualcomm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_065644_037223_F7F79C07 
-X-CRM114-Status: UNSURE (   7.29  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261227_041133_090079_1AE41BB5 
+X-CRM114-Status: GOOD (  45.34  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,41 +114,363 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+On 02/12/2026 09:59, Wenmeng Liu wrote:
+> From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> 
+> Only the gen1 "csiN" clocks are scaled with the link rate of the sensor,
+> the CSID core and CSIPHY receive clocks of all the other SoCs are set to
+> the first rate of the resource table. A SoC can therefore only be
+> described for one sensor bandwidth: the lowest rate first breaks fast
+> sensors, the highest one burns power with the slow ones.
 
-I saw that v5 is already queued in linux-phy/next. Here is one more
-board result from a Cool Pi CM5 GenBook (RK3588) running an
-Armbian-based 7.3.10 kernel with all six patches.
+Its not clear if this paragraph describes what does happen or what 
+should happen, or its clear enough but you have to read it a number of 
+times to get what its saying.
 
-With v5 the previously failing platform suspend test completed, both
-on a fresh boot and with wakeup disabled on the USB keyboard device.
-After RTC wake from s2idle both OHCI and both EHCI controllers
-returned 0 from resume. The USB camera (uvcvideo), Bluetooth (btusb)
-and keyboard (usbhid) were all bound again. I checked enumeration only.
-I did not test video streaming or a Bluetooth connection.
+> Compute the minimum rate from the link frequency for all generations.
 
-Lid-open wake from s2idle also worked. With deep selected, the
-processors and core pm_test runs both returned 0, although I saw a
-Bluetooth opcode 0x0c5a timeout during the core test. I don't have
-per-device USB confirmation for those tests or the lid wake.
+If this is the proposed solution then say "The solution is X"
 
-Further full deep-sleep tests are on hold pending SMMUv3 system PM
-support for PCIe on this platform.
+> The CSIPHY passes each D-PHY lane to the CSID over an 8 bit wide
+> interface clocked by the receive clock, so that clock has to run at the
+> per lane bit rate divided by 8, which is link_freq / 4. The core clock
+> must not be slower,
 
-Tool assistance: Antigravity CLI (Gemini Neon) coordinated the plan.
-OpenAI Codex (GPT-6) checked the test logs and drafted this reply.
-A separate Antigravity CLI (Gemini Neon) session completed independent
-blind verification of this report against the original test logs.
+slower than what ? the receive clock ? Again not a very elucidating 
+statement.
+
+  hence the same minimum for it and the cap of the
+> receive clock at the core rate. The clocks are matched by suffix and
+> voted for with clk_set_rate_range(), as the CSIDs of the recent SoCs
+> share them.
+> 
+> Up to 1.8 Gbps/lane the selected rates are unchanged on every supported
+> SoC.
+> 
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+
+>   drivers/media/platform/qcom/camss/camss-csid.c | 212 ++++++++++++++++++++-----
+>   1 file changed, 170 insertions(+), 42 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
+> index e8ecac3505b7789f84ecc233ebe62457b6690ff1..15bde95bea0788a307d2769a1ee780314a6b7b10 100644
+> --- a/drivers/media/platform/qcom/camss/camss-csid.c
+> +++ b/drivers/media/platform/qcom/camss/camss-csid.c
+> @@ -16,6 +16,7 @@
+>   #include <linux/platform_device.h>
+>   #include <linux/pm_runtime.h>
+>   #include <linux/regulator/consumer.h>
+> +#include <linux/string.h>
+>   #include <media/media-entity.h>
+>   #include <media/mipi-csi2.h>
+>   #include <media/v4l2-device.h>
+> @@ -532,72 +533,197 @@ const struct csid_format_info *csid_get_fmt_entry(const struct csid_format_info
+>   	return &formats[0];
+>   }
+>   
+> +/* Match the core clock of the CSID */
+> +static bool csid_match_core_clock_name(struct camss_clock *clock)
+> +{
+> +	/* "csid", "vfe0_csid", "vfe_lite_csid", ... */
+> +	if (strends(clock->name, "csid"))
+> +		return true;
+> +
+> +	/* Named after the CSI port on the SoCs with a gen1 CSID */
+> +	return !strcmp(clock->name, "csi0") || !strcmp(clock->name, "csi1") ||
+> +	       !strcmp(clock->name, "csi2") || !strcmp(clock->name, "csi3");
+> +}
+
+> +/* Match the clock of the CSIPHY to CSID interface */
+> +static bool csid_match_phy_rx_clock_name(struct camss_clock *clock)
+> +{
+> +	/* "csiphy_rx", "csid_csiphy_rx", "vfe0_cphy_rx", ... */
+> +	return strends(clock->name, "phy_rx");
+> +}
+
+Instead of hard-coding this into runtime, we could "just" populate 
+elements in the resource structure and compare against that.
+
+This is the neater swe solution so lets do that.
+
+> +/* Match a clock whose rate depends on the CSI-2 link rate */
+> +static bool csid_match_scaled_clock_name(struct camss_clock *clock)
+> +{
+> +	return csid_match_core_clock_name(clock) ||
+> +	       csid_match_phy_rx_clock_name(clock);
+> +}
+> +
+>   /*
+> - * csid_set_clock_rates - Calculate and set clock rates on CSID module
+> - * @csiphy: CSID device
+> + * csid_get_min_clock_rate - Get the rate the CSI-2 link requires
+> + * @csid: CSID device
+> + *
+> + * The CSIPHY deserialises every D-PHY data lane into bytes and passes them to
+> + * the CSID over an interface which is, as per the CSID HPG, 8 bits wide per
+> + * lane and clocked by the CSIPHY receive clock. That clock has to run at the
+
+"The CSIPHY receive clock" ?
+
+> + * per lane bit rate divided by 8 at the very least. The link frequency is the
+> + * DDR clock of the link, i.e. half the per lane bit rate, which makes the
+> + * minimum rate link_freq / 4.
+
+Maybe just give the equation as the sentence
+
+> + *
+> + * Qualcomm recommends clocking the CSID core at least as fast as the CSIPHY
+> + * receive clock feeding it, so the same minimum applies to the core clock.
+> + *
+> + * C-PHY maps 16 bits onto 7 symbols and needs a different ratio, but CAMSS
+> + * does not support it so far.
+> + *
+> + * Return the minimum rate in Hz, clock margin included, or 0 if the link
+> + * frequency of the sensor is not known
+>    */
+> -static int csid_set_clock_rates(struct csid_device *csid)
+> +static u64 csid_get_min_clock_rate(struct csid_device *csid)
+>   {
+> -	struct device *dev = csid->camss->dev;
+>   	const struct csid_format_info *fmt;
+>   	s64 link_freq;
+> -	int i, j;
+> -	int ret;
+> +	u64 min_rate;
+>   
+>   	fmt = csid_get_fmt_entry(csid->res->formats->formats, csid->res->formats->nformats,
+> -				 csid->fmt[MSM_CSIPHY_PAD_SINK].code);
+> +				 csid->fmt[MSM_CSID_PAD_SINK].code);
+>   	link_freq = camss_get_link_freq(&csid->subdev.entity, fmt->bpp,
+>   					csid->phy.lane_cnt);
+>   	if (link_freq < 0)
+> -		link_freq = 0;
+> +		return 0;
+> +
+> +	min_rate = link_freq / 4;
+> +	camss_add_clock_margin(&min_rate);
+> +
+> +	return min_rate;
+> +}
+> +
+> +/* Get the lowest level of a clock above min_rate, or -EINVAL if there is none */
+> +static int csid_find_clock_level(struct camss_clock *clock, u64 min_rate)
+> +{
+> +	int i;
+> +
+> +	/* Play safe with the highest level if the link rate is not known */
+> +	if (!min_rate)
+> +		return clock->nfreqs - 1;
+> +
+> +	for (i = 0; i < clock->nfreqs; i++)
+> +		if (clock->freq[i] > min_rate)
+> +			return i;
+> +
+> +	return -EINVAL;
+> +}
+> +
+> +/* Lower a level down to max_rate, but never below what min_rate needs */
+> +static int csid_cap_clock_level(struct camss_clock *clock, int level,
+> +				u64 min_rate, u64 max_rate)
+> +{
+> +	while (level > 0 && clock->freq[level] > max_rate &&
+> +	       clock->freq[level - 1] > min_rate)
+> +		level--;
+> +
+> +	return level;
+> +}
+
+There's a little too much going on in this patch in one place. Please 
+break it up into more digestable and logical chunks.
+
+> +/*
+> + * csid_set_clock_rates - Calculate and set clock rates on CSID module
+> + * @csid: CSID device
+> + */
+> +static int csid_set_clock_rates(struct csid_device *csid)
+> +{
+> +	struct device *dev = csid->camss->dev;
+> +	u64 min_rate = csid_get_min_clock_rate(csid);
+> +	u64 core_rate = 0;
+> +	int i, j;
+> +	int ret;
+> +
+> +	/*
+> +	 * Settle the rate of the core clock first, as the receive clock must
+> +	 * not outrun it and the clocks are not listed in a fixed order.
+> +	 */
+>   
+>   	for (i = 0; i < csid->nclocks; i++) {
+>   		struct camss_clock *clock = &csid->clock[i];
+>   
+> -		if (!strcmp(clock->name, "csi0") ||
+> -		    !strcmp(clock->name, "csi1") ||
+> -		    !strcmp(clock->name, "csi2") ||
+> -		    !strcmp(clock->name, "csi3")) {
+> -			u64 min_rate = link_freq / 4;
+> -			long rate;
+> +		if (!clock->nfreqs || !csid_match_core_clock_name(clock))
+> +			continue;
+>   
+> -			camss_add_clock_margin(&min_rate);
+> +		j = csid_find_clock_level(clock, min_rate);
+> +		if (j < 0) {
+> +			dev_err(dev, "Link rate is too high for the %s clock\n",
+> +				clock->name);
+> +			return j;
+> +		}
+>   
+> -			for (j = 0; j < clock->nfreqs; j++)
+> -				if (min_rate < clock->freq[j])
+> -					break;
+> +		core_rate = max_t(u64, core_rate, clock->freq[j]);
+> +	}
+>   
+> -			if (j == clock->nfreqs) {
+> -				dev_err(dev,
+> -					"Pixel clock is too high for CSID\n");
+> -				return -EINVAL;
+> -			}
+> +	for (i = 0; i < csid->nclocks; i++) {
+> +		struct camss_clock *clock = &csid->clock[i];
+>   
+> -			/* if sensor pixel clock is not available */
+> -			/* set highest possible CSID clock rate */
+> -			if (min_rate == 0)
+> -				j = clock->nfreqs - 1;
+> +		if (!clock->nfreqs)
+> +			continue;
+>   
+> -			rate = clk_round_rate(clock->clk, clock->freq[j]);
+> -			if (rate < 0) {
+> -				dev_err(dev, "clk round rate failed: %ld\n",
+> -					rate);
+> -				return -EINVAL;
+> -			}
+> +		if (!csid_match_scaled_clock_name(clock)) {
+> +			/* The remaining clocks run at their lowest level */
+>   
+> -			ret = clk_set_rate(clock->clk, rate);
+> -			if (ret < 0) {
+> -				dev_err(dev, "clk set rate failed: %d\n", ret);
+> -				return ret;
+> -			}
+> -		} else if (clock->nfreqs) {
+>   			clk_set_rate(clock->clk, clock->freq[0]);
+> +			continue;
+> +		}
+> +
+> +		j = csid_find_clock_level(clock, min_rate);
+> +		if (j < 0) {
+> +			dev_err(dev, "Link rate is too high for the %s clock\n",
+> +				clock->name);
+> +			return j;
+> +		}
+> +
+> +		/*
+> +		 * There is nothing to gain from running the receive clock
+> +		 * faster than the core clock, as long as the link rate is
+> +		 * still covered.
+> +		 */
+
+The annotation is an LLMism "still covered" provides no information here 
+to me anyway.
+
+> +		if (core_rate && csid_match_phy_rx_clock_name(clock))
+> +			j = csid_cap_clock_level(clock, j, min_rate, core_rate);
+> +
+> +		/*
+> +		 * Vote for the rate as a minimum, as the clock may be shared
+> +		 * with another CSID which needs it to run faster.
+> +		 */
+
+> +		ret = clk_set_rate_range(clock->clk, clock->freq[j], ULONG_MAX);
+> +		if (ret < 0) {
+> +			dev_err(dev, "clk set rate range failed: %d\n", ret);
+> +			return ret;
+>   		}
+>   	}
+>   
+>   	return 0;
+>   }
+>   
+> +/*
+> + * Drop the minimum rates the CSID votes for and take its clocks back to their
+> + * lowest level, or to the lowest level the other users of a shared clock need.
+> + */
+> +static void csid_release_clock_rates(struct csid_device *csid)
+> +{
+> +	int i;
+> +
+> +	for (i = 0; i < csid->nclocks; i++) {
+> +		struct camss_clock *clock = &csid->clock[i];
+> +		long rate;
+> +
+> +		if (!clock->nfreqs || !csid_match_scaled_clock_name(clock))
+> +			continue;
+> +
+> +		clk_drop_range(clock->clk);
+> +
+> +		/* Round first, so that the rate respects the other votes */
+> +		rate = clk_round_rate(clock->clk, clock->freq[0]);
+> +		if (rate > 0)
+> +			clk_set_rate(clock->clk, rate);
+> +	}
+> +}
+
+This is too much to expect to go in in one patch... its not grokable - 
+break it up !
+
+> +
+>   /*
+>    * csid_hw_version - CSID hardware version query
+>    * @csid: CSID device
+> @@ -705,11 +831,11 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
+>   
+>   		ret = csid_set_clock_rates(csid);
+>   		if (ret < 0)
+> -			goto err_regulators_disable;
+> +			goto err_release_clock_rates;
+>   
+>   		ret = camss_enable_clocks(csid->nclocks, csid->clock, dev);
+>   		if (ret < 0)
+> -			goto err_regulators_disable;
+> +			goto err_release_clock_rates;
+>   
+>   		csid->phy.need_vc_update = true;
+>   
+> @@ -723,6 +849,7 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
+>   	} else {
+>   		disable_irq(csid->irq);
+>   		camss_disable_clocks(csid->nclocks, csid->clock);
+> +		csid_release_clock_rates(csid);
+>   		regulator_bulk_disable(csid->num_supplies,
+>   				       csid->supplies);
+>   		pm_runtime_put_sync(dev);
+> @@ -734,7 +861,8 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
+>   err_reset:
+>   	disable_irq(csid->irq);
+>   	camss_disable_clocks(csid->nclocks, csid->clock);
+> -err_regulators_disable:
+> +err_release_clock_rates:
+> +	csid_release_clock_rates(csid);
+>   	regulator_bulk_disable(csid->num_supplies, csid->supplies);
+>   err_pm_put:
+>   	pm_runtime_put_sync(dev);
+> 
 
 
 -- 
