@@ -2,104 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D40606A31A
-	for <linux-phy@archiver.kernel.org>; Sun, 27 Dec 2026 13:11:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4B1606A682
+	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 05:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oTKGg72T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xv1WGDCl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m3/Os5Bf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/LRAOPrw3j88pbPR5ir0DHMXcQor1M8d1X/xuNueUCM=; b=oTKGg72TN3wDLeOC5iYCX9uLwA
-	jx6ahgPa0DsDzSQ63DIiXmjiW25pD2Pm0PSQ9HbAHKZShUoORGRJC+/YliFkPOY4h2lNtHVcd1nJx
-	/BJxsPXFHoWjyCauEdDiXY20qiYqyP7ktq352R0tbqBS8945f9T4WOkfWwM5WMD993EVDoX1VP7cN
-	PnL7Tr1MPErAkRyMWDBbHKNk1CJKicLJ+kTmCObvZme5TEvskygIIvcupoJ7ogwZWFg89676wyXye
-	SLqwu3QPHNf/HyyRbCA64lbWcHuuZcrzIaVEBe/k//du8EpPWvPb7yp1fKnOPdAgVpmGFu2/fauWo
-	dX5o143A==;
+	bh=Yq30QozUe+S4j1g5HpTGN/4rOBZjFJKwiS9WVpQOLug=; b=m3/Os5BfNAcLsjjuideKTLL67/
+	zAH+nrIXKC7wRZ3FLg8AjQDB4bLB+ffjm0htGdV3B9QPohFcQgpBR7xTzAml2JUsMxq+jEeksrplW
+	9YaGW96Ws3DnbdItId0BB1fv27WMDaouH5iBBlHPvl3b86QGFbxBtKcs306BmnuP8X51/UlEcmvud
+	fuAQKsICPGhvCmo9ReP9uA+w/+6wkDTtgtcirrCba+yzEbaon7bGUk9K2qUYhguRy4cnb5fP5EEBx
+	RXjrkC3c8qL9vlJImqlr4MIkFnxwIdbsjLeaeU59Jy3rJ3O841CgQuCX1ldRT0UqZYSKq0LY3Ejge
+	P15AMVPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xho1w-00000000fi4-3Nso;
-	Sun, 27 Dec 2026 13:11:20 +0000
-Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+	id 1xi31M-00000001auh-223A;
+	Mon, 28 Dec 2026 05:11:44 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xho1u-00000000fhj-0uUJ
-	for linux-phy@lists.infradead.org;
-	Sun, 27 Dec 2026 13:11:19 +0000
-Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-38a456f1491so305472eec.1
-        for <linux-phy@lists.infradead.org>; Sun, 27 Dec 2026 05:11:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798377077; x=1798981877; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iBXrBJvb8eCzk4krhfVFeto2wTx42JpbOfzb5ALyoTM=;
-        b=Xv1WGDCleGqbGErZuJN3J6w7xgAtZI1V3ChDSt6n9e8+COeIDNsUfa9jK0cvV7CpQz
-         7x/RA5MTk6SU9WQLt8cX0HziC4+KvGPQRAM7j279sMWUOpTb7j7K9spUv1hZtGNzEGde
-         Bunbyu1s3k7ycIL/0roBE9LIQLPXoX7LjIi9FuBospwPdNGfFQvTNwB67Yg1ZpX7Fq4i
-         u4Ne7NYKz4TU8PsyOEI8+BEugM/y0aaK1hD4bJBaWFj0p9HeLKTP//rTcbCcEYFx1mIn
-         yzPVOm+mAnQrHwfDDC2hoBZ4a3IdbnfxI5OBOoFuCvzcv9J9rppiw6qAYeBVALvn7x8L
-         4FOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798377077; x=1798981877;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iBXrBJvb8eCzk4krhfVFeto2wTx42JpbOfzb5ALyoTM=;
-        b=yiDbUmj0hn7ruOxtEBFfVCoI0csD94itzrZiRX1FICFYxizSkOAOTcIHxXEsutmKcq
-         QsAMctT1HfjSFGdgM7a1mEnFeWv7oBodphxcY647O5EP/KrJtox9WDcyrifxeEUr1jta
-         M3i8geNZ3QWpj/a4kVgX569AubIA94Dst88loh0CYhMPQ7B2DzYA3IW8hR4xQ072t34S
-         MEPxvnguMYjmFtkucvR+bA2zRhPyE9xONYppd5J6ktmV24E86gL8IOYEIUyCSCdHVbIE
-         mB3wpQzz0+kaCanCVA9Jm8XwSH6kUIcZ4xT3HNTWsGtu5ylWwXvktUBFXbizy9zwmrfz
-         xASw==
-X-Forwarded-Encrypted: i=1; AL+hErEHf0ILRSJ5hu7cthIulLZu0s+ZO6YeSGfIacYAQ3/S8wZU65ZOfk8IwjafEi31vUVIRh7FStMRvic=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHHgaZK9GXw1noros8C5irID2PuozgPxtOHG3QArAIu+nB20qb8
-	1OemefTzEmstaqhQGeAvnS7QkIq9g4igVQWiH3UxgmmpMDLSgPrqfUFX
-X-Gm-Gg: AZFdTZezUicRuQAhEBU5ZzsX6PIoKNV6NlizDOgUBZMcde5wxGY73xqrNV3+RHR7wJc
-	9mnQfcB4CJqLrj6eG5ch26zLj7dHoNiLdXvttGRvpEWqw95AbjRve0HDAOYEJYq8sRGpFAog0Td
-	9/2VRYMuN9ZP6Xf9AFZRne75MUzjcanphHWkF/FYCVDM/X4ZH0hT0lqBfao/GDwqm+ix5YdlgWi
-	nPD8puBI67qWWyXerehj23LniVE5uazBcq5yseXTxhaEH++nBnKoXbBPUMWn2KymOSpQ3ubasKz
-	F+YhjhgpwEE6NQU05SvPNTxOgZcGRt6lZfF97yTsxSFcQj2HIjqFE1syJipcxmckQpQ1krF3Pv3
-	n+GDURD+GuOG2BCUxTbaZPqjdXgnBP8eeKgZiCeUsmUy9fp/g3gKdi2YKE13hg3jv36/TSwaqt8
-	A1TvHNM6vibpqCDptDN97yJG8rhGv5qJVUqeSxYTdWO54Ciskxdul8WSPv8HdtwuE/TTcIibQ1j
-	DKIU9QmrFQLJBlocOgE/jwDo4wa4UFeEfx+6wRniCTLTO5pQRp7GYKwZI3dqwgW8dvlp/0MX9zF
-	KOdtzexAZwWhFyd3dIs8/qT0JmpuJVRoQthhJVLI00EiMnO2wnW1iVwwVbIlvzTudW6kKuU0wlC
-	m/slrnIUYiPAM9X6bbZDdGOon1C28ZFEhC5aUk0A1//s850JtAEklwEW7z9rCvKXfNic6zKa8TY
-	H6TS1j3NAssw==
-X-Received: by 2002:a05:7300:507:b0:38a:cbdb:3693 with SMTP id 5a478bee46e88-38b277f5350mr27299774eec.27.1798377076972;
-        Sun, 27 Dec 2026 05:11:16 -0800 (PST)
-Received: from rahuls-x2elite ([117.250.205.36])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm34353898eec.20.2026.12.27.05.11.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:11:16 -0800 (PST)
-From: Rahul Pon <theflyingrahul@gmail.com>
-To: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Burke Cates <burke.cates@gmail.com>,
-	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	linux-phy@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] phy: qcom: edp: update v8 power-on programming sequence
-Date: Sun, 27 Dec 2026 18:41:11 +0530
-Message-ID: <20261227131111.277-1-theflyingrahul@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261207-glymur-edp-phy-v2-2-8248f71f56d2@oss.qualcomm.com>
-References: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com> <20261207-glymur-edp-phy-v2-2-8248f71f56d2@oss.qualcomm.com>
+	id 1xi31J-00000001atf-227F;
+	Mon, 28 Dec 2026 05:11:42 +0000
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
+ 2026 21:11:33 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
+Subject: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+Date: Mon, 28 Dec 2026 05:11:10 +0000
+Message-ID: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_051118_365596_7BB66438 
-X-CRM114-Status: UNSURE (   8.13  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 1.2 (+)
+X-CRM114-CacheID: sfid-20261227_211141_535091_D359D141 
+X-CRM114-Status: GOOD (  12.33  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,34 +67,154 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 07 Dec 2026, Bjorn Andersson wrote:
-> While the introduction of the v8 programming sequence brought functional
-> eDP support for the 4-lane 8.1Gbps case, it doesn't entirely match the
-> documented sequences from the programming guide. Further 5.4Gbps,
-> 2.7Gbps and 1.62Gbps, and 2-lane support are both incorrect and
-> non-functional.
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-I tested both patches on an HP OmniBook 5 16-bf1xxx (Mahua, X2E84100) on
-next-20261221. Its panel, a Samsung ATNA60KJ02, is limited to 2 lanes at
-2.7 Gb/s, and comes up at 1920x1200.
+Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+bindings for this IP.
 
-Without the new sequence the PLL did not lock on this laptop: power-on
-failed with -110 at 2.7 and at 1.62 Gb/s (on a 7.3-rc2 based qcom-next).
+The VDAC clock is part of the VPU clock tree and is currently managed
+by the DRM CVBS encoder through the VPU node, so this binding does not
+describe a clock for the PHY.
 
-For both patches:
+Also declare the compatible for the S4 SoC, which shares the same
+programming interface.
 
-Tested-by: Rahul Pon <theflyingrahul@gmail.com> # HP OmniBook 5 16 (Mahua), 2 lanes at 2.7 Gb/s
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+ .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 90 ++++++++++++++++++++++
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  9 +++
+ 2 files changed, 99 insertions(+)
 
-Thanks,
-Rahul
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+new file mode 100644
+index 0000000000000..e759890563f0c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (C) 2026 Amlogic, Inc. All rights reserved
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic Meson Composite Video Baseband Signal DAC
++
++maintainers:
++  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
++
++description: |+
++  On Meson8 and Meson8b SoCs the CVBS DAC node should be the child of a
++  syscon node with the required property:
++
++  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
++
++  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
++  syscon node with the required property:
++
++  compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon"
++
++  Refer to the bindings described in
++  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++
++  On S4 the CVBS DAC registers are located in the ANACTRL register area
++  which is not modeled as a syscon. The CVBS DAC node is then a standalone
++  node with its own reg property describing the VDAC registers.
++
++properties:
++  $nodename:
++    pattern: "^video-dac@[0-9a-f]+$"
++
++  compatible:
++    items:
++      - enum:
++          - amlogic,meson8-cvbs-dac
++          - amlogic,meson8b-cvbs-dac
++          - amlogic,meson-gxbb-cvbs-dac
++          - amlogic,meson-gxl-cvbs-dac
++          - amlogic,meson-g12a-cvbs-dac
++          - amlogic,meson-s4-cvbs-dac
++      - const: amlogic,meson-cvbs-dac
++
++  reg:
++    maxItems: 1
++
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    items:
++      - const: cvbs_trimming
++
++  "#phy-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    video-dac@2f4 {
++      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2f4 0x8>;
++
++      #phy-cells = <0>;
++
++      nvmem-cells = <&cvbs_trimming>;
++      nvmem-cell-names = "cvbs_trimming";
++    };
++  - |
++    video-dac@2ec {
++      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2ec 0x8>;
++
++      #phy-cells = <0>;
++    };
++  - |
++    video-dac@82c0 {
++      compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x82c0 0x8>;
++
++      #phy-cells = <0>;
++    };
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f3a85c67ce8a8..0285ac1dad891 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -24,9 +24,18 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
+   clock-controller:
+     type: object
+ 
++  video-dac:
++    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
++
+   power-controller:
+     $ref: /schemas/power/amlogic,meson-ee-pwrc.yaml
+ 
+
+-- 
+2.49.0
 
 -- 
 linux-phy mailing list
