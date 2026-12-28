@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03309606A682
-	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 19:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CE6606A335
+	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 22:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nmSW34bX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jA8w5iw4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZFBPvdbA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qGqnWxUc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzpUuI5N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,134 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mXGSjiQ1mBHc3I8E5H6Z6VJN+jUnrifknC9u2NFtVbU=; b=nmSW34bXH3mqw5UnD/uFhM45OC
-	dttwl38XQ1tKBUB5temE+qToju+8/ZxH9GsVKv7fTAbjdJpb9WVL9ARgRHFmuvwhVCExwh/5wdlSI
-	q0Hq10uoBbJLtNYXM/RfV/fDfrMFZLBEY7F93twrqBB7i4fCs2+9nTasVB435hCxjzSoTW5dF1fXN
-	unvg4x2Yqr/s6XhgpuH0uhdPe/L2HpssGnzA0xCKYE3Cbbha5aIsJvk2kiXrsgTlJACJh35JbYKQw
-	wc1FYXduxNgtbVW7blToSp0eBcB8EarN8aD6QbVda6l5O4YS2r0pUNSUQLj1K3ljkc3gAc4VXAkcG
-	lPh21ClA==;
+	bh=1huHShSlWlqHwQ3qJ48E293ZqNOYaKnyi+AKga7nhmE=; b=qGqnWxUchZ9p8p1n9TLNMnf6am
+	/TwYI6QGBFVBId/yrBmU3dywOTVY1HUSHyWc/ch+65pknx8H6LPiWaiiH6ytglDJFdst4jAQyF1ne
+	rQaK5U9zRU4ujDtY+YrhCuzZ45dyPVO8LCYch3uOeHCFUiD72NYxLUgak3X2sWH8cDvhLULkYYR/I
+	cfncdU4Of61RNmSK5irPViqxzYvjIs77GwXlFJvra+P017abCY4+qXHD20LhIEAlCA2DHmBjz6mgJ
+	VUTHjTjqx7tSBiSEoZhAM0PpPJU7mG9aQ62qpsC7ssw+Gxh0ZDIG53m+CqP92i0wczpiWnkvpTQjX
+	RsyCN40Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiGis-00000002nM8-2RUF;
-	Mon, 28 Dec 2026 19:49:34 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xiJ33-0000000308B-1kFd;
+	Mon, 28 Dec 2026 22:18:33 +0000
+Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiGip-00000002nLm-1Zcb
+	id 1xiJ2z-0000000307V-2Ojx
 	for linux-phy@lists.infradead.org;
-	Mon, 28 Dec 2026 19:49:33 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSIULGG453476
-	for <linux-phy@lists.infradead.org>; Mon, 28 Dec 2026 19:49:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	W5MfWjxQZqOKx7GBwajB+8Mfo92KYCMkiL6yFS6SyZo=; b=jA8w5iw4+G/vh3Su
-	/WFcet//ogoSnQaawL2rIGu10/DkDsAvVrhVQsYIg8whliMrq/H5NWEjJntQP2CK
-	/UqwMqveS1mGCSL5yeykq/eLaw0988q+JxPsmmyVLMbKBJoBwLUXbkDRMBhCeBjg
-	3Us4p7k7qZpDFbdELlX6XU7wxs7vI6rZlKquzW6cDOYa1hOhQpzMICp+J7cZYAVz
-	IS9Eu84OedHVEYnW4ZjDpp9TzQGCaiGPWixuKx0hM/auG3LFw1wfO0gczrfYiW0j
-	sAMOmgVMV8u+/RVePyRatmQXq67CJMZeQmfjNXf2/troeCzswsQUv907ZylPVKHJ
-	rDKdsw==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juw3s85xp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-phy@lists.infradead.org>; Mon, 28 Dec 2026 19:49:29 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94d50bd21f9so1053208985a.1
-        for <linux-phy@lists.infradead.org>; Mon, 28 Dec 2026 11:49:29 -0800 (PST)
+	Mon, 28 Dec 2026 22:18:30 +0000
+Received: by mail-pj1-x102c.google.com with SMTP id 98e67ed59e1d1-3bcb3cd4095so214934a91.0
+        for <linux-phy@lists.infradead.org>; Mon, 28 Dec 2026 14:18:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798487368; x=1799092168; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W5MfWjxQZqOKx7GBwajB+8Mfo92KYCMkiL6yFS6SyZo=;
-        b=ZFBPvdbAx1iyiIr7eAzcrWPIV3ljlHHZvF9h7tMtY8Be0bH1vyl6uPUyLJ1/gYcm/e
-         Orqo+3VPlHyUUuBS7Q57l88i/wY9+i5CH6U4uawG2SEM5feeaHM9nQ2fm2uqOgl4V75Y
-         5Va9gRsuYkuhRMCKMRYRSwaUAZieDxasgksSv2H0hQRaYsvJuKt96Un+Qs9OsPPMRvjr
-         Es/Ket5hyNo6KD/Xh/dTQ5sNvUhMGcKojVrvfy4+iSbKPcZiscmOAUvxDtkQxmcoIWPS
-         H7ssEkdFNYznWJlAaz6pfkK5NN28ElUKFkJ2CpBX+UyUjHKPxADcCouUGQ+3rZZciXpP
-         bqLQ==
+        d=gmail.com; s=20260707; t=1798496308; x=1799101108; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dg43vYxwcbQqTgFypRyqTl3XHH7GeqlpOVlhmHmRumU=;
+        b=vzpUuI5NZpYA+wPYz7MqNiihTaVuQpxra3880r7arKdnQUy9FgM00/QuYZtxME8m0V
+         em5kO34ca5RSMIjNE8ZZqZOjaFMzIU97Z4WahpnqHawbjpdrh2W+CMU3UOIQkoH9fsyn
+         iYJL0Yjirrx4QjTsUc6oHkImqmVKvpS0a/1HRGcjdROqeLqJqOfjgz0DBH+L3Nm5avQD
+         CJwLRMy02j1yxzuJoiDqQDuNMb5gUi+ExIZdj+eY/i/0ZrfCiQq+PqXabpA76BRAN/Lx
+         Ltg1WT/cktccqwdON8S6bSxls0a6TqmxHMFQympkUsUiC7edrD7LhqhuMbh9dl8f9flS
+         GJTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798487368; x=1799092168;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=W5MfWjxQZqOKx7GBwajB+8Mfo92KYCMkiL6yFS6SyZo=;
-        b=SCDcC8kSRyqCO/RqtgcaoyYYRWHOJJfUa/1aKhjRd98xvurQa1YTUhJWLbf/7XMzgk
-         aDmfQC05V/xHAzYw014dClruBtBJvRjqQVfBkqQ4kGU4gQyhOh2FaThZ1+81cEqEE2C0
-         IVs8XFV/nWhAWL9VxX1tG0GkumF40WYHz50zmfZ3lTL1PYllU3JMUBHTIgy/isZZyyft
-         x4/P2NlpCUSQ04Kxf4a8/qkxps9C7S49sFFp0S9OKHVfYYV277xJP9LPgicQAz/oTxwg
-         LYja9Meb2Kkt2huVZarw45E3SUT36JdQmcXWUrk5V2IR7+JWc86caxE6WWtVpFkWXeDi
-         t/0A==
-X-Forwarded-Encrypted: i=1; AL+hErEBLuQTBP45gCyl0WFhDZ0Q8U7O74S1rpC4/vQfC4bB3Eor3cafaYMk8gAiqsK8EkIvqIRg1B1EEU8=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEe6GqjtTMJ1sbNvwIh5NdfF/6/EPy3TiNk5KWyqNPC6kgbejZy
-	eNP1viKQxN8WRZbQRlxMOLlrfBSN7xr7FGG5JPikkeVJ+XPSRJqVj11abfPEXpoV+fcyQrc4JhT
-	miG29dg3qhvQXwMGTy6gID8eZEJGUjNmblDLkDX0ubnnRqDUAw4TTWWlpr99cYhzoFTTA
-X-Gm-Gg: AZFdTZdfK9H3MqxgiT6DtMQobpZYdWYQ7g8qVp/R7hadp5YEG51CtOZgcNrbbRxF9X2
-	+PD7gbBEA4V0ChzLhbtD1Y3yW1Jok0pFFMKC+WuLDed7WcpADIhycHET/XI2GVbSAwvRb+ZaQJZ
-	oLL9vZW6kPK/3TiTa7v7awVmO/VdQEGHNLG2b3slerPJKK2G/SOz3+gIJjCy8JJhHspzc2zwnUz
-	LOLCCUkAP0m2O5XKGhZTqORjl071KLsEHrQzHuZBgNkmrsbcJj50QjFbJLSquShzTVLs3a40hME
-	01SS07TOLvcmPJ5S9qFQ7ws+V4Q/ZVdSTuRnV5PJ3rwsGdAWE6okrucJ7al9O/icIs1Vsm2MMeV
-	UnZEFBZIAJMkVEubAKEXOVjfDQSV6aG0Z5Z86HXczRdGvKQMnDlbg85B442nS6csdGmFt3Z6dff
-	OBCsKMv45IKHPhQDgVp6X+GhhVGRSGKvAK76eMWMCvDVU5gmCN684BnaBSkW3nBPzlqLaX9qbnQ
-	c6RsK0=
-X-Received: by 2002:a05:620a:458f:b0:949:70ec:7e8e with SMTP id af79cd13be357-9562cab56d8mr3772466185a.54.1798487368563;
-        Mon, 28 Dec 2026 11:49:28 -0800 (PST)
-X-Received: by 2002:a05:620a:458f:b0:949:70ec:7e8e with SMTP id af79cd13be357-9562cab56d8mr3772462385a.54.1798487368088;
-        Mon, 28 Dec 2026 11:49:28 -0800 (PST)
-Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc96c7b69sm231355045e9.3.2026.12.28.11.49.25
+        d=1e100.net; s=20260707; t=1798496308; x=1799101108;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dg43vYxwcbQqTgFypRyqTl3XHH7GeqlpOVlhmHmRumU=;
+        b=dx6BsFHVMgMUhbKjaODTYaqVu4XLLYGxXnTlzRpT8d3B8wjeK5SXxnGGM6p+pWw/KZ
+         nz6oqGCRLw+EZEp5FTP7TmXwT1XrH5UiarpW1/4/8NMAB0NkeoiwQylTWkc2s9la6MTg
+         UH+at/iYJ6+ReYa8zovDwJNog6b3/CUH7q5aDPPPaPqLYQjUJzEzvjt/n/Cjzhl3D0Hs
+         JzMPrzfEls67ES8+4eXy8VK7UoU6yFajLonhdAwue11jrxxd9cXMuCZVpoGLDxR5mjyD
+         ndRD3vcS/qJ2IPQrZuAR13pyBX4MS/XOpgjQrNb+eHfvYadjGQTSu+9YWGyru5nCcoro
+         ShcA==
+X-Forwarded-Encrypted: i=1; AL+hErE1pTXpNeDTY4b25/LzDOGG09vCKnisroe//aGpilg6TjwnYiB4dy7EyKkE7g9kEtE4GepRYJJcuAU=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHNKOOosq+RUDeSt+ly0C3yOE/sPYHkGJxudyfzfyJaGe1EeZkL
+	hrITlANCdRHLOP3OiLOKn5erPMfwwLs/OD62bi1JQtX569Pd9bYfy9jW
+X-Gm-Gg: AZFdTZcgbLle/QyIwXSlg0dfdjzjas2H/rfc19dTEeWSL8duxuVPegM9V7I54APFm2L
+	5fL+xva+WJJKpZKi8rmJkFY0TWHOvFAGe8yi94hBxv6gb1amM2DISJ2+0eDcYn6HpbHna+AnZsV
+	rGdl60m17NMp+bh/U46bHuFJGDVbx+z9fk9Nsf2TeHv1AE1btAWfjzYffZwS1Yq485dCBip5ReO
+	uOCyL7d33SGzbe6cMlzCBdFrz5IzqIhY0SlYrDnHeR1SZJPz7h2YPUlegDAh9NxQEvNXrjflafa
+	zGgjxldygoJfEbMnr9UlZI70q3AerROKcL7lvmccSOASBqzkEc7PVh6CfioTAuUKtQfUiRlz4HK
+	qK2KAEtyb3FkG/HnY6WEzjWgYcmUXl6ePNfJ9sZQU0OHH3gNYEXbMmME+rccSQ5JboTV+UDkYUG
+	jgl95A5Wypb/VJQ/2vkVSny3WjkePVWQ6StHINQdr7HyfAgX3wBiGfOI6UO/Zfi8NKuDB2sBb1U
+	Ujc/+B9r0uPXWekkEcY3nR4AexFpxqR8LC6lwbGhAODXPi+W8Pb5ZmlzskHfoH1Cm9BoTytig8d
+	O4V0s/wfzoZZeQtNKpi26Aol33fh6avgbC+mHp+f4euDatu2lw==
+X-Received: by 2002:a17:90b:2644:b0:3b8:b73b:7333 with SMTP id 98e67ed59e1d1-3bbbb8de833mr16878457a91.54.1798496308208;
+        Mon, 28 Dec 2026 14:18:28 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm42465890a91.5.2026.12.28.14.18.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 11:49:27 -0800 (PST)
-Date: Mon, 28 Dec 2026 20:49:24 +0100
-From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
-To: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Christian Cortner <ccortner@gmail.com>,
-        Burke Cates <burke.cates@gmail.com>,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH v2 0/2] phy: qcom: edp: Update v8 programming sequence
-Message-ID: <azK9RFqQBI94wj5n@tern>
-References: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com>
+        Mon, 28 Dec 2026 14:18:27 -0800 (PST)
+Date: Tue, 29 Dec 2026 06:17:53 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Iker Pedrosa <ipedrosa@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: Inochi Amaoto <inochiama@gmail.com>, 
+	Junzhong Pan <junzhong.pan@spacemit.com>, Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/5] phy: spacemit: add K3 USB3 Port A PHY driver
+Message-ID: <azLf3PPkPsRtY9p5@inochi.infowork>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-3-afedf9d632da@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA3NyBTYWx0ZWRfX+DfCV7itm0X9
- X+a2oYUfAzpiGfKZBuEW+/hahirj8Xr5TJFXUoYF7hSr/99tMJneSXb0A35kDbihek//1fsx0fh
- 861GSNo+zLAPXwq0sJ/iYd0iYfChWJs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA3NyBTYWx0ZWRfX1MecvtRhlA6A
- XlZ66Rvb7YTD6TvbQ41tE8JBRVVzaXNg0fjCW5DzUvWJ+QXPXQPX+1M52xS6oF5flVd6r7IadCd
- B9T30j5SD4dbhxIw5Lx/Jr90LVHvNR5SoSmw8CC1tfEB78RW2WdweRCfR7Qa3pPopWpi6bjcpxX
- llQgquCjoyBMEyFmFqTdNcglxVn8CcntsRrzlpF7lZhmu3R3l8FVRg8rMFEm20DaPGmBscyLjSA
- f+BpIp1CoSR1BviHCcOioxDHT3tNt+oz8STU7O09JTeMPrRE+7Qh0yfaAaxqKL+NKUyLaLSDNcE
- fhClu1d3UCDzGVfF2/MlnVuIpRxibW7QHf4wPbupUwGS2aHagmv7YB6C6BKRd5e/HS343ZHJMPI
- 09FN/AY/2yOf3/2f3rIoTOgREylFoq0TmsRDfDu8DmMLclhQhUzYFqV3CJh/sDfciNaHixmXciV
- 6NzPNiD3e/hU6A96DJw==
-X-Authority-Analysis: v=2.4 cv=NLVAaE6g c=1 sm=1 tr=0 ts=6b32bd49 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=ASwiW6oGDA8ygWZ01ygA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-GUID: Dgp2pa4EgQvjGU6u-2JLKR8bPPTqTJno
-X-Proofpoint-ORIG-GUID: Dgp2pa4EgQvjGU6u-2JLKR8bPPTqTJno
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1011 malwarescore=0
- phishscore=0 impostorscore=0 bulkscore=0 adultscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612280077
+In-Reply-To: <20261228-usb3-phy-driver-v1-3-afedf9d632da@redhat.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_114931_442365_BEFE669C 
-X-CRM114-Status: GOOD (  10.69  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261228_141829_657396_FA6D28A8 
+X-CRM114-Status: GOOD (  41.55  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,30 +108,379 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCBEZWMgMDcsIDIwMjYgYXQgMDE6NTc6MjVQTSAtMDYwMCwgQmpvcm4gQW5kZXJzc29u
-IHdyb3RlOgo+IFRoZSBwcm9ncmFtbWluZyBzZXF1ZW5jZXMgaW50cm9kdWNlZCBmb3IgdjggZG9l
-c24ndCB3b3JrIG90aGVyIHRoYW4gZm9yCj4gNC1sYW5lIDguMUdicHMuIEZvciAyLWxhbmUgNS40
-R2JwcyBsaW5rIHRyYWluaW5nIGZhaWxzIGFuZCBmb3IgMi43IGFuZAo+IDEuNjJHYnBzIFBMTCBs
-b2NrIGlzbid0IHJlYWNoZWQuCgpJIHNlZSB0aGlzIG9uIGFuIEFTVVMgWmVuYm9vayBBMTQgKFVY
-MzQwN05BKSwgd2hvc2UgaW50ZXJuYWwgcGFuZWwgcnVucwphdCAyIGxhbmVzLCA1LjQgR2Jwcy4g
-V2l0aCBEZWJpYW4ncyA3LjQga2VybmVsLCBsaW5rIHRyYWluaW5nIGZhaWxzLCBhClBIWSBwb3dl
-ci1vbiB0aW1lcyBvdXQgKC0xMTApLCBhbmQgdGhlIHBhbmVsIHN0YXlzIGJsYWNrLgoKV2l0aCBi
-b3RoIHBhdGNoZXMgYXBwbGllZCB0byBwaHktcWNvbS1lZHAgb24gdGhhdCBzYW1lIGtlcm5lbCwg
-dGhlIHBhbmVsCndvcmtzIGZyb20gdGhlIGluaXRyYW1mcyBvbndhcmRzICgxIGJvb3Qgc28gZmFy
-KS4gSSBoYXZlbid0IHRlc3RlZApzdXNwZW5kL3Jlc3VtZS4KClRlc3RlZC1ieTogTG/Dr2MgTWlu
-aWVyIDxsb2ljLm1pbmllckBvc3MucXVhbGNvbW0uY29tPiAjIEFTVVMgWmVuYm9vayBBMTQgKFVY
-MzQwN05BKQoKQXMgdGhpcyBsZWF2ZXMgdGhlIHBhbmVsIHVudXNhYmxlIG9uIDcuNCwgY291bGQg
-dGhlIHNlcmllcyBiZSBxdWV1ZWQgYXMgYQpmaXggZm9yIHN0YWJsZT8KClRoYW5rcywKLSBMb8Ov
-YwoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QKbGludXgtcGh5QGxpc3RzLmluZnJhZGVhZC5v
-cmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcGh5
-Cg==
+On Mon, Dec 28, 2026 at 03:23:14PM +0100, Iker Pedrosa wrote:
+> Add a driver for the dedicated USB 3.0 PHY of USB Port A, the dual-role
+> port of the SpacemiT K3 SoC. Ports B, C and D are served by the combo
+> PHY driver; this PHY sits outside the combo matrix and consists of two
+> identical register copies, of which the APMU Type-C orientation mux
+> selects one.
+> 
+> Without a driver the SuperSpeed PHY stays unconfigured and blocks even
+> high-speed enumeration on this port.
+> 
+> The register init sequence and the rcal calibration are shared with the
+> combo driver through phy-k3-common.c. At probe, any orientation override
+> left by the firmware is cleared so the DIR pin of the CC controller
+> controls the mux; boards that drive the orientation in software get a
+> Type-C switch instead.
+> 
+> Based on the driver by Junzhong Pan <junzhong.pan@spacemit.com> from the
+> SpacemiT downstream tree.
+> 
+> Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
+> ---
+>  drivers/phy/spacemit/Kconfig       |  12 ++
+>  drivers/phy/spacemit/Makefile      |   1 +
+>  drivers/phy/spacemit/phy-k3-usb3.c | 287 +++++++++++++++++++++++++++++++++++++
+>  3 files changed, 300 insertions(+)
+> 
+> diff --git a/drivers/phy/spacemit/Kconfig b/drivers/phy/spacemit/Kconfig
+> index b5f36621b207..edc8ccdae0f7 100644
+> --- a/drivers/phy/spacemit/Kconfig
+> +++ b/drivers/phy/spacemit/Kconfig
+> @@ -42,3 +42,15 @@ config PHY_SPACEMIT_K3_COMBO_PHY
+>  	  driver takes care of enabling and clock setup and will be used
+>  	  by K3 dwc3 driver.
+>  	  If unsure, say N.
+> +
+> +config PHY_SPACEMIT_K3_USB3_PHY
+> +	tristate "SpacemiT K3 USB3 Port A PHY support"
+> +	depends on (ARCH_SPACEMIT || COMPILE_TEST) && OF
+> +	depends on TYPEC || !TYPEC
+> +	select PHY_SPACEMIT_K3_COMMON_OPS
+> +	default ARCH_SPACEMIT
+> +	help
+> +	  Enable this to support the dedicated USB 3.0 PHY of USB Port A
+> +	  (the dual-role port) in the SpacemiT K3 SoC. Ports B, C and D
+> +	  are served by the combo PHY driver instead.
+> +	  If unsure, say N.
+> diff --git a/drivers/phy/spacemit/Makefile b/drivers/phy/spacemit/Makefile
+> index f679c1851b4f..cba46a210514 100644
+> --- a/drivers/phy/spacemit/Makefile
+> +++ b/drivers/phy/spacemit/Makefile
+> @@ -3,3 +3,4 @@ obj-$(CONFIG_PHY_SPACEMIT_K1_PCIE)		+= phy-k1-pcie.o
+>  obj-$(CONFIG_PHY_SPACEMIT_K1_USB2)		+= phy-k1-usb2.o
+>  obj-$(CONFIG_PHY_SPACEMIT_K3_COMBO_PHY)		+= phy-k3-combo.o
+>  obj-$(CONFIG_PHY_SPACEMIT_K3_COMMON_OPS)	+= phy-k3-common.o
+> +obj-$(CONFIG_PHY_SPACEMIT_K3_USB3_PHY)		+= phy-k3-usb3.o
+> diff --git a/drivers/phy/spacemit/phy-k3-usb3.c b/drivers/phy/spacemit/phy-k3-usb3.c
+> new file mode 100644
+> index 000000000000..0331fc7eebfc
+> --- /dev/null
+> +++ b/drivers/phy/spacemit/phy-k3-usb3.c
+> @@ -0,0 +1,287 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * SpacemiT K3 USB3 Port A PHY driver
+> + *
+> + * Copyright (c) 2025 SpacemiT Technology Co. Ltd
+> + * Copyright (c) 2026 Iker Pedrosa <ipedrosa@redhat.com>
+> + *
+> + * The K3 SoC embeds a dedicated USB 3.0 PHY for USB Port A (the
+> + * dual-role port), separate from the PCIe/USB3 combo-matrix PHYs that
+> + * serve ports B, C and D (phy-k3-combo.c). The PHY consists of two
+> + * identical register copies; the APMU Type-C orientation mux selects
+> + * which copy drives the SuperSpeed lanes, either autonomously from
+> + * the DIR pin of the CC controller or by software through the Type-C
+> + * switch class.
+> + *
+> + * The register init sequence is shared with the combo driver through
+> + * phy-k3-common.c.
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/io.h>
+> +#include <linux/mfd/syscon.h>
+> +#include <linux/phy/phy.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +#include <linux/regmap.h>
+> +#include <linux/usb/typec_mux.h>
+> +
+> +#include "phy-k3-common.h"
+> +
+> +/* APMU: Type-C orientation mux (PMUA_TYPEC_CTRL) */
+> +#define PMUA_TYPEC_CTRL			0x110
+> +#define TYPEC_ORIENT_FLIP		BIT(2)
+> +#define TYPEC_ORIENT_OVRD_EN		BIT(3)
+> +#define TYPEC_ORIENT_OVRD		BIT(4)
+> +
+> +/* PHY registers not handled by phy-k3-common.c */
+> +#define PHY_OVERRIDE			0x18
+> +#define PHY_OVERRIDE_MPU_U3		BIT(17)
+> +#define PHY_OVERRIDE_CFG_MPU_U3		BIT(16)
+> +
+> +#define PHY_MODE_CFG			0x0c
+> +#define CFG_LFPS_RX_FILTER_EN		BIT(11)
+> +
+> +#define PHY_PU_SEL			0x40
+> +#define PHY_PU_CFG_STATUS		BIT(9)
+> +#define PHY_PU_OVRD_STATUS		BIT(10)
+> +
+> +#define PHY_CLK_CFG			0x08
+> +#define CFG_SW_INIT_DONE		BIT(11)
+> +
+> +#define K3_USB3_NUM_PHY			2
+> +
+> +struct k3_usb3_phy {
+> +	struct device *dev;
+> +	void __iomem *bases[K3_USB3_NUM_PHY];
+> +	struct regmap *apmu;
+> +	struct regmap *apb_spare;
+> +#if IS_ENABLED(CONFIG_TYPEC)
+> +	struct typec_switch_dev *sw;
+> +#endif
+> +};
+> +
+> +static int k3_usb3_phy_init(struct phy *phy)
+> +{
+> +	struct k3_usb3_phy *k3 = phy_get_drvdata(phy);
+> +	u32 val;
+> +	int i, ret;
+> +
+> +	for (i = 0; i < K3_USB3_NUM_PHY; i++) {
+> +		/* Power the PHY up: clear the power-down override */
+> +		val = readl(k3->bases[i] + PHY_OVERRIDE);
+> +		val = u32_replace_bits(val, 0, PHY_OVERRIDE_CFG_MPU_U3 | PHY_OVERRIDE_MPU_U3);
+> +		writel(val, k3->bases[i] + PHY_OVERRIDE);
+> +
+> +		ret = k3_usb3phy_init_port(k3->dev, k3->bases[i]);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int k3_usb3_phy_exit(struct phy *phy)
+> +{
+> +	struct k3_usb3_phy *k3 = phy_get_drvdata(phy);
+> +	u32 val;
+> +	int i;
+> +
+> +	for (i = 0; i < K3_USB3_NUM_PHY; i++) {
+> +		/*
+> +		 * Return the PHY to its unconfigured state: the PLL
+> +		 * will not re-lock until CFG_SW_INIT_DONE is set again.
+> +		 */
+> +		val = readl(k3->bases[i] + PHY_CLK_CFG);
+> +		val &= ~CFG_SW_INIT_DONE;
+> +		writel(val, k3->bases[i] + PHY_CLK_CFG);
+> +
+> +		/* Power the PHY down: force the override value */
+> +		val = readl(k3->bases[i] + PHY_OVERRIDE);
+> +		val &= ~PHY_OVERRIDE_CFG_MPU_U3;
+> +		val |= PHY_OVERRIDE_MPU_U3;
+> +		writel(val, k3->bases[i] + PHY_OVERRIDE);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int k3_usb3_phy_power_on(struct phy *phy)
+> +{
+> +	struct k3_usb3_phy *k3 = phy_get_drvdata(phy);
+> +	u32 val;
+> +	int i;
+> +
+> +	for (i = 0; i < K3_USB3_NUM_PHY; i++) {
+> +		/*
+> +		 * Enable the LFPS RX filter. It needs the SoC 24 MHz clock,
+> +		 * which is in the PM domain and gated off during system sleep,
+> +		 * hence the power_on/power_off pairing instead of doing it in
+> +		 * .init().
+> +		 */
+> +		val = readl(k3->bases[i] + PHY_MODE_CFG);
+> +		val |= CFG_LFPS_RX_FILTER_EN;
+> +		writel(val, k3->bases[i] + PHY_MODE_CFG);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int k3_usb3_phy_power_off(struct phy *phy)
+> +{
+> +	struct k3_usb3_phy *k3 = phy_get_drvdata(phy);
+> +	u32 val;
+> +	int i;
+> +
+> +	for (i = 0; i < K3_USB3_NUM_PHY; i++) {
+> +		/* Disable the LFPS RX filter */
+> +		val = readl(k3->bases[i] + PHY_MODE_CFG);
+> +		val &= ~CFG_LFPS_RX_FILTER_EN;
+> +		writel(val, k3->bases[i] + PHY_MODE_CFG);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct phy_ops k3_usb3_porta_phy_ops = {
+> +	.init		= k3_usb3_phy_init,
+> +	.exit		= k3_usb3_phy_exit,
+> +	.power_on	= k3_usb3_phy_power_on,
+> +	.power_off	= k3_usb3_phy_power_off,
+> +	.owner		= THIS_MODULE,
+> +};
+> +
+
+Shall we use k3_pcie_phy_ops in phy-k3-common.c?
+
+IIRC the type C phy and the normal phy share the same backend
+
+Regards,
+Inochi
+
+> +#if IS_ENABLED(CONFIG_TYPEC)
+> +static int k3_usb3_phy_switch_set(struct typec_switch_dev *sw,
+> +				  enum typec_orientation orientation)
+> +{
+> +	struct k3_usb3_phy *k3 = typec_switch_get_drvdata(sw);
+> +	u32 val = TYPEC_ORIENT_OVRD_EN;
+> +
+> +	if (orientation == TYPEC_ORIENTATION_REVERSE)
+> +		val |= TYPEC_ORIENT_OVRD;
+> +
+> +	return regmap_update_bits(k3->apmu, PMUA_TYPEC_CTRL,
+> +				  TYPEC_ORIENT_OVRD_EN | TYPEC_ORIENT_OVRD,
+> +				  val);
+> +}
+> +
+> +static void k3_usb3_typec_unregister(void *data)
+> +{
+> +	struct k3_usb3_phy *k3 = data;
+> +
+> +	typec_switch_unregister(k3->sw);
+> +}
+> +
+> +static int k3_usb3_typec_register(struct k3_usb3_phy *k3)
+> +{
+> +	struct typec_switch_desc sw_desc = {};
+> +	struct device *dev = k3->dev;
+> +
+> +	sw_desc.drvdata = k3;
+> +	sw_desc.name = dev_name(dev);
+> +	sw_desc.fwnode = dev_fwnode(dev);
+> +	sw_desc.set = k3_usb3_phy_switch_set;
+> +	k3->sw = typec_switch_register(dev, &sw_desc);
+> +	if (IS_ERR(k3->sw)) {
+> +		return dev_err_probe(dev, PTR_ERR(k3->sw),
+> +				     "failed to register typec switch\n");
+> +	}
+> +
+> +	return devm_add_action_or_reset(dev, k3_usb3_typec_unregister, k3);
+> +}
+> +#else
+> +static int k3_usb3_typec_register(struct k3_usb3_phy *k3)
+> +{
+> +	return dev_err_probe(k3->dev, -EINVAL,
+> +			     "orientation-switch requires CONFIG_TYPEC\n");
+> +}
+> +#endif
+> +
+> +static int k3_usb3_phy_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct k3_usb3_phy *k3;
+> +	struct phy_provider *provider;
+> +	struct phy *phy;
+> +	int i, ret;
+> +
+> +	k3 = devm_kzalloc(dev, sizeof(*k3), GFP_KERNEL);
+> +	if (!k3)
+> +		return -ENOMEM;
+> +	k3->dev = dev;
+> +
+> +	for (i = 0; i < K3_USB3_NUM_PHY; i++)
+> +		if (!platform_get_resource(pdev, IORESOURCE_MEM, i))
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "expected %d register regions\n",
+> +					     K3_USB3_NUM_PHY);
+> +
+> +	for (i = 0; i < K3_USB3_NUM_PHY; i++) {
+> +		k3->bases[i] = devm_platform_ioremap_resource(pdev, i);
+> +		if (IS_ERR(k3->bases[i]))
+> +			return dev_err_probe(dev, PTR_ERR(k3->bases[i]),
+> +					     "error mapping registers\n");
+> +	}
+> +
+> +	k3->apmu =
+> +		syscon_regmap_lookup_by_phandle(dev_of_node(dev), "spacemit,apmu");
+> +	if (IS_ERR(k3->apmu))
+> +		return dev_err_probe(dev, PTR_ERR(k3->apmu),
+> +				     "spacemit,apmu lookup failed");
+> +
+> +	k3->apb_spare = syscon_regmap_lookup_by_phandle(dev_of_node(dev),
+> +							"spacemit,apb-spare");
+> +	if (IS_ERR(k3->apb_spare))
+> +		return dev_err_probe(dev, PTR_ERR(k3->apb_spare),
+> +				     "spacemit,apb-spare lookup failed");
+> +
+> +	ret = k3_phy_calibrate(k3->apb_spare);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to calibrate phy\n");
+> +
+> +	/*
+> +	 * Clear any orientation override left by the firmware so the
+> +	 * DIR pin of the CC controller controls the mux.
+> +	 */
+> +	ret = regmap_update_bits(k3->apmu, PMUA_TYPEC_CTRL,
+> +				 TYPEC_ORIENT_FLIP | TYPEC_ORIENT_OVRD_EN |
+> +				 TYPEC_ORIENT_OVRD, 0);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to clear orientation override\n");
+> +
+> +	phy = devm_phy_create(dev, NULL, &k3_usb3_porta_phy_ops);
+> +	if (IS_ERR(phy))
+> +		return dev_err_probe(dev, PTR_ERR(phy),
+> +				     "failed to create phy\n");
+> +	phy_set_drvdata(phy, k3);
+> +
+> +	provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+> +	if (IS_ERR(provider))
+> +		return dev_err_probe(dev, PTR_ERR(provider),
+> +				     "error registering provider\n");
+> +
+> +	if (device_property_read_bool(dev, "orientation-switch"))
+> +		return k3_usb3_typec_register(k3);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id k3_usb3_phy_of_match[] = {
+> +	{ .compatible = "spacemit,k3-usb3-phy" },
+> +	{ },
+> +};
+> +MODULE_DEVICE_TABLE(of, k3_usb3_phy_of_match);
+> +
+> +static struct platform_driver k3_usb3_phy_driver = {
+> +	.probe = k3_usb3_phy_probe,
+> +	.driver = {
+> +		.name = "spacemit,k3-usb3-phy",
+> +		.of_match_table = k3_usb3_phy_of_match,
+> +	},
+> +};
+> +module_platform_driver(k3_usb3_phy_driver);
+> +
+> +MODULE_DESCRIPTION("SpacemiT K3 USB3 Port A PHY driver");
+> +MODULE_LICENSE("GPL");
+> 
+> -- 
+> 2.56.1
+> 
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
