@@ -2,82 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3492F606A6A4
-	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 14:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8F0606A31F
+	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 14:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sYhrIFCz;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PUGi5jit
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=msBA46IW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqxPTDa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:Cc:To:From:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ahKY5ProiSHKtrc3FhsP7NOLQTPqbrJ1WoNJSxiL9ts=; b=sYhrIFCzoP9+HS5dLc4VommfZe
-	5mS6PRfNiNR+LM5CB3egemC2Caj92twZkhPTUdyK93LDFwJhhICqp9mo0ZvTZu6z2/HURugjcSOxn
-	NaFpLVNuQrVOw5aPbd5KlMEnPqOO5r+TQ1khlbHdsog5WZecU/1f1wEh5rj+bdkU923q6Io57xtmA
-	yC7BZRqjX6Rgvob39rKTpncBOD96L/+RfKUocrSXou6kLbW8PSBErZOqu7bz6KmMaSjQA8uUgSHhG
-	23EQHQ4/jMXTnURiw4QxRBmtnxquNcIhGrb5jWEuhuq5i7polhxZ3mRZIUHVDchGhpBxympqeviB7
-	wVf0Cd0Q==;
+	bh=jxNsq4+1UhA2533YCcU1e5ZxPj/3e1JuDR7Oj5EPCK8=; b=msBA46IWFVHfQ1Wz9S/04OB+la
+	y2BFMMCTZL+2VxYpZSV1cgUfQcXWx81US2DYND05IqDVB4kzWlkjjKeZULDdYpRzRsHI3XPpjJOgU
+	QdLLE4u5M9XuQWGybyCeUNKiAhHSnbA4U1ND163o4Jk8eF2PvbnymT3hYTC6wcl1T1/h82eugJhFk
+	ue3mTFhhyjGKu2ESlkfp6CMgn+FHm9m4RdNux/ec5kYIF/IVCY8N5kEKpY/1FK52nNwkJjJPdON7J
+	0I1mng+8hykypDwnrjCzlmRXaSu/AY2+LkJEC5vnnNhEr+dxi1k3YQBRnDlLhDMR4XigEsJvcesaA
+	PghMLpMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBfL-00000002Rgz-3svr;
-	Mon, 28 Dec 2026 14:25:35 +0000
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
+	id 1xiBlC-00000002SJ5-0N1R;
+	Mon, 28 Dec 2026 14:31:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBfI-00000002Rfw-09on
+	id 1xiBlA-00000002SIz-2uKa
 	for linux-phy@lists.infradead.org;
-	Mon, 28 Dec 2026 14:25:34 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228142526euoutp019b2c580244f061249b86f2b91aa3a00c~1cQ0IJtMe1288012880euoutp01D
-	for <linux-phy@lists.infradead.org>; Mon, 28 Dec 2026 14:25:26 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228142526euoutp019b2c580244f061249b86f2b91aa3a00c~1cQ0IJtMe1288012880euoutp01D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798467927;
-	bh=Ino8TVhcW//OW+j6U/AlA3His4r3iPF8Dl5jv9tEnqQ=;
-	h=Date:Subject:From:To:Cc:In-Reply-To:References:From;
-	b=PUGi5jitlrTBIoC6ZDxTAwQh7rU9B81EAEFSoFXkE3kwxH8hxk/20VU9KkKV8xMgx
-	 U9rN3EF40QYYXJwNINpj5QPNWLI9jQsGbzxN6/kGT3wgpWkK9f3P4FutsRPb5ZrF/U
-	 tRXJc+GpYYCftl3RjSK4iaFygv34vBppZGkvJ0fY=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228142526eucas1p10fb3df376a60e7be393b2f1a92df9d77~1cQzv2Sqn2813128131eucas1p19;
-	Mon, 28 Dec 2026 14:25:26 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228142526eusmtip15090bbbdc75147a96a258b7c035dc69c~1cQzSWQgG1756517565eusmtip1H;
-	Mon, 28 Dec 2026 14:25:26 +0000 (GMT)
-Message-ID: <b6d0551f-8a85-44d2-b736-c5455ff7003f@samsung.com>
-Date: Mon, 28 Dec 2026 15:25:25 +0100
+	Mon, 28 Dec 2026 14:31:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2135B41FFA;
+	Mon, 28 Dec 2026 14:31:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE441F000DA;
+	Mon, 28 Dec 2026 14:31:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798468296;
+	bh=IQRwMmoUClPIavl+gryV17qdXVMD7LorIIX2B3DGR+Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KjqxPTDaCPC9JJGxiUvwi+LreAu1ztVr8hctn20Rpixe0lvbHWXZ7JL3J+qaKnykO
+	 FeQeUNyhMdbtGHfGpseoi8k9TgAnEgiJypr3xp4Fg2IIOaawvrYAx3jlFPt1/9SJWV
+	 xF7Yfnwp3bQbj0uUx71Tenn+QkyYPBy6J1vONoD9kHI1vhOBq200w6gPOy3RITvJoa
+	 qJveQf2s4NDYyEPDXewbcXFAzCNy7ViE6LcN8Li2x0u4PsWXM3QYZC8+R1URhDScKU
+	 4K0z2SwrZDx/hlvoVyoV5/J+cmPSXIjvJNvNYcycnO9tZfLc5ujOnDgkfg3m2gdI1P
+	 lZH7tu7oxm32g==
+Message-ID: <sashiko-outbox-290532@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
+To: "Iker Pedrosa" <ipedrosa@redhat.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel
- clock fixes
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-To: "Michiel W. Beijen" <mb@x14.nl>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
-	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Heiko
-	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
-	<hal.feng@starfivetech.com>, Owen O'Hehir <oo.hehir@gmail.com>,
-	linux-phy@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Content-Language: en-US
-In-Reply-To: <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
-X-CMS-MailID: 20261228142526eucas1p10fb3df376a60e7be393b2f1a92df9d77
-X-Msg-Generator: CA
-X-RootMTR: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
-X-EPHeader: CA
-X-CMS-RootMailID: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-	<CGME20261228070420eucas1p28e29007d89e84a820721b486fcea25ac@eucas1p2.samsung.com>
-	<20261228070406.3306097-1-mb@x14.nl>
-	<b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_062532_641051_FF4429FF 
-X-CRM114-Status: GOOD (  23.47  )
-X-Spam-Score: -5.7 (-----)
+Date: Mon, 28 Dec 2026 14:31:35 +0000
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,101 +64,63 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 12/28/26 14:19, Michal Wilczynski wrote:
-> 
-> 
-> On 12/28/26 08:04, Michiel W. Beijen wrote:
->> Hi Michal,
->>
->> I own a VisionFive 2 Lite board, tested your PHY v8 patch set and ran
->> into two things, here are patches:
->>
->> The first is a bug in the series. A pixel clock that runs the pre-PLL in
->> fractional mode makes my monitor drop the link every five seconds or so.
->> That includes 1920x1080@59.94 which you included. Integer rates such as
->> 148.5 and 241.5 MHz are fine. The StarFive vendor driver always sets bit
->> 7 of register 0x1a2, setting this fixes it for me. Unfortunately I don't
->> know what that bit really does, since bit 6 already keeps spread
->> spectrum disabled. Do you or Hal have documentation for it?
-> 
-> I can confirm v8 leaves bit 7 of 0x1a2 clear: reading the register back
-> at 1080p59.94 gives 0x40. My capture device doesn't drop the link either
-> way, which is probably why I never saw it. I'll fold your fix into v9 of
-> the PHY driver with:
-> 
->     Co-developed-by: Michiel W. Beijen <mb@x14.nl>
->     Signed-off-by: Michiel W. Beijen <mb@x14.nl>
-> 
-> if that's OK with you.
-> 
-> 
-> 
->>
->> The second lets the PHY compute the pre-PLL settings for rates that
->> aren't in the table, from 87.5 to 297 MHz. That brings back
->> 3440x1440@50 at 266.58 MHz, the resolution I need for my display, which
->> the monolithic driver could do.
-> 
-> I'd rather not go this way. The table only lists rates that are known to
-> work, and computing settings for everything in that range would let
-> through modes that nobody has verified on this PHY. If you need
-> 3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
-> table, tested on your monitor, once the PHY driver is merged.
-> 
-> I'll send v9 in early January. A Tested-by on your monitor would be very
-> welcome then.
-> 
->>
->> Feel free to squash either of them into your next version, whatever is
->> easiest for you.
->>
->> I wrote these with Claude Code support. It compared your PHY
->> code with the vendor driver, proposed both changes and wrote the
->> commit messages, and I tested every step on the board: first the
->> fallback, which failed to lock with the dividers of the fractional
->> table entries (24x VCO), then the 8x/16x dividers, then the flicker
->> fix after narrowing it down to fractional mode with the modes above.
->>
->> Thanks!
->> Michiel
->>
->> Michiel W. Beijen (2):
->>   phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
->>   phy: starfive: jh7110-inno-hdmi: Compute rates missing from the table
->>
->>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 105 +++++++++++++++++---
->>  1 file changed, 91 insertions(+), 14 deletions(-)
->>
-> 
-> Best regards,
-
-Hi Michiel,
-
-Following up on your question about bit 7: the RK3228H TRM documents
-this PHY (chapter 17, "HDMI PHY"):
-
-https://github.com/DeciHD/rockchip_docs/blob/main/rk3328_rk3228h/RK3228H_TRM.pdf
-
-The TRM says bit 7 only matters with spread spectrum enabled, but your
-results show it also matters with the fractional divider in use.
-
-
-
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGR0LWJpbmRpbmdzOiBw
+aHk6IGludmFsaWQgbWF4SXRlbXMgb24gcG9ydHMgbm9kZSBhbmQKICBpbmNvbXBsZXRlIGdyYXBo
+IHNjaGVtYQotIFtMb3ddIGR0LWJpbmRpbmdzOiBwaHk6IHJlZHVuZGFudCB3b3JkIGJpbmRpbmcg
+aW4gY29tbWl0IHN1YmplY3QKLSBbTG93XSBkdC1iaW5kaW5nczogcGh5OiByZWR1bmRhbnQgdW5j
+b25zdHJhaW5lZCBwaW5jdHJsLTAgYW5kCiAgcGluY3RybC1uYW1lcyBlbnRyaWVzCi0tCgpjb21t
+aXQgZjc0ZTY3NWJjMDFkMjdkODc3ZjViY2IxMGQ1N2JkNGE4NGRjZWM2MgpBdXRob3I6IElrZXIg
+UGVkcm9zYSA8aXBlZHJvc2FAcmVkaGF0LmNvbT4KCmR0LWJpbmRpbmdzOiBwaHk6IGFkZCBzcGFj
+ZW1pdCxrMy11c2IzLXBoeSBiaW5kaW5nCgpUaGlzIGNvbW1pdCBhZGRzIHRoZSBkZXZpY2V0cmVl
+IGJpbmRpbmcgc2NoZW1hIGZvciB0aGUgU3BhY2VtaVQgSzMgVVNCIDMuMApQb3J0IEEgUEhZLCBk
+b2N1bWVudGluZyBpdHMgZHVhbCByZWdpc3RlciByZWdpb25zLCBBUEIgU1BBUkUgYW5kIEFQTVUg
+c3lzY29uCnBoYW5kbGVzLCBhbmQgb3B0aW9uYWwgVHlwZS1DIG9yaWVudGF0aW9uIHN3aXRjaCBn
+cmFwaC4KCj4gZHQtYmluZGluZ3M6IHBoeTogYWRkIHNwYWNlbWl0LGszLXVzYjMtcGh5IGJpbmRp
+bmcKCltTZXZlcml0eTogTG93XQpUaGUgZHQtYmluZGluZ3M6IHByZWZpeCBhbHJlYWR5IGluZGlj
+YXRlcyB0aGF0IHRoaXMgcGF0Y2ggYWRkcyBhIGJpbmRpbmcsIHNvCnRoZSB0cmFpbGluZyB3b3Jk
+ICJiaW5kaW5nIiBpbiB0aGUgc3ViamVjdCBpcyByZWR1bmRhbnQgYW5kIGNhbiBiZSBkcm9wcGVk
+LgoKPiBkaWZmIC0tZ2l0IGEvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3BoeS9z
+cGFjZW1pdCxrMy11c2IzLXBoeS55YW1sIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRp
+bmdzL3BoeS9zcGFjZW1pdCxrMy11c2IzLXBoeS55YW1sCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQK
+PiBpbmRleCAwMDAwMDAwMDAwMDAwLi4xM2ZlN2M5NWJmNzBlCj4gLS0tIC9kZXYvbnVsbAo+ICsr
+KyBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9waHkvc3BhY2VtaXQsazMtdXNi
+My1waHkueWFtbAoKWyAuLi4gXQoKPiArICBwb3J0czoKPiArICAgICRyZWY6IC9zY2hlbWFzL2dy
+YXBoLnlhbWwjL3Byb3BlcnRpZXMvcG9ydHMKPiArICAgIG1heEl0ZW1zOiAxCj4gKyAgICBwcm9w
+ZXJ0aWVzOgo+ICsgICAgICBwb3J0QDA6Cj4gKyAgICAgICAgJHJlZjogL3NjaGVtYXMvZ3JhcGgu
+eWFtbCMvcHJvcGVydGllcy9wb3J0Cj4gKyAgICAgICAgZGVzY3JpcHRpb246IE91dHB1dCBlbmRw
+b2ludCB0byB0aGUgVVNCIFR5cGUtQyBjb25uZWN0b3IKCltTZXZlcml0eTogTWVkaXVtXQpEb2Vz
+IG1heEl0ZW1zOiAxIG9uIHBvcnRzIGZhaWwgZHRfYmluZGluZ19jaGVjaz8KCnBvcnRzIHJlZmVy
+ZW5jZXMgL3NjaGVtYXMvZ3JhcGgueWFtbCMvcHJvcGVydGllcy9wb3J0cywgd2hpY2ggaXMgYW4g
+b2JqZWN0CnNjaGVtYSByYXRoZXIgdGhhbiBhbiBhcnJheS4gIGR0c2NoZW1hIG1ldGEtc2NoZW1h
+IHZhbGlkYXRpb24gcmVqZWN0cwptYXhJdGVtcyBvbiBub2RlIHNjaGVtYXMsIGFuZCBpdCBkb2Vz
+IG5vdCBsaW1pdCB0aGUgbnVtYmVyIG9mIGNoaWxkIHBvcnQKbm9kZXMuCgpwb3J0cyBhbHNvIG9t
+aXRzIHJlcXVpcmVkOiBbcG9ydEAwXSBhbmQgYWRkaXRpb25hbFByb3BlcnRpZXMgb3IKdW5ldmFs
+dWF0ZWRQcm9wZXJ0aWVzLCBzbyBhbiBlbXB0eSBwb3J0cyBub2RlIG9yIGV4dHJhIHBvcnRATiBj
+aGlsZHJlbiBzdGlsbApwYXNzIHZhbGlkYXRpb24gd2hlbiBvcmllbnRhdGlvbi1zd2l0Y2ggaXMg
+c2V0LgoKU2luY2UgdGhpcyBQSFkgb25seSBoYXMgYSBzaW5nbGUgb3V0cHV0IGVuZHBvaW50IHRv
+IHRoZSBUeXBlLUMgY29ubmVjdG9yLApyZXBsYWNpbmcgcG9ydHMgd2l0aCBhIGRpcmVjdCBwb3J0
+IHByb3BlcnR5IChhbmQgdXBkYXRpbmcgYWxsT2YgYW5kIHRoZQpzZWNvbmQgZXhhbXBsZSkgYXZv
+aWRzIHRoZSB3cmFwcGVyOyBvdGhlcndpc2UsIGRyb3AgbWF4SXRlbXMgYW5kIGNvbnN0cmFpbgpy
+ZXF1aXJlZCBhbmQgY2hpbGQgcHJvcGVydGllcy4KCj4gKwo+ICsgIHBpbmN0cmwtMDogdHJ1ZQo+
+ICsKPiArICBwaW5jdHJsLW5hbWVzOiB0cnVlCgpbU2V2ZXJpdHk6IExvd10KQXJlIHBpbmN0cmwt
+MDogdHJ1ZSBhbmQgcGluY3RybC1uYW1lczogdHJ1ZSBuZWVkZWQgaGVyZT8KCmR0LXNjaGVtYSBh
+dXRvbWF0aWNhbGx5IGFsbG93cyBjb21tb24gcGluY3RybC0qIGNvbnN1bWVyIHByb3BlcnRpZXMg
+ZXZlbiB3aGVuCmFkZGl0aW9uYWxQcm9wZXJ0aWVzOiBmYWxzZSBpcyBzZXQsIHNvIHRoZXkgb25s
+eSBuZWVkIHRvIGJlIGxpc3RlZCB3aGVuIHRoZQpiaW5kaW5nIGFkZHMgc3BlY2lmaWMgY29uc3Ry
+YWludHMgc3VjaCBhcyByZXF1aXJlZCBwaW5jdHJsIHN0YXRlIG5hbWVzLgoKLS0gClNhc2hpa28g
+QUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyOC11c2Iz
+LXBoeS1kcml2ZXItdjEtMC1hZmVkZjlkNjMyZGFAcmVkaGF0LmNvbT9wYXJ0PTEKCi0tIApsaW51
+eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8v
+bGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LXBoeQo=
