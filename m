@@ -2,59 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D65B606A31F
-	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 17:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20FA606A335
+	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 19:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RqoJyuZq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQlu52fP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ajsDqUBD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=x14.nl header.i=@x14.nl header.a=rsa-sha256 header.s=zerosum header.b=GldUsqoY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Jt1cWZOftztSeZDKNc0qmhBC1t0dv/6btxcZo9kWi7s=; b=RqoJyuZqZ42pbJIg7xrwvIWqkY
-	EiKJmWwuZohFkxNMstseo4M9fyv/nXOPPu9Hlo2B7Boz8MiQ5vjTCyL1v+2AqGRmC69pbfbcEP5tC
-	LYvuHgyfkJld83Zi67QGHziJNPwyg8mCCg+ewkVdtyoVNJkSDXOlZJQjIjmw0RWCPBlWqhNd6Tcw/
-	lc1XOzfdWUaHENbPaJHBSUns+iI8IPeO+frC3N/gP179Zm3SNOhnPgQ9/ENnvKhgb0PfB2B+Zq9eg
-	8F4OvtEfAlQTWZ3xtqpBnG/N4MraCun8Bh9bd1pPiPJyGLRo1GQoAK2TEGHMwmPxFF7VEW93MdYDQ
-	bAebcK1A==;
+	bh=uAkxIksYVdFHowOhYwuTBYCte4KTd7wckwoOOETiWyE=; b=ajsDqUBDL11jSDrWmi2jLlcG1M
+	UZuhGkEiE1xgMpmmxBLpcJfW8mMSDw1CwljPPhFN77KkNrrXJrfjKX1IKtFs9ErLhxKSt6/C52zdq
+	XZLobbL02N6lADGaQCVtGfaKrPJ1FH9ydrfE7DsdjFiElqf5FDiNdXx0eq6h+MMGN0P5nBBI+hbi5
+	GJkq/I5yvpRQA+BejwgOQle3WkSiP1Xp7WEPpKtxIAdMuzePJmfeAaPzPIlb9Oikvln/Intu4WLDH
+	FBk53PVcnRCLbPSVzHv14vZIFQ4Ys5DjawNjnQ73lxo+ll60NoZJfBgI3W8YKogoX+tq8mV8TQtIq
+	NYCShefQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEr8-00000002gUZ-12jm;
-	Mon, 28 Dec 2026 17:49:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiGRJ-00000002mBW-2tJT;
+	Mon, 28 Dec 2026 19:31:25 +0000
+Received: from zerosum.x14.nl ([5.75.143.220])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEr4-00000002gU8-2Vfx;
-	Mon, 28 Dec 2026 17:49:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AFDE843927;
-	Mon, 28 Dec 2026 17:49:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328FE1F000DC;
-	Mon, 28 Dec 2026 17:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798480193;
-	bh=+3I6Ja4xCHEBWlg1BiiqT3x8pYLJuWNARMHhx6vHD8c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MQlu52fPZ4A2c0qNV+JbjPbLtl6Tcy1PYMLxCbQBk6zndjoqrxF79jE0oP4NyECXf
-	 Zi1BCgzNL2dJgkwX2XCkInCdsTuS9VsqT4Ul6iXN+M/ZEJNBu1697+bSOXq1xusKDL
-	 087xk8hnlR5cENzz59tKi+eGOdu349c6YX87yxS9fb8lSnzGWq5o4h21P5IPnYpaxG
-	 mcvOfAHdsPQAsxxBb1VxuOy790z0lHPuQXSPtGpHvp3Gliqh671TCSocfZTMdBEM6h
-	 BsfKZ8vCUlZyBkexSTvM7hHviMwTjRxedemLxH4wpNMpC/+8w0puKVSoCoUSaWYV9/
-	 mvqHRb05RipCQ==
-Message-ID: <sashiko-outbox-290692@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/11] drm/meson: dw-hdmi: Use the generic PHY
- framework for the HDMI TX PHY
-To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-8-69cab331c28c@aliel.fr>
-References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-8-69cab331c28c@aliel.fr>
+	id 1xiGRF-00000002m91-3vfV;
+	Mon, 28 Dec 2026 19:31:24 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=x14.nl; s=zerosum;
+	t=1798486278; bh=xVqZe6FqX0zUSZnT9+W1/A2cawGdJfRULRS923FOvPY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=GldUsqoYum/Rg+FJKkPsm+hC1+cvTFpa1Cyoq1YK51M4e3Y9e+BGLRpkYcHPv7Oz4
+	 QF/JSH+JmckkbGLEgbt4cnEhJorclqMnpku+PZR1PHUbJbgw9yq95PJgvrNM2kdFgw
+	 DT7dc9RxURLsBfW1GkxFxtJvhUSOGW5yg1F3Q3OWn35s+oKDLRmtqtxQweNrDCqnhu
+	 egAsHR6eyneYCBjfHoU3h39VQr8bPB2Q3FGOwo5o9mTuSmm+58c577LslheAHSogj4
+	 QAkFTehwSRr0ybq6w8vaPinBTnXPrA9oD0kIxko3Da/olMyQA6xBbWPZhABcztUAdz
+	 dXE+SE1HzLkAQ==
+Received: by zerosum.x14.nl (Postfix, from userid 0)
+	id 3DFE4DD93B; Mon, 28 Dec 2026 19:31:18 +0000 (UTC)
+From: "Michiel W. Beijen" <mb@x14.nl>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: "Michiel W. Beijen" <mb@x14.nl>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Emil Renner Berthing <kernel@esmil.dk>,
+	Hal Feng <hal.feng@starfivetech.com>,
+	Owen O'Hehir <oo.hehir@gmail.com>,
+	linux-phy@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel clock fixes
+Date: Mon, 28 Dec 2026 20:31:12 +0100
+Message-ID: <20261228193112.13258-1-mb@x14.nl>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <b6d0551f-8a85-44d2-b736-c5455ff7003f@samsung.com>
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>  <20261228070406.3306097-1-mb@x14.nl>  <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>  <b6d0551f-8a85-44d2-b736-c5455ff7003f@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:49:52 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_113122_459000_4A394F0F 
+X-CRM114-Status: GOOD (  10.10  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,37 +73,66 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gZHJtL21lc29uOiBjb21taXQg
-bWVzc2FnZSBjbGFpbXMgbmFtZWQgaGRtaSBQSFkgbG9va3VwIGluc3RlYWQKICBvZiB1bm5hbWVk
-Ci0tCgpjb21taXQgOGQwODcyODI1YjRjMmRjMmMwOWUyZDYwZTFhMmE2MTQyZGRjZDViNApBdXRo
-b3I6IFJvbmFsZCBDbGF2ZWF1IDxsaW51eC1rZXJuZWwtZGV2QGFsaWVsLmZyPgoKZHJtL21lc29u
-OiBkdy1oZG1pOiBVc2UgdGhlIGdlbmVyaWMgUEhZIGZyYW1ld29yayBmb3IgdGhlIEhETUkgVFgg
-UEhZCgpUaGlzIGNvbW1pdCBjb252ZXJ0cyBtZXNvbl9kd19oZG1pIHRvIHVzZSB0aGUgZ2VuZXJp
-YyBQSFkgZnJhbWV3b3JrIGZvciB0aGUKSERNSSBUWCBQSFksIHdpdGggYSBsZWdhY3kgZmFsbGJh
-Y2sgd2hlbiB0aGUgZGV2aWNlIHRyZWUgb21pdHMgInBoeXMiLCBhbmQKYWRqdXN0cyBzdXNwZW5k
-L3Jlc3VtZSBvcmRlcmluZyBmb3IgdGhlIFBIWSBsaWZlY3ljbGUuCgo+IFRoZSAiaGRtaSIgUEhZ
-IGlzIGxvb2tlZCB1cCB0aHJvdWdoIHRoZSAicGh5cyIgcHJvcGVydHkgb2YgdGhlIEhETUkgVFgK
-PiBub2RlLgoKW1NldmVyaXR5OiBMb3ddCklzIHRoZSAiaGRtaSIgd29yZGluZyBoZXJlIGFjY3Vy
-YXRlPyAgUXVvdGluZyAiaGRtaSIgc3VnZ2VzdHMgYSBuYW1lZApwaHktbmFtZXMgbG9va3VwLCB3
-aGVyZWFzIG1lc29uX2R3X2hkbWlfYmluZCgpIHBhc3NlcyBOVUxMIHRvCmRldm1fcGh5X29wdGlv
-bmFsX2dldCgpIGFuZCB0aGUgRFQgYmluZGluZyBkZWZpbmVzIGEgc2luZ2xlIHVubmFtZWQKcGh5
-cyBlbnRyeSB3aXRoIG5vIHBoeS1uYW1lcyBwcm9wZXJ0eS4KCkRyb3BwaW5nIHRoZSBxdW90ZXMg
-YXJvdW5kIGhkbWksIG9yIGNsYXJpZnlpbmcgdGhhdCBhbiB1bm5hbWVkIFBIWSBpcwpsb29rZWQg
-dXAgdmlhIHBoeXMsIHdvdWxkIG1hdGNoIHRoZSBjb2RlIGFuZCBiaW5kaW5nLgoKLS0gClNhc2hp
-a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyOC1t
-ZXNvbi1kcm0tY3JlYXRlLWhkbWl0eC1waHktdjctMC02OWNhYjMzMWMyOGNAYWxpZWwuZnI/cGFy
-dD04CgotLSAKbGludXgtcGh5IG1haWxpbmcgbGlzdApsaW51eC1waHlAbGlzdHMuaW5mcmFkZWFk
-Lm9yZwpodHRwczovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1w
-aHkK
+On 12/28/26 15:25, Michal Wilczynski wrote:
+> On 12/28/26 14:19, Michal Wilczynski wrote:
+>> I'll fold your fix into v9 of the PHY driver with:
+>>
+>>     Co-developed-by: Michiel W. Beijen <mb@x14.nl>
+>>     Signed-off-by: Michiel W. Beijen <mb@x14.nl>
+>>
+>> if that's OK with you.
+
+Yes, that's fine with me, thanks!
+
+>> I'd rather not go this way. The table only lists rates that are known to
+>> work, and computing settings for everything in that range would let
+>> through modes that nobody has verified on this PHY. If you need
+>> 3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
+>> table, tested on your monitor, once the PHY driver is merged.
+
+Fair enough. Would you take a single 266.58 MHz entry in v9 instead?
+3440x1440@50 (CVT reduced blanking) is stable on my monitor with these
+values:
+
+    { 266580000, 266580000, 1, 88, 0, 1, 1, 1, 0, 2, 2, 0, 0xdc28f6 },
+
+If you'd rather keep v9 as it is, I'll send it as a patch after the
+merge.
+
+>> I'll send v9 in early January. A Tested-by on your monitor would be
+>> very welcome then.
+
+Will do.
+
+> Following up on your question about bit 7: the RK3228H TRM documents
+> this PHY (chapter 17, "HDMI PHY"):
+>
+> https://github.com/DeciHD/rockchip_docs/blob/main/rk3328_rk3228h/RK3228H_TRM.pdf
+>
+> The TRM says bit 7 only matters with spread spectrum enabled, but your
+> results show it also matters with the fractional divider in use.
+
+Thanks for digging that up! The same register table shows bit 7 resets
+to 1, down spread. The common helper writes 0xa2 as a whole and clears
+it, so the fix restores the hardware default. 
+
+Maybe that's worth a line in the commit message?
+
+--
+Michiel
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
