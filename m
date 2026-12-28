@@ -2,68 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52613606A693
-	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 12:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53851606A31F
+	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 13:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJzolovc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGubOYU1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kn+H77Q8;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:From:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WsCUg/eSvsBZmzSEFTfDN3uqgbAK09OK/SKsx919A1g=; b=yJzolovcaGfopdTUnn8TrF02eu
-	Vgef6eIX53pnYkqFbXzKeViSY5y87JNJE20NU04PAunBItT1HLdr/MpcF8eDHozfD3i0wtXgA8cgm
-	dkwHktSaGzLw9iHbUCiYDKe4EjFSogbm4TI6TkG3DHbBmtzu/uzvPaFVsd7mN/igqKm06FsXYPoBV
-	VGeGD7D8ZDrLCzj0/5rmVDEOY4XLuAaUOh+HvYcFDz8eALP9ZqG217Z5uiZLZ7n01BKnzm8rAFR6x
-	XAP0a/wNjMxi2uI3SDHrVL7Qc0bdHf8NdhBoJlPOIh+YOGuSHHQUOdylk9+V/nGyCoDC7d/G4ePVa
-	o4u29cBg==;
+	bh=K4pY90PkigYiA9fGUMRh0qQmzJS6P5gE1uKIRnRCwUw=; b=kn+H77Q8sQFbmkwFnzC05qMwAV
+	vWEOt9D5VvtBWGnrP/Yz0wZ88U0s7+nJA/zyPwLO8syXFaUX1HAd7cw3b7GPGKtRvMF+m1r++RKvF
+	SvypJ78ijdX0lxI0GtL+IV8wWIH8u1ZxH7TYFiQl3kRvkWbC7+PDpbAWPOTg+Prh4AJe1wtngNS47
+	aD2jGN+YVrtKn0YK+BIgBGjl2f7Zmq1eDiSHHZY4OOTvAsYVZ8dKHGJjVHyXFCOZL0y8bfvbw3NNj
+	5r2Bfp6Wvx0FrcpCLf2KOskftEHKgbwIzGKBbShQV2YJmVGudyQcMi2zOFnZSpbum5ojS/jtTQAbk
+	g8ym2EoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAHE-00000002G59-0HU6;
-	Mon, 28 Dec 2026 12:56:36 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xiAdm-00000002LOo-3szZ;
+	Mon, 28 Dec 2026 13:19:54 +0000
+Received: from mailout1.w1.samsung.com ([210.118.77.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAHC-00000002G4i-27vL;
-	Mon, 28 Dec 2026 12:56:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0EBBA410DD;
-	Mon, 28 Dec 2026 12:56:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31161F000DA;
-	Mon, 28 Dec 2026 12:56:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462593;
-	bh=/NBLCqrkdvv7M2wL1skiYYsMKHjYRlhnGlsO8pHDi0Q=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=lGubOYU1pVCD23GH2ek+OWjGZusGvja4xCTxbhcwDFK9HIDwUK/GMA1EhQxdzcgSg
-	 A7+RfGrkzrAgFwDx9T+fD2n8yoA6smnTU1xuqRSj2Fn0Ozg6gZNL+sWAVg0ccn17rS
-	 yO2YpV4FU7yOSOAwjTfRwu/eINTT6BO3YzXnpHFi7YF5psZEDwcKjIduguRp/kEZL7
-	 Ikt3RU/A5Yp5A5gHldz2odABS80NSMyB5ZrpIE7QUI0ifUiYCXXveJbSCax5+p2bCj
-	 OSx8VHM+cEutUuVs2KGJ6Y8jgKk0qCCS0RyKnTvkkduJ/tTMyjbQB1BZvVCFbu61qa
-	 S5jHa7Jprag3A==
+	id 1xiAdj-00000002LO4-2PPz
+	for linux-phy@lists.infradead.org;
+	Mon, 28 Dec 2026 13:19:53 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228131947euoutp0126d0acf97eba9d50630d85f48dcb7308~1bXfehy6J0901209012euoutp01L
+	for <linux-phy@lists.infradead.org>; Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228131947euoutp0126d0acf97eba9d50630d85f48dcb7308~1bXfehy6J0901209012euoutp01L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798463987;
+	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=eHeXnIv+/1bWDjWuDePdNEDReTriu23PLi2AzHlU/6PLYKloWyiec73eYySJTvoq9
+	 i8Fq7Hsxm5KToOeXuQ21X6shTehQH2ZlY23jUsjqQ9qWW8aDBQI2K8bSbK4C7lpJNT
+	 hZDFraA0NSZuOndCdzgOpASBKax1ulUZcY1YyJZM=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d~1bXe5mnxB0771307713eucas1p2m;
+	Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228131946eusmtip13d71d92f93247da687d355d20d5d7d83~1bXeY_jIz0933809338eusmtip1C;
+	Mon, 28 Dec 2026 13:19:46 +0000 (GMT)
+Message-ID: <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
+Date: Mon, 28 Dec 2026 14:19:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
- Meson CVBS DAC
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Cheng Li <cheng.li@amlogic.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- khilman@baylibre.com, jbrunet@baylibre.com, 
- martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com, 
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
- <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
-Date: Mon, 28 Dec 2026 13:56:30 +0100
-Message-Id: <179846259035.103090.4654263661909754400.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel
+ clock fixes
+To: "Michiel W. Beijen" <mb@x14.nl>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Heiko
+	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
+	<hal.feng@starfivetech.com>, Owen O'Hehir <oo.hehir@gmail.com>,
+	linux-phy@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261228070406.3306097-1-mb@x14.nl>
+X-CMS-MailID: 20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d
+X-Msg-Generator: CA
+X-RootMTR: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
+X-EPHeader: CA
+X-CMS-RootMailID: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+	<CGME20261228070420eucas1p28e29007d89e84a820721b486fcea25ac@eucas1p2.samsung.com>
+	<20261228070406.3306097-1-mb@x14.nl>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_051952_279126_FFDFCAAA 
+X-CRM114-Status: GOOD (  19.91  )
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,75 +89,82 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-28 05:11 +0000, Cheng Li wrote:
-> +examples:
-> +  - |
-> +    video-dac@2f4 {
-> +      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
-> +      reg = <0x2f4 0x8>;
-> +
-> +      #phy-cells = <0>;
-> +
-> +      nvmem-cells = <&cvbs_trimming>;
-> +      nvmem-cell-names = "cvbs_trimming";
-> +    };
-> +  - |
-
-One example is enough,
-
-> +    video-dac@2ec {
-> +      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
-> +      reg = <0x2ec 0x8>;
-> +
-> +      #phy-cells = <0>;
-> +    };
-> +  - |
-> +    video-dac@82c0 {
-> +      compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
-> +      reg = <0x82c0 0x8>;
-> +
-> +      #phy-cells = <0>;
-> +    };
-> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-> index f3a85c67ce8a8..0285ac1dad891 100644
-> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-> @@ -24,9 +24,18 @@ properties:
->    reg:
->      maxItems: 1
->  
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-> +
->    clock-controller:
->      type: object
->  
-> +  video-dac:
 
 
-You never bothered to test your code... So this is waste of our time.
+On 12/28/26 08:04, Michiel W. Beijen wrote:
+> Hi Michal,
+> 
+> I own a VisionFive 2 Lite board, tested your PHY v8 patch set and ran
+> into two things, here are patches:
+> 
+> The first is a bug in the series. A pixel clock that runs the pre-PLL in
+> fractional mode makes my monitor drop the link every five seconds or so.
+> That includes 1920x1080@59.94 which you included. Integer rates such as
+> 148.5 and 241.5 MHz are fine. The StarFive vendor driver always sets bit
+> 7 of register 0x1a2, setting this fixes it for me. Unfortunately I don't
+> know what that bit really does, since bit 6 already keeps spread
+> spectrum disabled. Do you or Hal have documentation for it?
 
-> +    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
-> +
->    power-controller:
->      $ref: /schemas/power/amlogic,meson-ee-pwrc.yaml
->  
+I can confirm v8 leaves bit 7 of 0x1a2 clear: reading the register back
+at 1080p59.94 gives 0x40. My capture device doesn't drop the link either
+way, which is probably why I never saw it. I'll fold your fix into v9 of
+the PHY driver with:
+
+    Co-developed-by: Michiel W. Beijen <mb@x14.nl>
+    Signed-off-by: Michiel W. Beijen <mb@x14.nl>
+
+if that's OK with you.
+
+
+
+> 
+> The second lets the PHY compute the pre-PLL settings for rates that
+> aren't in the table, from 87.5 to 297 MHz. That brings back
+> 3440x1440@50 at 266.58 MHz, the resolution I need for my display, which
+> the monolithic driver could do.
+
+I'd rather not go this way. The table only lists rates that are known to
+work, and computing settings for everything in that range would let
+through modes that nobody has verified on this PHY. If you need
+3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
+table, tested on your monitor, once the PHY driver is merged.
+
+I'll send v9 in early January. A Tested-by on your monitor would be very
+welcome then.
+
+> 
+> Feel free to squash either of them into your next version, whatever is
+> easiest for you.
+> 
+> I wrote these with Claude Code support. It compared your PHY
+> code with the vendor driver, proposed both changes and wrote the
+> commit messages, and I tested every step on the board: first the
+> fallback, which failed to lock with the dividers of the fractional
+> table entries (24x VCO), then the 8x/16x dividers, then the flicker
+> fix after narrowing it down to fractional mode with the modes above.
+> 
+> Thanks!
+> Michiel
+> 
+> Michiel W. Beijen (2):
+>   phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
+>   phy: starfive: jh7110-inno-hdmi: Compute rates missing from the table
+> 
+>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 105 +++++++++++++++++---
+>  1 file changed, 91 insertions(+), 14 deletions(-)
 > 
 
-Missing update to the example.
-
+Best regards,
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Michal Wilczynski <m.wilczynski@samsung.com>
 
 -- 
 linux-phy mailing list
