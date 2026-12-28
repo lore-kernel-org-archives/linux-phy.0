@@ -2,59 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAA8606A685
-	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 14:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A3B606A686
+	for <linux-phy@archiver.kernel.org>; Mon, 28 Dec 2026 14:37:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yan3zz2F;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWRwlrCo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qudeboup;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrG0i8Mk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CqB9KI0Fd/P6rgWAMXWwTJ9BaZhz3+3jxrH5SUkISh4=; b=yan3zz2FsnU8hdr1c18A1poS0d
-	b1aw0oadm+yDV3hQdKcuS5R2kmY65koY1oufk/vBZyYS6xaiTesWuOeBRsIycApdejj9YUYsPFVAn
-	7yB7olCbRnianvoLTsQC3S2avG6mqiV89TYU5MQIZwPD/PwfmGZeb1VmuAK08bBnmeegCEB7uNh6d
-	5GzTd5U55nKfPLvoFxKO8NW+ox5qy9x0PWLSzf0Z42JYVXePcQxkJj/VX9PxQVOhPcYbmmYCLfWCU
-	MRTkCPHcbK3kvror/YBtKZhuIRAdZIsKQAnQgu3xumZQ4gbyAQIXlqhWcG8D5P2br6H6KZtsQBPKE
-	Oe90M/og==;
+	bh=N8kinP9rk/4gNhMpd8v9A4PmdCBr1j+Py1SiVk3DFGA=; b=Qudeboup6MxrWc3vLrK8EAghKv
+	40BuYy6WwMPXE51XYx8KHdPct0jNnYKOYViV89OfG3MY6+Ek0Zvd01A7Za29mKRrJ1cx4bAPchHkj
+	rzWlTlwlEiXnsGLDTtbOZHbz8eGhhtEgP+/YKOgns9sTJ11rqGBCcZdH4IvMmMjpMdDI9vhGocwjm
+	yS59sCMKUtz/fYfv+SAINO2yQbddZjCF1bndjmJvHWFtmKgS2sO2K8WGiZp2/56ZvdZ7lMUx/8q4d
+	C3JWjqalj0SXRKysoaY3YNS6udCaaqBS6qz3sS6b7nA0kzFxEiSAYYT2SSPIyNfno+Gskpl2Qthsc
+	0PVD31qA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBmd-00000002SQy-11z2;
-	Mon, 28 Dec 2026 14:33:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xiBr3-00000002Sos-0Jqp;
+	Mon, 28 Dec 2026 14:37:41 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBmb-00000002SQj-2Iip
+	id 1xiBr1-00000002Soa-2QQX
 	for linux-phy@lists.infradead.org;
-	Mon, 28 Dec 2026 14:33:05 +0000
+	Mon, 28 Dec 2026 14:37:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9D74F60176;
-	Mon, 28 Dec 2026 14:33:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23921F000DA;
-	Mon, 28 Dec 2026 14:33:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DA12241790;
+	Mon, 28 Dec 2026 14:37:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E72C1F000D9;
+	Mon, 28 Dec 2026 14:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798468384;
-	bh=HzbLfB7X9ACyuCPiNLSCHbrBR5hydM9cUpIrRPqZDQ8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gWRwlrCohCQGxY6Fza/z4jIjhh1bG4gTOZIKDFpq0loAgDmPU0UC3ccPSpVC2jeup
-	 hSN9zlEX3GyCWWT9qvPRChi4J8IvFQivqYb0r26CHTskl7NdfdzfjnGNQouWUhCI8P
-	 YD/+YilFHZ0xDABxqzwwRZ7SbU+uLbVrv0UqXGW4e5j/nAdt1zC7gPYkReUwRs+ZwY
-	 9bIWeAh6rQV6z2HKlTZLbIXlbTTt2plkrM2Pv2QLX7LT/uP6cFgMGcq2cPT42ht+b2
-	 wAJoKqsjbvIxzYrqzg1gxQreCm7f2Yq/7Jz9RfmdY34NZk+rz5RtEuBHuyG0nEIk7j
-	 pB1ct39/ptkhQ==
-Message-ID: <sashiko-outbox-290534@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] phy: spacemit: add K3 USB3 Port A PHY driver
-To: "Iker Pedrosa" <ipedrosa@redhat.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261228-usb3-phy-driver-v1-3-afedf9d632da@redhat.com>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-3-afedf9d632da@redhat.com>
+	s=k20260515; t=1798468658;
+	bh=wgr7SHDp+4byBF79PCwfRlBGdJvu1DlRKfU6fqUGRxs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PrG0i8Mkr3NBVVpFKFTc6Oa5XoJmWUPSg8oYsLlh4Y1190UpmdGC/VDNEuWvyT/03
+	 gtfsrVOUR0SFYsHlEtDSakBkcLC2ii41ZKdXNJunHfVXb+27JIw/FRCE1DVyxCNXKT
+	 JBsmFfTMmBsu4eOCLfftgvrTGSG0Bd51qgnZSoobwHfL4Q6EzeYP0ZmspPDuPO9s1X
+	 TIXWjRdPXDAZOvc2Wvd3F354JVwRf+3H7JXd9s91QYZElgcNv61TttDzJrtd/cP+5I
+	 r+BLO6AL3N/5164kDjn3eLeG2Qkst+QQg5ubFGVUEjAIRGvJmRn2dgnGpFFZIPSYwF
+	 taL9iwAswfLxw==
+Date: Mon, 28 Dec 2026 08:37:37 -0600
+From: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/9] dt-bindings: display/msm: hdmi: Add Eliza HDMI TX
+Message-ID: <20261228143737.GA3947611-robh@kernel.org>
+References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
+ <20261221-drm-msm-hdmi-eliza-v3-1-cc003c7f5175@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:33:03 +0000
+Content-Disposition: inline
+In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-1-cc003c7f5175@oss.qualcomm.com>
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,139 +84,73 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NSBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIHBoeTogc3BhY2VtaXQ6
-IGszX3VzYjNfdHlwZWNfcmVnaXN0ZXIoKSBmYWlscyBwcm9iZSB3aGVuCiAgQ09ORklHX1RZUEVD
-PW4KLSBbTWVkaXVtXSBwaHk6IHNwYWNlbWl0OiBrM191c2IzX3BoeV9wcm9iZSgpIGV4cG9zZXMg
-UEhZIGJlZm9yZSB0eXBlYwogIHJlZ2lzdHJhdGlvbgotIFtNZWRpdW1dIHBoeTogc3BhY2VtaXQ6
-IG1pc3NpbmcgZXJyb3IgdW53aW5kIGluIGszX3VzYjNfcGh5X2luaXQoKQotIFtMb3ddIHBoeTog
-c3BhY2VtaXQ6IFBIWV9TUEFDRU1JVF9LM19VU0IzX1BIWSBtaXNzaW5nIEhBU19JT01FTQogIGRl
-cGVuZGVuY3kKLSBbTG93XSBwaHk6IHNwYWNlbWl0OiByZW1vdmUgdW51c2VkIFBIWV9QVV9TRUwg
-bWFjcm9zIGFuZCBkdXBsaWNhdGUKICByZWdpc3RlciBkZWZzCi0tCgpjb21taXQgYjhkMWFkM2Jm
-Y2VkY2FkNzM2NjhmZDZmZTIzMmY2ODdiODU1OWUyZApBdXRob3I6IElrZXIgUGVkcm9zYSA8aXBl
-ZHJvc2FAcmVkaGF0LmNvbT4KCnBoeTogc3BhY2VtaXQ6IGFkZCBLMyBVU0IzIFBvcnQgQSBQSFkg
-ZHJpdmVyCgpUaGlzIGNvbW1pdCBhZGRzIGEgZHJpdmVyIGZvciB0aGUgZGVkaWNhdGVkIFVTQiAz
-LjAgUEhZIG9mIFBvcnQgQSBvbiB0aGUKU3BhY2VtaVQgSzMgU29DLCBzaGFyaW5nIGl0cyByZWdp
-c3RlciBpbml0aWFsaXphdGlvbiBhbmQgY2FsaWJyYXRpb24gd2l0aAp0aGUgY29tYm8gUEhZIGRy
-aXZlciB0aHJvdWdoIHBoeS1rMy1jb21tb24uYyBhbmQgb3B0aW9uYWxseSBleHBvc2luZyBhClR5
-cGUtQyBvcmllbnRhdGlvbiBzd2l0Y2guCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9zcGFj
-ZW1pdC9LY29uZmlnIGIvZHJpdmVycy9waHkvc3BhY2VtaXQvS2NvbmZpZwo+IGluZGV4IGI1ZjM2
-NjIxYjIwNzUuLmVkYzhjY2RhZTBmNzYgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9waHkvc3BhY2Vt
-aXQvS2NvbmZpZwo+ICsrKyBiL2RyaXZlcnMvcGh5L3NwYWNlbWl0L0tjb25maWcKPiBAQCAtNDIs
-MyArNDIsMTUgQEAgY29uZmlnIFBIWV9TUEFDRU1JVF9LM19DT01CT19QSFkKPiAgCSAgZHJpdmVy
-IHRha2VzIGNhcmUgb2YgZW5hYmxpbmcgYW5kIGNsb2NrIHNldHVwIGFuZCB3aWxsIGJlIHVzZWQK
-PiAgCSAgYnkgSzMgZHdjMyBkcml2ZXIuCj4gIAkgIElmIHVuc3VyZSwgc2F5IE4uCj4gKwo+ICtj
-b25maWcgUEhZX1NQQUNFTUlUX0szX1VTQjNfUEhZCj4gKwl0cmlzdGF0ZSAiU3BhY2VtaVQgSzMg
-VVNCMyBQb3J0IEEgUEhZIHN1cHBvcnQiCj4gKwlkZXBlbmRzIG9uIChBUkNIX1NQQUNFTUlUIHx8
-IENPTVBJTEVfVEVTVCkgJiYgT0YKPiArCWRlcGVuZHMgb24gVFlQRUMgfHwgIVRZUEVDCj4gKwlz
-ZWxlY3QgUEhZX1NQQUNFTUlUX0szX0NPTU1PTl9PUFMKCltTZXZlcml0eTogTG93XQpEb2VzIFBI
-WV9TUEFDRU1JVF9LM19VU0IzX1BIWSBhbHNvIG5lZWQgdG8gZGVwZW5kIG9uIEhBU19JT01FTT8K
-Ckl0IHNlbGVjdHMgUEhZX1NQQUNFTUlUX0szX0NPTU1PTl9PUFMsIHdoaWNoIHNlbGVjdHMgTUZE
-X1NZU0NPTiAoZGVmaW5lZAp1bmRlciBpZiBIQVNfSU9NRU0gaW4gZHJpdmVycy9tZmQvS2NvbmZp
-ZyksIGFuZCBib3RoIGRyaXZlcnMgY2FsbCBNTUlPCmhlbHBlcnMgc3VjaCBhcyByZWFkbCgpLCB3
-cml0ZWwoKSwgYW5kIGRldm1fcGxhdGZvcm1faW9yZW1hcF9yZXNvdXJjZSgpLgpPbiBDT01QSUxF
-X1RFU1QgJiYgT0YgYnVpbGRzIHdpdGhvdXQgSEFTX0lPTUVNIChzdWNoIGFzIFVNTCB3aXRob3V0
-IElPTUVNKSwKdGhpcyB0cmlnZ2VycyBhbiB1bm1ldCBkaXJlY3QgZGVwZW5kZW5jeSB3YXJuaW5n
-IGZvciBNRkRfU1lTQ09OIGFuZCBicmVha3MKdGhlIGJ1aWxkLgoKWyAuLi4gXQoKPiBkaWZmIC0t
-Z2l0IGEvZHJpdmVycy9waHkvc3BhY2VtaXQvcGh5LWszLXVzYjMuYyBiL2RyaXZlcnMvcGh5L3Nw
-YWNlbWl0L3BoeS1rMy11c2IzLmMKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGluZGV4IDAwMDAw
-MDAwMDAwMDAuLjAzMzFmYzdlZWJmYzgKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvZHJpdmVycy9w
-aHkvc3BhY2VtaXQvcGh5LWszLXVzYjMuYwoKWyAuLi4gXQoKPiArLyogUEhZIHJlZ2lzdGVycyBu
-b3QgaGFuZGxlZCBieSBwaHktazMtY29tbW9uLmMgKi8KPiArI2RlZmluZSBQSFlfT1ZFUlJJREUJ
-CQkweDE4Cj4gKyNkZWZpbmUgUEhZX09WRVJSSURFX01QVV9VMwkJQklUKDE3KQo+ICsjZGVmaW5l
-IFBIWV9PVkVSUklERV9DRkdfTVBVX1UzCQlCSVQoMTYpCj4gKwo+ICsjZGVmaW5lIFBIWV9NT0RF
-X0NGRwkJCTB4MGMKPiArI2RlZmluZSBDRkdfTEZQU19SWF9GSUxURVJfRU4JCUJJVCgxMSkKPiAr
-Cj4gKyNkZWZpbmUgUEhZX1BVX1NFTAkJCTB4NDAKPiArI2RlZmluZSBQSFlfUFVfQ0ZHX1NUQVRV
-UwkJQklUKDkpCj4gKyNkZWZpbmUgUEhZX1BVX09WUkRfU1RBVFVTCQlCSVQoMTApCj4gKwo+ICsj
-ZGVmaW5lIFBIWV9DTEtfQ0ZHCQkJMHgwOAo+ICsjZGVmaW5lIENGR19TV19JTklUX0RPTkUJCUJJ
-VCgxMSkKCltTZXZlcml0eTogTG93XQpBcmUgUEhZX1BVX1NFTCwgUEhZX1BVX0NGR19TVEFUVVMs
-IGFuZCBQSFlfUFVfT1ZSRF9TVEFUVVMgdW51c2VkIGhlcmU/CgpUaGV5IGFyZSBuZXZlciByZWZl
-cmVuY2VkIGluIHBoeS1rMy11c2IzLmMsIGFuZCB0aGUgY29tbWVudCBhYm92ZSBjb250cmFkaWN0
-cwpwaHktazMtY29tbW9uLmMsIHdoaWNoIGFscmVhZHkgZGVmaW5lcyBQSFlfQ0xLX0NGRywgUEhZ
-X0NMS19TV19JTklUX0RPTkUKKHJlZGVmaW5lZCBhcyBDRkdfU1dfSU5JVF9ET05FIGhlcmUpLCBQ
-SFlfTU9ERV9DRkcsIGFuZCBQSFlfUFVfU0VMIGFsb25nIHdpdGgKaXRzIHN0YXR1cyBiaXRzLiAg
-UmVtb3ZpbmcgdGhlIHVudXNlZCBQSFlfUFVfKiBtYWNyb3MgYW5kIHNoYXJpbmcgdGhlIGNvbW1v
-bgpyZWdpc3RlciBkZWZpbml0aW9ucyBpbiBwaHktazMtY29tbW9uLmggd291bGQgYXZvaWQgZGVh
-ZCBjb2RlIGFuZCBkZWZpbml0aW9uCmRyaWZ0LgoKWyAuLi4gXQoKPiArc3RhdGljIGludCBrM191
-c2IzX3BoeV9pbml0KHN0cnVjdCBwaHkgKnBoeSkKPiArewo+ICsJc3RydWN0IGszX3VzYjNfcGh5
-ICprMyA9IHBoeV9nZXRfZHJ2ZGF0YShwaHkpOwo+ICsJdTMyIHZhbDsKPiArCWludCBpLCByZXQ7
-Cj4gKwo+ICsJZm9yIChpID0gMDsgaSA8IEszX1VTQjNfTlVNX1BIWTsgaSsrKSB7Cj4gKwkJLyog
-UG93ZXIgdGhlIFBIWSB1cDogY2xlYXIgdGhlIHBvd2VyLWRvd24gb3ZlcnJpZGUgKi8KPiArCQl2
-YWwgPSByZWFkbChrMy0+YmFzZXNbaV0gKyBQSFlfT1ZFUlJJREUpOwo+ICsJCXZhbCA9IHUzMl9y
-ZXBsYWNlX2JpdHModmFsLCAwLCBQSFlfT1ZFUlJJREVfQ0ZHX01QVV9VMyB8IFBIWV9PVkVSUklE
-RV9NUFVfVTMpOwo+ICsJCXdyaXRlbCh2YWwsIGszLT5iYXNlc1tpXSArIFBIWV9PVkVSUklERSk7
-Cj4gKwo+ICsJCXJldCA9IGszX3VzYjNwaHlfaW5pdF9wb3J0KGszLT5kZXYsIGszLT5iYXNlc1tp
-XSk7Cj4gKwkJaWYgKHJldCkKPiArCQkJcmV0dXJuIHJldDsKPiArCX0KPiArCj4gKwlyZXR1cm4g
-MDsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1dCklmIGszX3VzYjNwaHlfaW5pdF9wb3J0KCkgdGlt
-ZXMgb3V0LCBkb2VzIHRoaXMgcmV0dXJuIGxlYXZlIHRoZSBQSFkgcmVnaXN0ZXIKY29waWVzIHBv
-d2VyZWQgdXAgd2l0aCBDRkdfU1dfSU5JVF9ET05FIHNldD8KCmszX3VzYjNwaHlfaW5pdF9wb3J0
-KCkgd3JpdGVzIFBIWV9DTEtfU1dfSU5JVF9ET05FIGFuZCB0aGUgY2xvY2sgZW5hYmxlIGJpdHMK
-dG8gUEhZX0NMS19DRkcgYmVmb3JlIHBvbGxpbmcgUEhZX0NMS19QTExfUkVBRFksIGFuZCBkb2Vz
-IG5vdCBjbGVhciB0aGVtIG9uCnRpbWVvdXQuICBCZWNhdXNlIHBoeV9pbml0KCkgZG9lcyBub3Qg
-aW5jcmVtZW50IHBoeS0+aW5pdF9jb3VudCB3aGVuCm9wcy0+aW5pdCgpIHJldHVybnMgYW4gZXJy
-b3IsIGszX3VzYjNfcGh5X2V4aXQoKSB3aWxsIG5ldmVyIGJlIGNhbGxlZCB0bwpjbGVhbiB1cCB0
-aGUgZmFpbGluZyBjb3B5IG9yIGNvcHkgMCB3aGVuIGNvcHkgMSBmYWlscy4KClVud2luZGluZyBj
-b3BpZXMgMCB0aHJvdWdoIGkgKGNsZWFyaW5nIENGR19TV19JTklUX0RPTkUgYW5kIHJlc3Rvcmlu
-ZyB0aGUKcG93ZXItZG93biBvdmVycmlkZSBpbiBQSFlfT1ZFUlJJREUsIG1hdGNoaW5nIGszX3Vz
-YjNfcGh5X2V4aXQoKSkgYmVmb3JlCnJldHVybmluZyByZXQgd291bGQgYXZvaWQgbGVha2luZyBw
-YXJ0aWFsIGhhcmR3YXJlIHN0YXRlLgoKWyAuLi4gXQoKPiArI2Vsc2UKPiArc3RhdGljIGludCBr
-M191c2IzX3R5cGVjX3JlZ2lzdGVyKHN0cnVjdCBrM191c2IzX3BoeSAqazMpCj4gK3sKPiArCXJl
-dHVybiBkZXZfZXJyX3Byb2JlKGszLT5kZXYsIC1FSU5WQUwsCj4gKwkJCSAgICAgIm9yaWVudGF0
-aW9uLXN3aXRjaCByZXF1aXJlcyBDT05GSUdfVFlQRUNcbiIpOwo+ICt9Cj4gKyNlbmRpZgoKW1Nl
-dmVyaXR5OiBNZWRpdW1dClNob3VsZCB0aGlzIHN0dWIgcmV0dXJuIDAgaW5zdGVhZCBvZiAtRUlO
-VkFMIHdoZW4gQ09ORklHX1RZUEVDIGlzIGRpc2FibGVkPwoKS2NvbmZpZyBwZXJtaXRzIGJ1aWxk
-aW5nIHRoaXMgZHJpdmVyIHdpdGhvdXQgQ09ORklHX1RZUEVDLCBidXQgcmV0dXJuaW5nCi1FSU5W
-QUwgaGVyZSBjYXVzZXMgazNfdXNiM19waHlfcHJvYmUoKSB0byBmYWlsIGFuZCB0ZWFyIGRvd24g
-dGhlIFBIWSBhbmQKUEhZIHByb3ZpZGVyIG9uIGJvYXJkcyB3aG9zZSBkZXZpY2UgdHJlZSBzZXRz
-IG9yaWVudGF0aW9uLXN3aXRjaC4gIExlYXZpbmcKdGhlIFN1cGVyU3BlZWQgUEhZIHVuY29uZmln
-dXJlZCBibG9ja3MgZXZlbiBVU0IgMi4wIGhpZ2gtc3BlZWQgZW51bWVyYXRpb24Kb24gUG9ydCBB
-LCBzbyBmYWlsaW5nIHByb2JlIGRpc2FibGVzIHRoZSBwb3J0IGNvbXBsZXRlbHkgcmF0aGVyIHRo
-YW4gb25seQpzb2Z0d2FyZSBvcmllbnRhdGlvbiBzd2l0Y2hpbmcuCgpPdGhlciBnZW5lcmljIFBI
-WSBkcml2ZXJzIHdpdGggb3B0aW9uYWwgQ09ORklHX1RZUEVDIHN1cHBvcnQgKHN1Y2ggYXMKcW1w
-X2NvbWJvX3R5cGVjX3JlZ2lzdGVyKCkgaW4gcGh5LXFjb20tcW1wLWNvbWJvLmMpIHJldHVybiAw
-IGluIHRoZQohQ09ORklHX1RZUEVDIHN0dWIgc28gdGhlIFBIWSBzdGlsbCBwcm9iZXMuCgpbIC4u
-LiBdCgo+ICsJcHJvdmlkZXIgPSBkZXZtX29mX3BoeV9wcm92aWRlcl9yZWdpc3RlcihkZXYsIG9m
-X3BoeV9zaW1wbGVfeGxhdGUpOwo+ICsJaWYgKElTX0VSUihwcm92aWRlcikpCj4gKwkJcmV0dXJu
-IGRldl9lcnJfcHJvYmUoZGV2LCBQVFJfRVJSKHByb3ZpZGVyKSwKPiArCQkJCSAgICAgImVycm9y
-IHJlZ2lzdGVyaW5nIHByb3ZpZGVyXG4iKTsKPiArCj4gKwlpZiAoZGV2aWNlX3Byb3BlcnR5X3Jl
-YWRfYm9vbChkZXYsICJvcmllbnRhdGlvbi1zd2l0Y2giKSkKPiArCQlyZXR1cm4gazNfdXNiM190
-eXBlY19yZWdpc3RlcihrMyk7Cj4gKwo+ICsJcmV0dXJuIDA7Cj4gK30KCltTZXZlcml0eTogTWVk
-aXVtXQpDYW4gcHVibGlzaGluZyB0aGUgUEhZIHByb3ZpZGVyIGJlZm9yZSBrM191c2IzX3R5cGVj
-X3JlZ2lzdGVyKCkgY2F1c2UgYQp1c2UtYWZ0ZXItZnJlZSBvZiBrMyBhbmQgdW5tYXBwZWQgTU1J
-TyBhY2Nlc3MgaWYgdHlwZWMgcmVnaXN0cmF0aW9uIGZhaWxzPwoKZGV2bV9vZl9waHlfcHJvdmlk
-ZXJfcmVnaXN0ZXIoKSBhZGRzIHRoZSBwcm92aWRlciB0byBwaHlfcHJvdmlkZXJfbGlzdCBiZWZv
-cmUKazNfdXNiM19waHlfcHJvYmUoKSBjb21wbGV0ZXMuICBBIGNvbmN1cnJlbnRseSBwcm9iaW5n
-IGNvbnN1bWVyIGNhbiBhY3F1aXJlCnRoZSBQSFkgaW4gdGhhdCB3aW5kb3c7IHBoeV9nZXQoKSBv
-bmx5IHRha2VzIGEgcmVmZXJlbmNlIG9uIHBoeS0+ZGV2IGFuZCBhZGRzCmEgc3RhdGVsZXNzIGRl
-dmljZSBsaW5rLCB3aGljaCBkb2VzIG5vdCBzdG9wIGRldnJlc19yZWxlYXNlX2FsbCgpIGZyb20K
-dW5tYXBwaW5nIGszLT5iYXNlc1tdIGFuZCBmcmVlaW5nIGszIHdoZW4gazNfdXNiM190eXBlY19y
-ZWdpc3RlcigpIGZhaWxzOgoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgQ1BV
-MQprM191c2IzX3BoeV9wcm9iZSgpCiAgZGV2bV9vZl9waHlfcHJvdmlkZXJfcmVnaXN0ZXIoKQog
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBwaHlfZ2V0KCkKICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBnZXRfZGV2aWNlKCZwaHktPmRldikKICBrM191c2Iz
-X3R5cGVjX3JlZ2lzdGVyKCkgLT4gZXJyCiAgZGV2cmVzX3JlbGVhc2VfYWxsKCkKICAgIG9mX3Bo
-eV9wcm92aWRlcl91bnJlZ2lzdGVyKCkKICAgIHBoeV9kZXN0cm95KCkKICAgIGRldm1faW9yZW1h
-cF9yZWxlYXNlKCkKICAgIGRldm1fa21hbGxvY19yZWxlYXNlKGszKQogICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICBwaHlfaW5pdChwaHkpCiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgazNfdXNiM19waHlfaW5pdCgpCiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICByZWFkbChrMy0+YmFzZXNbMF0gKyAuLi4pCiAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwtLSB1c2UtYWZ0ZXItZnJlZQoKQ2FsbGluZyBr
-M191c2IzX3R5cGVjX3JlZ2lzdGVyKCkgYmVmb3JlIGRldm1fb2ZfcGh5X3Byb3ZpZGVyX3JlZ2lz
-dGVyKCkKZW5zdXJlcyB0aGUgUEhZIGlzIGV4cG9zZWQgb25seSBvbmNlIHByb2JlIHNldHVwIHN1
-Y2NlZWRzIGFuZCB0aGUgcHJvdmlkZXIKaXMgdW5yZWdpc3RlcmVkIGZpcnN0IGR1cmluZyByZW1v
-dmFsLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRj
-aHNldC8yMDI2MTIyOC11c2IzLXBoeS1kcml2ZXItdjEtMC1hZmVkZjlkNjMyZGFAcmVkaGF0LmNv
-bT9wYXJ0PTMKCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0cy5pbmZy
-YWRlYWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xp
-bnV4LXBoeQo=
+On Mon, Dec 21, 2026 at 03:03:26PM +0100, Krzysztof Kozlowski wrote:
+> Qualcomm Eliza SoC comes with HDMI IP block, built on top of one
+> previously present in MSM8998.  There are just a few differences in
+> hardware, mostly about handling clock reparenting, but more notable the
+> old binding looked incomplete, thus devices could not be considered
+> compatible.  The QFPROM MMIO space is not really part of HDMI, thus do
+> not include it in the new device support.
+> 
+> Document also VDD IO supply, which is providing power to external 5V
+> elements, like HPD pull ups.  This is not a suuply for internal HDMI
+> elements, thus it is valid for older variants as well.
+> 
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/display/msm/hdmi.yaml      |  67 ++++++++++++-
+>  .../bindings/display/msm/qcom,eliza-mdss.yaml      | 109 ++++++++++++++++++++-
+>  2 files changed, 171 insertions(+), 5 deletions(-)
+
+[...]
+
+> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+> index bd4ba91a171f..df2e8143fc1b 100644
+> --- a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+> +++ b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+> @@ -63,13 +63,22 @@ patternProperties:
+>          contains:
+>            const: qcom,eliza-dsi-ctrl
+>  
+> +  "^hdmi@[0-9a-f]+$":
+> +    type: object
+> +    additionalProperties: true
+
+blank line
+
+> +    properties:
+> +      compatible:
+> +        const: qcom,eliza-hdmi-tx
+> +
+
+required: [ compatible ]
+
+
+>    "^phy@[0-9a-f]+$":
+>      type: object
+>      additionalProperties: true
+
+blank line
+
+>      properties:
+>        compatible:
+>          contains:
+> -          const: qcom,eliza-dsi-phy-4nm
+> +          enum:
+> +            - qcom,eliza-dsi-phy-4nm
+> +            - qcom,eliza-hdmi-phy
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
