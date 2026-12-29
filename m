@@ -2,68 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB7F606A335
-	for <linux-phy@archiver.kernel.org>; Tue, 29 Dec 2026 09:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEFE606A330
+	for <linux-phy@archiver.kernel.org>; Tue, 29 Dec 2026 09:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lTK8LQNY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJ5AX8B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2QV63EHl;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EUJqchuJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=j67NO2jvy5fAL5j4P5x0FrEAexfQO83DQ1ZpR0AyJbI=; b=lTK8LQNYYT7zUUwVGBAKUNII7A
-	WO4pqhkYOvnPL8jQNGPOXKeKiRajwgRub6mgDf62HUczYKs9AG6Q+8G37dRSxKX4KgnaDRckTjHth
-	rfzXwKViynY2LzgPSTnAIgW+wli1sE7XCzvHotIVlzNi+z3rdXJeEZGfPAh8D0eJ+nOF850NF5iDS
-	875ykjuKA5Lt8S2BGYsgjDddjwF9cpMZmgczm6rAwHdBzikvq0v2WATeCBbZoNQDx6hX3bJef3E8/
-	laLY6Ulms17tLRFqYE50o2pl4LyR3+OowSRh6GHy+nFwfe4NswRdRgNcC0u7WOIUZsU3XcMhnCc4T
-	qSWN6Rfw==;
+	bh=0JvDSlmF1rJewh7kLdG64G5vLlLa11fkqkOpwKKkaCU=; b=2QV63EHlTIKjIxMUZTWO9+ZdNw
+	1MfYs63xgz+0sK2mLGvQcP1vk6eX+DslNmyUE5Dxq4SR+WL0clWzpKV4FK9mRVfgY5Y0//nqLcJnI
+	rkJbraNoahoYL4oskk6jbYazmTfbCVqzfzd7v6wQBYtzqZJ+/n/JCvxxROCRCrCiz0uzxNFwiZOa5
+	vLXCQiZjcXgceJYktb1vX7JiCmt0pV/3ScS08SUDfP88OoGW1I4AmTCtGFOOy0nhhut6GNhdo/X4T
+	T69mgDv5lgIettovgcJeMcIO107KheQgWRwW3EbpL6VcsIdr+tNwe3G3kuyFriTe0xa//9FlzM5Sf
+	z6iGIj+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiTMV-00000003hqS-0xbY;
-	Tue, 29 Dec 2026 09:19:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xiTVR-00000003ijB-14j3;
+	Tue, 29 Dec 2026 09:28:33 +0000
+Received: from mail-m128193.netease.com ([103.209.128.193])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiTMU-00000003hqJ-3bCo;
-	Tue, 29 Dec 2026 09:19:18 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1FEB460D9D;
-	Tue, 29 Dec 2026 09:19:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4B41F000D9;
-	Tue, 29 Dec 2026 09:19:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798535957;
-	bh=6w754YiSxGTf5FNROw5VO8QWaBYcXIE98tvHzOgY+Mk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=geJ5AX8BYm21Llxfy/DnypzKhwwOgQYm+vkeC4As7twO1W/NFvtd/7OcS+1vN/Kqi
-	 cHjNyaQSSfg8B/ZFMASZkT95Y2mFnYA+DLH5B5tJbBJMOEqNUYmmfbk/pjZr+QQgAh
-	 mvUMpiZkdicAb+PaPgN6t7Pjuom/XjFcpx3Owd04+j9F7aY3Em0GUThM/4aAjchKKL
-	 YCdp+I84/jvnFufYSlKPasGj5Y1+RMreFfhyvafe5jdfM2EKrMXqZ0/VqUZAzZlf5E
-	 5uc6ERVzblNlj2Tn8w7xWsTczzLrvMeGBW2uIGgcD45UFpG420tK9bdACy7QCuslmg
-	 3gN0DhNLF6xEw==
-Date: Tue, 29 Dec 2026 10:19:13 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Inochi Amaoto <inochiama@gmail.com>, 
-	Junzhong Pan <junzhong.pan@spacemit.com>, Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
-Message-ID: <20261229-curvy-fervent-quail-bded4a@quoll>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+	id 1xiTVN-00000003ii5-3BIR;
+	Tue, 29 Dec 2026 09:28:31 +0000
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 729957db5;
+	Tue, 29 Dec 2026 17:28:21 +0800 (GMT+08:00)
+Message-ID: <fc34b142-7e6d-4f7e-ba43-90f444d8aadf@rock-chips.com>
+Date: Tue, 29 Dec 2026 17:28:20 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add
+ supplies
+To: Alexey Charkov <alchark@flipper.net>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ dri-devel@lists.freedesktop.org
+References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+ <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
+X-HM-Tid: 0aa2c12116f403a8kunm5fd76fef67c2fc
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaH0MfVk1JQ09LS01DSk0YHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=EUJqchuJ+RDIl6f8E8Qr2NXcUvRok30Q8xGroyUupXKJEbyiBh1Algcec2w1lrwYDNvKcvx5w+HfgfNRnm+z6jZa0tvqX55zaSarcEsyTLk8s3TNvXdHo+ludZTvIXye1fgclYPWGTuwuQNjpWvcJwukgkCNrKOst3Zp2abBAos=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=1HOhSkplNd8GUmiSVbU73Uw2Op4jg+J/VuBMZXjSQr4=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261229_012830_399192_BAC143D2 
+X-CRM114-Status: GOOD (  13.22  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,51 +80,71 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 03:23:12PM +0100, Iker Pedrosa wrote:
-> +  orientation-switch:
-> +    type: boolean
+Hi Alexey,
+
+On 12/24/2026 9:06 PM, Alexey Charkov wrote:
+> The HDMI/eDP TX PHY on RK3588 and RK3576 has two supply domains: a 0.75V
+> one feeding its digital and analog parts, and a 1.8V one feeding its
+> common and I/O parts. Boards typically power them from switchable PMIC
+> regulators, so they can be controlled at runtime.
+> 
+> Describe both supplies.
+> 
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+>   .../devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml  | 13 +++++++++++++
+>   1 file changed, 13 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+> index 7a307f45cdec..70233e923d1d 100644
+> --- a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+> @@ -46,6 +46,17 @@ properties:
+>       minItems: 4
+>       maxItems: 7
+>   
+> +  avdd-0v75-supply:
 > +    description:
-> +      Flag the PHY as handler of USB Type-C orientation switching for
-> +      a Type-C connector described by a graph. When set, the driver
-> +      registers with the Type-C switch class.
+> +      Supply for the 0.75V digital and analog power pins of the PHY, i.e.
+> +      VDD_0V75 and AVDD_0V75 on RK3588, AVDDD0V75 and AVDDC0V75 on RK3576.
 > +
-> +  ports:
-> +    $ref: /schemas/graph.yaml#/properties/ports
-> +    maxItems: 1
-
-You cannot redefine core properties.
-
-> +    properties:
-> +      port@0:
-> +        $ref: /schemas/graph.yaml#/properties/port
-> +        description: Output endpoint to the USB Type-C connector
+> +  vddio-1v8-supply:
+> +    description:
+> +      Supply for the 1.8V common and I/O power pins of the PHY, i.e.
+> +      VDD_CMN_1V8 and VDD_IO_1V8 on RK3588, AVDDCMN1V8 and AVDDIO1V8 on
+> +      RK3576.
 > +
-> +  pinctrl-0: true
-> +
-> +  pinctrl-names: true
 
-Drop both, why do you need them here?
+Could we use avdd-1v8-supply instead? Also please drop the pin name
+examples after i.e., as they may vary across schematic implementations.
 
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#phy-cells"
-> +  - spacemit,apb-spare
-> +  - spacemit,apmu
+>     rockchip,grf:
+>       $ref: /schemas/types.yaml#/definitions/phandle
+>       description: Some PHY related data is accessed through GRF regs.
+> @@ -115,6 +126,8 @@ examples:
+>                    <&cru SRST_HDPTX0_LANE>, <&cru SRST_HDPTX0_ROPLL>,
+>                    <&cru SRST_HDPTX0_LCPLL>;
+>           reset-names = "phy", "apb", "init", "cmn", "lane", "ropll", "lcpll";
+> +        avdd-0v75-supply = <&avdd_0v75_s0>;
+> +        vddio-1v8-supply = <&avcc_1v8_s0>;
+>           rockchip,grf = <&hdptxphy_grf>;
+>         };
+>       };
+> 
 
 Best regards,
-Krzysztof
+Damon
 
 
 -- 
