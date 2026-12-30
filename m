@@ -2,117 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870D4606A695
-	for <linux-phy@archiver.kernel.org>; Wed, 30 Dec 2026 07:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E22A606A31F
+	for <linux-phy@archiver.kernel.org>; Wed, 30 Dec 2026 08:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ah20xKd4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQHiSggR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eJwdK4YX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=91C9bjNh7mq1hdp69hA3h1dcMNWiEeXvppQGMgEtwpo=; b=Ah20xKd4vaq8nEjAhCMLOIBvR9
-	XFZYlsNGeN6J88YwARFxBs/8j49zSeN6S/yF4M6FvDgqkwHXWimTTAsTd1rblh91NSvA2tJQdYuVW
-	LgB9hmzWY25gxRyPRviwMUbeU6fexNrnGrdRXGbOojRTNkuvGZ53SCry9pmOVApSL0s6UeXsWlHTK
-	GH4LJYT4rIrNToNYmmX3FwWDV9DCqJvaV92y1zHC/rVX4qzhFkb4a65IcBQq9xazH8oBp/83rZ4oZ
-	NUESsp+fBrnMwPKE4XyRmSn4UgTKasc+eMf+6mENVkNH8NZDn2Y4rPvToIRnVUhZgn7voqmu6SuWF
-	WK7kVx5g==;
+	bh=KAtzIfVMUvdThkv7V5dz/fz2/S6LZ0DXXLtqeM/Sm48=; b=eJwdK4YXqc5FLgnWa3wtNJa9ay
+	BmPcVF3uxcXvj1y0tTIK4cFJeMMvFRuWwE0q7Z/3Pr21TDrEWHZTxNd0+lZbBWuxHmoaNLrSniBC+
+	lSXetol7xCpwTWkbrLR6/sd/12B5HNE3mETM5TuKBC4f2LlKSK20wHEoiYFEMDq3elkipoBWjNs4E
+	BL+Z7O0rkiQcP4wJl2AIzrbGtD+/EcSWAzTmtW2w5vgP9xAN8GE3vePTNwVAOQzN7NJ1F3MISv0hy
+	rTz5WIKYafIyZCAywV3/1Pj7GR5ceP7GBic9EkmUNyiDmBLmqow2/BGwD1zChfXyXGYG/V9rC2+FE
+	klIJQPeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xio67-000000059MQ-0PH4;
-	Wed, 30 Dec 2026 07:27:47 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiobp-00000005AvF-0Bd4;
+	Wed, 30 Dec 2026 08:00:33 +0000
+Received: from smtpbguseast1.qq.com ([54.204.34.129])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xio66-000000059Ls-0HRh;
-	Wed, 30 Dec 2026 07:27:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3A0C241E7F;
-	Wed, 30 Dec 2026 07:27:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444A81F000D9;
-	Wed, 30 Dec 2026 07:27:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798615665;
-	bh=jv3b4ZsOmi45xCMge9FkDOmTQ3PdvDTLD4iFVfkPgPw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dQHiSggRRbhX5UXQk1tZQw+hduThintOAB5l900ao64hkFw46H2APa11CdCbIXhpE
-	 mFYFsyC/EUaD/5/61Ig6JZd027fUvtT5ioEet5yeaqUuILCMffmUhGv5h4a9OaQTL8
-	 J0X45ajQyN6Bz3rd5LLdcsRYgS38h3+w+TbjVmI2ufLMHC47j4kRVzPTuALz0XPxR0
-	 dFq10v21b/Glw7daUOr2gxJVBU6x4QInPzXEDY0BOfxRb0dROqlXeLlCVzv3M2S65m
-	 5uvrUGJx1qqaMrQ9DK1jc17IFYlh0gfB2ZPWn0KiVrxPbh51AwKRB6zngIItdJGfrb
-	 ECXaK+qL2aHaA==
-Message-ID: <2170767b-b1ae-4d04-8c68-70ee04596e1a@kernel.org>
-Date: Wed, 30 Dec 2026 08:27:32 +0100
+	id 1xiobm-00000005Aug-1VQq
+	for linux-phy@lists.infradead.org;
+	Wed, 30 Dec 2026 08:00:32 +0000
+X-QQ-mid: zesmtpip3t1798617592t2540ba72
+X-QQ-Originating-IP: gIt9oYaNdNsEuvNtU0bu0GO3HSj+P7cCX3HOz1KjfDs=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 15:59:50 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 12503848784496605998
+EX-QQ-RecipientCnt: 14
+From: Xilin Wu <sophon@radxa.com>
+Date: Wed, 30 Dec 2026 15:59:43 +0800
+Subject: [PATCH 1/2] phy: qcom: qmp-pcie: Add QREF supply for SC8280XP PHYs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 02/11] dt-bindings: phy: amlogic: add GXBB, GXL and
- G12A HDMI TX PHY
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-2-69cab331c28c@aliel.fr>
- <20261229-jade-curassow-of-development-bb9ae6@quoll>
- <4bce4604-f614-4c78-8b36-eaeb04512102@aliel.fr>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <4bce4604-f614-4c78-8b36-eaeb04512102@aliel.fr>
+Message-Id: <20261230-sc8280xp-pcie-qref-v1-1-82fab6b9f286@radxa.com>
+References: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+In-Reply-To: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3058; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=J2UfRmzUs7GqsyXXQThYpCm+UAZ/QART3wvOqTju2T8=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmOz/b74mOcQ47v1zti77Q4kUySuKSe7g+LZ7uXl23k
+ P9zdc+0jlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABPZ9J7hf9hTOw/7f5e2/jCt
+ 8g4XdHfqeSM6e/qVSuaGK338y/wsjRj+R1udus78Z5LYlLhZd1SurvxQ1Zb0M/tD+oRa5WMlG9r
+ r+AA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: Mn6sU2dhbGGPnRwDj6py54mtoxrvwQ67GYF6Xrb3/smr6e5oMpWAQAH3
+	BV+I1VUMj44CxJyOXmNwdGtZt5fAJpvDZrR8cQEuycT+bEHqJoY+NHYY6X+6RpNheDxM/uY
+	vpaHF1Jk4d93Ng5vbRWMgAZeDCDpCtz1pfL+KTC/yI0svASaeWKvshstu2muIjcD8TGIDla
+	FAywHO1V8uLZ8vHAiQQIp7zlmuOOaSiSXFPIWlcGIx/MK9YI6x5Indg6LAUckZvJSfR2lk+
+	Q6xQ4lJsbu39D7MqRD3Pp+dVqu1vPY9tYv/O0DqVaN2MKaya/k40NIVLHaDoEM337r6YUKD
+	hD3Ijjqwc77bWAM8dHafYWBjwu2P/cam6jfaMHtFHm6YQ8JBxarg2+c+nUTj3TWYQ1YQ28R
+	467kWywfa+8L8qjVXrImqtOHML/3QdZj7ASxhZFTg7PZUbY6/Ui4vXfKNfW+ghlvqcauV4R
+	Iu4jIWFMv1BuBZgdkWkQIQE1hMCOkIXaAvIvA0zhz/RgEfA53udmaWT9Y7/qI5J7coZ/r9a
+	neE5OjxyXxjcWnsSK+D7dj7LMrG7bbvcw9NPnGqsKNIB712x70rvcx9WEWUcj7pFy5QSRPy
+	+Wk+cru7V70hx10yNlaE3mGC8tx6bBsqKSHrAEcNfgGdhJyaQ+KzWZvpsDeq0bAYoNy+K1z
+	lgzaiLwuZiPWS6/AH34flf9FZPofnLf7I1TP/1JX+4rsEuq62tlTrV6/RItu83EQe+9GYv0
+	T2tN+NSUHEBw8/s/FGMXiVC5jAn49vVdmAUONAxE+3G10avQ+tI4w5aRjtbTQxMIEqJt97x
+	l0yrfOzQgvDjq6twi83FORJh99VpFQU+LpMrWgUmvayNUdiSRF7igodjArLyEpi2Y7J3uI+
+	Q5yyFHuRF2kZgzNvkaNoUYDFc5zVZp02ImbvYVZ8A/0X1WL+Mgh7KGiW6LEbdntuFh7U019
+	CmFcRmitGeOe2bhxOjqh5av8EXTiJFfzi/x5wAyueibuiKf2XQUYW95bjhXKilDQHaFLd2z
+	7aW34K6w==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261230_000030_902180_8D2FBDD2 
+X-CRM114-Status: GOOD (  12.54  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,45 +99,86 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/12/2026 18:50, Ronald Claveau wrote:
-> On 12/29/26 09:12, Krzysztof Kozlowski wrote:
->> On Mon, Dec 28, 2026 at 06:28:39PM +0100, Ronald Claveau wrote:
->>> Extend the existing Meson8 HDMI TX PHY binding to also cover the PHY
->>> found on the GXBB, GXL and G12A SoCs, using the following compatible
->>> strings:
->>>
->>>   - amlogic,meson-gxbb-hdmi-tx-phy
->>>   - amlogic,meson-gxl-hdmi-tx-phy
->>>   - amlogic,meson-g12a-hdmi-tx-phy
->>>
->>> The PHY is a child of the HHI system controller.
->>>
->>> Since the binding is no longer specific to the Meson8 family, rename it
->>> to amlogic,meson-hdmi-tx-phy.yaml and update its title accordingly.
->>
->> Filename must match compatible.
->>
-> 
-> Ok, I will revert to the original name if renaming is discouraged. To
-> better understand, does the rule for generic names only apply to newly
-> created files?
-> 
-> According to the bindings guidelines [1] "In case of multiple
-> compatibles in the binding, use one of the fallbacks or a more generic
-> name, yet still matching compatible style."
+On SC8280XP the reference clock of the PCIe PHYs is distributed through
+the QREF/refgen blocks, which are powered by a 0.9V supply that is
+separate from the vdda-phy and vdda-pll supplies. The Windows firmware
+votes for this supply (VREG_L9D on the reference designs) for every
+PCIe instance, but Linux currently only describes vdda-phy and
+vdda-pll.
 
-There is simply no point in renaming files. You gain nothing but git log
-gets trickier.
+On the reference designs the same supply also powers the USB0 PHYs, so
+it typically happens to be enabled as long as USB0 is active. When the
+USB0 controller is torn down, e.g. by the dwc3-qcom shutdown handler
+on reboot or by unbinding the driver, the supply is switched off while
+a PCIe link may still be idle in ASPM L1.2. The next attempt to exit
+L1.2 then fails, the pending request ends in a completion timeout and
+the CPU takes a fatal asynchronous SError:
 
-Best regards,
-Krzysztof
+  SError Interrupt on CPU1, code 0x00000000be000011 -- SError
+  ...
+  Kernel panic - not syncing: Asynchronous SError Interrupt
+
+It also prevents the link from entering L2 in the shutdown path:
+
+  qcom-pcie 1c00000.pcie: Timeout waiting for L2 entry! LTSSM: 0x14
+
+Use the regulator list with the vdda-qref supply, which is already
+allowed by the binding, for the SC8280XP PHYs, so that the supply can
+be described in DT and is kept enabled while a PHY is in use.
+
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+index 85c04c506743..d9fbc4d893f1 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+@@ -4877,8 +4877,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x1_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -4910,8 +4910,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x2_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -4946,8 +4946,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x4_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+
+-- 
+2.56.1
+
 
 -- 
 linux-phy mailing list
