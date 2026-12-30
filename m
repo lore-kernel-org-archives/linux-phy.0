@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E22A606A31F
-	for <linux-phy@archiver.kernel.org>; Wed, 30 Dec 2026 08:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550E6606A335
+	for <linux-phy@archiver.kernel.org>; Wed, 30 Dec 2026 08:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eJwdK4YX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=seSSaCdv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,36 +13,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KAtzIfVMUvdThkv7V5dz/fz2/S6LZ0DXXLtqeM/Sm48=; b=eJwdK4YXqc5FLgnWa3wtNJa9ay
-	BmPcVF3uxcXvj1y0tTIK4cFJeMMvFRuWwE0q7Z/3Pr21TDrEWHZTxNd0+lZbBWuxHmoaNLrSniBC+
-	lSXetol7xCpwTWkbrLR6/sd/12B5HNE3mETM5TuKBC4f2LlKSK20wHEoiYFEMDq3elkipoBWjNs4E
-	BL+Z7O0rkiQcP4wJl2AIzrbGtD+/EcSWAzTmtW2w5vgP9xAN8GE3vePTNwVAOQzN7NJ1F3MISv0hy
-	rTz5WIKYafIyZCAywV3/1Pj7GR5ceP7GBic9EkmUNyiDmBLmqow2/BGwD1zChfXyXGYG/V9rC2+FE
-	klIJQPeQ==;
+	bh=sijpiOUjwsM1X8pFxWI6h/SnbpnOoOIEc5Ka/UhkpQo=; b=seSSaCdvoTYPcumgkfXUJcss6T
+	gQRj3PHPCG1y1yTyVqQLHNutRgzlHnUjecokQpye++rb2NAT8tmLc1qfQojNMfGHmiXQ7G9kQtqQO
+	W0qM3BpTwGwjDrbLKlo2CMgkKTt8Uaw9woNrgFeIRIOhjziE9TDNUeA3hDb4/FJYrx2wWVts0rHcu
+	o5oZ9UUNRD5bzWrLNyY1LAKm3vZsxMAiNNaAi3xf2KI0BH/DPBO2rn0k7zuPh+vTYreqE4ub9/nKF
+	ZQshGq7dllshTupWr6dfo3fdV+dxgRr/5YsSTwPGj3DF3eFWB7ma/Ow571MtZ7tgarRtzvrdchi1a
+	7RHQak6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiobp-00000005AvF-0Bd4;
-	Wed, 30 Dec 2026 08:00:33 +0000
-Received: from smtpbguseast1.qq.com ([54.204.34.129])
+	id 1xiobt-00000005AwN-0MVB;
+	Wed, 30 Dec 2026 08:00:37 +0000
+Received: from smtpbgjp3.qq.com ([54.92.39.34])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiobm-00000005Aug-1VQq
+	id 1xiobq-00000005Auj-2CIJ
 	for linux-phy@lists.infradead.org;
-	Wed, 30 Dec 2026 08:00:32 +0000
-X-QQ-mid: zesmtpip3t1798617592t2540ba72
-X-QQ-Originating-IP: gIt9oYaNdNsEuvNtU0bu0GO3HSj+P7cCX3HOz1KjfDs=
+	Wed, 30 Dec 2026 08:00:36 +0000
+X-QQ-mid: zesmtpip3t1798617595tdefdf690
+X-QQ-Originating-IP: UPa3VeIPKeOuxfpFjK0CY0PTfFKkxDxy7/HCtReh3g0=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 30 Dec 2026 15:59:50 +0800 (CST)
+	id ; Wed, 30 Dec 2026 15:59:53 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12503848784496605998
+X-BIZMAIL-ID: 17600683589370907971
 EX-QQ-RecipientCnt: 14
 From: Xilin Wu <sophon@radxa.com>
-Date: Wed, 30 Dec 2026 15:59:43 +0800
-Subject: [PATCH 1/2] phy: qcom: qmp-pcie: Add QREF supply for SC8280XP PHYs
+Date: Wed, 30 Dec 2026 15:59:44 +0800
+Subject: [PATCH 2/2] arm64: dts: qcom: sc8280xp: Describe PCIe PHY QREF
+ supply
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261230-sc8280xp-pcie-qref-v1-1-82fab6b9f286@radxa.com>
+Message-Id: <20261230-sc8280xp-pcie-qref-v1-2-82fab6b9f286@radxa.com>
 References: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
 In-Reply-To: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -55,37 +56,38 @@ To: Vinod Koul <vkoul@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3058; i=sophon@radxa.com;
- h=from:subject:message-id; bh=J2UfRmzUs7GqsyXXQThYpCm+UAZ/QART3wvOqTju2T8=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmOz/b74mOcQ47v1zti77Q4kUySuKSe7g+LZ7uXl23k
- P9zdc+0jlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABPZ9J7hf9hTOw/7f5e2/jCt
- 8g4XdHfqeSM6e/qVSuaGK338y/wsjRj+R1udus78Z5LYlLhZd1SurvxQ1Zb0M/tD+oRa5WMlG9r
- r+AA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4770; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=o/V80VibQAHj3GqWqdmnUPYH03mch4/aFqkhzVrZ7Q4=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmOz+/5lvBUFHKwXBtfpvkCel5fp1Mgs+FZ2d/+7JuR
+ VPDuZWBHaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbi7MDIsLulw+6xy+ng+3vO
+ 3PafWlkZEHlTxiiA6d8viY3b36+bL8DIcG/newmPp9N91b8/tpi9qDaUO7LI77yaBHOx/7+H2/9
+ nsQAA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: Mn6sU2dhbGGPnRwDj6py54mtoxrvwQ67GYF6Xrb3/smr6e5oMpWAQAH3
-	BV+I1VUMj44CxJyOXmNwdGtZt5fAJpvDZrR8cQEuycT+bEHqJoY+NHYY6X+6RpNheDxM/uY
-	vpaHF1Jk4d93Ng5vbRWMgAZeDCDpCtz1pfL+KTC/yI0svASaeWKvshstu2muIjcD8TGIDla
-	FAywHO1V8uLZ8vHAiQQIp7zlmuOOaSiSXFPIWlcGIx/MK9YI6x5Indg6LAUckZvJSfR2lk+
-	Q6xQ4lJsbu39D7MqRD3Pp+dVqu1vPY9tYv/O0DqVaN2MKaya/k40NIVLHaDoEM337r6YUKD
-	hD3Ijjqwc77bWAM8dHafYWBjwu2P/cam6jfaMHtFHm6YQ8JBxarg2+c+nUTj3TWYQ1YQ28R
-	467kWywfa+8L8qjVXrImqtOHML/3QdZj7ASxhZFTg7PZUbY6/Ui4vXfKNfW+ghlvqcauV4R
-	Iu4jIWFMv1BuBZgdkWkQIQE1hMCOkIXaAvIvA0zhz/RgEfA53udmaWT9Y7/qI5J7coZ/r9a
-	neE5OjxyXxjcWnsSK+D7dj7LMrG7bbvcw9NPnGqsKNIB712x70rvcx9WEWUcj7pFy5QSRPy
-	+Wk+cru7V70hx10yNlaE3mGC8tx6bBsqKSHrAEcNfgGdhJyaQ+KzWZvpsDeq0bAYoNy+K1z
-	lgzaiLwuZiPWS6/AH34flf9FZPofnLf7I1TP/1JX+4rsEuq62tlTrV6/RItu83EQe+9GYv0
-	T2tN+NSUHEBw8/s/FGMXiVC5jAn49vVdmAUONAxE+3G10avQ+tI4w5aRjtbTQxMIEqJt97x
-	l0yrfOzQgvDjq6twi83FORJh99VpFQU+LpMrWgUmvayNUdiSRF7igodjArLyEpi2Y7J3uI+
-	Q5yyFHuRF2kZgzNvkaNoUYDFc5zVZp02ImbvYVZ8A/0X1WL+Mgh7KGiW6LEbdntuFh7U019
-	CmFcRmitGeOe2bhxOjqh5av8EXTiJFfzi/x5wAyueibuiKf2XQUYW95bjhXKilDQHaFLd2z
-	7aW34K6w==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-XMAILINFO: NvWYEgjCCjcVfqNKr0h2G2vIc2KFva/vPLb1rH0LFZpZ6fBxAUposc3T
+	sWJyWAPE2wW+uiZV1OCSiN3MxhA50ehSbWa4c+V5kTHVJ2dO87OmyF+PlAnBL9c6rNss/PO
+	41cFNm33DYGEvibN3CryLwBBaNVosoWg3ixQ2NXvTiTvYSyU0ix9s+boWdfwXQj7btvhCui
+	iO+lFc4XDCwQnrUyhaIiZ7yNtu0w0QXIdCAMiWLTQnXfTyogvJU92S7A8GRAMEYcRpyKrYu
+	1iNxTtB2JFGdDs8t1juvU7UI5DzROcHMMgPs++1Zcqk+Bhx9oixJ1xAJ6i2p6xirfNqTFqy
+	jh2ZD1LJ/9tqmRtZuUCDnnbmBEaj46bzBzvFV504sPQqeZqXIrn6of489nYuLb9uLqyY3Fs
+	E1l70zrFKwp4cUjAxuwvWWxYbl9BdIZRT40HpHxA1NHBEitpeK0ElU7RWXPbbk9r3eUAGAi
+	SEDIdkitJfmle7sVVdGplU4umNxHZspwBGQTwXqXBU12M+80T53h5wSBB6/sy9xozXhltUm
+	fgtmv26dPBa21hoDiK5ROOqbZsRm66OE5eipigwr2McyELNbMdgMIHF1Cjd3U2n6nXPV7Gl
+	09IdP0JTPDJgeIlgci9neYmxDtAcYzlT7WyF4yV/PIKwRvnzasIfLtLFvytmiJ3PsdYhNk7
+	Yfsf+IArWomawaDCUIeAPFhaDTWRzzL/+q8Kh5+O1dTyBuvBNYEGFpI4mbKJ7+/Hzc1DGAu
+	W2swK9pGCuvrNDnNYrpGWIMqPvmKrGc8yJNVx8YBzmJYcy8YTJyl3eeiIGB2PUmRC3nspNf
+	u3Q/cfskHEJ/IPMOO1ZT5g61YcQpnDgF0x5UVwTKKOFN6t8E0UE4lwYtmQMcblDmgJE63oM
+	KaX/LOV17hW15+UYVgtfeQD8OknhICo9MD7IPSOvapdPsgT3He2KYQT4zUsjl2nwfGOxkPO
+	xIqD9AeAUYEbwKV+tCkkN4amo5DQiDSdnWLkfhyNNNzMUlkfTyFm760b57tSo91QUV0u5wY
+	zeRFOyi2LLQD+IHaAeHYM9JEM6iU4=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 X-QQ-RECHKSPAM: 0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_000030_902180_8D2FBDD2 
-X-CRM114-Status: GOOD (  12.54  )
+X-CRM114-CacheID: sfid-20261230_000034_846772_DFDBFF8D 
+X-CRM114-Status: UNSURE (   9.44  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,75 +108,151 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On SC8280XP the reference clock of the PCIe PHYs is distributed through
-the QREF/refgen blocks, which are powered by a 0.9V supply that is
-separate from the vdda-phy and vdda-pll supplies. The Windows firmware
-votes for this supply (VREG_L9D on the reference designs) for every
-PCIe instance, but Linux currently only describes vdda-phy and
-vdda-pll.
+The SC8280XP PCIe PHY reference clocks pass through the QREF/refgen
+blocks, which on these boards are powered by VREG_L9D. This supply is
+voted for every PCIe instance by the Windows firmware, but is not
+described in the devicetree, so it is only enabled as a side effect of
+the USB0 PHYs, which share the same rail.
 
-On the reference designs the same supply also powers the USB0 PHYs, so
-it typically happens to be enabled as long as USB0 is active. When the
-USB0 controller is torn down, e.g. by the dwc3-qcom shutdown handler
-on reboot or by unbinding the driver, the supply is switched off while
-a PCIe link may still be idle in ASPM L1.2. The next attempt to exit
-L1.2 then fails, the pending request ends in a completion timeout and
-the CPU takes a fatal asynchronous SError:
+When USB0 is shut down before the PCIe controllers on reboot, VREG_L9D
+is switched off and a PCIe link that is idle in ASPM L1.2 can no longer
+exit it, resulting in completion timeouts and fatal SErrors.
 
-  SError Interrupt on CPU1, code 0x00000000be000011 -- SError
-  ...
-  Kernel panic - not syncing: Asynchronous SError Interrupt
-
-It also prevents the link from entering L2 in the shutdown path:
-
-  qcom-pcie 1c00000.pcie: Timeout waiting for L2 entry! LTSSM: 0x14
-
-Use the regulator list with the vdda-qref supply, which is already
-allowed by the binding, for the SC8280XP PHYs, so that the supply can
-be described in DT and is kept enabled while a PHY is in use.
+Describe VREG_L9D as the vdda-qref supply of the PCIe PHYs.
 
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- drivers/phy/qualcomm/phy-qcom-qmp-pcie.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/qcom/sc8280xp-crd.dts                  | 3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dts       | 2 ++
+ arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts | 3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dts     | 3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dts  | 2 ++
+ 5 files changed, 13 insertions(+)
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
-index 85c04c506743..d9fbc4d893f1 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
-@@ -4877,8 +4877,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x1_pciephy_cfg = {
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts b/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts
+index f0e19e3a2dfc..82d357ee5b3c 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts
+@@ -644,6 +644,7 @@ &pcie2a {
+ &pcie2a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
  
- 	.reset_list		= sdm845_pciephy_reset_l,
- 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
--	.vreg_list		= qmp_phy_vreg_l,
--	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
-+	.vreg_list		= sm8550_qmp_phy_vreg_l,
-+	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
- 	.regs			= pciephy_v5_regs_layout,
+ 	status = "okay";
+ };
+@@ -665,6 +666,7 @@ &pcie3a {
+ &pcie3a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
  
- 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
-@@ -4910,8 +4910,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x2_pciephy_cfg = {
+ 	status = "okay";
+ };
+@@ -688,6 +690,7 @@ &pcie4 {
+ &pcie4_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
  
- 	.reset_list		= sdm845_pciephy_reset_l,
- 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
--	.vreg_list		= qmp_phy_vreg_l,
--	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
-+	.vreg_list		= sm8550_qmp_phy_vreg_l,
-+	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
- 	.regs			= pciephy_v5_regs_layout,
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dts b/arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dts
+index 37d2cb3ddf0f..43b2572d0016 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dts
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dts
+@@ -753,6 +753,7 @@ &pcie2a {
+ &pcie2a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
  
- 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
-@@ -4946,8 +4946,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x4_pciephy_cfg = {
+ 	status = "okay";
+ };
+@@ -796,6 +797,7 @@ wifi@0 {
+ &pcie4_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
  
- 	.reset_list		= sdm845_pciephy_reset_l,
- 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
--	.vreg_list		= qmp_phy_vreg_l,
--	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
-+	.vreg_list		= sm8550_qmp_phy_vreg_l,
-+	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
- 	.regs			= pciephy_v5_regs_layout,
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts b/arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts
+index 036b7338b56c..79015dc89694 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts
+@@ -957,6 +957,7 @@ &pcie2a {
+ &pcie2a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
  
- 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+ 	status = "okay";
+ };
+@@ -978,6 +979,7 @@ &pcie3a {
+ &pcie3a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
+@@ -1023,6 +1025,7 @@ wifi@0 {
+ &pcie4_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dts b/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dts
+index 546e00e05edf..b6bdbe20b1d6 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dts
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dts
+@@ -656,6 +656,7 @@ &pcie2a {
+ &pcie2a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
+@@ -677,6 +678,7 @@ &pcie3a {
+ &pcie3a_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
+@@ -722,6 +724,7 @@ wifi@0 {
+ &pcie4_phy {
+ 	vdda-phy-supply = <&vreg_l6d>;
+ 	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dts b/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dts
+index 8d2e62294f1b..5337ed83f621 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dts
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dts
+@@ -638,6 +638,7 @@ &pcie2a {
+ &pcie2a_phy {
+ 	vdda-phy-supply = <&vreg_l4d>;
+ 	vdda-pll-supply = <&vreg_l6d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
+@@ -683,6 +684,7 @@ wifi@0 {
+ &pcie4_phy {
+ 	vdda-phy-supply = <&vreg_l4d>;
+ 	vdda-pll-supply = <&vreg_l6d>;
++	vdda-qref-supply = <&vreg_l9d>;
+ 
+ 	status = "okay";
+ };
 
 -- 
 2.56.1
