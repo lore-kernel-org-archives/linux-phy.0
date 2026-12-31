@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5500E606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9980B606A6A1
 	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uYmb9Tmx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayBSw3v1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vgty2Wcw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BetpHNWn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=E351HYzFeIHo7OBhY6/uknPOgHUM6KCrbdnmLVM0bq4=; b=uYmb9TmxoH+IlgE8bDJImn9DTM
-	QZP2yXjLYV0pxGNDIwmmTqJjQzAZzVimsYXcApbJy6rRl9rtH4DNCbqOjxIJKBgmqqnPtBx6ImMPK
-	sueGesiOdN0CqvtitgbQl3ADm132GtcfGsdMrtvMhjzCivYCiNpEQ8k8Ymo18iNG2wCSQidWeBYdk
-	26YfQYqJFicrW5aS00CACeMNoSRcNI0Sn2WgPKiWndbGcdwQlwaKqAtTRagbuTACh/gsduZLgxcRM
-	oTJxyIihCPF1/bMpWnecBMaZ40vkFprtpx3aKzYf6HIOb0Q6EDNKOzOzOcghmHYB9Kk9vlCiJukir
-	NMKkCatg==;
+	bh=mzsPgc0P3+Ar+VuUBz2FUbg0G2u0g5Nqv8QpsTTQ+L4=; b=Vgty2Wcwbjm0zi+pdgzrNqAUA3
+	reI+f85oSuU5V0kwaU9BZBDlrx61uiA24PCPvuSyVhM9TfaXfOFCdcPXVbcGE0R2hz2HBK+izlEFt
+	P1Y2Zpnu7qr3EbUz9bAC6brsIo+UXT9YJ/14aj2ohCFfcr1KfIOfJnBJT6s/8X1e7FKWRAe6Dmp6m
+	Hu2XEUtDBZi+cLeYnZl3oj4vXm7PmvHfI8MixtDmvmTvUa066drrvNrSy9jMuTcvErMJM+Zcxrdyz
+	3wvwRBc9QbstbKQX6TzntOodo088juxWjLl//CTTVo7xaeh4z32kUaos926qjrlOZBMrbW/vmZsOC
+	GGAXQ/Rg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgV-000000078Aq-0GJ0;
+	id 1xjCgV-000000078BZ-0w5k;
 	Thu, 31 Dec 2026 09:42:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgP-0000000788O-2M7F
+	id 1xjCgQ-0000000789X-491H
 	for linux-phy@lists.infradead.org;
-	Thu, 31 Dec 2026 09:42:53 +0000
+	Thu, 31 Dec 2026 09:42:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 535D544540;
-	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BD19144458;
+	Thu, 31 Dec 2026 09:42:54 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798710173;
-	b=kxlTgEHG4V8HdhmxLxYkmH3M3o9mUWLxEA60+hhSusk74kjZP5/iG2r333X9Upp5B40h
-	 dn7bbnNrCoqDi1NjrxobORCc1cxuE4D5oFTWIhVkhYlc6ujYpk5+SDeU3KSLrZpWwaH+q
-	 S+JBawR/tvGnKUJThEN7CNzZOPf+5lwdCF0tWkdkqag7EbIxWE7mf5tt17e8w0WYIf+Mr
-	 9s2N773UrNmFlXmlDRfYZPGTcKAqBnvLtixn5t3AdHbVzc4bx3OPhPOyJGWzPbR84eATL
-	 B+kt/GOtk3dzK8Eu5/gm0tSmT275Nku+7hgaP9Mqhn/n9ni5sxaLvxAwpcldIzzSr1g==
+	t=1798710174;
+	b=h+0j6Kh+0uRcJ2l+1az9f+fEbDur9aiinQV11toMRKdBqLBkrEjCMTOjEOuhBco3VH/6
+	 UtZHZpoS4BBecetQf9Go9tJ6uYFFoV4ye/qmtazZB/BxnCfbs28ct8jmLna07qzPpv5JV
+	 S9W2ma26hU4Ziyjls3vHKSPNYlB2BSmnNlS1G4WACldbA1Ntw5ZAV53IGL3z18FBmQcxy
+	 ofphGFa9vskgawTYBAkLYvqWZNnFvOjijCI2HU5bYFRCKVSQgP3+4kvcIXQ2N/5vrB2ta
+	 4fiUN55uY2gmau9YF2r7YU+q310avkbSWzAKPuGA5/fNYTTZqhZkgn4Gc6f6s/3QiIg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798710173;
+	c=relaxed/relaxed; t=1798710174;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vju+mNnGDRjvj4DeKamIlsp+yxG1wXnaclYAMFmgK8s=;
-	b=gNRYk9vvoMUK4XcAujAJcew1kn0PfPiPQ1P1jPTDI8LeNO7sF7egnRTVsI1iJoTjP4ko
-	 3vzN1X0tL6gEvf0XcxoaPZb2mpf9ewKd+AFv+eBfu9OF++WRrpbwxj2T0llgeB00DA2at
-	 ja5ZXKOx/xDr6WZCn1OhjFaYBMU9LQUAE83eSkG5diwItdqklEsCxMBvXKOzx98jcqkmp
-	 87FEJ5SL6LzuaYd3O+fSMEME1NlbgS1g4HomAU/d3lKl+/bZMKogZGvwy+eSG49erJYLk
-	 8PGLIrYydchAu7adqXMAWofFwEXkok8Q1viqHW1apOoq0RJT19aPvJ9D7I1lJDWMHEw==
+	bh=ratrO/hI+pQPe0nzNraM+timhS5EAyE3I3bubDS6ahQ=;
+	b=LTCM4C2gge8x05ebGfntcCKQyyBFmKGRxrx0/J0dcNeyHVmJ0tGpey8Q0rC2gO6ffXNJ
+	 lWaxz8/cHC0deHa4ulcfG/8cMTKngaleuwxXtXYNONDvR7mnpes4UMz+MNe3oPReX1rL4
+	 QPbaXExJQwRFbG4foL92xnAS7MYw4d8hhWYQu0IFAFRkMPAlhyUjoccmQUmm1I6B37OCx
+	 Rlku5RxiidHwOPuZ3KzYJzfXQKRERV6y+CFRVA3ImUDS7hcJiAdzIaUxbVnw1XP8T27oc
+	 3pHkjv0cmk3lR3+HRDytqXHMctSYPpye+oW2addGz2ss8mukqzhGDprKz2R37GlAFZQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B6B31F000DC;
-	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6AE201F008B5;
+	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710173;
-	bh=Vju+mNnGDRjvj4DeKamIlsp+yxG1wXnaclYAMFmgK8s=;
+	s=k20260515; t=1798710174;
+	bh=ratrO/hI+pQPe0nzNraM+timhS5EAyE3I3bubDS6ahQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ayBSw3v1IzGo4jWEiKFqkEYuWvbGPWpxOalfP700oUbjwe7EcaqCFDYJzsmqACQvD
-	 RdbuK3STmfyR1CNTTM7RzSRp9ePihL+q69Ylj8zYRPWSrm6HIAfQjav3h440QTPG++
-	 n96B5n34zdtf2ZusC277LyFMd6dtRauzzmaMnk75grBnNSQ40JZ2WdR5m32/j9GWRS
-	 gMHzv1onTcvlR2yAgIipunslmqLEuWq6ycSbZYasnnnJ8XxKvbPNYMbaddFcmh4CJJ
-	 RibOKngw5u/ZKXesuarCmNcxDd9RCXYjHp4dgPOBOLYYMoMXVxYmfpVW0n/763/yfz
-	 uin6gtKFgaFPg==
+	b=BetpHNWntXdJ9Shy6ouF45yVFIDVFuHTaPizVhXE1EJekY8Xsw0OP6ZPHg6Ybd979
+	 jULoM1D0IVNStHp7Z/weyG0QoY6il1OCDnogei5G2Mr3h8tow6Xa73aGkdi432UOGj
+	 LLCAXvkaaTHN6gIlRgVHaY3roJRxtD9pVU3oNN5bNK6TZWDYDB1m6JFg7+EYZXgOjf
+	 bb1qTQcvL+tzWvwuOHalhoVS+JTJ9AZYnriVcexkdsKOXdL9LMUgUoR1JtWgXDroFn
+	 n//w2mDX1qz1rGv1TFumKQUmHxJ6b3NrtOiv2Zul4FgT+VGyIF5q4R+GLMuvzPcB9s
+	 sqdDJULsbLMPg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CD6CF58E25;
-	Thu, 31 Dec 2026 09:42:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EAD0D58E42;
+	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:42 +0400
-Subject: [PATCH v5 02/13] phy: qualcomm: qcom-uniphy-pcie-28lp: Convert to
- PCIe/USB3 combo PHY driver
+Date: Thu, 31 Dec 2026 13:42:50 +0400
+Subject: [PATCH v5 10/13] dt-bindings: usb: qcom,snps-dwc3: Add clocks for
+ USB3 on Qualcomm IPQ5018
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-ipq5018-usb3-v5-2-487dc1ef1241@outlook.com>
+Message-Id: <20261231-ipq5018-usb3-v5-10-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -97,16 +97,15 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Stanislaw Pal <kuncy7@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
  George Moussalem <george.moussalem@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=10826;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1580;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=z6PojSQtU/unITCPCwj7cTcs+81CSqFherhWrzrQGfs=;
- b=iviDYvb1m9aq6cNFgxMeJe2aJzoA3v05HmHikKrAsqYBF7S/ooMJ2fFJpUj/qvgH2u1ANuZnx
- /xJSVhaZhjcAtmqed17GUkZRHmXUhBnqcQucN1d0VObo/0ddeBoCz7X
+ bh=fLGfGHf4Q2tSmglsaEBlkL1/eIoBt3BI66u0jqOX/l4=;
+ b=xmiHQ2Uo6DizhION8rvp+HLTBL5qw+pNfjj4lV4HVdpMkG7cGVIKIZlP7jkQnGvV7MiI2c35x
+ cQlX1J+5GSXBKDi3BXUKPndbYpuZpq9W/9m0TKf+BzxZOH/N2A3UAsb
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -134,301 +133,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: George Moussalem <george.moussalem@outlook.com>
 
-This PHY found in IPQ5332 and IPQ5018 SoCs is actually a multi-purpose
-PCIe/USB3 combo PHY. The driver was initially created for PCIe PHY
-support only. As such, rename the driver and generalize function and
-struct names to reflect that it is a PCIe and USB3 combo PHY driver so
-that USB3 support can be added in subsequent patches. Additionally, drop
-the unnecessary inline keyword from qcom_uniphy_pcie_usb3_get_resources
-function.
+Add aux and lfps clocks in Qualcomm IPQ5018. These clocks are required
+only for USB Super-Speed support.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Tested-by: Stanislaw Pal <kuncy7@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 ---
- drivers/phy/qualcomm/Kconfig                       | 24 +++----
- drivers/phy/qualcomm/Makefile                      |  2 +-
- ...cie-28lp.c => phy-qcom-uniphy-pcie-usb3-28lp.c} | 80 +++++++++++-----------
- 3 files changed, 52 insertions(+), 54 deletions(-)
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml     | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
-index 7885e98c904e..adafdf8b0870 100644
---- a/drivers/phy/qualcomm/Kconfig
-+++ b/drivers/phy/qualcomm/Kconfig
-@@ -173,19 +173,6 @@ config PHY_QCOM_M31_USB
- 	  management. This driver is required even for peripheral only or
- 	  host only mode configurations.
+diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+index dcc60562c585..4ab343fd949c 100644
+--- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
++++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+@@ -189,6 +189,26 @@ allOf:
+             - const: sleep
+             - const: mock_utmi
  
--config PHY_QCOM_UNIPHY_PCIE_28LP
--	bool "PCIE UNIPHY 28LP PHY driver"
--	depends on ARCH_QCOM || COMPILE_TEST
--	depends on COMMON_CLK
--	depends on HAS_IOMEM
--	depends on OF
--	select GENERIC_PHY
--	help
--	  Enable this to support the PCIe UNIPHY 28LP phy transceiver that
--	  is used with PCIe controllers on Qualcomm IPQ5332 chips. It
--	  handles PHY initialization, clock management required after
--	  resetting the hardware and power management.
--
- config PHY_QCOM_M31_EUSB
- 	tristate "Qualcomm M31 eUSB2 PHY driver support"
- 	depends on USB && (ARCH_QCOM || COMPILE_TEST)
-@@ -196,6 +183,17 @@ config PHY_QCOM_M31_EUSB
- 	  up of the associated USB repeater that is paired with the eUSB2
- 	  PHY.
- 
-+config PHY_QCOM_UNIPHY_PCIE_USB3_28LP
-+	bool "Qualcomm IPQ5332 UNIPHY PCIe USB3 28LP PHY driver"
-+	depends on OF && (ARCH_QCOM || COMPILE_TEST)
-+	select GENERIC_PHY
-+	select MFD_SYSCON
-+	help
-+	  Enable this to support the Qualcomm multi-purpose PCIe/USB3 UNIPHY
-+	  transceiver that is used on Qualcomm IPQ5018 and IPQ5332 SoCs with
-+	  PCIe and USB controllers. It handles PHY initialization, clock
-+	  management required after resetting the hardware and power management.
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,ipq5018-dwc3
++    then:
++      properties:
++        clocks:
++          minItems: 6
++          maxItems: 6
++        clock-names:
++          items:
++            - const: core
++            - const: iface
++            - const: sleep
++            - const: mock_utmi
++            - const: aux
++            - const: lfps
 +
- config PHY_QCOM_USB_HS
- 	tristate "Qualcomm USB HS PHY module"
- 	depends on USB_ULPI_BUS
-diff --git a/drivers/phy/qualcomm/Makefile b/drivers/phy/qualcomm/Makefile
-index 41f192c9f418..e94655f0048f 100644
---- a/drivers/phy/qualcomm/Makefile
-+++ b/drivers/phy/qualcomm/Makefile
-@@ -23,7 +23,7 @@ obj-$(CONFIG_PHY_QCOM_QMP_USB_LEGACY)	+= phy-qcom-qmp-usb-legacy.o
- 
- obj-$(CONFIG_PHY_QCOM_QUSB2)		+= phy-qcom-qusb2.o
- obj-$(CONFIG_PHY_QCOM_EUSB2_REPEATER)	+= phy-qcom-eusb2-repeater.o
--obj-$(CONFIG_PHY_QCOM_UNIPHY_PCIE_28LP)	+= phy-qcom-uniphy-pcie-28lp.o
-+obj-$(CONFIG_PHY_QCOM_UNIPHY_PCIE_USB3_28LP)	+= phy-qcom-uniphy-pcie-usb3-28lp.o
- obj-$(CONFIG_PHY_QCOM_USB_HS) 		+= phy-qcom-usb-hs.o
- obj-$(CONFIG_PHY_QCOM_USB_HSIC) 	+= phy-qcom-usb-hsic.o
- obj-$(CONFIG_PHY_QCOM_USB_HS_28NM)	+= phy-qcom-usb-hs-28nm.o
-diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-similarity index 76%
-rename from drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c
-rename to drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-index 4243de46a1e0..7f3500318dd4 100644
---- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-@@ -43,29 +43,29 @@
- #define PHY_CFG_EIOS_DTCT_REG			0x3e4
- #define PHY_CFG_GEN3_ALIGN_HOLDOFF_TIME		0x3e8
- 
--enum qcom_uniphy_pcie_type {
-+enum qcom_uniphy_type {
- 	QCOM_UNIPHY_PCIE = 1,
- 	QCOM_UNIPHY_PCIE_GEN2,
- 	QCOM_UNIPHY_PCIE_GEN3,
- };
- 
--struct qcom_uniphy_pcie_regs {
-+struct qcom_uniphy_regs {
- 	u32 offset;
- 	u32 val;
- };
- 
--struct qcom_uniphy_pcie_data {
-+struct qcom_uniphy_data {
- 	int lane_offset; /* offset between the lane register bases */
- 	u32 phy_type;
--	const struct qcom_uniphy_pcie_regs *init_seq;
-+	const struct qcom_uniphy_regs *init_seq;
- 	u32 init_seq_num;
- 	u32 pipe_clk_rate;
- };
- 
--struct qcom_uniphy_pcie {
-+struct qcom_uniphy {
- 	struct phy phy;
- 	struct device *dev;
--	const struct qcom_uniphy_pcie_data *data;
-+	const struct qcom_uniphy_data *data;
- 	struct clk_bulk_data *clks;
- 	int num_clks;
- 	struct reset_control *resets;
-@@ -73,9 +73,9 @@ struct qcom_uniphy_pcie {
- 	int lanes;
- };
- 
--#define phy_to_dw_phy(x)	container_of((x), struct qca_uni_pcie_phy, phy)
-+#define phy_to_dw_phy(x)	container_of((x), struct qcom_uniphy, phy)
- 
--static const struct qcom_uniphy_pcie_regs ipq5018_regs[] = {
-+static const struct qcom_uniphy_regs ipq5018_pcie_regs[] = {
- 	{
- 		.offset = SSCG_CTRL_REG_4,
- 		.val = 0x1cb9,
-@@ -109,7 +109,7 @@ static const struct qcom_uniphy_pcie_regs ipq5018_regs[] = {
- 	},
- };
- 
--static const struct qcom_uniphy_pcie_regs ipq5332_regs[] = {
-+static const struct qcom_uniphy_regs ipq5332_pcie_regs[] = {
- 	{
- 		.offset = PHY_CFG_PLLCFG,
- 		.val = 0x30,
-@@ -122,26 +122,26 @@ static const struct qcom_uniphy_pcie_regs ipq5332_regs[] = {
- 	},
- };
- 
--static const struct qcom_uniphy_pcie_data ipq5018_data = {
-+static const struct qcom_uniphy_data ipq5018_pcie_data = {
- 	.lane_offset	= 0x800,
- 	.phy_type	= QCOM_UNIPHY_PCIE_GEN2,
--	.init_seq	= ipq5018_regs,
--	.init_seq_num	= ARRAY_SIZE(ipq5018_regs),
-+	.init_seq	= ipq5018_pcie_regs,
-+	.init_seq_num	= ARRAY_SIZE(ipq5018_pcie_regs),
- 	.pipe_clk_rate	= 125 * MEGA,
- };
- 
--static const struct qcom_uniphy_pcie_data ipq5332_data = {
-+static const struct qcom_uniphy_data ipq5332_pcie_data = {
- 	.lane_offset	= 0x800,
- 	.phy_type	= QCOM_UNIPHY_PCIE_GEN3,
--	.init_seq	= ipq5332_regs,
--	.init_seq_num	= ARRAY_SIZE(ipq5332_regs),
-+	.init_seq	= ipq5332_pcie_regs,
-+	.init_seq_num	= ARRAY_SIZE(ipq5332_pcie_regs),
- 	.pipe_clk_rate	= 250 * MEGA,
- };
- 
--static void qcom_uniphy_pcie_init(struct qcom_uniphy_pcie *phy)
-+static void qcom_uniphy_pcie_usb3_init(struct qcom_uniphy *phy)
- {
--	const struct qcom_uniphy_pcie_data *data = phy->data;
--	const struct qcom_uniphy_pcie_regs *init_seq;
-+	const struct qcom_uniphy_data *data = phy->data;
-+	const struct qcom_uniphy_regs *init_seq;
- 	void __iomem *base = phy->base;
- 	int lane, i;
- 
-@@ -157,7 +157,7 @@ static void qcom_uniphy_pcie_init(struct qcom_uniphy_pcie *phy)
- 
- static int qcom_uniphy_pcie_power_off(struct phy *x)
- {
--	struct qcom_uniphy_pcie *phy = phy_get_drvdata(x);
-+	struct qcom_uniphy *phy = phy_get_drvdata(x);
- 
- 	clk_bulk_disable_unprepare(phy->num_clks, phy->clks);
- 
-@@ -166,7 +166,7 @@ static int qcom_uniphy_pcie_power_off(struct phy *x)
- 
- static int qcom_uniphy_pcie_power_on(struct phy *x)
- {
--	struct qcom_uniphy_pcie *phy = phy_get_drvdata(x);
-+	struct qcom_uniphy *phy = phy_get_drvdata(x);
- 	int ret;
- 
- 	ret = reset_control_assert(phy->resets);
-@@ -193,13 +193,13 @@ static int qcom_uniphy_pcie_power_on(struct phy *x)
- 
- 	usleep_range(CLK_EN_DELAY_MIN_US, CLK_EN_DELAY_MAX_US);
- 
--	qcom_uniphy_pcie_init(phy);
-+	qcom_uniphy_pcie_usb3_init(phy);
- 
- 	return 0;
- }
- 
--static inline int qcom_uniphy_pcie_get_resources(struct platform_device *pdev,
--						 struct qcom_uniphy_pcie *phy)
-+static int qcom_uniphy_pcie_usb3_get_resources(struct platform_device *pdev,
-+					       struct qcom_uniphy *phy)
- {
- 	struct resource *res;
- 
-@@ -236,9 +236,9 @@ static inline int qcom_uniphy_pcie_get_resources(struct platform_device *pdev,
-  *    clk  |   +-------+   |                   +-----+
-  *         +---------------+
-  */
--static inline int phy_pipe_clk_register(struct qcom_uniphy_pcie *phy, int id)
-+static inline int phy_pipe_clk_register(struct qcom_uniphy *phy, int id)
- {
--	const struct qcom_uniphy_pcie_data *data = phy->data;
-+	const struct qcom_uniphy_data *data = phy->data;
- 	struct clk_hw *hw;
- 	char name[64];
- 
-@@ -252,30 +252,30 @@ static inline int phy_pipe_clk_register(struct qcom_uniphy_pcie *phy, int id)
- 	return devm_of_clk_add_hw_provider(phy->dev, of_clk_hw_simple_get, hw);
- }
- 
--static const struct of_device_id qcom_uniphy_pcie_id_table[] = {
-+static const struct of_device_id qcom_uniphy_pcie_usb3_id_table[] = {
- 	{
- 		.compatible = "qcom,ipq5018-uniphy-pcie-phy",
--		.data = &ipq5018_data,
-+		.data = &ipq5018_pcie_data,
- 	}, {
- 		.compatible = "qcom,ipq5332-uniphy-pcie-phy",
--		.data = &ipq5332_data,
-+		.data = &ipq5332_pcie_data,
- 	}, {
- 		/* Sentinel */
- 	},
- };
--MODULE_DEVICE_TABLE(of, qcom_uniphy_pcie_id_table);
-+MODULE_DEVICE_TABLE(of, qcom_uniphy_pcie_usb3_id_table);
- 
--static const struct phy_ops pcie_ops = {
-+static const struct phy_ops qcom_uniphy_pcie_ops = {
- 	.power_on	= qcom_uniphy_pcie_power_on,
- 	.power_off	= qcom_uniphy_pcie_power_off,
- 	.owner          = THIS_MODULE,
- };
- 
--static int qcom_uniphy_pcie_probe(struct platform_device *pdev)
-+static int qcom_uniphy_pcie_usb3_probe(struct platform_device *pdev)
- {
- 	struct phy_provider *phy_provider;
- 	struct device *dev = &pdev->dev;
--	struct qcom_uniphy_pcie *phy;
-+	struct qcom_uniphy *phy;
- 	struct phy *generic_phy;
- 	int ret;
- 
-@@ -294,12 +294,12 @@ static int qcom_uniphy_pcie_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Couldn't read num-lanes\n");
- 
--	ret = qcom_uniphy_pcie_get_resources(pdev, phy);
-+	ret = qcom_uniphy_pcie_usb3_get_resources(pdev, phy);
- 	if (ret < 0)
- 		return dev_err_probe(&pdev->dev, ret,
- 				     "failed to get resources: %d\n", ret);
- 
--	generic_phy = devm_phy_create(phy->dev, NULL, &pcie_ops);
-+	generic_phy = devm_phy_create(phy->dev, NULL, &qcom_uniphy_pcie_ops);
- 	if (IS_ERR(generic_phy))
- 		return PTR_ERR(generic_phy);
- 
-@@ -317,15 +317,15 @@ static int qcom_uniphy_pcie_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
--static struct platform_driver qcom_uniphy_pcie_driver = {
--	.probe		= qcom_uniphy_pcie_probe,
-+static struct platform_driver qcom_uniphy_pcie_usb3_driver = {
-+	.probe		= qcom_uniphy_pcie_usb3_probe,
- 	.driver		= {
--		.name	= "qcom-uniphy-pcie",
--		.of_match_table = qcom_uniphy_pcie_id_table,
-+		.name	= "qcom-uniphy-pcie-usb3-28lp",
-+		.of_match_table = qcom_uniphy_pcie_usb3_id_table,
- 	},
- };
- 
--module_platform_driver(qcom_uniphy_pcie_driver);
-+module_platform_driver(qcom_uniphy_pcie_usb3_driver);
- 
--MODULE_DESCRIPTION("PCIE QCOM UNIPHY driver");
-+MODULE_DESCRIPTION("Qualcomm IPQ5332 UNIPHY PCIe USB3 28LP PHY driver");
- MODULE_LICENSE("GPL");
+   - if:
+       properties:
+         compatible:
+@@ -293,7 +313,6 @@ allOf:
+         compatible:
+           contains:
+             enum:
+-              - qcom,ipq5018-dwc3
+               - qcom,msm8994-dwc3
+               - qcom,qcs404-dwc3
+     then:
 
 -- 
 2.53.0
