@@ -2,60 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12ED606A692
-	for <linux-phy@archiver.kernel.org>; Wed, 30 Dec 2026 14:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675EF606A683
+	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 07:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wbIqsBiJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0SKgymFC;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=dSAWWodR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:Subject:Cc:
+	To:Message-Id:Date:Mime-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AWGHAatAHFAn6RJrrAVYWEOQnYP+vkocxmFZh+EVSic=; b=wbIqsBiJrVnHekmwFRHaHPyVRW
-	YNFJgU5sZU4AZCJi7DSKCY1/y8ladR40LtCab1lk7q3n7cnLvhFQHZ/NHqYWgqagCRLqKsyDyT2yz
-	zTCHCT/Au0cCWcFmpzm7TC7sx0+GA+SC4QreZHJdtoLI8FljfTxC+Uv04sVXrz6PLr8YBAMHbmJbT
-	/WXGSQtOr9oXeKMwwKXzYZt3bEsAR9v4N+gvRZfgxoujIUpwtwY6f/XMjnRvRpVo2eDsCmanSHsSU
-	SOBj3kzYPJFEKNsdoyU86n0FwA3vEs3vh9JMhe74WWg0JcgS5m8wVv+6RBybsHsK1cUNTaWdzVPnH
-	wlCnsx2w==;
+	bh=fwByLk2fY5tbAemamjWvH3g0dMjDGw/wudcS7b2nSAQ=; b=0SKgymFClgcloe+FEauUk2nrSw
+	j0cb1fUTFa3rbxeyCuoYObfMz1Pz+Hy7g/M/m60G3EN3UwAtRuU17i/pXDaETP9cLW9U+Iht1MeC9
+	wdmb+bfyFb17V6mtYtX+qS6URbXnyo9+96mrly0p/t9HQi+6voHM6piIKYq2SsCRWhmwa/xGaZD7I
+	6SXZ+LYBofrQk2Or0O8FQTylYfy5FoIsFIxD767dXijk80XYhAdunkAI66d9UZOYeoFtF8F/7Vfzh
+	+yj1Uk2ygSK0nQExgYZDDvdj1goph4uy9zxpmIu9OsObqwg8PkJXIMnarlS7PJZW0zJMCH2asXyBT
+	zqn/GQsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiuHl-00000005pfD-1qB5;
-	Wed, 30 Dec 2026 14:04:13 +0000
-Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
+	id 1xjAxC-000000071iG-0YMu;
+	Thu, 31 Dec 2026 07:52:06 +0000
+Received: from sender6-op-o15.zoho.com ([165.173.180.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiuHj-00000005peV-0FAw;
-	Wed, 30 Dec 2026 14:04:12 +0000
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
- 2026 06:04:03 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
-Date: Wed, 30 Dec 2026 14:03:50 +0000
-Message-ID: <20261230140350.1299809-1-cheng.li@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230-imperial-delightful-seal-fef4ff@quoll>
-References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com> <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com> <20261230-imperial-delightful-seal-fef4ff@quoll>
+	id 1xjAx8-000000071hi-1NNJ;
+	Thu, 31 Dec 2026 07:52:04 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1798703507; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=GY9E6fkv0oMHAkUgGAEaYR/TFpz0imSS9s37pYsfBwh+uGgJ1Vo0+NE8DSB+XJjM0wcRHoEjSqeYRXdXnZI6FjorBpoMMI45OqhTY+tIDeNSLAA95HgCFQ1RIvsztUaRz0tVO/90VfnxQ2Ky/NeqXp1BzeOHdxnLkoxQF/Ow4G0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798703507; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ftK6R9ItPN8Fcf+n1RzcdryyfSKNkbOCdlA6br6P6/Y=; 
+	b=MXXhN9+1FQ/HNkXz32HYf4O2i8l05pvfaOW1yn1VpWFjNsDSFDym18f3hXlzu+pfVhyn+r1S9sOAN+KD3l2l2Y1jKstujEGwd+yKSHPZMA9oUdZgdAW8Xku+MxvVVGhyQe/JzIr0s6aAlxasBFibifmMpRbYheQokQ7a5IK6Y+Q=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=pigmoral.tech;
+	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
+	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
+DKIM-Signature: a=rsa-sha256; b=dSAWWodRF3uWwOTQTXK1CiqAG1Ni2A9fGK8d9z+dP66+KNa91lYZQoXNTESCxA/Oraac5Uy5m6UGLnqKG4VSRCU/FOt+kwguAeITGpcMn1yPcqmrttA5Er5jj+/uQm0mNd4fmV0w5o9dvzcB7w/aVZ1/QbhqnPDJ1mjwW5YRS3c=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=ftK6R9ItPN8Fcf+n1RzcdryyfSKNkbOCdlA6br6P6/Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798703503931275.16401341409755;
+	Wed, 30 Dec 2026 23:51:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Mime-Version: 1.0
+Date: Thu, 31 Dec 2026 15:51:32 +0800
+Message-Id: <DNYR693RYDJX.D2SM7SYKWM8U@pigmoral.tech>
+To: "Iker Pedrosa" <ipedrosa@redhat.com>, "Vinod Koul" <vkoul@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan Sadhasivam"
+ <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
+ <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>
+Cc: "Inochi Amaoto" <inochiama@gmail.com>, "Junzhong Pan"
+ <junzhong.pan@spacemit.com>, "Chunyan Zhang"
+ <chunyan.zhang@linux.spacemit.com>, <linux-phy@lists.infradead.org>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "linux-riscv"
+ <linux-riscv-bounces@lists.infradead.org>
+Subject: Re: [PATCH 5/5] riscv: dts: spacemit: k3-pico-itx: enable USB-C
+From: "Junhui Liu" <junhui.liu@pigmoral.tech>
+X-Mailer: aerc 0.22.1
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
+In-Reply-To: <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_060411_096438_1C60440A 
-X-CRM114-Status: GOOD (  10.81  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261230_235202_756469_8D8FB066 
+X-CRM114-Status: GOOD (  16.27  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,67 +82,105 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 09:40:49 +0100, Krzysztof Kozlowski wrote:
-> On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
-> >   GXM reuses the GXL programming interface and is therefore described using
-> >   the amlogic,meson-gxl-cvbs-dac compatible.
+Hi Iker,
+
+Thanks for your work.
+
+On Mon Dec 28, 2026 at 10:23 PM CST, Iker Pedrosa wrote:
+> Enable USB Port A, the board's USB-C data connector. The FUSB301 CC
+> controller drives the orientation mux autonomously through its DIR pin
+> on GPIO86, so no orientation graph is needed. Until the CC controller
+> gets a driver the port is limited to peripheral mode at high speed.
 >
-> Do not write schema in free form text.
-
-Ack, I'll remove that sentence from description in v4 and express it in
-compatible below.
-
-> > properties:
-> >   compatible:
-> >     enum:
-> >       - amlogic,meson8-cvbs-dac
-> >       - amlogic,meson8b-cvbs-dac
-> >       - amlogic,meson-gxbb-cvbs-dac
-> >       - amlogic,meson-gxl-cvbs-dac
-> >       - amlogic,meson-g12a-cvbs-dac
-> >       - amlogic,meson-s4-cvbs-dac
+> Mux GPIO86 to its usb30 drd dir function. The group sets no
+> drive-strength on purpose: the pad is an input, and setting
+> drive-strength makes the pinctrl driver rewrite the bank-wide IO power
+> domain register (pins 76-98), which the pcie0 perst and clkreq pads in
+> the same bank require at 1.8 V.
 >
-> What happened with the fallback compatible? First you claim ALL of these
-> were compatible. Now you claim NOTHING is compatible.
+> Tested on the board: the port enumerates on a host PC as a high-speed
+> mass storage gadget (0525:a4a5).
+>
+> Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
+> ---
+>  arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 19 +++++++++++++++++++
+>  arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 13 +++++++++++++
+>  2 files changed, 32 insertions(+)
+>
+> diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+> index 18d299b0f7fb..3a072090ae88 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+> +++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+> @@ -375,6 +375,25 @@ &usb2_phy {
+>  	status = "okay";
+>  };
+>  
+> +&usb3a {
+> +	phys = <&usb3a_u2phy>, <&usb3a_u3phy>;
+> +	phy-names = "usb2-phy", "usb3-phy";
+> +	maximum-speed = "high-speed";
 
-Sorry, I misread your v2 comment and dropped all fallbacks instead of
-only removing the generic one. The register layouts and programming
-differ between meson8, gxbb, gxl, g12a and s4, while gxm matches gxl
-and meson8b matches meson8 in the driver. In v4 I'll use:
+I tested your series with the above line removed, and the port works at
+SuperSpeed:
 
-  compatible:
-    oneOf:
-      - enum:
-          - amlogic,meson8-cvbs-dac
-          - amlogic,meson-gxbb-cvbs-dac
-          - amlogic,meson-gxl-cvbs-dac
-          - amlogic,meson-g12a-cvbs-dac
-          - amlogic,meson-s4-cvbs-dac
-      - items:
-          - const: amlogic,meson-gxm-cvbs-dac
-          - const: amlogic,meson-gxl-cvbs-dac
-      - items:
-          - const: amlogic,meson8b-cvbs-dac
-          - const: amlogic,meson8-cvbs-dac
+/:  Bus 008.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/1p, 10000M
+    |__ Port 001: Dev 004, If 0, Class=Vendor Specific Class, Driver=usbfs, 5000M
 
-> This is just confusing and with several comments unaddressed I am
-> assuming you just send us slop.
+I also observed a transfer rate of around 140 MiB/s using adb pull.
 
-Fair enough. I already dropped $nodename, trimmed the parent syscon
-text, reduced to one example and updated the HHI sysctrl example in v3,
-and ran dt_binding_check/CHECK_DTBS=y, though I missed the free-form
-text and over-corrected the fallback compatible. I'll fix both and
-wait for any other reviews before sending v4 next week.
+Do we really need the maximum-speed restriction here?
 
 Best regards,
-Cheng Li
+Junhui Liu
+
+> +	dr_mode = "peripheral";
+> +	status = "okay";
+> +};
+> +
+> +&usb3a_u2phy {
+> +	status = "okay";
+> +};
+> +
+> +&usb3a_u3phy {
+> +	/* PHY copy selected by the FUSB301 DIR output on GPIO86 */
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&usb30_drd_dir_0_cfg>;
+> +	status = "okay";
+> +};
+> +
+>  &usb3b {
+>  	phys = <&usb3b_u2phy>;
+>  	phy-names = "usb2-phy";
+> diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+> index 94b9d6698265..81dd3702bed1 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+> @@ -821,4 +821,17 @@ mmc1-uhs-clk-pins {
+>  			power-source = <1800>;
+>  		};
+>  	};
+> +
+> +	usb30_drd_dir_0_cfg: usb30-drd-dir-0-cfg {
+> +		usb30-drd-dir-0-pins {
+> +			/*
+> +			 * Input pad: no drive-strength on purpose, setting
+> +			 * it would rewrite the bank-wide IO power domain
+> +			 * (pins 76-98) that pcie0 keeps at 1.8 V.
+> +			 */
+> +			pinmux = <K3_PADCONF(86, 6)>;	/* usb30 drd dir */
+> +
+> +			bias-pull-down;
+> +		};
+> +	};
+>  };
+
 
 -- 
 linux-phy mailing list
