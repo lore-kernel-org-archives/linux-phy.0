@@ -2,86 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44989606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4247E606A696
 	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rEpTtpQO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSocrAmk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mc73vGFd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNyfBO36
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2LvsXzRf08vZtLVoG9U8zpk4JxNKOck1suU37xUThhE=; b=rEpTtpQOBRTsEdDCCTRARlcxQy
-	0B+dZC0Z1esW3xc/V0QYoRSCF1gZyiVstxMbw9yJaC2Oza5SBwha5VGwuVBLyGtaDGCJ4hiciDBiZ
-	08+uIxDYACywJmC0Pu854BFPChqhPMpid8gxmJxkceXDbWws7d5iJTTXyOzB2mqhiqtN4Q+XdtQxw
-	wWGK9E3G6mkc1F06Fb27+/A7xZxHx8X8l/PiTtlU+nxF1IQ9JRzkYyw4AT1opXcN54kr3rBF1D5+z
-	/zivuWRRTVC87xb3O+mGCc71To9w8UadQESE6RlDzX5XizevjQ3oa9p+vQNQASTmXuSu3EVIxXcSL
-	GTBE8fiw==;
+	bh=4Zq3xjJG9vYBFbzlyoW4bRpjUcIpd9wTPJOFSNHAyS0=; b=mc73vGFdbZZ79bEoHmXO4QjKtB
+	EDMya0RTkcxZXQ9rmbYVCF04NFPVM55IiiYJoUADDBjyarjaEBs3pe6phhOMsz5YfsEN3ie1zB5lG
+	iAlIIip6tse7cLcvt5lYxeYHrpRuIzJk2OzXtp3Nv4/SRXQRmJ0bnfoUOFkjeCNn44Se+x7MbI0Uq
+	hZzh0dfzqc2ms0vtWtERVAbdvtyjf5VbNZOwLTzRKzPwjgce3uRBCyX4A4w9nc0gVHisDUxy4jZWD
+	1BdfKnjMXsjzBhmlmSfzbcWkY2KReucG4G+aIVHhR4akAoczm1XP2FKMtO2GNhB4asR2GJ5TZYZeh
+	4xx2F3MA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgP-0000000788i-3x9R;
+	id 1xjCgP-0000000788W-3Zoz;
 	Thu, 31 Dec 2026 09:42:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgO-00000007888-4BZa
+	id 1xjCgO-00000007885-1lqz
 	for linux-phy@lists.infradead.org;
-	Thu, 31 Dec 2026 09:42:53 +0000
+	Thu, 31 Dec 2026 09:42:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 71B744192E;
-	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D646F40B08;
+	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798710172;
-	b=MlP/SmdDKbmiBxy88qZJV29pczOynVnzavsgNk2mLphHu8+bTp5yoR/5saorLYzUgIxA
-	 z4r4TfLOmRzajb5G/0mF8Ea5YzG+U0ucy/Gt2r/Mq4i6sEcFO6gwqdF31SPnH3+ohv6WN
-	 SjphN4R9E+G05qzIVwVZLfvqJcuHgPhjR+m3LMn+aqDGInUvVGvdTrMHcGVIF3TikcCzj
-	 iHYxZzjW++tTxFXoJjIUoPtciY8Np8OYjv4HzNUCbg0FvG3k6XIZjx+nlc4mcumnZz2Or
-	 nDQWtKfgYjFSBBwRUq2pP4wGW3qPrJHbg0Yr1/TPhy/mFxciyuWDL6TQ1xnvvajZYmw==
+	t=1798710171;
+	b=MmWeTdOVCynZNzNtqnkodZ08+R19b60jo1uV50BUEsXeN3AQR/WoFMXuci0tlCsEqJ+5
+	 hadn58pclqxClTQjsI/7MfIxGoXL85RbvO6RVuUu46dPynD3BIRBQ1P0tO47odBVkydmo
+	 QjZFHHWG+oTlzVFaA2Y7dHrzVZlivdx7AfRDSFki88ICNTVAuyu9k+7Hg5IiCO7bocXZJ
+	 4WycriefVJBFifyuCn/Tn3MjcCMRniKUAWCB/0UcqCCy03MfX+Ql8B9SCcCrvCFu9fR8a
+	 SrnBZ7/Rvg40H/8sqoEX2NNobtS13a/Sjep51BKchADiykhkCagCiw2I0jK8HfBhYBw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798710172;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LIB28jeVyc9W+g4UxozvPRVkQQDBt4rg9HR5dSE1ytM=;
-	b=wPRvAn9jHo6i4SSNvqpJylDnRWaOPDEL4HFiEBHbJDZU1niF8/x2czTd0pDrPIJHcByy
-	 vMzGio7EEWN/UfdYabQfIw8WDUjeMmKm0TqVUC843vpNf1yf25rRCM4eHe8o+io6gujtS
-	 GvloUzjzqs/qtrtQH+7QbaKdKSiyTprWKHgEc6WALwG2KZsDJ+0Rgfe4rVIF6HEmXhLAJ
-	 kdGolnREfPMUJwrOw0LMfi52xCQGqo6VvnJlYva5ZVqhATenR/ciTwBHQdkPUh/X+evlC
-	 6IHPeJTlkQc4h51HEa6P4qOvg98wG52/qYo+5UhlC1f/xCdS2xPT55W0UMCtRek18EA==
+	c=relaxed/relaxed; t=1798710171;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2XWNFC5Z4IXPxGpUDTt8YX325fazTaTwokD3/QjT1ZY=;
+	b=YMJKoKRYacEN+t9PYzUIvM7gvoxf2kcivUs+4p/dsKRlBo6Q/CsiLgbOx2dG4oIS+v6v
+	 zsLrYxzZvmjMbjuOkCJ+Nr3hCh9yHP09OHXppnMrESFob1tnC5rHeSx6p9AZ3hRGKO52m
+	 ptDbynHLjHVBIVx6DSBKLQTuHdVoNI+GtTCBAKevD6n58yEc5kBubueiEMjf7jcdonvPW
+	 k84y9OFhfPi5aWHI8myiDEC6fWv+LWVEc5+wpQYD5qmGNOYxgstkWremCs83scHhehTE4
+	 72CdgPcY0VNmK2HE0Ttb5NFW4AEc3yPBOrLZJF6JX81xUWayf22QqbA7Nzp1/YBE4Qg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8B7D71F000DD;
-	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E22CF1F000DA;
+	Thu, 31 Dec 2026 09:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710172;
-	bh=LIB28jeVyc9W+g4UxozvPRVkQQDBt4rg9HR5dSE1ytM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kSocrAmk1SuTkJRfKZ/aZDtgM7DD1A2LvjslCMzeVhBaukhL3sln8sVdOAsMroVeK
-	 e20CKBE4bUlNQC5tX9DPfEAjV4HISi8cSzJUDfT76RjqJWESn8d//5GKqk/6rYIV9H
-	 rpHJNaRpNdvn79GVh5jljn56VsBTVklGM5QouRJPXP5iaGyrRCsuqCX9xFwunL/G//
-	 9L4yBxjuNJRFYNAGKv8jOOsc2yx0yQfZeb2s1eBr+CSNVncOegKk1dfgHqLiS4t08I
-	 6cMn4x7MBC6FJX6YR0wR/S+BesbBrbgjWUgC744Mj3t6UX2nY599hT3J1t+EKpwxKI
-	 eDYQVVjD3yC5A==
+	s=k20260515; t=1798710171;
+	bh=2XWNFC5Z4IXPxGpUDTt8YX325fazTaTwokD3/QjT1ZY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lNyfBO36GRN7bS/8Ea1mc2gyYLE4Vfbsmb3WXggbsMx8C7kqNjx6g/wUaBaXPuLrc
+	 zCmTQDvaErtS/3eNkpNNsiFIMCEe5HcQsd7XG2hYN1d0frq3BTYuiFjmuDnFuTGSnf
+	 GnQI61+USVwxR0o8Gw3eN077wppMz/TMK6g1XUnd6oHvkVoHt7NZAc6i6xCEG8i3Aw
+	 paiCSXOo7oFbH3tdSNQHK8AR+JdIYIZdMT/dKddP6BHYHeaAGVLxeY/WaUAcvDX1B4
+	 cT7lhPFSYWPaHt0Fbo6y/nGojacxwoaVe2AJqpBpfJqWD56elRKtEA8LQMS9sUdvFE
+	 inuWdITNVqWQA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1885D58E29;
-	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 41D6158E21;
+	Thu, 31 Dec 2026 09:42:50 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:43 +0400
-Subject: [PATCH v5 03/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Remove
- unused of_device.h header file
+Subject: [PATCH v5 00/13] Enable USB3 for Qualcomm IPQ5018
+Date: Thu, 31 Dec 2026 13:42:40 +0400
+Message-Id: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-ipq5018-usb3-v5-3-487dc1ef1241@outlook.com>
-References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
-In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12PQW6DMBBFrxJ5XUeDJ6Z2VrlHVUUGxmWUgokNK
+ FXE3WtoKjVdvsV/ev8uEkWmJI67u4g0c+LQZ9AvO1G3rv8gyU1moUCVYAAlD1cNhZFTqlAeKmV
+ sVVBTlCTyZIjk+bbp3t4z+xg6ObaR3K8EwSoL5qDA7hEwI8pCXieuzzxcps7F0wrc1/s6dKuz5
+ TSG+LUVzmo1P2IK9RwzKwnSeNS6efUeyJ/CNH6GcNlMa86Mf+ZK/5tjnqOtCKzWrnTueb783Iu
+ U8xKPj4/L8g0cG8ryQgEAAA==
+X-Change-ID: 20260803-ipq5018-usb3-4b289b1ed16e
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -97,15 +100,17 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+ George Moussalem <george.moussalem@outlook.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Stanislaw Pal <kuncy7@gmail.com>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- George Moussalem <george.moussalem@outlook.com>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1009;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=8722;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=dDUkFeVD6PRJ4JJSnyXC+jGdxj3QpNoMtvDiQdWpkyE=;
- b=TDFA6SA30/ASy8dLZ1sgJErGDnx2bLreQYQYRVYlNVyDhO8fcoFDPZBGhG3KrfM11NlT0h55X
- XWZ+XYPenEhD5L2sj7lAWOVFXtf5TuvENGsbUOMKOvBcroLuOwoPleN
+ bh=K0H8Nsdy4X2h0ioBHWMxAx5/+OrNE3LJSwNPjdJeBmQ=;
+ b=n41cjBu7W5tRCV/gqgdcANNsIwQ7Mn+is/7dG2lG9UkxONmIZdTcEqktGoBCorFT81LXl8apJ
+ pFcExPGYILfC0xFeR8Oafq9fc2tR4GJeNhxOZ5pAgx5OPUh6o9N1Jhl
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -124,41 +129,167 @@ Reply-To: george.moussalem@outlook.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: George Moussalem <george.moussalem@outlook.com>
+Patch series adds Qualcomm 22ull Super-Speed USB UNIPHY driver support
+present in Qualcomm IPQ5018 and IPQ5332 SoC which is required to enable
+USB3. This PHY is interfaced with SNPS DWC3 USB and SNPS DWC PCIe.
+Either one of the interface can use it via the mux selection present in
+the TCSR register. Current patch series adds the support for UNIPHY with
+DWC3 USB.
 
-Drop the unused of_device.h header file as the of_device_get_match_data
-declaration was moved to of.h in below commit:
-commit 82174a0a9c5c ("of: Move of_device_get_match_data() declaration")
+The series is now split into 3 parts:
+1. Flatten USB Controller Nodes on IPQ SoCs (merged: 20261001-ipq-flatten-usb-v4-0-486a4d5ede30@outlook.com)
+2. Enable USB3 for Qualcomm IPQ5018 (this patch series)
+3. Enable USB3 for Qualcomm IPQ5332 (ready to be submitted post merging 2)
 
-Tested-by: Stanislaw Pal <kuncy7@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: George Moussalem <george.moussalem@outlook.com>
+link: https://lore.kernel.org/r/20261001-ipq-flatten-usb-v4-0-486a4d5ede30@outlook.com
 ---
- drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c | 1 -
- 1 file changed, 1 deletion(-)
+Changes in v5:
+- Rebased on top of tree.
+- Removed inline keyword from *get_resources functions as suggested by
+  Mani and updated commit messages accordingly.
+- Removed driver specific PHY type enum and instead use the generic PHY
+  type macros in dt-bindings/phy/phy.h. The driver did not use the enum
+  anyways to distinguish between PCIe GEN2 and GEN3. It does now between
+  PCIe and USB3.
+- Removed dependency on below series which got merged:
+  20261001-ipq-flatten-usb-v4-0-486a4d5ede30@outlook.com
+- Link to v4: https://lore.kernel.org/r/20260908-ipq5018-usb3-v4-0-b789702f0695@outlook.com
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-index 7f3500318dd4..5f1470a8b9cf 100644
---- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-@@ -10,7 +10,6 @@
- #include <linux/io.h>
- #include <linux/mfd/syscon.h>
- #include <linux/module.h>
--#include <linux/of_device.h>
- #include <linux/of.h>
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
+Changes in v4:
+- Reverted change to rename the binding file.
+  The qcom,ipq5018-uniphy-usb3-phy compatible string is added there.
+- Removed redundant #clock-cells and #phy-cells constraint
+- Updated description of CONFIG symbol to reflect it is a combo
+  PCIe/USB3 PHY.
+- Added separate patch to remove unused of_device.h header file
+- Added separate patch to drop unused phy_to_dw_phy() macro
+- Left names of macro definitions unchanged.
+  This can be revisited in a future patch submission if deemed necessary
+- Inlined reset_control_bulk_assert instead of using a single-use goto
+  as suggested by Konrad.
+- Replaced regmap_set_bits with regmap_assign_bits and pass the enable
+  argument directly to the function.
+- It's worth noting that I left the logic to register 1 phy in this
+  patch unchanged despite Konard's suggestion to register both
+  (PCIe and USB3) to avoid changing the existing binding for the
+  existing PCIe phy instances in ipq5018/ipq5332. Although the silicon
+  is capable of supporting both PCIe and USB3, the instances in scope
+  are wired for single mode only. The next patch set will register both
+  PCIe and USB3 PHYs for the combo PHY instance in IPQ5332 and use
+  #phy-cells to select the right PHY in the respective PCIe and USB3
+  controller nodes.
+- Updated clock order of the IPQ5018 USB3 PHY node to match the order in
+  the binding file.
+- Corrected commit title of last patch to enable the USB3 PHY on the
+  IPQ5018 RDP432-C2 board.
+- Link to v3: https://lore.kernel.org/r/20260825-ipq5018-usb3-v3-0-39be0955a6aa@outlook.com
 
+Changes in v3:
+- The biggest change of this revision is that it does not create a new
+  driver but instead adjust the existing qcom-uniphy-pcie-28lp driver
+  for which the binding is also updated. Both the binding and the driver
+  have been renamed to reflect the updated scope for both PCIe and USB3.
+- The description of the qcom,phy-usb-mux-sel property has been updated
+  based on Krzysztof's feedback to clarify that PCIe is the default mode
+  (with absence of the property) and that the property is only used to
+  select USB3 mode.
+- Updated the driver using multiple patches to:
+  - Rename the driver (incl. symbol) and change scope from PCIe to PCIe
+    and USB3 combo PHY, existing compatible strings remain unchanged.
+  - Refactor and simplify the phy initialization register/value pairs
+  - Use bulk reset_control API to allow for uniform way of acquiring and
+    managing resets for both legacy (unnamed resources) and new (named
+    resources) to maintain backward compatibility.
+  - Add support for the USB3 PHY instance on IPQ5018 SoCs.
+  - Add support for the combo PCIe/USB3 PHY instance on IPQ5332 SoCs.
+- Updated the compatible string of the existing PCIe PHY (instance 0)
+  node in the IPQ5332 SoC devicetree to reflect it is a combo PCIe/USB3
+  PHY. In addition to the existing PCIe-specific resources, added the
+  clock and resets required for USB3 support. The node is now used for
+  both PCIe and USB3 PHYs, and the correct PHY instance is returned
+  based on the phy-cells argument.
+- Added a patch to enable building the driver as a module (which was
+  missing for the original driver).
+- Updated Praveen's email address to praveenkumar.i@oss.qualcomm.com
+  including his SoB tags and retained his authorship of the original
+  patches.
+- Moved patches related to flattening the USB controllers nodes to a
+  separate patch series:
+  link: https://lore.kernel.org/r/20260825-ipq-flatten-usb-v1-0-5c1f3170bbe9@outlook.com
+- Moved patches related to enabling USB3 for Qualcomm IPQ5332 to a
+  separate patch series (to be submitted).
+- Link to v2: https://lore.kernel.org/r/20260812-ipq5018-usb3-v2-0-8f355d7ff0ef@outlook.com
+
+Changes in v2:
+- Rebased on top of master tree
+- Included support for IPQ5018
+- Changed bindings filename to match compatible string
+- Dropped items from compatible list in bindings file
+- Added required block in bindings file
+- Removed double space of reset property in example in bindings file
+- Added branching logic based on compatible string to define the right
+  clocks per SoC in bindings file
+- Renamed phy driver to phy-qcom-uniphy-usb-ss-22ull.c
+- Added missing error handling uniphy_usb_init in phy driver
+- Changed to use devm_clk_hw_register_fixed_rate to register fixed rate
+  pipe clock
+- Changed to use devm_of_clk_add_hw_provider to register clock provider
+- Release exclusive get of vdd and changed to devm_regulator_get as the
+  regulator supply is also acquired by the m31 USB2 phy driver
+- Inlined acquisition of clocks to phy probe function
+- Use reverse xmas tree sorting of variables in phy driver probe
+- Moved USB mux selection away from phy init to probe as it needs to be
+  set before the controller is taken out of reset.
+- Flattened the USB controller nodes in line with latest bindings and
+  flattened driver approach for both SoCs.
+- Set clock frequencies in IPQ5018 controller node to ensure they're
+  parented correctly and override any freqs set by the bootloader.
+- Removed patch to add usb phy node for IPQ5332 as the pcie0 phy shares
+  the same MMIO as the usb3 phy. Hence, chose the approach to override
+  the compatible string of said node and assign the right clocks, reset,
+  and related properties upon enabling it as a USB3 phy instead of
+  adding a new node with the same unit and reg address space.
+- Link to v1: https://lore.kernel.org/r/20230929084209.3033093-1-quic_ipkumar@quicinc.com
+
+---
+George Moussalem (13):
+      dt-bindings: phy: qcom,ipq5332-uniphy-pcie: Document the IPQ5018 USB3 PHY
+      phy: qualcomm: qcom-uniphy-pcie-28lp: Convert to PCIe/USB3 combo PHY driver
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Remove unused of_device.h header file
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Drop unused phy_to_dw_phy macro
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Refactor init regs table definitions
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Use bulk reset_control API
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Assert reset on clock enable failure
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Add support for USB3 PHY on IPQ5018
+      arm64: dts: qcom: ipq5018: Add USB Super-Speed PHY node
+      dt-bindings: usb: qcom,snps-dwc3: Add clocks for USB3 on Qualcomm IPQ5018
+      arm64: dts: qcom: ipq5018: Add clocks required for USB3 support
+      arm64: dts: qcom: ipq5018: Add Super-Speed UNIPHY to USB node
+      arm64: dts: qcom: ipq5018-rdp432-c2: Enable USB Super-Speed PHY
+
+ .../bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml |  44 +-
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |  21 +-
+ arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts     |  14 +
+ arch/arm64/boot/dts/qcom/ipq5018.dtsi              |  33 +-
+ drivers/phy/qualcomm/Kconfig                       |  24 +-
+ drivers/phy/qualcomm/Makefile                      |   2 +-
+ drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c   | 331 ---------------
+ .../phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c  | 457 +++++++++++++++++++++
+ 8 files changed, 570 insertions(+), 356 deletions(-)
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20260803-ipq5018-usb3-4b289b1ed16e
+
+Best regards,
 -- 
-2.53.0
+George Moussalem <george.moussalem@outlook.com>
 
 
 
