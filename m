@@ -2,85 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61358606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936A2606A699
 	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 14:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yw4Vmwum;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1sKM2dMy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5fbZzAN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EO5hsSBZQvN/ONK1gzVQdRUrbXihFf3nd2/PfvaFjng=; b=Yw4VmwumhHpHzsrO9lZJVjA6Gu
-	XywxepErLtByBbBPBQiTpALxKaSxHkPq0vsc1dN102aJvN+MrlpoGaBcwtaAz+Rz/CCaRBWFc0tzt
-	P0qHtPahcqwuz8rjTMbXHsqkEPdwycR/Pzu3CkHkGmbSb0XmawHAzWo5qcQX4zhEsWOC+TS3QRojh
-	evbe8oCxuSVzyMyZaJ/LrNiLrucUBR29i21FBL4tVmuPZE2zK+IpsD66bYpNQ4VyTQzgcqFz7yJV3
-	BEc+iKEWsV2wJW98ptYa2yRh/jL4J8J5ewf42GcG7dE4Q0KQ2EqyL+WqssTVbqNbTaBsDFjAT1X2t
-	jLRVANIg==;
+	bh=ddtkVGxB4e/EtXiiJgh6ELWKhqmlS78lINU6cE8HQcE=; b=1sKM2dMy2tNnZb0bMEfoY0PE1r
+	g5gEpKpI9fmF4MbQiXCVJnRQP6hMuv6864YCvg8pmXUU/b4aN3nDSYFSs5dFzSeLMA0kZOqA7cv5X
+	Gp70zR8cphkxC2Nr+AT/A+azhnCaYbphRtheFFkgOlLjEpguh0RiQ0YoIvSRB2xDjHTo7/cyrHxQe
+	DcsHSgoxlelCofjvJa2WRwxmeFTHAf7XrgMAAURVzFASyijeKMsNnr2tuFpb+69Pa75jaFrNfSEMn
+	nYOvk83rSh65mkR0rP+cflbziMPZWdUkuHPw318XLUHwfkiCyA/KJl+T14dUIxd9PnEd4p3fjW6XV
+	jwV0TVbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjHW7-00000000DJj-0P6J;
+	id 1xjHW7-00000000DK7-1DLh;
 	Thu, 31 Dec 2026 14:52:35 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjHW4-00000000DI4-3OBl;
-	Thu, 31 Dec 2026 14:52:32 +0000
+	id 1xjHW4-00000000DI3-3vDe;
+	Thu, 31 Dec 2026 14:52:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 445A4443A4;
+	by tor.source.kernel.org (Postfix) with ESMTP id 04DAF6060B;
 	Thu, 31 Dec 2026 14:52:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798728752;
-	b=eecixVuaRpvJEmFjnRjoMzaOVkD0skXWIbYp0OMWvnulzsC+OZBlUgYAgvr1O7Hu/gNj
-	 fQZJTFzEgm1Eib82KuHMx7892mGe0TXzdJdX3CSEa38+r6hB333IxermCwUnXlmO0tXDM
-	 M+WAdcOjrpMhH3LBYT+cSBM4wJgN+BMB3BjSQKwUbKdoKe9Un9lccRWllTqTLftSSSyPx
-	 S8y47V4078oMHMD4U0tbrXuQvxFeiG2oj1kdrDiVqz4Bh+/x21+HG6wrs+/McEHYGPPjH
-	 f3MjRVCQ1IRb2ppwKZHlonvBBwkv+COpW+a5s/gXeuZjw7AYa0M73jO7GRLssietMag==
+	t=1798728751;
+	b=Xxl9yExueslgfcFOH14Sg//pXVk0nQmgEJh/cY5P8WVijhGMybMH8uYlEKu3CmnP8LcE
+	 XrijDGSD30oVpgHFaQlDkvTf8TuvDNefVmSbu2fgHOp/sWF2/ey4VjTSYQ38+eSWgiu1a
+	 owIbUSKOO5A7xu3aWjyeZZdCdfnCovX24b9xSVvYZqoUAioopUVOO99syUy2oFArlWnNL
+	 y+39hdBAg1/quVoZ0Y0aV0wQMJmQt+NM/XDmnsCUywCBUnfwGSPqS1tffvs5oV0uy54NY
+	 Czk1RehUsbi21+NALt9tJyiPmYNABaI2jnVZ6F0VPyaYznjBCl/EB1UnaM8oDLKgXlw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798728752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
-	b=U/50gAGJflF5FIuY1y17SxbHhpbu3fOusjMmJFYkVOLmd7tUr9TI9jGtde9i2sWr/M1I
-	 cpiL9pXEARMDiXfaDM1pkpLM9m07LApp3zt93BTZzTA1WcOrd2WhntrcAnumoxAUOBs/3
-	 0WddVdg2WEQrvi1QeSayMkTcm6LXAKDVKROru2+hNvESUJeU0RaZTpl26KYrCdtrbQYXQ
-	 +zZlrQiMkV6gF5HITOn9m8D/Eb6dIIP1QhurNCXB36l/0LBmkPlE4JGcuCPa6EAm4X7Li
-	 1+gE4/c0pkuAHEBy8WUwRJBwTKZeeZzHU1/UcCMrlhhR/TRFXARgiAL9cflS2ZnYDkQ==
+	c=relaxed/relaxed; t=1798728751;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=zzkW/AHtYz4ZlzeER9jaYlIG53L8UYijuTMY9dp6S2E=;
+	b=m74Wo1SuWTGPukq8rITb3337O0RdFdyAUV0sVMUdts5Rw1NsM0iVrLHbDEki5YlH6MAc
+	 mMTXuQqoX8/LHjSBfv7BzfGV681nAlh+oMCouM5GriF+JZ60WzAFQCy8t71lWi6xi2UCO
+	 RCZNCLQr7h8AgQ5M7kZbF7PMdAZuJzBw+w0/xcsRz/Y4XN/2BMLaIHLcnv6LTc5U7VCS+
+	 vE06UWCwjvJ1xMhtB766G4xTTwlRASe3fNN97nvZo/7ydfhtaTulubGc3k7vGuAVNUGzr
+	 6nu4Kofq1iYMVTB469gYJv44HH50+noKVDkJS1MkOk5LFpB7+rVqW1QSi+zJx36Ue6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A57641F000DE;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D6FB1F000DA;
 	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728752;
-	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OuYj+Zn9zu8sR8joM29mq4ZgVruGx79B8S4vOw9EV3k85ueYaM6T8dQiq2K3Y29nx
-	 GmkhhSu+FvEiOCF7XQjC+UsjRf3xQs0tcIkYYHyG7dtdmn/JwLnIXdP7O0GvWyU3k0
-	 l+rdecxh3U083SQGS11I/geuAIx08rs/r4N/hanDfAfxypoXL/AOKLuHTvWRrHifBP
-	 LUbErKB5BEfnDK3O0XfN3oxIV35TDb5OdNJ8HNkibytW0mhWLcXWPct+k1qfGLNzVQ
-	 rAkcGMkeKEGL7QzKKCgdNbTNB+VTP9YL5WiD+xBXIV+D3cnsyaHe+cbX0h+NalH2vL
-	 sf0wj39J7RHdw==
+	s=k20260515; t=1798728751;
+	bh=zzkW/AHtYz4ZlzeER9jaYlIG53L8UYijuTMY9dp6S2E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=U5fbZzAN6V2FOuD2wK3E88AjBYZ+dHrCEqGd3MrTl7h3l3z4s0a4G7/nu6OT194vl
+	 mY8uwIMVMwC7x00VIC8oxotJy9KFNhLJ6febpL18U5/vfDr7CiSKlKfhlV+Jo/peYp
+	 kFMlAAOc8mT8yMI/dKuHnEakqXejJIhczXJpk2MIN5rzY9VaZFq+gjLFLMfDjYGLvJ
+	 fSXxxiHey97R713Yi4DM5QdylA0Za10CFf/5WGY1l4AKLn8eLY5spTpgiegbI/IgJB
+	 uKvfyHjWwBDLaK682PHFwr0F3h2XIdEMWmmyjUx5Ltp/UzjT59qynmMzVopsxtXG0s
+	 ipT7Gff7tZpSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 339FB58EF8;
-	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A308758EE9;
+	Thu, 31 Dec 2026 14:52:30 +0000 (UTC)
 From: Soheyb Boulaa via B4 Relay <devnull+commits.soheyb.dev@kernel.org>
-Date: Thu, 31 Dec 2026 15:52:27 +0100
-Subject: [PATCH v4 2/3] phy: exynos5-usbdrd: return the Exynos2200
- high-speed phy init error
+Subject: [PATCH v4 0/3] phy: exynos5-usbdrd: fix HS phy init count on
+ Exynos2200
+Date: Thu, 31 Dec 2026 15:52:25 +0100
+Message-Id: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-phy-exynos2200-init-v4-2-c70b649173f1@soheyb.dev>
-References: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
-In-Reply-To: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5EQBBA4atIrVXSXZgJVxELP2WURZMuhIi7a
+ 2b5Ld47QdkLKxTRCZ43UZlcQBpH0A61+zFKFwxk6GMpsTgPB/J+uEmJjEFxsiCllupvn2VNbiG
+ Us+de9vdaVn/r2ozcLs8KrusGTM+/n3cAAAA=
+X-Change-ID: 20261231-phy-exynos2200-init-2412a7f55b91
 To: Vinod Koul <vkoul@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
@@ -90,15 +92,16 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Soheyb Boulaa <commits@soheyb.dev>, 
  Sashiko <sashiko-bot@kernel.org>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2093; i=commits@soheyb.dev;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3418; i=commits@soheyb.dev;
  h=from:subject:message-id;
- bh=evd97yGNhrBLndep+Nhfu2KHblhwavVED9osb5AYeC4=;
- b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN1rundFvZl7rZ5NKOhMPMPCZnpsUugB1d4TqgtlT
- Kv980w7SlkYxLgYZMUUWVQ7D8kva2Od0hTSIgMzh5UJZAgDF6cATORCEMN/V7MYB92eG3diN7N+
- m+pw/6vSCeN4j89zPynudn/IcMHnAMMv5t0MN/+uyOD6NDest33WLjnRabLsgWnsciLZQjc5dyp
- zAQA=
+ bh=PM1q86i2RPX4vDvqEbHRAm+QPun4u3imMxwv5ySt3yY=;
+ b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN3N7tMurS8xeMuZcfJ0Stvq3/eqWv48XXZlTWK53
+ +bdkRZ3O0pZGMS4GGTFFFlUOw/JL2tjndIU0iIDM4eVCWQIAxenAEwkJJaRYUWviNDMkJkrH6h7
+ fff7mvTboqgxZV+naHPBbGOrvtg71gz/7GebtJxnN1nYuvtxWoP8laigFS1MfjsnaWtKXRKxK3B
+ mBAA=
 X-Developer-Key: i=commits@soheyb.dev; a=openpgp;
  fpr=2589C21FA68605948254841C398E169B1DD52A57
 X-Endpoint-Received: by B4 Relay for commits@soheyb.dev/default with
@@ -124,61 +127,78 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Soheyb Boulaa <commits@soheyb.dev>
+The UTMI phy of Exynos2200 initializes the high-speed (eUSB2) phy but
+never exits it, so the high-speed phy is not set up again after it lost
+power in system sleep (patch 3, v1 [1]).
 
-exynos2200_usbdrd_utmi_init() ignores the result of phy_init() on the
-high-speed phy and returns 0. When the high-speed phy fails to
-initialize, the UTMI phy thus counts as initialized, and the controller
-goes on with a high-speed phy that is not set up.
+Sashiko's review of v1 [2] found two error paths that v1 leaves wrong: a
+failed init of the high-speed phy is ignored, so the exit that follows
+takes its init count below zero; and the high-speed phy exits before
+the steps of the UTMI exit that can fail, so a failed exit leaves the
+UTMI phy initialized and the high-speed phy not. Patch 2 returns the
+init error, and patch 3 exits the high-speed phy last. Patch 1 undoes
+the UTMI init when the clocks fail to enable, and patch 2 does so when
+the high-speed phy fails.
 
-Return the result of phy_init(), so that a failed init of the
-high-speed phy fails the init of the UTMI phy, and power the UTMI phy
-down in that case, as when the clocks fail to enable. The clocks go off
-on both paths, so the result is checked after they are disabled.
+Mani asked on v3 1/3 whether the place of the error check has a reason:
+the clocks go off on both paths, so the result of the phy-specific init
+is checked once they are disabled. Patch 3 keeps its stable tag, but its
+error path relies on patch 2: alone, a failed init followed by an exit
+takes the init count of the high-speed phy below zero. The tag can go
+there too.
 
-The next patch, which exits the high-speed phy with the UTMI phy, relies
-on the result: an exit after a failed init would otherwise take the init
-count of the high-speed phy below zero.
+Changes in v4:
+- move the check of the phy-specific init's result from patch 1 to
+  patch 2 (Mani); the code after the series is that of v3
+- drop the stable tag from patches 1 and 2 (Mani)
+- add Mani's Reviewed-by to patches 2 and 3
+- patch 2 takes that check, a hunk added since Mani's Reviewed-by
+- rebase on next-20261229, no conflict
+- use commits@soheyb.dev in From and Signed-off-by; no code change
+- Link to v3: https://lore.kernel.org/all/20261114064400.45572-1-soheyb_boulaa@proton.me/
 
-Fixes: cc52a697f87e ("phy: exynos5-usbdrd: support Exynos USBDRD 3.2 4nm controller")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-phy/sashiko-outbox-205724@kernel.org/
+Changes in v3:
+- full name in From and Signed-off-by, as Vinod asked [3]; no code
+  change
+- Link to v2: https://lore.kernel.org/all/20261111032309.3365794-1-soheyb_boulaa@proton.me/
+
+Changes in v2:
+- patch 1, new: undo the init on failure
+- patch 2, new: return the init error of the high-speed phy
+- patch 3: exit the high-speed phy last, once the rest of the exit has
+  succeeded; drop the comment (Ivaylo); the Acked-by of v1 is left
+  out, since the exit has moved
+
+Tested on a Google Pixel 9 (Tensor G4), an out-of-tree port on 7.3-rc7
+that uses the Exynos2200 phy ops and powers USB off in system sleep:
+USB comes back after each sleep, and with each error path forced by a
+test-only switch, both init counts stay balanced. Not tested on
+Exynos2200 hardware. The tests ran with v2, whose code this series ends
+in; v4 was built patch by patch on next-20261229 (arm64, clang, W=1),
+not run.
+
+An AI coding assistant helped write the code and the changelogs.
+
+[1] https://lore.kernel.org/all/20261109221522.2796426-1-soheyb_boulaa@proton.me/
+[2] https://lore.kernel.org/linux-phy/sashiko-outbox-205724@kernel.org/
+[3] https://lore.kernel.org/linux-phy/avcPwEEAfCstmORh@parshuram/
+
 Signed-off-by: Soheyb Boulaa <commits@soheyb.dev>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
- drivers/phy/samsung/phy-exynos5-usbdrd.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Soheyb Boulaa (3):
+      phy: exynos5-usbdrd: power the Exynos2200 phy down when its init fails
+      phy: exynos5-usbdrd: return the Exynos2200 high-speed phy init error
+      phy: exynos5-usbdrd: fix HS phy init count imbalance on Exynos2200
 
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 647bf3fe1..2efe21811 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -1370,9 +1370,7 @@ static const struct phy_ops exynos7870_usbdrd_phy_ops = {
- static int exynos2200_usbdrd_utmi_init(struct exynos5_usbdrd_phy *phy_drd)
- {
- 	/* Configure non-Samsung IP PHY, responsible for UTMI */
--	phy_init(phy_drd->hs_phy);
--
--	return 0;
-+	return phy_init(phy_drd->hs_phy);
- }
- 
- static void exynos2200_usbdrd_link_init(struct exynos5_usbdrd_phy *phy_drd)
-@@ -1476,7 +1474,10 @@ static int exynos2200_usbdrd_phy_init(struct phy *phy)
- 
- 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
- 
--	return ret;
-+	if (ret)
-+		goto power_down;
-+
-+	return 0;
- 
- power_down:
- 	exynos5_usbdrd_phy_isol(inst, true);
+ drivers/phy/samsung/phy-exynos5-usbdrd.c | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261231-phy-exynos2200-init-2412a7f55b91
 
--- 
-2.56.1
+Best regards,
+--  
+Soheyb Boulaa <commits@soheyb.dev>
 
 
 
