@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15A5606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B287F606A690
 	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=afzwq0+F;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckwRfBnd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eAbkcRbO;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFd47jn5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z6cZ4BnkXr++mvD777Gv/lFONxsaH1w69TDtz2HId0w=; b=afzwq0+FdYgaaaF1mRlIpU1MZg
-	zMMBMnbaRsZoNqFMTJ+y1XgB2guac4lr1GAirFhzvUH82CzRZ4VXRzLhvPVTZSGzjpw5oJZ3yLkH1
-	VZGj+6XBvIc+H66F3WiFnNFwmq1knREQDPXUi0aOQ+GnUdL2tIocZGLUym4Z1a5r9ooHbGz3bcvnt
-	8+id8IpZOBEwgqJulv5eSk7mX3QIFcNco2LkLotRREZmIZUIzeWVTOZEDkIL8uGz/IUhaWPW+yJqU
-	jHNWhPJ4Ecmq/wlUkUNvi5tx2q2kl3fFNuoherpfXWAqZMs8/5FOKD9yjHlNdGRAh7eT3nLzkNUHx
-	AipJ6S8A==;
+	bh=5n4XZvQqQw7FWE4EXDkzoFjYxhEA09/aNR8JU3zeNAA=; b=eAbkcRbOOZsiAFM6OKHAlnQxYR
+	wt+BUajZ3axADyBCA8LqKPE/iB2Nj5JMDeGHgZayvM5uOvKgYyuaKm3+PN40RcpzcQOGC5cmYcxLl
+	jlEY7oPpR2/G1SpuHRaf+3HummTmslHPDdOHrNplJZJhmESrUDageUaRMe7Ei1zeiULFVjGMEnfK3
+	bb+Zw6f0CwSMuSlwtORo0IcAawmNHbjgs9z+QrqWNAVOe51tFpAIu1NxgFrfcXO/uC79NGDLunMO8
+	9DjoE7K9ejNratzqYjCNnI9eBcuxoDDOtmjbCqUA1aY/WJcwhfTUCwoOLYOR1CHXNJ153T4Y098Fb
+	mdN5hUZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgV-000000078Bq-1Gxu;
+	id 1xjCgV-000000078CV-1mMf;
 	Thu, 31 Dec 2026 09:42:59 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgS-0000000789o-0OXs
+	id 1xjCgS-0000000789r-16wY
 	for linux-phy@lists.infradead.org;
 	Thu, 31 Dec 2026 09:42:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D618C44793;
-	Thu, 31 Dec 2026 09:42:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0ACB3409A0;
+	Thu, 31 Dec 2026 09:42:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798710175;
-	b=mRd754q0e0JOetWMsOKG0arLd9ctP1x8rvAoNbQWqKW7+UXFEqMbriEn8gb5/PpOfk7h
-	 BKFAod6CwnUGE6r3Kb90ttXjZyci1rbnNtNJmgY/KP2iNl5aBnkDtAzOPOQ5Rbzl2XSBA
-	 agxITmICJjdWTwUBoobok2qmxdigEn0z1Myn0kPUikVtixY0pyr4dJ4h5THrUHfklzVt3
-	 mrovuCoCgF97uDRfvn6JDbEG3CRsy3pEkNnSuGNuYneACHfFcLNnpIta5Wc/vugZsAEhq
-	 Tc+NfAO180JTKUlXbUIxSaMtLgWMYWxapuAmsj/KWwA4zHR4YD9VwgEGGcEQiLOwt+g==
+	b=2iQCq+Jj1e+3ZYtVKUQf3YvIOS9EoIHW4BOIEFpkEGpaLFB9yEr7zD3V/JwNWZSe3Nco
+	 0vnKdTc1jNESlsKtljaHzsH9fhojngvHADw7yBiZr7hf/Hd9e9yqEvP1spw0N4+dEKg1M
+	 Km3W17cB8eSZBEcGfdknS0avdyr2MRFmOsYR4DqIhILlwxXCKd5Be1jS2tYqh73hrl2cJ
+	 DwAMS9VrdeVG61Tmf5TxU5VMrTv2scW/SaPPSwFOzMmKfZnHpWRjewclLqgprq2Kq/hqM
+	 SIex31zYlc0H94/Io0juzglfYGDT6b9oytLkQf2tCuEb9+uwajdnjdQJx9dWXs0NpcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798710175;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=K5cDZ/hPwtTTEDaXkDRDl7yUibmKjHd2lAI7KLxS0a4=;
-	b=KwYE/FksKUzFQf31WJ4k0AV2yNj/n8WtGR7EEfPOx0rI2tbMqQwM4WmMkvnMaLfSp9/a
-	 0MfwjdTzsk5WNnHVqZUPr0VN/OGyOYiFF+u4sreRkyEHJTpgtghKp4tRmdKeTEz+gQ/zJ
-	 DO6c8f0Ye1hLpkXII1K3TAD6WXFEgsRQD2UEhEsxq+VBU4w5sxl/mUL3p4802pMCo+055
-	 kE1tDtBBKljifLw+iSfJFz6CdkIVSrGAiuqAMF+bXDQiBJfDFRArKH5SdcjXIS7ecV0Nc
-	 y5g8G8U1j/a6H9BmmrLbDiYppXWoStcLkcfEM7Qo82LWb8lVYHkX8itW8Pe4EYZERNw==
+	bh=wLERQebAptDmhAYyZtq5UsNoVXf99psDeAbPxHRZwJ8=;
+	b=FAKB1luFescUZbDD4jj0QK9ZJBqTSe+GfWnH7Nag4vULvAuDVngx+xRTcbmNEszQhFrO
+	 g2YiUUyNYL3PW2vY1/ZArPl3U7Mg1D6PCFgUZTpDtunhb4rxCpf8ZU6LDFlYYNc6hqBKN
+	 9wszFwBmj2smO2dAzCTONlkKQUius8SakbcJtR+MWsCEOsQbwofHSkQ+dgVW/h2dlM1S0
+	 6yk5ZZAtThSSS6Ivj0wSqWYqJZovqBk5pI/mzvFAVtFvgOHtn0lq9LpA+flHvKlt6qYh1
+	 75kxl4KTN+ck1as0fvEZJIAwntdSrokrE90R42UbYk2ISE+gK+tjHIb1CUNgdxXz5Eg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C31161F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1FD961F000DB;
 	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798710175;
-	bh=K5cDZ/hPwtTTEDaXkDRDl7yUibmKjHd2lAI7KLxS0a4=;
+	bh=wLERQebAptDmhAYyZtq5UsNoVXf99psDeAbPxHRZwJ8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ckwRfBndJGeI+FIXBykdNqByTeudilCeDaniB40hrWg0fmZXHhBYOxB5Ehg8JjQp5
-	 5WTzV7AcruQxWGbDT4UksH+uoxmk9Dur5qTZmT//yIYs7GZjRh3N53IiAaaz82pdhE
-	 zlnvRQx6OOkxEKAGTTb7sW32TZIH6B8WsB51iGOYOrTiZBtlLA15ywK5LyVSQM/M99
-	 O41dT6kpYcTrlT5xdQsVaKdmPDTvQWsDh/XuZAe7wxx5RimdlR8ZuZknih31Ua3zHN
-	 GBqBQhnUmx28+ojpPfqHZSQXDzppg/o1Usr0jAPR3nQrN9YNj7i8/+mZNxEV6OH1IW
-	 AG9GjK/gKGeeQ==
+	b=jFd47jn568Ag1jsa29U/fYBtASy0MT8LS1WosQQR4VaeA9eIvVIINgqJx1yh+pEJK
+	 xNnDbNguv2CqnukHePhxEZprNLlUx5DDQt6N2Q0/RPhKeqoRPeaAwJ5clw9NCRffBr
+	 65MBdelDE5/8UWIj+IIekpd/UPb2wYwfcL5AsMEJcPPNTcapfaiTQKSZ64rQh6FxiB
+	 1PMS08zVccAFuriDhniWyYAGfOmbxxHdjxmVVdqg8nBdddYgqZ6XRuJQkcSZjUyf7s
+	 q0TpFBgl6WE5LWE9gSKLibjBQeqnUKxK9qZlH0pOZfzWbL0rF1oCepMvAPCZZ+kioJ
+	 Jbu+djXSPOvAQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 34CBF58E46;
-	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A562B58E40;
+	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:51 +0400
-Subject: [PATCH v5 11/13] arm64: dts: qcom: ipq5018: Add clocks required
- for USB3 support
+Date: Thu, 31 Dec 2026 13:42:49 +0400
+Subject: [PATCH v5 09/13] arm64: dts: qcom: ipq5018: Add USB Super-Speed
+ PHY node
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-ipq5018-usb3-v5-11-487dc1ef1241@outlook.com>
+Message-Id: <20261231-ipq5018-usb3-v5-9-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -97,15 +97,14 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Stanislaw Pal <kuncy7@gmail.com>, 
  George Moussalem <george.moussalem@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1295;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1365;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=Lfls1DqxV+T3HvXy1hFphdfzHJPhk8iPuY6Qf6jKtVg=;
- b=G7MbE0KGAPNH1mcsgZ+JnHyMiqU5RVfP7SlmxJhli32VXhM5LIXcxE0v+11q2biDSCfck14rH
- e9qQfFwQUyOBcEBps2QlGb5ls/LCS3G2S+9jmtqBxAYXJHNWKJY3N/d
+ bh=J+03XzTOVSOKK/JapqBg/D2unrwJHnX1DGdYRHRyMz4=;
+ b=MAUxZw9EYZOC/WuI3nIYwSqQLK4udEBjJGAk7z0d5aIchcxmQc16PKRtBQ52c+He38lFIV/KZ
+ FEEw6/C3YhQBU2dziyzUEGunWDY4MfGjAa353ddVzJXcufcmYqIBk5S
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -133,40 +132,52 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: George Moussalem <george.moussalem@outlook.com>
 
-Add aux and lfps clocks to USB controller node for Super-Speed support.
-These clocks are required for USB3 mode only and are not needed for USB2
-mode.
+Add the USB3 PHY node and populate the USB DT clock on the GCC node for
+the GCC to gate the PIPE clock supplied by the USB3 PHY.
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Tested-by: Stanislaw Pal <kuncy7@gmail.com>
 Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 ---
- arch/arm64/boot/dts/qcom/ipq5018.dtsi | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/qcom/ipq5018.dtsi | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/ipq5018.dtsi b/arch/arm64/boot/dts/qcom/ipq5018.dtsi
-index 6f58e6cd5cc0..409978aaabb7 100644
+index 9f7dec08b63b..6f58e6cd5cc0 100644
 --- a/arch/arm64/boot/dts/qcom/ipq5018.dtsi
 +++ b/arch/arm64/boot/dts/qcom/ipq5018.dtsi
-@@ -620,11 +620,15 @@ usb: usb@8a00000 {
- 			clocks = <&gcc GCC_USB0_MASTER_CLK>,
- 				 <&gcc GCC_SYS_NOC_USB0_AXI_CLK>,
- 				 <&gcc GCC_USB0_SLEEP_CLK>,
--				 <&gcc GCC_USB0_MOCK_UTMI_CLK>;
-+				 <&gcc GCC_USB0_MOCK_UTMI_CLK>,
-+				 <&gcc GCC_USB0_AUX_CLK>,
-+				 <&gcc GCC_USB0_LFPS_CLK>;
- 			clock-names = "core",
- 				      "iface",
- 				      "sleep",
--				      "mock_utmi";
-+				      "mock_utmi",
-+				      "aux",
-+				      "lfps";
- 			assigned-clocks = <&gcc GCC_USB0_MOCK_UTMI_CLK>;
- 			assigned-clock-rates = <24000000>;
+@@ -179,6 +179,23 @@ usbphy0: phy@5b000 {
+ 			status = "disabled";
+ 		};
  
++		usbphy1: phy@5d000 {
++			compatible = "qcom,ipq5018-uniphy-usb3-phy";
++			reg = <0x0005d000 0x800>;
++
++			clocks = <&gcc GCC_USB0_PIPE_CLK>,
++				 <&gcc GCC_USB0_PHY_CFG_AHB_CLK>;
++
++			resets = <&gcc GCC_USB0_PHY_BCR>;
++
++			#clock-cells = <0>;
++			#phy-cells = <0>;
++
++			qcom,phy-usb-mux-sel = <&tcsr 0x10540>;
++
++			status = "disabled";
++		};
++
+ 		pcie1_phy: phy@7e000 {
+ 			compatible = "qcom,ipq5018-uniphy-pcie-phy";
+ 			reg = <0x0007e000 0x800>;
+@@ -452,7 +469,7 @@ gcc: clock-controller@1800000 {
+ 				 <&sleep_clk>,
+ 				 <&pcie0_phy>,
+ 				 <&pcie1_phy>,
+-				 <0>,
++				 <&usbphy1>,
+ 				 <&gephy_rx_clk>,
+ 				 <&gephy_tx_clk>,
+ 				 <0>,
 
 -- 
 2.53.0
