@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D38B606A6A8
-	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476CE606A684
+	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:43:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qqLrXVyo;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejkeUCLB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Gsorene2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU2zPps5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BUGO0ORkVaLh+7xER1h/YWWc0lHON32I8xesz2mAfV0=; b=qqLrXVyoFuIsFntUaYG/WIPMIf
-	qejNkPhGJ1jf8gTJATdwKvnSy1AJhd3hOKA1NG+4hbJOl/lGuR4BCEPeg4Aq7Y3ibq5/3Lr3EZSmt
-	Fz/M+GkSeCg12R1ZQw3zL4unLORX8pqifTR3M5S/xLiUSsW8HratlQnzduKqD8P1iN1Dqnxl7aaYX
-	O2fvJ5r5i7qkJam6BewQaTmUnZl2NAqwMaLe8vsV+RITuPJsyTPhYJhfp18R9VyNC9nvxkv+AgpZd
-	o8QE2AvEGcbgR1SM57/DWx24FfhEqXo/91jcekxnfrx3k2FvLGn0NA3v94LSfdkx4wujTZ/8rtuED
-	d4FrU1Og==;
+	bh=SLJslJHEtF+Gy2YDw6k11+mKYmTrohjZljO8CVkr17A=; b=Gsorene27cEJe5H6glr6JwSR1J
+	XHx3pYL4O4i2QIjFvv6Fmg1FxxepKemov3wRy9fZtglxje7fCqbYoXIkLIeu//cD1OLVcmdxOW6jP
+	Ss3HBmb7jWi/6JW/6f4DgiL3OXhqiheLM52ZWk+iOxbbGomqUrwIBDjrFBGVynUX2OTyMSL01W6VB
+	broLJjMfWuysmROGzou/KK7PblFSpGsbI6gUJ40N8Xs9LRh6OkBlmOVmJBvdJzGX1OK2qFTdh2v/5
+	6APYAVwGQc7uD3MNWrORygaYvxuhm+2dA0hRDtQ2LqwNa3cf90SEkn7cisXyjVTM9+4D78XM5em53
+	YesgCKZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgV-000000078CA-1XTb;
-	Thu, 31 Dec 2026 09:42:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xjCgg-000000078Gr-01Aq;
+	Thu, 31 Dec 2026 09:43:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgS-0000000789j-0cTO
+	id 1xjCgU-000000078Af-104K
 	for linux-phy@lists.infradead.org;
-	Thu, 31 Dec 2026 09:42:56 +0000
+	Thu, 31 Dec 2026 09:42:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4C8DB618CA;
-	Thu, 31 Dec 2026 09:42:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id ACC9761917;
+	Thu, 31 Dec 2026 09:42:57 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798710175;
-	b=CeU8JEj0Mm1yLj4dh77UO2krD8VHlYuL6Md/17sLt7Z4wUX+hukqv6+/Pc6BmZnq47/1
-	 oU2VEzZnFqA86wzoGXjyNPHMct1sJDJSasYQG9bPNXRzbzv3hCgGwoC4HkhwIU2Z50oEN
-	 k6fG0RiGtkceoP56E97fC6C3fSEOVBr0yAN2ZOWbBQTqt7Lj5+JQWd99jkxyVEfApO6Ny
-	 f4Ye4lnTRbDqFe4mYCsm/XD/+hyPsiWeg8vBGtggNoDrJ3qd9OLszH5/0EAZ9/RLBZ/AO
-	 Nb7Az0erx1oZGZnwIGc+4MiDGwRA6UMn83yIMSAuLhrXO6ABBzWQ5vsEkUnc6Z50Pdw==
+	t=1798710177;
+	b=TI3VAd27gt443+GQjBwaUrUVkFj9CflB9mKp70kdeJof5c2n2W8NwBlkaWBa2yXc0cEg
+	 b54rH2SU+vYVyY1MPlXx7OhVg7b0rHXWIItgh/O5DP/lqlRlDsLX4UHWFoB2sUcRVFRe6
+	 XLdoHrqI+rNdGT937Nj06J3zuNcSBizU9ukHFQ7cgevtB5JM9r7loilbi8LA48i5G4mF5
+	 7ITxmkUMXx1pp7OfL1PwYRNAaXOGkpRC6k7fJdQyGuYjF9oBAjgRSu58nimNI12Qq29qQ
+	 lovP5GkVUPAnC6Kh2E98GgxOfIjdbWVbyhqh7f984xdUD6+NM05dUVtk/g83D0seHcw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798710175;
+	c=relaxed/relaxed; t=1798710177;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=snkBOlTjeVJ0ZDxPPYv0UAsflzjuTAJjdZ8lJrP5zZc=;
-	b=c/kdgl7tsbD3FTvFOUEaWZaKqQGVzlMfhUGZCPTpvrd3vxMxQv6Ctu3lr3qkwGXWJ8tk
-	 pa6TTidlGXuhvOw/jm+E6YSywEjX9m7p2CkI+ew/kGsqI6B8thWG1TE+1haESqcpV+TER
-	 iLZoiqlQ5KH0rdQhVytdw5OP9NOTS3QLViE3SmICvMghZoXcLHU+UP1TzV5coZeczteHx
-	 Jpk1fr9T5S0f8qzXytM0gS5euZ7sYOiAcnYQHtHFROKmdC46l4G90GHdMLMDRI3Zmoj+I
-	 QOJfDG47G87DfJVnijz0penI7YZT64CvIWh0xlwy8Ix2Q1KQNHRfZt59X1AdRb6qFtg==
+	bh=9YBhkwxw+9x6iMNUnGhMqglMHSH7L8n+47+295VwbnY=;
+	b=DXjvVR5jl5Ua08iU1JO1sFQRLATljl1VBkrnvgGNy6ITs60S6w22mDlSJ7H8H7mIQIEj
+	 jTT2lPTY5bYHguhi7stq9lfZzJRlqZGxE78HHAnMDhOi33NH8L2dH/IfozDU32ge1lKXw
+	 pjOzpX3mF8LDRRTfQ22gAqAQiIHVi9YpWi3HRXHZDV56FL1e2OWRL5wRswtwF5TRjq1OX
+	 GoT2B9GmH3aazLayJ32wQB4EAnZQqZ2+KMvHfmufy43XZS1j2T0s18TTwOQJJ0yx6LptA
+	 xTykp0NGVDag0OdbDQT6NU7llhssxXl1yquOJNk1oUFSg1XpvSR0vrxj3XwvDtgI8KQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 56E681F000E4;
-	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 374991F00AED;
+	Thu, 31 Dec 2026 09:42:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710175;
-	bh=snkBOlTjeVJ0ZDxPPYv0UAsflzjuTAJjdZ8lJrP5zZc=;
+	s=k20260515; t=1798710177;
+	bh=9YBhkwxw+9x6iMNUnGhMqglMHSH7L8n+47+295VwbnY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ejkeUCLBQ5QjgQMW3/cmD9jWYzQdbxFKTw3FT5qGYSilR83mzs1iZLbBrmw2ffEIZ
-	 O8Mpu7kY9kn3v+Q3qPINKWoPmn7Daas7rEK4PrT2ZBoH876UZv7v2u40D+0VW6B755
-	 3FRifcK/46729zJ6wJLNqQ7wCWzxmvlXwXYr+6TvOohsvDGgHrVMVrfKNfpJuG2v5v
-	 nh4nXOk1pp8wSGImBbYD/kuEp8bx6BQ/3YSWuZj4eg3Hy9tJZ8JED1048qppUQrkKs
-	 uV9+UM1MEOaWcWUIpnhGUHy0ZqXKexcfrtklLumYC52m+zLSd1F8qmzADjVDJ0I2uS
-	 03JaZfx/11LCw==
+	b=MU2zPps5YZQmfJMKPF+dKi8i0lxM6qFp4ydTYTQMn9kUBckZxrHKxAQd1mDkyK0fs
+	 T9Ipj+DHa1E7hAsVsjZzAcUA6KtK5Tj4PYwecoE+w0kaZMYvzz6Q8TUVYzPN2JQhWA
+	 mGGxEtXbgM7HU018oWymQ6+4X6ObGdsFJ+iYlxs+UlIo22jScJy80g0Flz+cn3n0F/
+	 +0pfP8vc3Vxx6c2xD0stGiMN+z334K4d1Ao+kDLJP6eOPxIvhU670tMGMt9YM7BN9b
+	 OnkRPotZcIixssXW1LrtG9nVUcibv+HNhyQYEY09h9ly6yJsP6mKlid03QoaSz9R/q
+	 Pd4uHXAHkoRpw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6C0058E35;
-	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B636E58E4D;
+	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:46 +0400
-Subject: [PATCH v5 06/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Use
- bulk reset_control API
+Date: Thu, 31 Dec 2026 13:42:53 +0400
+Subject: [PATCH v5 13/13] arm64: dts: qcom: ipq5018-rdp432-c2: Enable USB
+ Super-Speed PHY
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-ipq5018-usb3-v5-6-487dc1ef1241@outlook.com>
+Message-Id: <20261231-ipq5018-usb3-v5-13-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -97,15 +97,15 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Stanislaw Pal <kuncy7@gmail.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
  George Moussalem <george.moussalem@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=3364;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1184;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=4mqLuJgUi34s0ClepTRw6bWuLH+tjy+aqJfAaFo3TYs=;
- b=yDbB2gF/+TOOWvmQxMrdgcEyZZ3C5vHQbbayiKooIKGlsCTKd4CE0f/qlK4rqs3e5aT1AHrFH
- Kcd4N+Tc7DOCfdnmeC8e4E0Cbk8dDXAysoqEHdYcZ1aJx5GuXd08DTs
+ bh=CrKnifkZDurS6OkzeK5u09Yd4qMJeuhJLDI3X4Pls5M=;
+ b=VqD06/BTf+srmC7/zCljb3oMkJp6mWImwrCRKz6RkIUi/1FQGW2/UZPgL4qKAV4s2jJOEfnKI
+ FZjD+GRrHmLBcBybYNSKJcWOX7BDxFG6s6ReVhHozZHNP5ZGl63Wk+K
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -133,97 +133,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: George Moussalem <george.moussalem@outlook.com>
 
-Switch to using bulk reset_control functions to prepare the driver for
-managing multiple resets, acquiring reset controls by name, and
-uniformly storing resets in the private data structure to enable support
-for future combo PHY functionality requiring multiple resets.
+Add the 5V supply regulator and enable USB Super-Speed PHY support.
 
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Tested-by: Stanislaw Pal <kuncy7@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 ---
- .../phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c  | 31 ++++++++++++++++------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-index 701c7e886a9b..2531c1856dba 100644
---- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-@@ -67,7 +67,8 @@ struct qcom_uniphy {
- 	const struct qcom_uniphy_data *data;
- 	struct clk_bulk_data *clks;
- 	int num_clks;
--	struct reset_control *resets;
-+	struct reset_control_bulk_data *resets;
-+	int num_resets;
- 	void __iomem *base;
- 	int lanes;
+diff --git a/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts b/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
+index 1c1006ec50ca..451a07031d63 100644
+--- a/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
++++ b/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
+@@ -22,6 +22,14 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	regulator_fixed_5p0: regulator-s0500 {
++		compatible = "regulator-fixed";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "fixed_5p0";
++		gpios = <&tlmm 24 GPIO_ACTIVE_LOW>;
++	};
  };
-@@ -136,7 +137,7 @@ static int qcom_uniphy_pcie_power_off(struct phy *x)
  
- 	clk_bulk_disable_unprepare(phy->num_clks, phy->clks);
+ &blsp1_uart1 {
+@@ -129,6 +137,12 @@ &usbphy0 {
+ 	status = "okay";
+ };
  
--	return reset_control_assert(phy->resets);
-+	return reset_control_bulk_assert(phy->num_resets, phy->resets);
- }
- 
- static int qcom_uniphy_pcie_power_on(struct phy *x)
-@@ -144,7 +145,7 @@ static int qcom_uniphy_pcie_power_on(struct phy *x)
- 	struct qcom_uniphy *phy = phy_get_drvdata(x);
- 	int ret;
- 
--	ret = reset_control_assert(phy->resets);
-+	ret = reset_control_bulk_assert(phy->num_resets, phy->resets);
- 	if (ret) {
- 		dev_err(phy->dev, "reset assert failed (%d)\n", ret);
- 		return ret;
-@@ -152,7 +153,7 @@ static int qcom_uniphy_pcie_power_on(struct phy *x)
- 
- 	usleep_range(RST_ASSERT_DELAY_MIN_US, RST_ASSERT_DELAY_MAX_US);
- 
--	ret = reset_control_deassert(phy->resets);
-+	ret = reset_control_bulk_deassert(phy->num_resets, phy->resets);
- 	if (ret) {
- 		dev_err(phy->dev, "reset deassert failed (%d)\n", ret);
- 		return ret;
-@@ -176,19 +177,33 @@ static int qcom_uniphy_pcie_power_on(struct phy *x)
- static int qcom_uniphy_pcie_usb3_get_resources(struct platform_device *pdev,
- 					       struct qcom_uniphy *phy)
- {
-+	struct device *dev = phy->dev;
- 	struct resource *res;
-+	int i, count, ret;
- 
- 	phy->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
- 	if (IS_ERR(phy->base))
- 		return PTR_ERR(phy->base);
- 
--	phy->num_clks = devm_clk_bulk_get_all(phy->dev, &phy->clks);
-+	phy->num_clks = devm_clk_bulk_get_all(dev, &phy->clks);
- 	if (phy->num_clks < 0)
- 		return phy->num_clks;
- 
--	phy->resets = devm_reset_control_array_get_exclusive(phy->dev);
--	if (IS_ERR(phy->resets))
--		return PTR_ERR(phy->resets);
-+	count = of_count_phandle_with_args(dev->of_node, "resets", "#reset-cells");
-+	if (count < 0)
-+		return count;
++&usbphy1 {
++	vdd-supply = <&regulator_fixed_5p0>;
 +
-+	phy->resets = devm_kcalloc(dev, count, sizeof(*phy->resets), GFP_KERNEL);
-+	if (!phy->resets)
-+		return -ENOMEM;
++	status = "okay";
++};
 +
-+	for (i = 0; i < count; i++) {
-+		phy->resets[i].rstc = devm_reset_control_get_exclusive_by_index(dev, i);
-+		if (IS_ERR(phy->resets[i].rstc))
-+			return PTR_ERR(phy->resets[i].rstc);
-+	}
-+
-+	phy->num_resets = count;
- 
- 	return 0;
- }
+ &xo_board_clk {
+ 	clock-div = <4>;
+ 	clock-mult = <1>;
 
 -- 
 2.53.0
