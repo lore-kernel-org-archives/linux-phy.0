@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FC0606A6AB
-	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D70F606A699
+	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 09:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dHJhN6m/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqMkbDB8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XPIcMEqZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq9xIQqm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=p8ZmvI8eYlrZ2VbYvdzmuf2vLT5muqh8NiVhzlnZh48=; b=dHJhN6m/MQTOEbOwC942x+LIEF
-	ezZwzwEHPzj2kaDyHNQuegpSXpHgBAcop9UQgyCnE5RGTE7AAyuIbtHrKwsr92APVkBok71nIRqCX
-	gHIXY5Hsur+QkBs9thMkdV6T/GgZ4jlsEMv6uAyESdnx9qhWb84YrrCoirqWE+oXra0lCXAG+42Ia
-	hrUMPXYeZfDfbjeZh7EPJUfhtqpiMCTaChrCmII1hoVvrwevV5MTOkHJZusuqyYvgx5nVJUkpIO7b
-	muxLeqZPsBzRXk8k1TJuIxaXH/NvBOLN1EC3TWLRwkxw0wPaXKS8SYWg1iPmNk3jj6gaEWx3jzC7B
-	q6e/TnCw==;
+	bh=F7yMBJXj3h9TncvpIqjy8nBvJGiIJK/BSlbsfWj+s0g=; b=XPIcMEqZL8PBPTPF1lyUpMskxQ
+	ZNsFq0MdXkTRv6LOUYOIXrwh3lV2b/bbhMFtDKtQCCFMFPoemishmXTRuN+RNjc0MXkjxXsTEgQAo
+	noHvbZxDRMF9oeBvWSQq7PteKPCVBosMdswMvLl9EikkbZsGM0rqKECxrh3JFo59Eh/zb0RemIKK6
+	0ttMAVrptcZRv3xnmylz5KB8aeGeDoPH6FI0gFBO5gPgmQf/FEMZs2d3LwBuFDUyzMgTCO7mGoG0T
+	05GB6jA4GbpNod0D5Wg6QdkCRb8BRrf0eWRNiNs2f1aRZPH3jG5E1XnBO11SS97IXD3KA7f7dpFO4
+	tudRKDZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgP-0000000788e-3lXp;
-	Thu, 31 Dec 2026 09:42:53 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xjCgV-000000078Az-0SJs;
+	Thu, 31 Dec 2026 09:42:59 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjCgO-0000000788D-3ZUe
+	id 1xjCgP-0000000788R-3K2O
 	for linux-phy@lists.infradead.org;
-	Thu, 31 Dec 2026 09:42:52 +0000
+	Thu, 31 Dec 2026 09:42:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9AFBC44458;
-	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 81E5F446E7;
+	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798710172;
-	b=1+pzmPY9v6NeznOz3aXlrMukLCNpKMFvoH8/uokWcuVMGMW+Tc6mlCDjNJp5M9Lk2cU4
-	 Mg1cpM62J4wDhs/jDgrpMGAWLJ2Srtr9cPQXiBe1ueuoqT8ZfO6KzLxO/mYslVotcR/J/
-	 RMT0TcLKe+Ii+roEzGmgRymBlJ/VmvkXlML+c54X9/7E3g5VU554QGSsVH7hxImb4txc8
-	 u2ZD+3dLvPY7MVvV1b4gMi++cDIlICPldPW6U0TF0Rw6L3h6Jqbnqm/wmLFs6emeH0LfY
-	 QJQp7/2LE85WMFUSQOSgwtx+v0hY4uPR8MXMR/OjiwF2AeSNwaltTCCiZrwwGOMOIow==
+	t=1798710173;
+	b=UQQHRm7KoHcpg4hU4Opyvbb0Nk53oLccMRZujAnxljMuZEzPvnjl0Ww7nGPFn8//AeAu
+	 bp8pbGYz5LCI6aspHWHgcnkZf3ABlBOfmzkEbnWw9amOQMswehazBRwnAORXeNy/VpBl5
+	 yyZOtnH5aa1wfbxeAaAafRmhDMYOzzQTwnvMd4exfrAl9OYphCtqqp/JHgDzX5w/BwfHo
+	 wASPpvGIfnaCnNRkGnE1X2PXmWdDxK2zx2DnKDM5N1oXHUu2BT6TOUoa+JXlrgZ5yYMOd
+	 c3kqHS/Z36/eUd727ooc7wWmwrcEme6rz7T3YpznLP+99wpfxVlacu/IJ3i97d0/Yvg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798710172;
+	c=relaxed/relaxed; t=1798710173;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cn/wbX1sM04l4qFjE9385JzXh9MaTuOeZeP7qfewKno=;
-	b=vIJv+UvHDZkWTl2edNco1HGx0RhSvtdxvkRK6yRfQM+1Y4Vhh91QJQ4y3B6eeTlfIRMD
-	 mQWOjiImmZxhFE+LavnXCkgCHIfSIntdkitVHH6bMz/0nndEdm2T2s/3Ns5mGWCLcZ3ZN
-	 L9HvBg72kOAnq1Bx+YXBgOlzCtoNTnA0HdKBUur4S/3wNf31SY6jgMWfuy9+5+RCQSDfd
-	 8V2M0TGYPltn8xBtlVhtFGK+cUrT4qzT2ywnIdQ0rfpbKTg0gnWObz9ldJO8H1JBcLIEM
-	 ec50DPgcMeyxd73u5x5GMzwUaTr1SAg70yOIMr2D6FbGkqTnqRkiHE0UvEuP/ljoLLw==
+	bh=R6h68RnBGSQcq0BCXoP8DcvWLVaVuw4tgOKau/B93nI=;
+	b=0m2q4Hqe8MOXFA9KDeEMbIqNJvdn5xaO1vAcafeiVtYgyc+g3lEosv8cSge4PS6TOAd+
+	 G0E5vjBFC378B5x+6YUBfFt6DxchWqqQ+Fh/1lLzutIsWpaiVKXg5hIKS0oU674W4klq0
+	 8H6z7jdsvz3jvFt6OPPenwmuahu+d/Ng7ijxtZj8oSvPc+N2WXI5ehwLq0Lvms5qcX3Bj
+	 f/wbDnlvdXjD4+GLlQliuZH+Z7yzS0VnOTVsaY+kITuWzd8UcblDvgAx70lhs8/k24QOo
+	 lMK4SQip9oz5/brfzud7x3wMDA7M+KUidY+x2/jwWwG+gl4xWPjdOxqOezYC9sRC99g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0AD8F1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id CCA151F00AC4;
 	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710172;
-	bh=cn/wbX1sM04l4qFjE9385JzXh9MaTuOeZeP7qfewKno=;
+	s=k20260515; t=1798710173;
+	bh=R6h68RnBGSQcq0BCXoP8DcvWLVaVuw4tgOKau/B93nI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZqMkbDB813IJQD8LbplQLnvEYjqmOtaRPDfqJsH0NlNIjBDLdcRJXw7N9N8X36k/G
-	 RfDI8eLLDf92dfvG4xCV/6izpqJ8eqduZX2D3SnGDTW54355dPRPvmrXfLUVBRa6TM
-	 5lOanWoy086i1AaNEXXmUvTIOXqfiwEqBzaQVsBnq7XyG42sTx6yKQsiCDUcpCjYLt
-	 3glCHSk0vsl6D3a4rY/ekILqD0fQQpy1V4oeBF84yfXBrkyyK4HpFI1tStryeVJq4o
-	 sNTK/cj56fGDibtruHYMc5kohpXxixHWqGgddh8yYDB+w7LalRi0qlvHiO5fgMnclo
-	 jqo1NS5Va/09Q==
+	b=Nq9xIQqmlJDd8U+bXBCyBSz+GuRXKLvCdnzJ9J9O8vrpVKBcGuhw2gK53dHDjNnR+
+	 ywF5BtlQN0Wtvq8CWymR3UopcnGEO7zJUw3Ari+mJDoOZU1rtUfSbb41WWhEaimXi0
+	 rqIuN2FF0x8hon+8ljk5KOthgJGZhtiFGEwL2paMX5NVXy+/AJTjR+XBADXJA/z7sW
+	 DWqmQGfy3dOGGT3QIDYIbw7mCORa+HGIUxEczPs0lM2kJPZOrCmXZnkn6hljx5n+J4
+	 v18gtaB+RBv5D0nEElkZSB8l5qmLZ+FDzhDCt6lTaPD+FKc/LpXXuz/ml5J3PvXgMX
+	 OhZLOyw6UFUAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C7EF58E18;
-	Thu, 31 Dec 2026 09:42:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 56E9758E2D;
+	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:41 +0400
-Subject: [PATCH v5 01/13] dt-bindings: phy: qcom,ipq5332-uniphy-pcie:
- Document the IPQ5018 USB3 PHY
+Date: Thu, 31 Dec 2026 13:42:44 +0400
+Subject: [PATCH v5 04/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Drop
+ unused phy_to_dw_phy macro
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-ipq5018-usb3-v5-1-487dc1ef1241@outlook.com>
+Message-Id: <20261231-ipq5018-usb3-v5-4-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -97,13 +97,15 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Stanislaw Pal <kuncy7@gmail.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
  George Moussalem <george.moussalem@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=3216;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=924;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=TqWnP3AC9DE1HL7njHHwCLpEe8r5+8+QRZEW4l8Wl84=;
- b=DrLclZ7zCtvxSZo1C1nJw4Zj5dvr1NytbLh9mJoi96VtesTDZMx2xNxon94wFW51fmNy9PFZP
- pf3ckQWU1j9DlBq456KNMhH5bSeoexG2VLyO24al0/yWC7h7mXdTW+z
+ bh=/qLmWP+ftqJCKDHnYqCUbkyo94foh/XSGuCYVngGL3I=;
+ b=O0w0g7aaJGbxKZmyOIMKnEqxHAx+sSnxSTC24p5C9HVPUeDjsFe+MLSk0XW+u8SyVWeW7VLRe
+ fDnLDnk+edYB9rmZ/7d/sLAkgaY2jtTSBaYRYeacL2xMnSAXXkKqzxh
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -131,112 +133,29 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: George Moussalem <george.moussalem@outlook.com>
 
-Describe the USB3 PHY found in the IPQ5018 SoC, so add the compatible
-string for it as well as the required resources (clocks and resets).
+Remove the unused phy_to_dw_phy() helper macro which is not referenced
+anywhere in the driver.
 
-The PCIe and USB physical pads are muxed and selection is done via a
-control register in TCSR. By default, PCIe mode is selected, hence make
-the property for USB mux selection required.
-
-In addition, the PHY requires a 5V supply for USB3 mode operation.
-
+Tested-by: Stanislaw Pal <kuncy7@gmail.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 ---
- .../bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml | 44 ++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 3 deletions(-)
+ drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml
-index 6e9df81441e9..f59fa4e88866 100644
---- a/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/phy/qcom,ipq5332-uniphy-pcie-phy.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
+index 5f1470a8b9cf..386bdc782ea8 100644
+--- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
++++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
+@@ -72,8 +72,6 @@ struct qcom_uniphy {
+ 	int lanes;
+ };
  
--title: Qualcomm UNIPHY PCIe 28LP PHY
-+title: Qualcomm UNIPHY PCIe and USB3 28LP PHY
- 
- maintainers:
-   - Nitheesh Sekar <quic_nsekar@quicinc.com>
-@@ -17,6 +17,7 @@ properties:
-   compatible:
-     enum:
-       - qcom,ipq5018-uniphy-pcie-phy
-+      - qcom,ipq5018-uniphy-usb3-phy
-       - qcom,ipq5332-uniphy-pcie-phy
- 
-   reg:
-@@ -27,9 +28,24 @@ properties:
-     maxItems: 2
- 
-   resets:
--    minItems: 2
-+    minItems: 1
-     maxItems: 3
- 
-+  vdd-supply:
-+    description:
-+      Phandle to 5V regulator supply to PHY digital circuit.
-+
-+  qcom,phy-usb-mux-sel:
-+    description:
-+      TCSR register address for mux selection control for PCIe / USB3 mode.
-+      If the property is set, the driver will configure USB3 mux selection.
-+      If not set, the setting defaults to PCIe mux selection (BIT(0) = 0).
-+    $ref: /schemas/types.yaml#/definitions/phandle-array
-+    items:
-+      - items:
-+          - description: phandle to TCSR syscon
-+          - description: offset of PHY mux selection register
-+
-   "#phy-cells":
-     const: 0
- 
-@@ -47,7 +63,6 @@ required:
-   - resets
-   - "#phy-cells"
-   - "#clock-cells"
--  - num-lanes
- 
- additionalProperties: false
- 
-@@ -67,6 +82,27 @@ allOf:
-           items:
-             - description: phy reset
-             - description: cfg reset
-+      required:
-+        - num-lanes
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,ipq5018-uniphy-usb3-phy
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: usb3 pipe clock
-+            - description: usb3 cfg ahb clock
-+        resets:
-+          items:
-+            - description: usb3 phy reset
-+      required:
-+        - vdd-supply
-+        - qcom,phy-usb-mux-sel
- 
-   - if:
-       properties:
-@@ -85,6 +121,8 @@ allOf:
-             - description: phy reset
-             - description: ahb reset
-             - description: cfg reset
-+      required:
-+        - num-lanes
- 
- examples:
-   - |
+-#define phy_to_dw_phy(x)	container_of((x), struct qcom_uniphy, phy)
+-
+ static const struct qcom_uniphy_regs ipq5018_pcie_regs[] = {
+ 	{
+ 		.offset = SSCG_CTRL_REG_4,
 
 -- 
 2.53.0
