@@ -2,60 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00FC606A688
-	for <linux-phy@archiver.kernel.org>; Thu, 31 Dec 2026 15:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3383606A69E
+	for <linux-phy@archiver.kernel.org>; Sat,  2 Jan 2027 02:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KwiBvO/D;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcmjnBD4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tst6E96z;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=j48x6mZk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6ci5BizAEnrXUwDSrMhyFHcbUfK78WtmA92Se3NViFQ=; b=KwiBvO/DPaC7xY7biw8NRVVyUS
-	g3kOVufYedjdkcwvo0YMCEptOYXjYOSM7TuWs0UcI2ssm6E3dLVkpEy4mfkl0NvDGzB0U3duUfNNY
-	T5+frluynwub9BVnaNruAKg0BsfO/AEvIRMDg54dzBTCvfTu8uCo9chylhf9fdhqgjMwEsuHr4u62
-	FG3NSUfcZgoO7TAbt9AMC8uTNyz3vHh5D7PVykGkr9LmLr7xZCyo0wyNodFH0p8hoyyZxwZk9o/Wb
-	SIHokWknoVm6xh8uZSf4vS6VCC1323To/A78H1sJv8B+bY3CVcwdkPKnPcFg+yalKWiBYkqEe/gir
-	kUo0weDw==;
+	bh=/ON86Ip38wuBNEkBjgNMIhBIGuy9+j7WWTv8BI3nM1g=; b=Tst6E96zmov+mdnzq3atW+v/ud
+	hog8pdP6qQ8dj+dL4yQ0C5EkrtaWkoo8jDqvJgY3tU9COJvdUYCuSjiXv84vsb1OYMQRyMSye/mfn
+	pdgKVoPc8h9guow9rLLgsLFvmjv8ya61tgOTuPPjtG5Nz+6NqZimnRngXOk/wbpdCII8ZSFPsbyTU
+	AGB51WFiZQfBKGLOFa1xKqVvr2Nzk8czHFwUA9LTRTMFdXOZsHZvmRSPyIQ2tr+BG0ox57siGbWGC
+	75XADY8KfkRjoOHlhFPA+6dIEnokLkWrUFGjo1ODJmih7qh52GhIkIw5OJFfQBjzlwSwfo2yKg2rZ
+	MxSFpWxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjI9E-00000000FrT-31ug;
-	Thu, 31 Dec 2026 15:33:00 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjopf-000000024Nv-0TOg;
+	Sat, 02 Jan 2027 02:26:59 +0000
+Received: from mail-m1063.netease.com ([154.81.10.63])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjI9D-00000000FrJ-1D41
-	for linux-phy@lists.infradead.org;
-	Thu, 31 Dec 2026 15:32:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 852EC600E9;
-	Thu, 31 Dec 2026 15:32:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6BB1F000C4;
-	Thu, 31 Dec 2026 15:32:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798731178;
-	bh=nyMYGRUq1l7hJl2quc8wpT3ggT3MlQNJf8I5XYoHomE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AcmjnBD4tPBLL9J4s+S9cvCRScU7T9KQtpmeZsVVSyiAjgdcKm2Oqzb3puqcAzjA9
-	 ykvLHIN7wgX0v6MvlY4U5m1QMVpnebt/srmNqHnImGZdt+dkEZKUBYmJOlpKf1vywN
-	 pFOOW4C55qHB6BzP6fBTpam4HvN1UsfZHoyrJ9tEFFVuRzmU7x/41zGKa4Grkm6Ssg
-	 EMrx6pvqui45Ygv37cSxlBRAjAVSxlSNbINq23a/7SRgH2BS1D4R3phb9xSB0fpub6
-	 Q00tUXQAyaG/xMpXnxfR1BqTrUfyZtGYshOcWT1ANvg1T2oxhP0d9u9BwUJD7SWaaS
-	 oUAzK4jIjp/Cw==
-Message-ID: <sashiko-outbox-294069@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/7] phy: qcom-usb-hsic: engage HSIC mode from
- phy_calibrate()
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261231-msm8974-usb-hsic-v3-4-d48dbdedb45d@oss.qualcomm.com>
-References: <20261231-msm8974-usb-hsic-v3-0-d48dbdedb45d@oss.qualcomm.com>
- <20261231-msm8974-usb-hsic-v3-4-d48dbdedb45d@oss.qualcomm.com>
+	id 1xjopb-000000024Mb-2gC2;
+	Sat, 02 Jan 2027 02:26:57 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72fbdacb9;
+	Sat, 2 Jan 2027 10:26:46 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Zhang Yubing <yubing.zhang@rock-chips.com>,
+	Frank Wang <frank.wang@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v2 2/2] phy: rockchip: usbdp: Support DP lane polarity inversion
+Date: Sat,  2 Jan 2027 10:26:28 +0800
+Message-Id: <20270102022628.832120-3-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20270102022628.832120-1-damon.ding@rock-chips.com>
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 15:32:57 +0000
+X-HM-Tid: 0aa2d438905d03a8kunm9ac838281da4c1
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGh1OQ1ZKSUJMH01IH0
+	1DQh5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=j48x6mZksAZMJ0Ko8rv0hIYLtL7pe1qr2R++Tfu0n59OAssYZnhF3wAyrFNw3BrH+HN4p1Tw0i0mKzjr1bcdkBFpLLBxzPpLJArdEIKNkxYQdBScawwM3fcXVC61UeDWA2Kd0lAtP17FJPIGRIsjvSvu8bx90706f8A3N5Jbqk0=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=F8zBZYldDmqffzaDHgNFTt00vMxmgAhAqWWg0elyfvs=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20270101_182656_240352_1330DA92 
+X-CRM114-Status: GOOD (  11.68  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,92 +81,103 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIHBoeTogcWNvbS11c2It
-aHNpYzogcm9vdCBodWIgYXV0b3N1c3BlbmQgY2FuIGhhbHQgRUhDSSBiZWZvcmUKICBwaHlfY2Fs
-aWJyYXRlKCkKLSBbTWVkaXVtXSBwaHk6IHFjb20tdXNiLWhzaWM6IGxlYWsgUEhZIGNsb2NrcyBh
-bmQgcmVmY291bnRzIG9uCiAgY2FsaWJyYXRlIGZhaWx1cmUKLS0KCmNvbW1pdCBhNzM0YzYwMDc2
-NGU0NjcyOWE5YWE4Mzk3ZmY3NjJlYTJiMDU0YWI0CkF1dGhvcjogRG1pdHJ5IEJhcnlzaGtvdiA8
-ZG1pdHJ5LmJhcnlzaGtvdkBvc3MucXVhbGNvbW0uY29tPgoKcGh5OiBxY29tLXVzYi1oc2ljOiBl
-bmdhZ2UgSFNJQyBtb2RlIGZyb20gcGh5X2NhbGlicmF0ZSgpCgpUaGlzIGNvbW1pdCBtb3ZlcyBl
-bmFibGluZyBIU0lDIG1vZGUgYW5kIGRpc2FibGluZyBhdXRvLXJlc3VtZSBvdXQgb2YKcWNvbV91
-c2JfaHNpY19waHlfcG93ZXJfb24oKSBhbmQgaW50byBhIG5ldyBxY29tX3VzYl9oc2ljX3BoeV9j
-YWxpYnJhdGUoKQpjYWxsYmFjayBzbyB0aGV5IHJ1biBhZnRlciB0aGUgY2hpcGlkZWEgaG9zdCBz
-dGFydHMuCgo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BoeS9xdWFsY29tbS9waHktcWNvbS11c2It
-aHNpYy5jIGIvZHJpdmVycy9waHkvcXVhbGNvbW0vcGh5LXFjb20tdXNiLWhzaWMuYwo+IGluZGV4
-IDQ2ZjNhNjRmNzI4YjEuLmE1YmIzODZiMjEwMzcgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy9waHkv
-cXVhbGNvbW0vcGh5LXFjb20tdXNiLWhzaWMuYwo+ICsrKyBiL2RyaXZlcnMvcGh5L3F1YWxjb21t
-L3BoeS1xY29tLXVzYi1oc2ljLmMKClsgLi4uIF0KCj4gQEAgLTg1LDYgKzc0LDI2IEBAIHN0YXRp
-YyBpbnQgcWNvbV91c2JfaHNpY19waHlfcG93ZXJfb24oc3RydWN0IHBoeSAqcGh5KQo+ICAJcmV0
-dXJuIHJldDsKPiAgfQo+ICAKPiArc3RhdGljIGludCBxY29tX3VzYl9oc2ljX3BoeV9jYWxpYnJh
-dGUoc3RydWN0IHBoeSAqcGh5KQo+ICt7Cj4gKwlzdHJ1Y3QgcWNvbV91c2JfaHNpY19waHkgKnVw
-aHkgPSBwaHlfZ2V0X2RydmRhdGEocGh5KTsKPiArCXN0cnVjdCB1bHBpICp1bHBpID0gdXBoeS0+
-dWxwaTsKPiArCWludCByZXQ7Cj4gKwo+ICsJLyoKPiArCSAqIEVuZ2FnZSBIU0lDIG1vZGUgb25s
-eSBub3csIHdpdGggdGhlIGhvc3QgcnVubmluZyBhbmQgdGhlCj4gKwkgKiBkb3duc3RyZWFtIGRl
-dmljZSBvdXQgb2YgcmVzZXQ6IHRoZSBjb25uZWN0IGlzIGxhdGNoZWQgYXQgdGhpcwo+ICsJICog
-cG9pbnQsIGFuZCBhIGh1YiB0aGF0IGhhcyBhbHJlYWR5IGJvb3RlZCBhc3NlcnRzIGl0IHJpZ2h0
-IGF3YXkuCj4gKwkgKi8KPiArCXJldCA9IHVscGlfd3JpdGUodWxwaSwgVUxQSV9TRVQoVUxQSV9I
-U0lDX0NGRyksIDB4MDEpOwoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiByb290IGh1YiBhdXRvc3Vz
-cGVuZCBoYWx0IHRoZSBFSENJIGNvbnRyb2xsZXIgYmVmb3JlCnFjb21fdXNiX2hzaWNfcGh5X2Nh
-bGlicmF0ZSgpIGVuZ2FnZXMgSFNJQyBtb2RlPwoKRHVyaW5nIHVzYl9hZGRfaGNkKCksIGh1Yl9w
-cm9iZSgpIHNldHMgYSAwIG1zIGF1dG9zdXNwZW5kIGRlbGF5IG9uIHRoZQpyb290IGh1YiBhbmQg
-c2NoZWR1bGVzIEhVQl9JTklUMiBhZnRlciAyMCBtcyAoYlB3ck9uMlB3ckdvb2QgKiAyKS4gIEl0
-CnRoZW4gc3luY2hyb25vdXNseSBydW5zIG9uYm9hcmRfZGV2X2NyZWF0ZV9wZGV2cygpLCB3aGlj
-aCBjYW4gc2xlZXAgZm9yCm9uYm9hcmQgZGV2aWNlIHJlc2V0IGFuZCBwb3dlci1vbiBkZWxheXMg
-YmVmb3JlIHBoeV9jYWxpYnJhdGUoKSBydW5zLgoKaG9zdF9zdGFydCgpICAgICAgICAgICAgICAg
-ICAgICAgICAgICBrd29ya2VyCnVzYl9hZGRfaGNkKCkKICBodWJfcHJvYmUoKQogICAgaHViX2Fj
-dGl2YXRlKEhVQl9JTklUKQogICAgb25ib2FyZF9kZXZfY3JlYXRlX3BkZXZzKCkgICAgICAgICgy
-MCBtcyBlbGFwc2VzKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGh1Yl9p
-bml0X2Z1bmMyKCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFBPUlRf
-Q09OTkVDVCA9PSAwCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB1c2Jf
-YXV0b3BtX3B1dF9pbnRlcmZhY2VfYXN5bmMoKQogIHBtX3J1bnRpbWVfcHV0X3N5bmNfYXV0b3N1
-c3BlbmQoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGVoY2lfYnVzX3N1
-c3BlbmQoKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgSE9TVFBDX1BI
-Q0QgPSAxCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBlaGNpX2hhbHQo
-KSAgPC0tIGhvc3QgaGFsdGVkCnBoeV9jYWxpYnJhdGUoY2ktPnBoeSkKICB1bHBpX3dyaXRlKFVM
-UElfSFNJQ19DRkcsIDB4MDEpCgpCZWNhdXNlIEhTSUMgbW9kZSBpcyBub3QgeWV0IGVuZ2FnZWQs
-IEhVQl9JTklUMiBzZWVzIFBPUlRfQ09OTkVDVCA9PSAwCmFuZCBkcm9wcyB0aGUgSFVCX0lOSVQg
-cnVudGltZSBQTSByZWZlcmVuY2UuICBlaGNpX2J1c19zdXNwZW5kKCkgdGhlbgpoYWx0cyBFSENJ
-IGFuZCwgd2l0aCBoYXNfdGRpX3BoeV9scG0gc2V0LCBnYXRlcyB0aGUgUEhZIGNsb2NrIHZpYQpI
-T1NUUENfUEhDRCAod2hpY2ggZWhjaV9idXNfcmVzdW1lKCkgc2tpcHMgYXMgYnVzX3N1c3BlbmRl
-ZCBpcyAwKS4KCkVuZ2FnaW5nIEhTSUMgbW9kZSB3aXRoIHRoZSBob3N0IGhhbHRlZCBjYW4gbWlz
-cyB0aGUgb25ib2FyZCBkZXZpY2UKY29ubmVjdCBvciB0aW1lIG91dCB0aGUgVUxQSSB3cml0ZS4g
-IEhvbGRpbmcgYSBydW50aW1lIFBNIHJlZmVyZW5jZSBvbgp0aGUgcm9vdCBodWIgYWNyb3NzIHBo
-eV9jYWxpYnJhdGUoKSBpbiBob3N0X3N0YXJ0KCkgd291bGQgcHJldmVudAphdXRvc3VzcGVuZCB1
-bnRpbCBIU0lDIG1vZGUgaXMgZW5hYmxlZC4KCj4gKwlpZiAocmV0KQo+ICsJCXJldHVybiByZXQ7
-Cj4gKwo+ICsJLyogRGlzYWJsZSBhdXRvLXJlc3VtZSAqLwo+ICsJcmV0dXJuIHVscGlfd3JpdGUo
-dWxwaSwgVUxQSV9DTFIoVUxQSV9JRkNfQ1RSTCksCj4gKwkJCSAgVUxQSV9JRkNfQ1RSTF9BVVRP
-UkVTVU1FKTsKPiArfQoKW1NldmVyaXR5OiBNZWRpdW1dCklmIGVpdGhlciB1bHBpX3dyaXRlKCkg
-ZmFpbHMgaGVyZSwgZG9lcyBob3N0X3N0YXJ0KCkgbGVhawpwaHktPnBvd2VyX2NvdW50LCBwaHkt
-PmluaXRfY291bnQsIHVwaHktPnBoeV9jbGssIGFuZCB1cGh5LT5jYWxfY2xrPwoKUHJldmlvdXNs
-eSB0aGVzZSB3cml0ZXMgcmFuIGluIHFjb21fdXNiX2hzaWNfcGh5X3Bvd2VyX29uKCksIHdoaWNo
-CnVud291bmQgYm90aCBjbG9ja3Mgb24gZXJyb3IuICBOb3cgdXNiX2FkZF9oY2QoKSBoYXMgYWxy
-ZWFkeSBzZW50CkNJX0hEUkNfQ09OVFJPTExFUl9SRVNFVF9FVkVOVCB0byBjaV9oZHJjX21zbV9u
-b3RpZnlfZXZlbnQoKSwgY2FsbGluZwpwaHlfaW5pdCgpIGFuZCBwaHlfcG93ZXJfb24oKSwgYmVm
-b3JlIGhvc3Rfc3RhcnQoKSBjYWxscyBwaHlfY2FsaWJyYXRlKCk6Cgpkcml2ZXJzL3VzYi9jaGlw
-aWRlYS9ob3N0LmM6aG9zdF9zdGFydCgpIHsKCS4uLgoJcmV0ID0gcGh5X2NhbGlicmF0ZShjaS0+
-cGh5KTsKCWlmIChyZXQpIHsKCQlkZXZfZXJyKGNpLT5kZXYsICJmYWlsZWQgdG8gY2FsaWJyYXRl
-IHRoZSBQSFk6ICVkXG4iLCByZXQpOwoJCXVzYl9yZW1vdmVfaGNkKGhjZCk7CgkJY2ktPmhjZCA9
-IE5VTEw7CgkJZ290byBkaXNhYmxlX3JlZzsKCX0KCS4uLgp9CgpVbmxpa2UgaG9zdF9zdG9wKCks
-IHRoaXMgZXJyb3IgcGF0aCBuZXZlciBzZW5kcwpDSV9IRFJDX0NPTlRST0xMRVJfU1RPUFBFRF9F
-VkVOVCAoYW5kIGRvZXMgbm90IHJlc3RvcmUgcGluc19kZWZhdWx0IGlmCnBpbnNfaG9zdCB3YXMg
-c2VsZWN0ZWQpLgoKQmVjYXVzZSBjaS0+aGNkIGlzIGNsZWFyZWQgYW5kIGNpX2hkcmNfbXNtIHNl
-dHMKQ0lfSERSQ19PVkVSUklERV9QSFlfQ09OVFJPTCwgbmVpdGhlciBjaV9oZHJjX2hvc3RfZGVz
-dHJveSgpIG5vcgpjaV91c2JfcGh5X2V4aXQoKSBjbGVhbnMgdXAgdGhlIFBIWSBvbiB1bndpbmQs
-IGxlYXZpbmcgdGhlIFBIWSByZWZjb3VudHMKYW5kIGJvdGggY2xvY2tzIGxlYWtlZCBhZnRlciBj
-aV91bHBpX2V4aXQoKS4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28u
-ZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMzEtbXNtODk3NC11c2ItaHNpYy12My0wLWQ0OGRiZGVkYjQ1
-ZEBvc3MucXVhbGNvbW0uY29tP3BhcnQ9NAoKLS0gCmxpbnV4LXBoeSBtYWlsaW5nIGxpc3QKbGlu
-dXgtcGh5QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cHM6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21h
-aWxtYW4vbGlzdGluZm8vbGludXgtcGh5Cg==
+Boards may route the USBDP PHY DisplayPort TX lanes with inverted
+polarity. Parse the generic tx-polarity and tx-polarity-names properties
+using phy_get_manual_tx_polarity() with the "dp" mode name, and program
+CMN_DP_TX_LANE_INV_EN when configuring the DP PHY.
+
+If the property is absent, PHY_POL_NORMAL is used. Select
+PHY_COMMON_PROPS to provide the polarity parsing helpers.
+
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
+---
+
+Changes in v2:
+- Replace the Rockchip-specific rockchip,dp-lane-polarity-inverse
+  boolean with the generic tx-polarity/tx-polarity-names properties
+  parsed by phy_get_manual_tx_polarity(). (Sashiko)
+- Select PHY_COMMON_PROPS in Kconfig.
+---
+ drivers/phy/rockchip/Kconfig              | 1 +
+ drivers/phy/rockchip/phy-rockchip-usbdp.c | 9 +++++++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
+index 39759bb2fa1d..d7ab41a2e081 100644
+--- a/drivers/phy/rockchip/Kconfig
++++ b/drivers/phy/rockchip/Kconfig
+@@ -138,6 +138,7 @@ config PHY_ROCKCHIP_USBDP
+ 	depends on TYPEC
+ 	depends on DRM || DRM=n
+ 	select GENERIC_PHY
++	select PHY_COMMON_PROPS
+ 	select USB_COMMON
+ 	select DRM_AUX_BRIDGE if DRM_BRIDGE
+ 	help
+diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+index a8a73480283f..346d389327f9 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
++++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+@@ -19,6 +19,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/phy/phy.h>
++#include <linux/phy/phy-common-props.h>
+ #include <linux/phy/rockchip-usbdp.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -51,6 +52,7 @@
+ #define CMN_DP_LINK_OFFSET			0x28c	/* cmn_reg00A3 */
+ #define CMN_DP_TX_LINK_BW			GENMASK(6, 5)
+ #define CMN_DP_TX_LANE_SWAP_EN			BIT(2)
++#define CMN_DP_TX_LANE_INV_EN			BIT(1)
+ 
+ #define CMN_SSC_EN_OFFSET			0x2d0	/* cmn_reg00B4 */
+ #define CMN_ROPLL_SSC_EN			BIT(1)
+@@ -191,6 +193,7 @@ struct rk_udphy {
+ 	u32 dp_lane_sel[4];
+ 	u32 dp_aux_dout_sel;
+ 	u32 dp_aux_din_sel;
++	unsigned int dp_lane_pol;
+ 	unsigned int link_rate;
+ 	unsigned int lanes;
+ 	u8 bw;
+@@ -984,6 +987,10 @@ static int rk_udphy_parse_dt(struct rk_udphy *udphy)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = phy_get_manual_tx_polarity(dev_fwnode(dev), "dp", &udphy->dp_lane_pol);
++	if (ret)
++		return ret;
++
+ 	udphy->sbu1_dc_gpio = devm_gpiod_get_optional(dev, "sbu1-dc", GPIOD_OUT_LOW);
+ 	if (IS_ERR(udphy->sbu1_dc_gpio))
+ 		return PTR_ERR(udphy->sbu1_dc_gpio);
+@@ -1332,6 +1339,8 @@ static int rk_udphy_dp_phy_configure(struct phy *phy,
+ 
+ 		regmap_update_bits(udphy->pma_regmap, CMN_DP_LINK_OFFSET, CMN_DP_TX_LINK_BW,
+ 				   FIELD_PREP(CMN_DP_TX_LINK_BW, udphy->bw));
++		regmap_update_bits(udphy->pma_regmap, CMN_DP_LINK_OFFSET, CMN_DP_TX_LANE_INV_EN,
++				   FIELD_PREP(CMN_DP_TX_LANE_INV_EN, udphy->dp_lane_pol));
+ 		regmap_update_bits(udphy->pma_regmap, CMN_SSC_EN_OFFSET, CMN_ROPLL_SSC_EN,
+ 				   FIELD_PREP(CMN_ROPLL_SSC_EN, dp->ssc));
+ 		regmap_update_bits(udphy->pma_regmap, CMN_DP_RSTN_OFFSET, CMN_DP_CMN_RSTN,
+-- 
+2.34.1
+
+
+-- 
+linux-phy mailing list
+linux-phy@lists.infradead.org
+https://lists.infradead.org/mailman/listinfo/linux-phy
