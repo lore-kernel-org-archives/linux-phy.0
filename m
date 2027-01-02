@@ -2,67 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2F7606A684
-	for <linux-phy@archiver.kernel.org>; Sat,  2 Jan 2027 09:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5F6606A31F
+	for <linux-phy@archiver.kernel.org>; Sat,  2 Jan 2027 10:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tYTSzraQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkGfIPp8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rXVPdwhW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LA1zxdjX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6ICS5n//OrHjfg4W/cmQthtHLfCLNtnjuctjrH51Nlg=; b=tYTSzraQtngXunmEUJSSri1sO5
-	q+0t86kK8oe0uCD7BjU/3Ysbv/qqMdhF50J0voyqaviP7wPs/2wIEY0LboiZDvyRMCmO5uvDSboZ2
-	gFWeC9+4/wS3AyX6mHnhAOhr7Tc4ECO+Y4Xv39PQN3PgnQI2J/pL/KNNOtJTPzD0vwFhuz8SmzCmd
-	pNtsJ6SU3OecXCaAekzaRLmW19ObJ23jPeUNcZrXuXuPDyPbS82IRBQ5N2E7d/Wx+uulSyG+zIQai
-	JsdhHklK3mnbPWi6aHkMksxqQUsOdld+8rN0AEDUjYs/l7EUyoNda3219RibEUx1ezDtKhC1xMce1
-	bgQwRqlw==;
+	bh=HuK7eooSj6hfKEpYxTvHwGNtuSF+9T+zuVg9cWdL1+Y=; b=rXVPdwhWde+1dcKXR88SNh7jX2
+	KQebN7gzBWJCNECrr0jHL2ew74x6ef/ZtkI08JK0VgfHaLbWY1iR3YZgvEnZVMABSkI2IBT85DZ76
+	wGYBLFr/09qILoJg0QqgI029xGFbOr05Pf2jMf2jLznu21Jt/wdIF0XBsV4y1TOwUPAo9AAXeGojd
+	KvSIvSIi5a7gMGGQt8ACfknFscR7C2padK8VSy/uBrl7231g+EQFDDVe9PxlkUsJj9D3C8b1PV514
+	/odMDRwliddxOS098E+6yviY0FABloonKxxvU2px/j7vR0DDbDuBqbsHIiqKy9J/NyH8rpeeBiR0J
+	eECxADKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvqV-00000002JKZ-3UTL;
-	Sat, 02 Jan 2027 09:56:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xjvw2-00000002Klc-0l7t;
+	Sat, 02 Jan 2027 10:02:02 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjvqT-00000002JKD-3ETy;
-	Sat, 02 Jan 2027 09:56:17 +0000
+	id 1xjvw0-00000002Kkz-2YdT
+	for linux-phy@lists.infradead.org;
+	Sat, 02 Jan 2027 10:02:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E720860E1B;
-	Sat,  2 Jan 2027 09:56:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9591F000C4;
-	Sat,  2 Jan 2027 09:56:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 10911601D5;
+	Sat,  2 Jan 2027 10:02:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413F31F000C4;
+	Sat,  2 Jan 2027 10:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883776;
-	bh=3Whc1ZMFKI7cpzU/tiUtcPHu2s5jaV9nP+EZiLPrS44=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XkGfIPp8yqZRTv801UugEBU75UgTvR3ez9oGMzkVez8VhKsUMro2vckbZySt4SwIA
-	 jhAcm2s1p32f4WnXC/TPKMu0fVKpnGsdLv/xQZeEYQ0QXg2WzSZfUjqObJ4PDmzdYx
-	 jCkBFwqXjtUHAjdIVzIRJYBbf61qt0xfnbxyyoqnPs1Hle0t2Wy9oLATsVo5OCK9ZN
-	 W2G4JRDDjsXRYzqE1WCXX5flaO018GQrCj63LOhCpX1wyRSzm+1sCPWDQEvEfUY5W6
-	 Eq9TPggcZX33s00oDeJ5acqC2foxPL9t8GycMr/+nFsjtzq+tAUNho3V9Mh+ocUwk0
-	 YqEKIfXtxcHaQ==
-Date: Sat, 2 Jan 2027 10:56:12 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Sandy Huang <hjc@rock-chips.com>, Zhang Yubing <yubing.zhang@rock-chips.com>, 
-	Frank Wang <frank.wang@rock-chips.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
- common PHY polarity properties
-Message-ID: <20270102-rare-agile-mosquito-e3fe3d@quoll>
-References: <20270102022628.832120-1-damon.ding@rock-chips.com>
- <20270102022628.832120-2-damon.ding@rock-chips.com>
+	s=k20260515; t=1798884119;
+	bh=3ar45w+VEtlBZEjctg0Ly98zVpfMOuJO4i2QoFnWjf4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LA1zxdjX4uf/+09/bmjKiyq4kDEso3PIHwUloJ9iCESCZqxbjVj95djcCIGYt62ck
+	 FRcEfHumNJ10F0sKGvWEAQR1yhp76fDou7aRqORIG9H8BSAoEkRx9CvZeaoxyEOpRw
+	 OB3XeRlKrmjq32Du09Wyk5n0EhVrx6dKx3bJIPZMwt29OLaG1PYqud0hNO+xh6VIuT
+	 lDemdczGRQ1/+bvXtnQdg8NeU22zrlfLTl4w6obsP/0m/+V3s4cNAZo3YdVxStv/3O
+	 CDpMNO7xqaE5TKncakX36EmeFrJmDwml8kAi8TnPa1lh8fJZJcgCj8ZgFbIL2AxvX8
+	 qeKReYo04Unug==
+Message-ID: <sashiko-outbox-295295@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] ARM: dts: zte: Declare nodes to enable the
+ board's dwc2 controller
+To: =?utf-8?b?U3RlZmFuIETDtnNpbmdlcg==?= <stefandoesinger@gmail.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-phy@lists.infradead.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, lee@kernel.org
+In-Reply-To: <20270102-zx29usb-v3-5-2faf7ef5fd8f@gmail.com>
+References: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
+ <20270102-zx29usb-v3-5-2faf7ef5fd8f@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20270102022628.832120-2-damon.ding@rock-chips.com>
+Date: Sat, 02 Jan 2027 10:01:58 +0000
 X-BeenThere: linux-phy@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,93 +65,48 @@ List-Post: <mailto:linux-phy@lists.infradead.org>
 List-Help: <mailto:linux-phy-request@lists.infradead.org?subject=help>
 List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
  <mailto:linux-phy-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
-> Reference phy-common-props.yaml so boards can describe DisplayPort TX
-> lane polarity using the generic tx-polarity and tx-polarity-names
-> properties.
-
-But why? What exactly in the hardware are you describing? Does your
-hardware simply change the lanes instead?
-
-> 
-> Use unevaluatedProperties: false so properties from the referenced
-> schema are accepted while unknown properties remain rejected, and
-> update the example accordingly.
-
-Don't paste LLM reasoning here.
-
-> 
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> 
-> ---
-> 
-> Changes in v2:
-> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
->   property with the generic tx-polarity/tx-polarity-names properties
->   by referencing phy-common-props.yaml. (Sashiko)
-> - Switch additionalProperties to unevaluatedProperties so properties
->   provided by the referenced schema are allowed while unknown
->   properties are still rejected.
-> - Update the example to include phy.h and use
->   tx-polarity/tx-polarity-names.
-> ---
->  .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-> index 89efaf005a7b..5595582b43b6 100644
-> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-> @@ -10,6 +10,9 @@ maintainers:
->    - Frank Wang <frank.wang@rock-chips.com>
->    - Zhang Yubing <yubing.zhang@rock-chips.com>
->  
-> +allOf:
-> +  - $ref: /schemas/phy/phy-common-props.yaml#
-> +
->  properties:
->    compatible:
->      enum:
-> @@ -147,11 +150,12 @@ required:
->    - reset-names
->    - "#phy-cells"
->  
-> -additionalProperties: false
-> +unevaluatedProperties: false
-
-Your device does not allow rx polarity, so this should stay as was and
-list only applicable properties with :true.
-
->  
->  examples:
->    - |
->      #include <dt-bindings/clock/rockchip,rk3588-cru.h>
-> +    #include <dt-bindings/phy/phy.h>
->      #include <dt-bindings/reset/rockchip,rk3588-cru.h>
->  
->      usbdp_phy0: phy@fed80000 {
-> @@ -173,4 +177,6 @@ examples:
->        rockchip,usb-grf = <&usb_grf>;
->        rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
->        rockchip,vo-grf = <&vo0_grf>;
-> +      tx-polarity = <PHY_POL_INVERT>;
-> +      tx-polarity-names = "dp";
->      };
-> -- 
-> 2.34.1
-> 
-
--- 
-linux-phy mailing list
-linux-phy@lists.infradead.org
-https://lists.infradead.org/mailman/listinfo/linux-phy
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gQVJNOiBkdHM6IHp0ZTog
+aW52ZXJ0ZWQgb3RnIGFuZCB1dG1pIGNsb2NrcyBpbiB1c2JAMTUwMDAwMAotLQoKY29tbWl0IGFi
+NWJkNTExOWY1MWRjOTUyNDNhODM4ZTQ2ZTEyZmQ2NzdhY2QyMDkKQXV0aG9yOiBTdGVmYW4gRMO2
+c2luZ2VyIDxzdGVmYW5kb2VzaW5nZXJAZ21haWwuY29tPgoKQVJNOiBkdHM6IHp0ZTogRGVjbGFy
+ZSBub2RlcyB0byBlbmFibGUgdGhlIGJvYXJkJ3MgZHdjMiBjb250cm9sbGVyCgpUaGlzIGNvbW1p
+dCBhZGRzIHRoZSBzb2NzeXMgc3lzY29uIGFuZCBkd2MyIFVTQiBjb250cm9sbGVyIG5vZGVzIHRv
+IHRoZQp6eDI5NzUyMHYzIFNvQyBkZXZpY2UgdHJlZSwgYW5kIGVuYWJsZXMgVVNCIG9uIHRoZSBE
+LUxpbmsgRFdSLTkzMk0gYm9hcmQuCgo+IGRpZmYgLS1naXQgYS9hcmNoL2FybS9ib290L2R0cy96
+dGUvengyOTc1MjB2My5kdHNpIGIvYXJjaC9hcm0vYm9vdC9kdHMvenRlL3p4Mjk3NTIwdjMuZHRz
+aQo+IGluZGV4IGViYWMzY2QxMzdkZjQuLjE2YzZlMGRmYjA2MjMgMTAwNjQ0Cj4gLS0tIGEvYXJj
+aC9hcm0vYm9vdC9kdHMvenRlL3p4Mjk3NTIwdjMuZHRzaQo+ICsrKyBiL2FyY2gvYXJtL2Jvb3Qv
+ZHRzL3p0ZS96eDI5NzUyMHYzLmR0c2kKClsgLi4uIF0KCj4gQEAgLTE3Niw1ICsxODUsMjEgQEAg
+dWFydDI6IHNlcmlhbEAxNDBkMDAwIHsKPiAgCj4gIAkJCXN0YXR1cyA9ICJkaXNhYmxlZCI7Cj4g
+IAkJfTsKPiArCj4gKwkJdXNiOiB1c2JAMTUwMDAwMCB7Cj4gKwkJCWNvbXBhdGlibGUgPSAienRl
+LHp4Mjk3NTIwdjMtdXNiIiwgInNucHMsZHdjMiI7Cj4gKwkJCXJlZyA9IDwweDAxNTAwMDAwIDB4
+NDAwMDA+Owo+ICsJCQlpbnRlcnJ1cHRzID0gPEdJQ19TUEkgNDEgSVJRX1RZUEVfTEVWRUxfSElH
+SD47Cj4gKwkJCWNsb2NrcyA9IDwmdG9wY3JtIFpYMjk3NTIwVjNfVVNCX1dDTEs+LCA8JnRvcGNy
+bSBaWDI5NzUyMFYzX1VTQl9QQ0xLPjsKPiArCQkJY2xvY2stbmFtZXMgPSAib3RnIiwgInV0bWki
+OwoKW1NldmVyaXR5OiBNZWRpdW1dCkFyZSB0aGUgIm90ZyIgYW5kICJ1dG1pIiBjbG9ja3Mgc3dh
+cHBlZCBoZXJlPwoKSW4gZHJpdmVycy9jbGsvenRlL2Nsay16eDI5NzUyMHYzLmMsIFpYX0NMS19V
+U0JfUENMSyBpcyB0aGUgQUhCIGJ1cyBjbG9jawpmb3IgVVNCIHJlZ2lzdGVyIGFjY2Vzcywgd2hp
+bGUgWlhfQ0xLX1VTQl9XQ0xLIGlzIHRoZSAyNCBNSHogZnVuY3Rpb25hbApjbG9jay4gIFRoZSBk
+d2MyIGJpbmRpbmcgYW5kIGRyaXZlciBleHBlY3QgIm90ZyIgdG8gYmUgdGhlIGJ1cyBjbG9jayBh
+bmQKInV0bWkiIHRvIGJlIHRoZSBmdW5jdGlvbmFsIGNsb2NrLgoKUGF0aHMgbGlrZSBkd2MyX2Ry
+ZF9yb2xlX3N3X3NldCgpIGVuYWJsZSBvbmx5IHRoZSAib3RnIiBjbG9jayBiZWZvcmUKYWNjZXNz
+aW5nIHJlZ2lzdGVycyB3aGVuIGxsX2h3X2VuYWJsZWQgaXMgZmFsc2UsIHdoaWNoIHdvdWxkIGxl
+YXZlIHRoZSBBSEIKYnVzIGNsb2NrIGdhdGVkLiAgTGlzdGluZyBaWDI5NzUyMFYzX1VTQl9QQ0xL
+IGFzICJvdGciIGFuZApaWDI5NzUyMFYzX1VTQl9XQ0xLIGFzICJ1dG1pIiB3b3VsZCBtYXRjaCBk
+d2MyJ3MgZXhwZWN0YXRpb25zLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2Fz
+aGlrby5kZXYvIy9wYXRjaHNldC8yMDI3MDEwMi16eDI5dXNiLXYzLTAtMmZhZjdlZjVmZDhmQGdt
+YWlsLmNvbT9wYXJ0PTUKCi0tIApsaW51eC1waHkgbWFpbGluZyBsaXN0CmxpbnV4LXBoeUBsaXN0
+cy5pbmZyYWRlYWQub3JnCmh0dHBzOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3Rp
+bmZvL2xpbnV4LXBoeQo=
