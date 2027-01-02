@@ -2,35 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D407D606A69F
-	for <linux-phy@archiver.kernel.org>; Sat,  2 Jan 2027 02:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC3E606A690
+	for <linux-phy@archiver.kernel.org>; Sat,  2 Jan 2027 02:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=phf1kEJW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IZeHV5nw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NusVlYeu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jnHWbVrs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IjtqgHIDYQ9mSr1Rln4hA5EE7qnLmnD7Ki7BBr74k9I=; b=phf1kEJWwJWcdHN50e5QFv/FRP
-	Ws0RFWGBFyJ+Ds72UIS49jzoAQWfqrH2i+j+aCdmlVAQa+8BQwMPamJQjGRlbLEZdopz+xdZoYhOE
-	CVfJW9o5gGXP2wgruHJP0OrcLu95FQ9YZytS4f9mG0UeqBe0LBCt5POy34p1P+6vRw+/SpKWTIrdF
-	UKjMKaX4Vs+SZf7GO/HH9xhfXqkrC2yMBAcAkEvgEISr6+CquEj6l936pza+ehs7juv7gptc9OuDI
-	j+p1EMQ8633nPec2yD0k36zDX1/amcUXpmhEPmjhtLYej3+DrNNHNzUCZrKsl3mvD6qsUwaSo/tXn
-	WHmx3Uiw==;
+	bh=oLVzG1bXeXZHJ4ifrEku4oGc3O5fMyOWMdxnto2h0wg=; b=NusVlYeudcVvrRZBFovg9ylQdZ
+	jouFA8cHmNYAcf1/h5LdxdRBcoXQ6snqPQ3jyW8PaFoIKV61PBNBr6WTi+B5YlLplgB3xEVgln862
+	OLTpEozEP8f/H50KrXNdlh73q3HLLm960+uzmfsufSH5M3WOZZHjhm3uQjNMnL6zZNeGpogvps8Kd
+	V3WWaAhKCRGxdtEMh31aCD2KwzqNHpTUOQNcyKBBy7603jCJBOV+0J4AhOW5q2xtElaZZVp5zkQjA
+	fOffnz0/5F396KgUm95qK4N1wsrq1JdGSJIGCFl+ka/k+trCQ/XFZlG7ll5IbZsJ9cDiQHR+fMF9v
+	ta7QTOJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjopf-000000024Nz-0d5O;
-	Sat, 02 Jan 2027 02:26:59 +0000
-Received: from mail-m128171.netease.com ([103.209.128.171])
+	id 1xjopg-000000024Pk-3Bt9;
+	Sat, 02 Jan 2027 02:27:00 +0000
+Received: from mail-m16023653216.xmail.ntesmail.com ([160.236.53.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
-	id 1xjopc-000000024MW-0dgO;
-	Sat, 02 Jan 2027 02:26:57 +0000
+	id 1xjopc-000000024MZ-1F7x;
+	Sat, 02 Jan 2027 02:26:59 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72fbd8d76;
-	Sat, 2 Jan 2027 10:26:43 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72fbde16a;
+	Sat, 2 Jan 2027 10:26:45 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
@@ -50,25 +50,27 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v2 0/2] Support lane polarity inversion for Rockchip USBDP PHY
-Date: Sat,  2 Jan 2027 10:26:26 +0800
-Message-Id: <20270102022628.832120-1-damon.ding@rock-chips.com>
+Subject: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference common PHY polarity properties
+Date: Sat,  2 Jan 2027 10:26:27 +0800
+Message-Id: <20270102022628.832120-2-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20270102022628.832120-1-damon.ding@rock-chips.com>
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa2d43885bc03a8kunm9ac838281da4b3
+X-HM-Tid: 0aa2d4388b5303a8kunm9ac838281da4ba
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGh5CHlYfH0pLTUgaGU
-	oeSh5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQk1VSktLVUpCWQY+
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQktPSFZPTk4YQ0sZHx
+	1PHUhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEtNT01VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=IZeHV5nwfK9FD+HUb49b1V1rEZvtxAUk9s4x0HT9J42otH3QvjBOA4U1Rd1fEJWRapDL7FnKvm8Ea6OyfYLWfZ/4NN5fOhOXO/79+1g79eWUCE0MdYSF9xU27dI9NbMBS+UtE7k/3yiAOsItA0JPh2C45J4o/W18q88IUfqeGZk=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=egm+e+nXppcy49M0qG4fUM9IrRpHpwEQc+sCRuy3xLM=;
+	b=jnHWbVrsrtp/DE+ne3N0KIxS3qCUeG/xocGl4WLF3bCQ92EnCbWhJ9KgXnMnvfa0fH8ozQaRQIM/lS0os5ileu49OgKVkWJ6WNpXY+x86VpCgyI1hf9chlztZU0CHPll8bbdMUyJ1k6Qi0X8ydr826Eo79dJKT8eI4zh2ifT1jI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=JK/7loWGeS19XmzyG3J3ARnSxeOtZ36Ww84lkCU3FcM=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20270101_182656_404497_88A69A56 
-X-CRM114-Status: UNSURE (   8.22  )
+X-CRM114-CacheID: sfid-20270101_182656_609425_62E82E88 
+X-CRM114-Status: UNSURE (   9.54  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-phy@lists.infradead.org
@@ -83,70 +85,73 @@ List-Subscribe: <https://lists.infradead.org/mailman/listinfo/linux-phy>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-phy" <linux-phy-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Rebase after:
-https://lore.kernel.org/linux-phy/20261114-b4-rockchip-usbdp-cleanup-part3-v17-0-1af5f566408e@collabora.com/
+Reference phy-common-props.yaml so boards can describe DisplayPort TX
+lane polarity using the generic tx-polarity and tx-polarity-names
+properties.
 
-Boards may route the USBDP PHY DisplayPort lanes with inverted polarity.
-Use the generic tx-polarity and tx-polarity-names properties from
-phy-common-props.yaml to describe this, and program the corresponding
-polarity inversion bit when configuring the DP PHY.
+Use unevaluatedProperties: false so properties from the referenced
+schema are accepted while unknown properties remain rejected, and
+update the example accordingly.
 
-Verified on the RK3576 IOTEST board with full-size DP connector, 1080p
-works fine. This board intentionally modifies the DP lane mux and polarity
-to test both features. Relevant DTS configuration:
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
-dp-con {
-  compatible = "dp-connector";
-  label = "DP OUT";
-  type = "full-size";
-
-  port {
-    dp_con_in: endpoint {
-      remote-endpoint = <&dp_out_con>;
-    };
-  };
-};
-
-&dp {
-  pinctrl-0 = <&dpm0_pins>;
-  pinctrl-names = "default";
-  status = "okay";
-};
-
-&usbdp_phy {
-  rockchip,dp-lane-mux = <1 0>;
-  tx-polarity = <PHY_POL_INVERT>;
-  tx-polarity-names = "dp";
-  status = "okay";
-};
+---
 
 Changes in v2:
-- Address the Sashiko AI review comment that the custom
-  rockchip,dp-lane-polarity-inverse property duplicates the generic
-  tx-polarity/tx-polarity-names properties from phy-common-props.yaml:
-  drop the vendor property and use the generic ones instead. (Sashiko)
-- Reference phy-common-props.yaml from the USBDP PHY binding and use
-  unevaluatedProperties to keep rejecting unknown properties.
-- Parse the polarity with phy_get_manual_tx_polarity() and select
-  PHY_COMMON_PROPS in Kconfig.
+- Replace the vendor-specific rockchip,dp-lane-polarity-inverse
+  property with the generic tx-polarity/tx-polarity-names properties
+  by referencing phy-common-props.yaml. (Sashiko)
+- Switch additionalProperties to unevaluatedProperties so properties
+  provided by the referenced schema are allowed while unknown
+  properties are still rejected.
+- Update the example to include phy.h and use
+  tx-polarity/tx-polarity-names.
+---
+ .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Damon Ding (2):
-  dt-bindings: phy: rockchip: usbdp: Reference common PHY polarity
-    properties
-  phy: rockchip: usbdp: Support DP lane polarity inversion
-
- .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml      | 8 +++++++-
- drivers/phy/rockchip/Kconfig                             | 1 +
- drivers/phy/rockchip/phy-rockchip-usbdp.c                | 9 +++++++++
- 3 files changed, 17 insertions(+), 1 deletion(-)
-
+diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+index 89efaf005a7b..5595582b43b6 100644
+--- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+@@ -10,6 +10,9 @@ maintainers:
+   - Frank Wang <frank.wang@rock-chips.com>
+   - Zhang Yubing <yubing.zhang@rock-chips.com>
+ 
++allOf:
++  - $ref: /schemas/phy/phy-common-props.yaml#
++
+ properties:
+   compatible:
+     enum:
+@@ -147,11 +150,12 @@ required:
+   - reset-names
+   - "#phy-cells"
+ 
+-additionalProperties: false
++unevaluatedProperties: false
+ 
+ examples:
+   - |
+     #include <dt-bindings/clock/rockchip,rk3588-cru.h>
++    #include <dt-bindings/phy/phy.h>
+     #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+ 
+     usbdp_phy0: phy@fed80000 {
+@@ -173,4 +177,6 @@ examples:
+       rockchip,usb-grf = <&usb_grf>;
+       rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
+       rockchip,vo-grf = <&vo0_grf>;
++      tx-polarity = <PHY_POL_INVERT>;
++      tx-polarity-names = "dp";
+     };
 -- 
 2.34.1
 
